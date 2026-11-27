@@ -1,0 +1,28 @@
+/* Print scaffold: docs/DESIGN_GUIDE.md "Print layout (reflection)". Screens add .print-only / .no-print as needed. */
+.print-only { display: none; }
+
+@media print {
+  @page { margin: 18mm; }
+  html, body { background: #fff; }
+  body { padding: 0; font-size: 11pt; line-height: 1.5; }
+  body, h1, h2, h3, p, li, legend, a, strong, summary, span, .meta, .hook { color: var(--text-heading) !important; }
+  .site-header, .primary-nav, .skip-link, .toast-region, .status-notes, .site-footer ul,
+  .btn, button, dialog, .no-print { display: none !important; }
+  .print-only { display: block; }
+  main { padding: 0; }
+  .page { max-width: none; }
+  .card, .facts, .note, .chip, .option, .checklist__row { background: none !important; }
+  .site-footer { background: none; border-top: 1px solid var(--border); }
+  .site-footer__inner { padding: 8pt 0 0; }
+  /* Sections flow across pages; only a single item is kept whole, and a heading stays with what follows it. */
+  .advice, .note, .facts, .card, li, tr { break-inside: avoid; }
+  h1, h2, h3, .stack-xs:has(> h2) { break-after: avoid; }
+  details > *:not(summary) { display: block !important; }
+  details::details-content { content-visibility: visible; height: auto; }
+  summary .icon { display: none; }
+  .advice > p:first-child, .prose, .lead { font-size: 11pt; line-height: 1.5; max-width: none; }
+  .sections > * + * { margin-top: 18pt; }
+  summary { text-decoration: none !important; font-weight: 600; }
+  .disclosure__body { padding-left: 0; }
+  a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 9pt; word-break: break-all; }
+}

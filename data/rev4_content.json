@@ -1,0 +1,1611 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026-11-27.1",
+  "audience": "Young adults who have done some work: first, departing SPO missionaries and campus-ministry students; later, any 18-26 year old exploring a career direction",
+  "broadeningRoleOrder": [
+    "quality_engineer",
+    "campus_minister",
+    "graphic_designer",
+    "registered_nurse",
+    "bookkeeping",
+    "community_health_worker",
+    "electrical_apprentice",
+    "marketing_coordinator",
+    "k12_teacher",
+    "shipping_inventory_clerk",
+    "fundraiser",
+    "chemical_technician",
+    "social_worker",
+    "it_support",
+    "sales_representative",
+    "physical_therapist_assistant",
+    "project_coordinator",
+    "customer_support"
+  ],
+  "sources": [
+    {
+      "id": "onet_25_2031_00",
+      "title": "Secondary School Teachers, Except Special and Career/Technical Education",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/25-2031.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-27",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-27.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_13_1131_00",
+      "title": "Fundraisers",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/13-1131.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-27",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-27.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_21_2021_00",
+      "title": "Directors, Religious Activities and Education",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/21-2021.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-27",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-27.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_29_1141_00",
+      "title": "Registered Nurses",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/29-1141.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-27",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-27.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_21_1021_00",
+      "title": "Child, Family, and School Social Workers",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/21-1021.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-27",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-27.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_13_1161_00",
+      "title": "Market Research Analysts and Marketing Specialists",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/13-1161.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-27",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-27.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    }
+  ],
+  "roles": [
+    {
+      "id": "k12_teacher",
+      "title": "K-12 teacher",
+      "occupationCode": "25-2031.00",
+      "occupationTitle": "Secondary School Teachers, Except Special and Career/Technical Education",
+      "mappingKind": "broader_occupation",
+      "mappingNote": "The cited profile covers secondary school teachers. Elementary teaching has its own profile (25-2021.00) with a different task mix, so these examples do not stand for every grade level or school.",
+      "entryQuestion": "What degree, state teaching license and subject or grade-level endorsement does this school require?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_25_2031_00"
+      ],
+      "experimentIds": [
+        "taster_k12_teacher",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "k12_teacher_a",
+        "k12_teacher_b"
+      ]
+    },
+    {
+      "id": "fundraiser",
+      "title": "Nonprofit development and fundraising",
+      "occupationCode": "13-1131.00",
+      "occupationTitle": "Fundraisers",
+      "mappingKind": "occupation",
+      "mappingNote": "Occupational-family information; individual employers and roles vary.",
+      "entryQuestion": "Which kinds of fundraising, such as donor visits, events or grant writing, and what experience does this organization expect?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_13_1131_00"
+      ],
+      "experimentIds": [
+        "taster_fundraiser",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "fundraiser_a",
+        "fundraiser_b"
+      ]
+    },
+    {
+      "id": "campus_minister",
+      "title": "Youth or campus minister",
+      "occupationCode": "21-2021.00",
+      "occupationTitle": "Directors, Religious Activities and Education",
+      "mappingKind": "broader_occupation",
+      "mappingNote": "The cited profile covers directors of religious activities and education in general. Youth and campus ministry roles are narrower, many are not director-level, and duties differ by church, denomination and organization.",
+      "entryQuestion": "What formation or training, background checks, schedule and funding arrangement does this church or organization require?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_21_2021_00"
+      ],
+      "experimentIds": [
+        "taster_campus_minister",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "campus_minister_a",
+        "campus_minister_b"
+      ]
+    },
+    {
+      "id": "registered_nurse",
+      "title": "Registered nurse",
+      "occupationCode": "29-1141.00",
+      "occupationTitle": "Registered Nurses",
+      "mappingKind": "occupation",
+      "mappingNote": "Occupational-family information; individual employers and roles vary.",
+      "entryQuestion": "What accredited nursing program, licensing exam and state license are required, and which shifts does this unit work?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_29_1141_00"
+      ],
+      "experimentIds": [
+        "taster_registered_nurse",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "registered_nurse_a",
+        "registered_nurse_b"
+      ]
+    },
+    {
+      "id": "social_worker",
+      "title": "Counselor or social worker",
+      "occupationCode": "21-1021.00",
+      "occupationTitle": "Child, Family, and School Social Workers",
+      "mappingKind": "broader_occupation",
+      "mappingNote": "The cited profile covers child, family and school social workers. Counseling occupations have separate profiles (for example 21-1014.00) with different tasks and licensing, so these examples do not describe a counselor's work.",
+      "entryQuestion": "What degree, supervised hours and state license does this position require, and what caseload is typical?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_21_1021_00"
+      ],
+      "experimentIds": [
+        "taster_social_worker",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "social_worker_a",
+        "social_worker_b"
+      ]
+    },
+    {
+      "id": "marketing_coordinator",
+      "title": "Marketing coordinator",
+      "occupationCode": "13-1161.00",
+      "occupationTitle": "Market Research Analysts and Marketing Specialists",
+      "mappingKind": "broader_occupation",
+      "mappingNote": "The cited profile combines market research analysts and marketing specialists. A coordinator is usually a narrower, earlier-career role; the profile does not establish that every opening has this title or responsibility.",
+      "entryQuestion": "Which tasks, such as writing, events, design or data, does this coordinator handle, and what tools or work samples does the employer expect?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_13_1161_00"
+      ],
+      "experimentIds": [
+        "taster_marketing_coordinator",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "marketing_coordinator_a",
+        "marketing_coordinator_b"
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "id": "k12_teacher_a",
+      "roleId": "k12_teacher",
+      "setting": "Public high school classroom",
+      "hook": "The same lesson lands differently four times before lunch.",
+      "narrative": "I teach English at a public high school in this fictional example. I give the same lesson four times before lunch, and it lands differently with each group. I explain the task, walk the rows, and stop beside a student who has written nothing yet. Part of the job is keeping thirty teenagers on task, which means repeating directions and enforcing the phone rule more often than I expected.\n\nMy planning period goes to answering parent emails, entering grades and making copies. A stack of essays comes home with me. I am rarely alone for more than a few minutes.\n\nI enjoy the moment a student who was stuck explains the idea back in their own words. The draining part is managing behavior all day and the grading that follows me home.\n\nThis imagined day shows one classroom. Subject, class size, grade level and the support a school gives its teachers all change the mix.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_25_2031_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "k12_teacher_a_task_1",
+          "featureId": "explain",
+          "label": "Teach one idea to a full class"
+        },
+        {
+          "id": "k12_teacher_a_task_2",
+          "featureId": "support",
+          "label": "Help a student who is stuck get started"
+        },
+        {
+          "id": "k12_teacher_a_task_3",
+          "featureId": "organize",
+          "label": "Keep up with grading, records and parent emails"
+        }
+      ],
+      "contextFeatureIds": [
+        "frequent_interaction",
+        "active_setting",
+        "repeated_tasks"
+      ],
+      "purpose": "Help students learn a subject and keep going when it gets hard.",
+      "satisfyingPart": "A stuck student explains the idea in their own words.",
+      "hardPart": "Managing behavior all day, then grading at home.",
+      "variesByWorkplace": "Subject, class size, grade level and school support differ.",
+      "experimentIds": [
+        "taster_k12_teacher",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "explain",
+        "support"
+      ]
+    },
+    {
+      "id": "k12_teacher_b",
+      "roleId": "k12_teacher",
+      "setting": "Small school, several subjects",
+      "hook": "Three lessons to prepare, and no binder waiting.",
+      "narrative": "In this imagined small school, I teach science to three different grade levels, so I prepare three separate lessons most days. There is no shared curriculum binder waiting for me. I start with what students need to learn, sketch an activity, try it, and rewrite it when it falls flat. Today a paper-bridge challenge works for one class and turns into chaos for the next.\n\nBetween classes I cover lunch duty, set out materials and help a student who missed a week. After school I run a club, because in a small school everyone takes an extra role.\n\nI enjoy designing a lesson from nothing and watching it work. The hard part is that planning never feels finished, and I am rarely off duty during the day.\n\nThis is one fictional version of teaching. A larger school might offer shared lesson plans, fewer subjects to prepare and less freedom.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_25_2031_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "k12_teacher_b_task_1",
+          "featureId": "create",
+          "label": "Design a lesson and rework it after it falls flat"
+        },
+        {
+          "id": "k12_teacher_b_task_2",
+          "featureId": "explain",
+          "label": "Teach the same subject at three grade levels"
+        },
+        {
+          "id": "k12_teacher_b_task_3",
+          "featureId": "support",
+          "label": "Help a student catch up after a week away"
+        }
+      ],
+      "contextFeatureIds": [
+        "frequent_interaction",
+        "open_ended_work",
+        "changing_tasks"
+      ],
+      "purpose": "Help students in a small school learn a subject well.",
+      "satisfyingPart": "A lesson built from nothing works in the room.",
+      "hardPart": "Planning never feels finished and breaks are rare.",
+      "variesByWorkplace": "Shared lesson plans, extra duties and freedom vary by school.",
+      "experimentIds": [
+        "taster_k12_teacher",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "create",
+        "explain"
+      ]
+    },
+    {
+      "id": "fundraiser_a",
+      "roleId": "fundraiser",
+      "setting": "Donor relations at a mid-size nonprofit",
+      "hook": "Most calls go to voicemail. Then someone answers.",
+      "narrative": "I work in donor relations for a nonprofit in this fictional example. My morning is phone calls: thanking people who gave last month and asking a few lapsed donors whether they would consider giving again. Most calls go to voicemail. When someone answers, I listen for what they care about before I mention a gift.\n\nIn the afternoon I meet a longtime supporter for coffee, then log every conversation in the donor database and write thank-you notes by hand. My progress toward a yearly goal is reviewed every week.\n\nI enjoy hearing why people give and connecting them with work they believe in. The uncomfortable part is asking for money directly, hearing no, and making the next call anyway. The record keeping is constant.\n\nThis imagined day leans toward individual donors. In another organization the same title could mean mostly events, mailings or grant writing, with far less time on the phone.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_13_1131_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "fundraiser_a_task_1",
+          "featureId": "persuade",
+          "label": "Ask a past donor to consider giving again"
+        },
+        {
+          "id": "fundraiser_a_task_2",
+          "featureId": "support",
+          "label": "Listen for what a supporter cares about"
+        },
+        {
+          "id": "fundraiser_a_task_3",
+          "featureId": "organize",
+          "label": "Log each conversation and send thank-you notes"
+        }
+      ],
+      "contextFeatureIds": [
+        "frequent_interaction",
+        "desk_setting",
+        "planned_pace"
+      ],
+      "purpose": "Connect people who want to give with work they believe in.",
+      "satisfyingPart": "A donor explains why the cause matters to them.",
+      "hardPart": "Asking for money, hearing no, and calling again.",
+      "variesByWorkplace": "The balance of calls, visits, events and writing differs.",
+      "experimentIds": [
+        "taster_fundraiser",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "persuade",
+        "support"
+      ]
+    },
+    {
+      "id": "fundraiser_b",
+      "roleId": "fundraiser",
+      "setting": "Grants and events at a small nonprofit",
+      "hook": "The deadline does not move, and neither does the word limit.",
+      "narrative": "In this imagined role I am the only development person at a small nonprofit. This week a grant application is due, so most of my day is writing. I draft the section on what the program achieved, cut it to fit a word limit, and rewrite it after the program director corrects my numbers. I check that the budget table matches the figures in the narrative.\n\nAround the writing, I confirm a caterer for the spring dinner, update the sponsor list and chase a board member for a signature. Several hours pass without a real conversation.\n\nI enjoy shaping a clear case on the page and sending off a finished application. The hard part is that weeks of work can end in a short rejection letter, and the deadlines do not move.\n\nThis fictional example emphasizes writing and planning. Larger teams split grants, events and donor visits among different people.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_13_1131_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "fundraiser_b_task_1",
+          "featureId": "create",
+          "label": "Draft and revise a grant application"
+        },
+        {
+          "id": "fundraiser_b_task_2",
+          "featureId": "organize",
+          "label": "Keep event details and deadlines on track"
+        },
+        {
+          "id": "fundraiser_b_task_3",
+          "featureId": "reconcile",
+          "label": "Check that budget figures match the written case"
+        }
+      ],
+      "contextFeatureIds": [
+        "independent_focus",
+        "desk_setting",
+        "changing_tasks"
+      ],
+      "purpose": "Bring in funding so a small organization can do its work.",
+      "satisfyingPart": "A clear, finished application goes out on time.",
+      "hardPart": "Weeks of writing can end in a short rejection.",
+      "variesByWorkplace": "Team size decides how grants, events and donor visits are split.",
+      "experimentIds": [
+        "taster_fundraiser",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "create",
+        "organize"
+      ]
+    },
+    {
+      "id": "campus_minister_a",
+      "roleId": "campus_minister",
+      "setting": "University campus ministry",
+      "hook": "The day starts late and has no clear end.",
+      "narrative": "I serve with a campus ministry at a university in this fictional example. My day does not start early, but it runs late. I meet one student for coffee, listen to how his semester is going, and resist the urge to fix it for him. At lunch I set up a table outside the student center and start conversations with people who mostly keep walking.\n\nIn the evening I lead a small group discussion, after rearranging chairs and reheating donated pizza. Between those I answer messages and plan Thursday's large gathering.\n\nI enjoy walking with a student over months and seeing them grow in confidence and faith. The hard part is that the work has no clear edges. Students text at midnight, and it is hard to tell whether a week went well.\n\nThis imagined day is one setting. Hours, expectations and whether staff raise their own financial support differ between organizations.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_21_2021_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "campus_minister_a_task_1",
+          "featureId": "support",
+          "label": "Meet a student one to one and listen"
+        },
+        {
+          "id": "campus_minister_a_task_2",
+          "featureId": "explain",
+          "label": "Lead a small group discussion"
+        },
+        {
+          "id": "campus_minister_a_task_3",
+          "featureId": "persuade",
+          "label": "Start conversations with students who do not know the group"
+        }
+      ],
+      "contextFeatureIds": [
+        "frequent_interaction",
+        "active_setting",
+        "open_ended_work"
+      ],
+      "purpose": "Walk with college students as they grow in faith and community.",
+      "satisfyingPart": "A student grows in confidence over months.",
+      "hardPart": "Late hours, blurry edges and no clear measure of a good week.",
+      "variesByWorkplace": "Hours, expectations and how staff are funded differ.",
+      "experimentIds": [
+        "taster_campus_minister",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "support",
+        "explain"
+      ]
+    },
+    {
+      "id": "campus_minister_b",
+      "roleId": "campus_minister",
+      "setting": "Parish youth program",
+      "hook": "Tonight takes an hour. Getting ready takes all day.",
+      "narrative": "In this imagined role I run the youth program at a parish. Tonight is the weekly gathering, and most of my day is getting ready for it. I email parents a reminder, collect permission forms for next month's retreat, and call three adults to ask whether they would help as small group leaders. Two say they are too busy.\n\nI plan the talk, buy snacks, book the bus and keep the receipts for the parish office. When teenagers arrive, I am host, speaker and the person who stacks chairs afterwards.\n\nI enjoy building a team of volunteers and seeing a quiet teenager start to belong. The less visible part is the administration, the evenings and weekends, and asking people for help again and again.\n\nThis fictional example emphasizes organizing and recruiting. Another parish or church might expect more teaching, more one-to-one conversations, or a very different budget and schedule.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_21_2021_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "campus_minister_b_task_1",
+          "featureId": "organize",
+          "label": "Plan an evening, a retreat and the paperwork behind them"
+        },
+        {
+          "id": "campus_minister_b_task_2",
+          "featureId": "persuade",
+          "label": "Ask adults to volunteer as group leaders"
+        },
+        {
+          "id": "campus_minister_b_task_3",
+          "featureId": "explain",
+          "label": "Give a short talk to a room of teenagers"
+        }
+      ],
+      "contextFeatureIds": [
+        "frequent_interaction",
+        "planned_pace",
+        "changing_tasks"
+      ],
+      "purpose": "Give teenagers a place to belong and adults a way to help.",
+      "satisfyingPart": "A quiet teenager starts to belong.",
+      "hardPart": "Administration, evenings and weekends, and asking for help repeatedly.",
+      "variesByWorkplace": "Teaching load, budget, schedule and volunteer support vary.",
+      "experimentIds": [
+        "taster_campus_minister",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "organize",
+        "persuade"
+      ]
+    },
+    {
+      "id": "registered_nurse_a",
+      "roleId": "registered_nurse",
+      "setting": "Hospital inpatient unit",
+      "hook": "A moving list, checked twice.",
+      "narrative": "I am a registered nurse on a hospital unit in this fictional example. My twelve-hour shift starts with a handoff from the night nurse about each of my patients. Then the day is a moving list: checking on people, giving what has been ordered, recording what I see, and answering call lights. I check each record twice before I act, because mistakes matter here.\n\nA discharge, a new admission and a worried family member arrive in the same hour. I eat lunch late and chart at a computer in the hallway.\n\nI enjoy noticing a small change early and being the steady person in someone's hard day. The difficult part is the pace, the physical tiredness, and carrying a hard outcome home with me.\n\nThis is a career illustration, not medical guidance. Units, staffing, shift patterns and specialties differ greatly, and nursing requires accredited training and a license.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_29_1141_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "registered_nurse_a_task_1",
+          "featureId": "support",
+          "label": "Stay steady with patients and families on a hard day"
+        },
+        {
+          "id": "registered_nurse_a_task_2",
+          "featureId": "reconcile",
+          "label": "Check each record twice before acting"
+        },
+        {
+          "id": "registered_nurse_a_task_3",
+          "featureId": "explain",
+          "label": "Give and receive a clear shift handoff"
+        }
+      ],
+      "contextFeatureIds": [
+        "active_setting",
+        "reactive_pace",
+        "clear_procedures"
+      ],
+      "purpose": "Care for hospital patients through a shift as part of a team.",
+      "satisfyingPart": "A small change is noticed early.",
+      "hardPart": "Pace, physical tiredness and hard outcomes that come home.",
+      "variesByWorkplace": "Units, staffing, shifts and specialties differ greatly.",
+      "experimentIds": [
+        "taster_registered_nurse",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "support",
+        "reconcile"
+      ]
+    },
+    {
+      "id": "registered_nurse_b",
+      "roleId": "registered_nurse",
+      "setting": "Outpatient clinic",
+      "hook": "The schedule is steady. The phone queue is not.",
+      "narrative": "In this imagined outpatient clinic, my nursing day follows the appointment schedule. I bring each patient back, ask the standard questions, record the answers and prepare the room for the provider. After the visit I go over the written instructions with the patient and check that they can explain them back to me.\n\nBetween appointments I return phone messages: refill requests, questions about results the provider has already reviewed, and people who want to be seen today. Many calls cover the same few topics.\n\nI enjoy teaching someone how to manage at home and knowing patients over years rather than days. The tiring part is the phone queue that never empties and telling people that an answer has to wait for the provider.\n\nThis fictional example explores the working experience only. It gives no medical advice. Clinic size, specialty and how much nurses decide independently vary by employer and local rules.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_29_1141_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "registered_nurse_b_task_1",
+          "featureId": "explain",
+          "label": "Go over a provider's written instructions with a patient"
+        },
+        {
+          "id": "registered_nurse_b_task_2",
+          "featureId": "support",
+          "label": "Listen to a caller who wants to be seen today"
+        },
+        {
+          "id": "registered_nurse_b_task_3",
+          "featureId": "organize",
+          "label": "Work through a queue of phone messages"
+        }
+      ],
+      "contextFeatureIds": [
+        "frequent_interaction",
+        "planned_pace",
+        "repeated_tasks"
+      ],
+      "purpose": "Help clinic patients understand and follow their care plans.",
+      "satisfyingPart": "A patient can explain the instructions back.",
+      "hardPart": "A phone queue that never empties.",
+      "variesByWorkplace": "Clinic size, specialty and nurses' independence vary.",
+      "experimentIds": [
+        "taster_registered_nurse",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "explain",
+        "support"
+      ]
+    },
+    {
+      "id": "social_worker_a",
+      "roleId": "social_worker",
+      "setting": "School social work",
+      "hook": "The morning plan lasts about twenty minutes.",
+      "narrative": "I am a school social worker in this fictional example. My plan for the morning lasts about twenty minutes. A teacher sends a student to my office, upset, and I listen until I understand what is going on today. Then I call a parent, talk with the counselor, and find out which community program has an opening.\n\nMuch of the job is connecting people who each hold one piece: family, teachers, outside services. I write notes on every contact, because the record matters if the situation grows more serious.\n\nI enjoy being the adult a student trusts and getting a family linked to help they did not know existed. The hard part is how little I control. A referral can sit on a waiting list, and some problems are bigger than a school.\n\nThis imagined day is not guidance for helping anyone in crisis. Caseloads, licensing and duties depend on the district and state.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_21_1021_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "social_worker_a_task_1",
+          "featureId": "support",
+          "label": "Listen to a student who arrives upset"
+        },
+        {
+          "id": "social_worker_a_task_2",
+          "featureId": "organize",
+          "label": "Connect family, teachers and outside services"
+        },
+        {
+          "id": "social_worker_a_task_3",
+          "featureId": "explain",
+          "label": "Write a clear note on every contact"
+        }
+      ],
+      "contextFeatureIds": [
+        "frequent_interaction",
+        "reactive_pace",
+        "changing_tasks"
+      ],
+      "purpose": "Help students and families get support that keeps school possible.",
+      "satisfyingPart": "A family is linked to help they did not know existed.",
+      "hardPart": "Little control over waiting lists and bigger problems.",
+      "variesByWorkplace": "Caseloads, licensing and duties depend on district and state.",
+      "experimentIds": [
+        "taster_social_worker",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "support",
+        "organize"
+      ]
+    },
+    {
+      "id": "social_worker_b",
+      "roleId": "social_worker",
+      "setting": "County family services",
+      "hook": "Two home visits, then the paperwork for both.",
+      "narrative": "In this imagined county agency, I carry a caseload of families. Today I drive to two home visits. At each one I ask careful questions, look at how things are going, and listen for what the family says it needs. Not everyone is glad to see me. One parent is angry before I sit down.\n\nBack at the office I write up each visit the same day, update the service plan, and gather school and medical records for a court report. The paperwork takes at least as long as the visits, and the deadlines are set by law.\n\nI enjoy piecing together what is really happening and seeing a family become steadier. The difficult part is hostility, hard stories, and decisions where no option feels good.\n\nThis fictional example is only about the working experience. Agencies, caseloads, required degrees and licenses vary, and counseling roles can look quite different.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_21_1021_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "social_worker_b_task_1",
+          "featureId": "investigate",
+          "label": "Piece together what is happening for a family"
+        },
+        {
+          "id": "social_worker_b_task_2",
+          "featureId": "support",
+          "label": "Listen for what a family says it needs"
+        },
+        {
+          "id": "social_worker_b_task_3",
+          "featureId": "reconcile",
+          "label": "Keep visit records and reports complete and on time"
+        }
+      ],
+      "contextFeatureIds": [
+        "active_setting",
+        "clear_procedures",
+        "changing_tasks"
+      ],
+      "purpose": "Help children and families become safer and steadier.",
+      "satisfyingPart": "A family becomes steadier over time.",
+      "hardPart": "Hostility, hard stories and paperwork with legal deadlines.",
+      "variesByWorkplace": "Agencies, caseloads, degrees and licenses vary.",
+      "experimentIds": [
+        "taster_social_worker",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "investigate",
+        "support"
+      ]
+    },
+    {
+      "id": "marketing_coordinator_a",
+      "roleId": "marketing_coordinator",
+      "setting": "In-house marketing team",
+      "hook": "Two sets of edits arrive, and they disagree.",
+      "narrative": "I am a marketing coordinator at a mid-size company in this fictional example. Monday begins with the campaign calendar: which emails, posts and flyers are due this week and who still owes me something. I draft the weekly newsletter, write three versions of a subject line, and send the draft to my manager.\n\nHer edits come back, then the product team's edits, which contradict hers. I revise, check every link and date, schedule the send, and update the calendar. In the afternoon I resize the same image for five different platforms.\n\nI enjoy finding the wording that makes people actually open the message. The frustrating part is revising by committee and the small production chores that fill the gaps. I sit at a screen nearly all day.\n\nThis imagined role mixes writing and coordination. Elsewhere the title can mean events, design, advertising budgets or mostly data.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_13_1161_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "marketing_coordinator_a_task_1",
+          "featureId": "create",
+          "label": "Draft and revise a newsletter and its subject lines"
+        },
+        {
+          "id": "marketing_coordinator_a_task_2",
+          "featureId": "organize",
+          "label": "Keep a campaign calendar on schedule"
+        },
+        {
+          "id": "marketing_coordinator_a_task_3",
+          "featureId": "reconcile",
+          "label": "Check every link and date before sending"
+        }
+      ],
+      "contextFeatureIds": [
+        "desk_setting",
+        "planned_pace",
+        "frequent_interaction"
+      ],
+      "purpose": "Help an organization reach people with a clear message.",
+      "satisfyingPart": "The right wording gets a message opened.",
+      "hardPart": "Revising by committee and small production chores.",
+      "variesByWorkplace": "The mix of writing, events, design and data differs.",
+      "experimentIds": [
+        "taster_marketing_coordinator",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "create",
+        "organize"
+      ]
+    },
+    {
+      "id": "marketing_coordinator_b",
+      "roleId": "marketing_coordinator",
+      "setting": "Campaign results and customer research",
+      "hook": "The data rarely answers cleanly.",
+      "narrative": "In this imagined marketing role, most of my week is finding out what worked. I pull the results from last month's campaign, clean up a spreadsheet of survey responses, and look for a pattern. Did the new sign-up page help, or did sign-ups rise because of the season? The data rarely answers cleanly.\n\nI spend long stretches alone with the numbers, then turn what I found into four slides and a one-paragraph summary for people who will not read the spreadsheet. On Thursday I present it and answer questions.\n\nI enjoy the puzzle and the moment a chart makes a room go quiet. The hard part is the tidying before any insight appears, and saying 'we cannot tell from this' to people who wanted a clear win.\n\nThis fictional example sits at the research end of marketing. Other roles involve far more writing, events and day-to-day coordination.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_13_1161_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "marketing_coordinator_b_task_1",
+          "featureId": "investigate",
+          "label": "Look for what campaign and survey results show"
+        },
+        {
+          "id": "marketing_coordinator_b_task_2",
+          "featureId": "explain",
+          "label": "Turn findings into a short summary and slides"
+        },
+        {
+          "id": "marketing_coordinator_b_task_3",
+          "featureId": "reconcile",
+          "label": "Clean up a spreadsheet of responses"
+        }
+      ],
+      "contextFeatureIds": [
+        "independent_focus",
+        "desk_setting",
+        "open_ended_work"
+      ],
+      "purpose": "Help a team learn what actually reached people.",
+      "satisfyingPart": "A chart makes a finding obvious to the room.",
+      "hardPart": "Tidying data, and admitting when it cannot answer.",
+      "variesByWorkplace": "Some roles are mostly research; others mostly writing and coordination.",
+      "experimentIds": [
+        "taster_marketing_coordinator",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "investigate",
+        "explain"
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "id": "taster_k12_teacher",
+      "roleIds": [
+        "k12_teacher"
+      ],
+      "kind": "guided_taster",
+      "title": "Make a muddled instruction easy to follow",
+      "minutes": 10,
+      "brief": "Use only the fictional information supplied. Try the activity and notice your reaction; the example is not an aptitude score.",
+      "materials": {
+        "situation": "A fictional class of 28 students has 15 minutes left. Some have finished the reading; some have not.",
+        "draftInstruction": "OK so when you're done, or if you already finished, get with someone and talk about the main character, and then write something about it, and remember the thing from yesterday, and hand it in or keep it, we'll see."
+      },
+      "questions": [
+        "Rewrite the instruction as three short steps a student could follow without asking again.",
+        "What would you say to a student who has not finished the reading?"
+      ],
+      "exampleApproach": "One way is to say what to do, with whom, for how long and what to hand in, one step at a time. A student who has not finished could get a smaller, clear task instead of being left out. This is a small explaining exercise; it does not simulate teaching or managing a classroom."
+    },
+    {
+      "id": "taster_fundraiser",
+      "roleIds": [
+        "fundraiser"
+      ],
+      "kind": "guided_taster",
+      "title": "Plan how to reconnect with a fictional donor",
+      "minutes": 10,
+      "brief": "Use only the fictional information supplied. Try the activity and notice your reaction; the example is not an aptitude score.",
+      "materials": {
+        "donor": "A fictional donor gave to a youth tutoring program in each of the last three years and has not given this year.",
+        "notes": [
+          "She attended the spring open house.",
+          "She once wrote that her daughter was tutored there.",
+          "The last contact was a general mailing eight months ago."
+        ],
+        "request": "Your lead asks you to reconnect by phone or by note."
+      },
+      "questions": [
+        "Write the two or three sentences you would open with.",
+        "What would you want to learn before asking for anything?"
+      ],
+      "exampleApproach": "One approach is to thank her for three years of giving, mention the connection she shared, and ask how she sees the program now. Listening comes before any request. Do not invent program results or add pressure; notice whether reaching out like this appeals to you."
+    },
+    {
+      "id": "taster_campus_minister",
+      "roleIds": [
+        "campus_minister"
+      ],
+      "kind": "guided_taster",
+      "title": "Plan a welcome night for a fictional student group",
+      "minutes": 10,
+      "brief": "A fictional campus group is planning a welcome night. Use only the information supplied and notice your reaction; this is a planning exercise, not a simulation of ministry.",
+      "materials": {
+        "brief": "You have 90 minutes, one room, a small snack budget and four volunteers.",
+        "volunteers": [
+          {
+            "label": "A",
+            "note": "Outgoing; has led games before"
+          },
+          {
+            "label": "B",
+            "note": "Quiet; good at setup and details"
+          },
+          {
+            "label": "C",
+            "note": "New this year; eager but unsure what to do"
+          },
+          {
+            "label": "D",
+            "note": "Can stay only for the first 45 minutes"
+          }
+        ],
+        "pieces": [
+          "Welcome at the door",
+          "Food",
+          "An icebreaker",
+          "A short introduction to the group",
+          "Table conversations",
+          "Cleanup"
+        ]
+      },
+      "questions": [
+        "Put the pieces in an order and give each volunteer a job.",
+        "What would you do so that a student who arrives alone does not stay alone?"
+      ],
+      "exampleApproach": "Many plans work. One is to put D at the door early, A on the icebreaker, B on setup and food, and to pair C with someone experienced. Naming one person to look out for students on their own may matter more than a polished schedule. This does not simulate ministry or pastoral care."
+    },
+    {
+      "id": "taster_registered_nurse",
+      "roleIds": [
+        "registered_nurse"
+      ],
+      "kind": "guided_taster",
+      "title": "Organize a fictional handoff note",
+      "minutes": 10,
+      "brief": "These are invented, non-medical notes from the end of a shift. Organize them and notice your reaction; this is not clinical practice or a test of nursing ability.",
+      "materials": {
+        "notes": [
+          "Room 2: family will call at 3 pm for an update.",
+          "Room 4: has asked twice for an interpreter; none has come yet.",
+          "Room 2: prefers the door closed.",
+          "Room 5: discharge paperwork started; ride arrives at 4 pm.",
+          "Room 4: the provider wants to be told when the interpreter arrives."
+        ],
+        "note": "These details are invented and contain no medical information."
+      },
+      "questions": [
+        "Group the notes by room and put the most time-sensitive item first for each room.",
+        "Which one item would you say out loud at handoff rather than only write down, and why?"
+      ],
+      "exampleApproach": "Grouping by room makes the note faster to use. The missing interpreter and the two timed items are reasonable ones to say out loud. This is a communication and organizing exercise only; it involves no patient care and gives no clinical guidance."
+    },
+    {
+      "id": "taster_social_worker",
+      "roleIds": [
+        "social_worker"
+      ],
+      "kind": "guided_taster",
+      "title": "Turn a rough note into a factual record",
+      "minutes": 10,
+      "brief": "A fictional school staff member wrote a rough note after a phone call. Use only the information supplied and notice your reaction; this is a record-writing exercise, not counseling or casework.",
+      "materials": {
+        "roughNote": "Talked to the mom again. She obviously doesn't care, missed the meeting like always. Kid seems fine I guess. Will try later.",
+        "known": [
+          "The parent missed the meeting on Tuesday.",
+          "She said by phone that her work shift changed that day.",
+          "She asked whether a meeting after 5 pm is possible.",
+          "The student attended school every day this week."
+        ]
+      },
+      "questions": [
+        "Rewrite the note using only what is known, leaving out judgments.",
+        "What one follow-up step, with a date, would you record?"
+      ],
+      "exampleApproach": "A factual note states the missed meeting, the reason given, the request for a later time and the attendance. 'Doesn't care' is an opinion, not an observation. One follow-up could be offering a time after 5 pm by a named date. This does not simulate counseling or assess anyone's situation."
+    },
+    {
+      "id": "taster_marketing_coordinator",
+      "roleIds": [
+        "marketing_coordinator"
+      ],
+      "kind": "guided_taster",
+      "title": "Read the results of a fictional email test",
+      "minutes": 10,
+      "brief": "Use only the fictional information supplied. Try the activity and notice your reaction; the example is not an aptitude score.",
+      "materials": {
+        "goal": "A fictional community center wants more sign-ups for a free budgeting class.",
+        "results": [
+          {
+            "version": "A",
+            "subject": "Our fall newsletter is here",
+            "sent": 500,
+            "opened": 90,
+            "signups": 4
+          },
+          {
+            "version": "B",
+            "subject": "Free budgeting class: 12 seats left",
+            "sent": 500,
+            "opened": 160,
+            "signups": 15
+          }
+        ]
+      },
+      "questions": [
+        "What do the results suggest, and what can they not tell you?",
+        "Write a third subject line you would test next, and say what you changed."
+      ],
+      "exampleApproach": "Version B was opened more often and led to more sign-ups in this small invented test. That suggests a specific offer helps; it does not show why, and 500 sends is a small sample. A next test could change one thing only. Several answers are reasonable."
+    }
+  ],
+  "conversationRoleIds": [
+    "k12_teacher",
+    "fundraiser",
+    "campus_minister",
+    "registered_nurse",
+    "social_worker",
+    "marketing_coordinator"
+  ],
+  "workplaceThemes": [
+    {
+      "id": "micromanagement",
+      "label": "Being closely managed",
+      "interviewQuestion": "How much say would I have over how I do my work day to day?"
+    },
+    {
+      "id": "unclear_direction",
+      "label": "Unclear direction",
+      "interviewQuestion": "How would I know what my priorities are in a typical week?"
+    },
+    {
+      "id": "no_feedback",
+      "label": "Feedback on your work",
+      "interviewQuestion": "How would I get feedback on my work, and how often?"
+    },
+    {
+      "id": "hard_customer",
+      "label": "Hard customers or clients",
+      "interviewQuestion": "What happens when a customer or client is upset, and who backs up the person dealing with it?"
+    },
+    {
+      "id": "team_conflict",
+      "label": "Tension on the team",
+      "interviewQuestion": "How does the team handle it when people disagree?"
+    },
+    {
+      "id": "no_say",
+      "label": "Decisions made without a say",
+      "interviewQuestion": "How are decisions made here, and who is in the room?"
+    },
+    {
+      "id": "overload",
+      "label": "Work piled on from above",
+      "interviewQuestion": "When new work comes in, how is it decided what comes off someone's plate?"
+    },
+    {
+      "id": "credit_not_shared",
+      "label": "Who gets the credit",
+      "interviewQuestion": "How is good work noticed and recognized on this team?"
+    },
+    {
+      "id": "supportive_mentor",
+      "label": "A mentor who makes time",
+      "interviewQuestion": "Who would I learn from in the first year, and how much time would they have for me?"
+    },
+    {
+      "id": "clear_expectations",
+      "label": "Clear expectations",
+      "interviewQuestion": "What would a good first three months look like in this role?"
+    },
+    {
+      "id": "last_minute_changes",
+      "label": "Last-minute changes",
+      "interviewQuestion": "How often do plans change at short notice, and how does the team find out?"
+    }
+  ],
+  "peopleMoments": [
+    {
+      "id": "pm_quality_engineer_a",
+      "storyId": "quality_engineer_a",
+      "themeId": "unclear_direction",
+      "tone": "hard",
+      "text": "My manager tells me to 'sort out line B' and walks off to another meeting. I spend two days tracing the root cause, then learn he only wanted a quick check before a customer visit. Nobody had said which one mattered."
+    },
+    {
+      "id": "pm_quality_engineer_b",
+      "storyId": "quality_engineer_b",
+      "themeId": "credit_not_shared",
+      "tone": "hard",
+      "text": "I spent three weeks pulling the supplier records together and writing the summary. In the review meeting my lead presents it as his own analysis, and my name is not on the slide. I say nothing, and it bothers me all afternoon."
+    },
+    {
+      "id": "pm_bookkeeping_a",
+      "storyId": "bookkeeping_a",
+      "themeId": "micromanagement",
+      "tone": "hard",
+      "text": "My supervisor rechecks every entry I make, including the ones that match to the cent. She also asks to be copied on each email I send to another department. After six months I still cannot close a single item without her initials."
+    },
+    {
+      "id": "pm_bookkeeping_b",
+      "storyId": "bookkeeping_b",
+      "themeId": "supportive_mentor",
+      "tone": "supportive",
+      "text": "When a new client's records make no sense to me, the owner pulls up a chair instead of taking the file away. She talks through how she would approach it and lets me do the next one alone. I leave knowing more than I did that morning."
+    },
+    {
+      "id": "pm_customer_support_a",
+      "storyId": "customer_support_a",
+      "themeId": "no_feedback",
+      "tone": "hard",
+      "text": "A quality score for my replies appears on a dashboard once a month. Nobody tells me which answers were good or what would raise the number. When I ask my team lead, she says I am doing fine and changes the subject."
+    },
+    {
+      "id": "pm_customer_support_b",
+      "storyId": "customer_support_b",
+      "themeId": "hard_customer",
+      "tone": "hard",
+      "text": "A customer wants a refund the policy does not allow, and he will not accept that answer. He repeats the request louder, asks for my name, and tells the line behind him how useless I am. My supervisor is on break, so I stay calm and take it."
+    },
+    {
+      "id": "pm_electrical_apprentice_a",
+      "storyId": "electrical_apprentice_a",
+      "themeId": "clear_expectations",
+      "tone": "supportive",
+      "text": "Before we start, the electrician supervising me says exactly which tasks are mine today, what I must not touch, and when to call him over. I do not have to guess. When I get something wrong, he shows me once and lets me redo it."
+    },
+    {
+      "id": "pm_electrical_apprentice_b",
+      "storyId": "electrical_apprentice_b",
+      "themeId": "team_conflict",
+      "tone": "hard",
+      "text": "Two of the senior workers disagree about how a job should be done, and they have stopped speaking to each other. One tells me to prepare it his way; an hour later the other tells me to undo it. I spend the day trying not to take a side."
+    },
+    {
+      "id": "pm_project_coordinator_a",
+      "storyId": "project_coordinator_a",
+      "themeId": "no_say",
+      "tone": "hard",
+      "text": "The deadline moves up two weeks in a leadership meeting I was not invited to. I find out from a forwarded email, with a note asking me to let the team know. I am the one who has to explain a decision I had no part in."
+    },
+    {
+      "id": "pm_project_coordinator_b",
+      "storyId": "project_coordinator_b",
+      "themeId": "overload",
+      "tone": "hard",
+      "text": "My lead hands me a fourth client project and calls it a small one. Nothing comes off my list to make room. When I ask which project should slip, she says they are all priorities."
+    },
+    {
+      "id": "pm_graphic_designer_a",
+      "storyId": "graphic_designer_a",
+      "themeId": "micromanagement",
+      "tone": "hard",
+      "text": "The director stands behind my chair while I work on the event poster. He asks me to move the logo a little left, then a little right, then picks the typeface himself. By the end it is his layout with my name on the file."
+    },
+    {
+      "id": "pm_graphic_designer_b",
+      "storyId": "graphic_designer_b",
+      "themeId": "hard_customer",
+      "tone": "hard",
+      "text": "A client rejects the third round of options and says she will know the right one when she sees it. Then she asks for the first version back, with changes that turn it into the second. She is polite the whole time, which somehow makes it harder."
+    },
+    {
+      "id": "pm_chemical_technician_a",
+      "storyId": "chemical_technician_a",
+      "themeId": "clear_expectations",
+      "tone": "supportive",
+      "text": "My supervisor writes the day's samples on the board in the order they matter. When a rush request arrives, she tells me which test it replaces rather than adding it to the pile. I always know what finished looks like."
+    },
+    {
+      "id": "pm_chemical_technician_b",
+      "storyId": "chemical_technician_b",
+      "themeId": "credit_not_shared",
+      "tone": "hard",
+      "text": "I ran the tests for six weeks and caught the value that changed the team's thinking. In the presentation, my part is one line saying that data were collected. The scientist takes the questions and I sit at the back."
+    },
+    {
+      "id": "pm_community_health_worker_a",
+      "storyId": "community_health_worker_a",
+      "themeId": "overload",
+      "tone": "hard",
+      "text": "A coworker leaves, and my manager moves her whole follow-up list to me the same afternoon. My hours stay the same. When I say I cannot call everyone this week, I am told to do my best."
+    },
+    {
+      "id": "pm_community_health_worker_b",
+      "storyId": "community_health_worker_b",
+      "themeId": "supportive_mentor",
+      "tone": "supportive",
+      "text": "After the outreach event, an experienced coworker asks how I thought it went and actually waits for the answer. She names one thing I did well with a nervous visitor and one thing to try next time. I drive home wanting to do the next event."
+    },
+    {
+      "id": "pm_physical_therapist_assistant_a",
+      "storyId": "physical_therapist_assistant_a",
+      "themeId": "no_feedback",
+      "tone": "supportive",
+      "text": "Every Friday the physical therapist spends ten minutes going through my notes with me. She points to one observation that helped her and one that needed more detail. I never have to wonder how I am doing."
+    },
+    {
+      "id": "pm_physical_therapist_assistant_b",
+      "storyId": "physical_therapist_assistant_b",
+      "themeId": "team_conflict",
+      "tone": "hard",
+      "text": "A nurse and the therapist disagree about when a patient's session should happen, and neither will move. Each gives me a different instruction and expects me to pass the message on. The tension is still in the room at the afternoon handoff."
+    },
+    {
+      "id": "pm_it_support_a",
+      "storyId": "it_support_a",
+      "themeId": "hard_customer",
+      "tone": "hard",
+      "text": "A senior manager walks up to my desk and says his laptop needs fixing now, ahead of everyone in the queue. He will not answer my questions about what happened. 'Just fix it,' he says, and stands there while I try."
+    },
+    {
+      "id": "pm_it_support_b",
+      "storyId": "it_support_b",
+      "themeId": "unclear_direction",
+      "tone": "hard",
+      "text": "My team lead tells us to put the important customers first, but never says which ones those are. I pick an order that seems sensible. At the end of the week I am told I chose wrong."
+    },
+    {
+      "id": "pm_sales_representative_a",
+      "storyId": "sales_representative_a",
+      "themeId": "overload",
+      "tone": "hard",
+      "text": "A colleague quits, and my manager adds her accounts to mine in a two-line message. My monthly target goes up as well. When I ask what I should stop doing, he says to work smarter."
+    },
+    {
+      "id": "pm_sales_representative_b",
+      "storyId": "sales_representative_b",
+      "themeId": "no_say",
+      "tone": "hard",
+      "text": "The territories are redrawn over a weekend. Two customers I spent a year getting to know now belong to someone else, and I hear about it in a group email. Nobody asked what I thought before it was settled."
+    },
+    {
+      "id": "pm_shipping_inventory_clerk_a",
+      "storyId": "shipping_inventory_clerk_a",
+      "themeId": "clear_expectations",
+      "tone": "supportive",
+      "text": "Three trucks arrive within ten minutes and the dock fills up. My supervisor looks at the paperwork and gives me one instruction: the chilled goods first, everything else can wait. She handles the drivers so I can count."
+    },
+    {
+      "id": "pm_shipping_inventory_clerk_b",
+      "storyId": "shipping_inventory_clerk_b",
+      "themeId": "last_minute_changes",
+      "tone": "hard",
+      "text": "At half past three the owner promises a customer that a large order will ship today. Collection is at four. He did not check with anyone, and the rest of my careful list for the afternoon stops mattering."
+    },
+    {
+      "id": "pm_k12_teacher_a",
+      "storyId": "k12_teacher_a",
+      "themeId": "hard_customer",
+      "tone": "hard",
+      "text": "A parent emails the assistant principal about her son's essay grade before speaking to me. In the meeting I walk through the rubric, and she says other teachers would have given an A. She leaves unconvinced, and I still have three classes to teach."
+    },
+    {
+      "id": "pm_k12_teacher_b",
+      "storyId": "k12_teacher_b",
+      "themeId": "supportive_mentor",
+      "tone": "supportive",
+      "text": "The teacher across the hall has taught for twenty years. She sits in on my hardest class, then shows me how she seats students and starts each lesson. She never makes me feel foolish for asking."
+    },
+    {
+      "id": "pm_fundraiser_a",
+      "storyId": "fundraiser_a",
+      "themeId": "micromanagement",
+      "tone": "hard",
+      "text": "My director rewrites every email before it goes to a donor, even a two-line thank you. Drafts sit in her inbox for days while the moment passes. I have started writing what I think she would write rather than what I would say."
+    },
+    {
+      "id": "pm_fundraiser_b",
+      "storyId": "fundraiser_b",
+      "themeId": "no_say",
+      "tone": "hard",
+      "text": "The board sets this year's fundraising goal a third higher than last year's. Nobody asks me whether the grants and events on the calendar can produce it. I am handed the number and asked for a plan by Friday."
+    },
+    {
+      "id": "pm_campus_minister_a",
+      "storyId": "campus_minister_a",
+      "themeId": "last_minute_changes",
+      "tone": "hard",
+      "text": "The night before the fall retreat, the director calls to say he has rethought the schedule. The talks are reordered and my small group time is cut in half. I stay up reprinting handouts and texting student leaders the new plan."
+    },
+    {
+      "id": "pm_campus_minister_b",
+      "storyId": "campus_minister_b",
+      "themeId": "unclear_direction",
+      "tone": "hard",
+      "text": "When I started, the pastor told me to grow the youth program. He never said what that meant: more teenagers, more volunteers, or a different kind of evening. In my review I learn he had a particular program in mind all along."
+    },
+    {
+      "id": "pm_registered_nurse_a",
+      "storyId": "registered_nurse_a",
+      "themeId": "clear_expectations",
+      "tone": "supportive",
+      "text": "The unit is short one nurse and everything seems urgent at once. The charge nurse looks at my list and tells me the one patient to see first and what she will cover for me. For the next hour I know exactly what matters."
+    },
+    {
+      "id": "pm_registered_nurse_b",
+      "storyId": "registered_nurse_b",
+      "themeId": "overload",
+      "tone": "hard",
+      "text": "The clinic manager adds another provider's phone messages to my queue because a position has not been filled. The appointment schedule does not change. I am told it is temporary, and three months later it still is."
+    },
+    {
+      "id": "pm_social_worker_a",
+      "storyId": "social_worker_a",
+      "themeId": "team_conflict",
+      "tone": "hard",
+      "text": "A teacher and I disagree in a meeting about what a student needs. Afterwards she stops answering my emails and talks to the principal instead. We still have to sit at the same table every Tuesday."
+    },
+    {
+      "id": "pm_social_worker_b",
+      "storyId": "social_worker_b",
+      "themeId": "no_feedback",
+      "tone": "hard",
+      "text": "My supervisor cancels our one-to-one meeting three weeks in a row because of emergencies on other cases. I make hard calls on my own and hear nothing back about them. The only comments I get are about late paperwork."
+    },
+    {
+      "id": "pm_marketing_coordinator_a",
+      "storyId": "marketing_coordinator_a",
+      "themeId": "credit_not_shared",
+      "tone": "supportive",
+      "text": "The spring campaign beats its target, and my manager presents the results to the leadership team. She puts my name on the first slide and says which ideas were mine. Two people I have never met write to say well done."
+    },
+    {
+      "id": "pm_marketing_coordinator_b",
+      "storyId": "marketing_coordinator_b",
+      "themeId": "last_minute_changes",
+      "tone": "hard",
+      "text": "The day before I present, the marketing director decides the report should answer a different question. The charts I built all week no longer fit. I rebuild what I can that night and present something I am not sure of."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "sc_every_message_rewritten",
+      "themeId": "micromanagement",
+      "tone": "hard",
+      "title": "Everything gets rewritten",
+      "text": "Your lead asks to see everything before it goes out: emails, flyers, even a text to volunteers. Each one comes back reworded. You begin to wait for instructions instead of deciding anything yourself. When you ask to handle small things alone, your lead says it is about quality."
+    },
+    {
+      "id": "sc_make_it_better",
+      "themeId": "unclear_direction",
+      "tone": "hard",
+      "title": "\"Make it better\"",
+      "text": "Your supervisor gives you a project and says to make it better than last year. You ask what better means and hear, 'You'll figure it out.' Three weeks in, you show your work and learn it is not what they wanted. You still do not know what they did want."
+    },
+    {
+      "id": "sc_six_months_no_word",
+      "themeId": "no_feedback",
+      "tone": "hard",
+      "title": "Six months, no word",
+      "text": "You have been in the role for six months. Nobody has told you whether your work is good, poor or fine. Your lead is friendly in the hallway and cancels most check-ins. You find out how you are doing only when something goes wrong."
+    },
+    {
+      "id": "sc_decided_without_you",
+      "themeId": "no_say",
+      "tone": "hard",
+      "title": "Decided without you",
+      "text": "You run the weekly meeting for your team. One morning you learn that the day, the room and the format have all been changed by people above you. The change affects your work more than anyone's, and nobody asked you. You are told it is already settled."
+    },
+    {
+      "id": "sc_one_more_thing",
+      "themeId": "overload",
+      "tone": "hard",
+      "title": "One more thing",
+      "text": "You are reliable, so the leader of your volunteer team keeps handing you one more thing: the sign-up sheet, the rides, the budget. Others on the team have less to do. When you mention it, you hear, 'You're just so good at it.' Nothing comes off your list."
+    },
+    {
+      "id": "sc_team_house",
+      "themeId": "team_conflict",
+      "tone": "hard",
+      "title": "The team house",
+      "text": "You live and work with the same five people. Two of them fall out over chores, it turns into something bigger, and now they speak only through you. Team meetings are polite and stiff. At the end of the day there is nowhere to go to get away from it."
+    },
+    {
+      "id": "sc_your_idea",
+      "themeId": "credit_not_shared",
+      "tone": "hard",
+      "title": "Your idea, someone else's praise",
+      "text": "You suggest a new way to run an event and do most of the work to make it happen. It goes well. At the wrap-up, your lead thanks the team in general and calls the idea something 'we came up with'. Later you hear your lead praised for it."
+    },
+    {
+      "id": "sc_night_before",
+      "themeId": "last_minute_changes",
+      "tone": "hard",
+      "title": "The night before",
+      "text": "You have prepared for a week. At nine the night before, the person in charge messages the group with a new plan. Your part is different now, and some of what you made will not be used. In the morning everyone is expected to act as if this had been the plan all along."
+    },
+    {
+      "id": "sc_someone_makes_time",
+      "themeId": "supportive_mentor",
+      "tone": "supportive",
+      "title": "Someone who makes time",
+      "text": "In your first job, an older coworker notices you struggling with a task. She does not take it over. She asks what you have tried, shows you one thing, and checks back the next day. Over the year she keeps making time, though it is not part of her job."
+    },
+    {
+      "id": "sc_one_priority",
+      "themeId": "clear_expectations",
+      "tone": "supportive",
+      "title": "One clear priority",
+      "text": "It is the busiest day of the season and everything seems urgent. Your lead gathers the team for two minutes and names the one thing that must go right today and what can slip. Each person hears what they own. You finish the day knowing you did what was asked."
+    }
+  ],
+  "dislikes": [
+    {
+      "id": "phone_time",
+      "group": "task",
+      "label": "Cold calling or lots of phone time",
+      "onet": {
+        "elementId": "4.C.1.a.2.f",
+        "topCategories": 1,
+        "highShare": 85,
+        "lowShare": 50,
+        "lessPhrase": "less phone time",
+        "morePhrase": "daily phone time",
+        "factPhrase": "{share}% of {respondents} reported telephone conversations every day"
+      }
+    },
+    {
+      "id": "public_speaking",
+      "group": "task",
+      "label": "Speaking in front of groups",
+      "onet": {
+        "elementId": "4.C.1.a.2.c",
+        "topCategories": 3,
+        "highShare": 80,
+        "lowShare": 25,
+        "lessPhrase": "little public speaking",
+        "morePhrase": "regular public speaking",
+        "factPhrase": "{share}% of {respondents} reported public speaking at least once a month"
+      }
+    },
+    {
+      "id": "repetition",
+      "group": "task",
+      "label": "Doing the same thing over and over",
+      "onet": {
+        "elementId": "4.C.3.b.7",
+        "topCategories": 2,
+        "highShare": 70,
+        "lowShare": 35,
+        "lessPhrase": "less repetition",
+        "morePhrase": "a lot of repeated tasks",
+        "factPhrase": "{share}% of {respondents} reported that repeating the same tasks is very or extremely important in the job"
+      }
+    },
+    {
+      "id": "exact_detail",
+      "group": "task",
+      "label": "Work where every small detail has to be exact",
+      "onet": {
+        "elementId": "4.C.3.b.4",
+        "topCategories": 1,
+        "highShare": 60,
+        "lowShare": 30,
+        "lessPhrase": "less pressure to be exact",
+        "morePhrase": "a strong need to be exact",
+        "factPhrase": "{share}% of {respondents} reported that being exact or accurate is extremely important in the job"
+      }
+    },
+    {
+      "id": "customers_public",
+      "group": "task",
+      "label": "Dealing with customers or the public",
+      "onet": {
+        "elementId": "4.C.1.b.1.f",
+        "topCategories": 2,
+        "highShare": 85,
+        "lowShare": 45,
+        "lessPhrase": "less focus on customers or the public",
+        "morePhrase": "a strong focus on customers or the public",
+        "factPhrase": "{share}% of {respondents} reported that dealing with customers or the public is very or extremely important in the job"
+      }
+    },
+    {
+      "id": "asking_for_money",
+      "group": "task",
+      "label": "Selling or asking people for money"
+    },
+    {
+      "id": "paperwork",
+      "group": "task",
+      "label": "Paperwork and data entry"
+    },
+    {
+      "id": "sitting",
+      "group": "condition",
+      "label": "Sitting at a desk all day",
+      "onet": {
+        "elementId": "4.C.2.d.1.a",
+        "topCategories": 2,
+        "highShare": 75,
+        "lowShare": 30,
+        "lessPhrase": "less sitting",
+        "morePhrase": "a lot of sitting",
+        "factPhrase": "{share}% of {respondents} reported sitting more than half the time"
+      }
+    },
+    {
+      "id": "on_feet",
+      "group": "condition",
+      "label": "On my feet all day",
+      "onet": {
+        "elementId": "4.C.2.d.1.b",
+        "topCategories": 2,
+        "highShare": 60,
+        "lowShare": 10,
+        "lessPhrase": "little standing",
+        "morePhrase": "a lot of standing",
+        "factPhrase": "{share}% of {respondents} reported standing more than half the time"
+      }
+    },
+    {
+      "id": "deadlines",
+      "group": "condition",
+      "label": "Constant deadlines",
+      "onet": {
+        "elementId": "4.C.3.d.1",
+        "topCategories": 1,
+        "highShare": 55,
+        "lowShare": 20,
+        "lessPhrase": "less daily time pressure",
+        "morePhrase": "daily time pressure",
+        "factPhrase": "{share}% of {respondents} reported time pressure every day"
+      }
+    },
+    {
+      "id": "long_hours",
+      "group": "condition",
+      "label": "Working long hours",
+      "onet": {
+        "elementId": "4.C.3.d.8",
+        "topCategories": 1,
+        "highShare": 65,
+        "lowShare": 20,
+        "lessPhrase": "fewer long work weeks",
+        "morePhrase": "long work weeks",
+        "factPhrase": "{share}% of {respondents} reported a typical work week of more than 40 hours"
+      }
+    },
+    {
+      "id": "no_clear_plan",
+      "group": "condition",
+      "label": "No clear plan for the day"
+    },
+    {
+      "id": "interruptions",
+      "group": "condition",
+      "label": "Constant interruptions"
+    },
+    {
+      "id": "upset_people",
+      "group": "condition",
+      "label": "Dealing with upset people",
+      "onet": {
+        "elementId": "4.C.1.d.2",
+        "topCategories": 2,
+        "highShare": 60,
+        "lowShare": 20,
+        "lessPhrase": "fewer upset or angry people to deal with",
+        "morePhrase": "upset or angry people to deal with most weeks",
+        "factPhrase": "{share}% of {respondents} reported dealing with unpleasant, angry or discourteous people at least once a week"
+      }
+    },
+    {
+      "id": "people_nonstop",
+      "group": "condition",
+      "label": "Being around people nonstop",
+      "onet": {
+        "elementId": "4.C.1.a.4",
+        "topCategories": 1,
+        "highShare": 80,
+        "lowShare": 45,
+        "lessPhrase": "less constant contact with people",
+        "morePhrase": "constant contact with people",
+        "factPhrase": "{share}% of {respondents} reported constant contact with others"
+      }
+    },
+    {
+      "id": "working_alone",
+      "group": "condition",
+      "label": "Working alone most of the day",
+      "onet": {
+        "elementId": "4.C.1.a.4",
+        "topCategories": 1,
+        "highShare": 80,
+        "lowShare": 45,
+        "lessPhrase": "more time working on your own",
+        "morePhrase": "constant contact with people",
+        "factPhrase": "{share}% of {respondents} reported constant contact with others",
+        "direction": "low"
+      }
+    },
+    {
+      "id": "micromanaged",
+      "group": "people",
+      "label": "Being micromanaged",
+      "themeId": "micromanagement"
+    },
+    {
+      "id": "never_feedback",
+      "group": "people",
+      "label": "Never getting feedback",
+      "themeId": "no_feedback"
+    },
+    {
+      "id": "toxic_team",
+      "group": "people",
+      "label": "A tense or toxic team",
+      "themeId": "team_conflict"
+    },
+    {
+      "id": "unclear_expectations",
+      "group": "people",
+      "label": "Unclear expectations",
+      "themeId": "clear_expectations"
+    },
+    {
+      "id": "no_say_in_decisions",
+      "group": "people",
+      "label": "No say in decisions",
+      "themeId": "no_say"
+    },
+    {
+      "id": "overloaded",
+      "group": "people",
+      "label": "More and more work piled on",
+      "themeId": "overload"
+    }
+  ],
+  "faithPrompt": "Optional: when you picture work that would be good for you and good for other people, what comes to mind? If faith or a sense of calling shapes how you think about work, you are welcome to write about that here too.",
+  "noTaskMixMatching": [
+    "campus_minister"
+  ]
+}

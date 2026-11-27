@@ -1,0 +1,82 @@
+/* Design tokens: docs/DESIGN_GUIDE.md section 2. Components use the semantic names only, never raw hex. */
+:root {
+  color-scheme: light;
+  /* Brand (from betterportion-site) */
+  --porcelain: #f7f1e7; --sand-clay: #e8d8be; --soft-taupe: #b7a087;
+  --ocean-deep: #123b5d; --ocean-navy: #0d2340; --action-blue: #1f5f8b;
+  --support-blue: #4a7ea1; --terracotta: #e4b39a; --body-blue: #2c4a66;
+
+  /* Surfaces */
+  --bg: #f7f1e7;              /* page */
+  --surface: #fdf9f1;         /* cards, inputs, dialogs */
+  --surface-sunken: #efe6d6;  /* facts block, bar track, footer */
+
+  /* Text */
+  --text-heading: #0d2340;
+  --text-body: #2c4a66;
+  --text-muted: #526a81;      /* darker than the brand's #5a7188 for contrast */
+  --text-accent: #8f5538;     /* terracotta ink */
+  --link: #1f5f8b;
+
+  /* Actions */
+  --primary: #1f5f8b; --primary-hover: #17496c; --primary-pressed: #123b5d;
+  --on-primary: #f9f5ee;
+  --focus-ring: #1f5f8b;
+
+  /* Lines */
+  --border: #dacdbc;          /* decorative hairlines only */
+  --border-strong: #c7b49f;   /* card edges */
+  --border-control: #857059;  /* inputs, unselected options, checkboxes */
+  --accent-line: #b4785a;     /* terracotta rule, 2px or thicker */
+
+  /* States */
+  --selected-bg: #dde9f1; --selected-border: #123b5d;
+  --hover-bg: #efe6d6;
+  --info-bg: #e3ecf2;    --info-ink: #123b5d;     /* "eases" reasons, saved, neutral notes */
+  --caution-bg: #f6e3d6; --caution-ink: #7a4428;  /* heads-up, storage warnings */
+  --danger: #9c2f1e;     --danger-hover: #7f2417; --danger-bg: #f7e4dd;  /* errors, delete */
+  --disabled-bg: #e9e2d5; --disabled-text: #6f7f8e;
+  --bar-track: #efe6d6;  --bar-fill: #1f5f8b;
+
+  /* Type */
+  --font-display: 'Lora Variable', ui-serif, Georgia, serif;
+  --font-text: 'Work Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --text-sm: 0.875rem;   /* 14px: meta, source lines, helper text. Nothing smaller. */
+  --text-base: 1rem;     /* 16px: UI text, labels, buttons, inputs */
+  --text-read: 1.125rem; /* 18px: story narrative, reflection paragraphs */
+  --text-h3: 1.25rem;    /* 20px */
+  --text-h2: 1.5rem;     /* 24px; 1.75rem from 768px */
+  --text-h1: 1.875rem;   /* 30px; 2.5rem from 768px */
+  --lh-tight: 1.2; --lh-heading: 1.3; --lh-ui: 1.5; --lh-read: 1.7;
+  --measure: 38rem;      /* reading column, about 62-68 characters at 18px */
+
+  /* Space (use only these) */
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem;
+  --s-5: 1.5rem;  --s-6: 2rem;   --s-7: 3rem;    --s-8: 4rem;
+
+  /* Shape */
+  --radius-md: 0.5rem;   /* buttons, inputs, options, chips */
+  --radius-lg: 0.75rem;  /* cards, dialogs, blocks */
+  --radius-full: 999px;  /* bars and progress segments only */
+  --shadow-raised: 0 1px 2px rgb(13 35 64 / 0.06), 0 4px 12px rgb(13 35 64 / 0.08);  /* toast */
+  --shadow-overlay: 0 2px 6px rgb(13 35 64 / 0.08), 0 16px 40px rgb(13 35 64 / 0.18); /* dialog */
+
+  /* Motion */
+  --dur-fast: 120ms; --dur: 180ms; --dur-slow: 240ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);  /* ease-out, no overshoot */
+
+  --tabbar-h: 3.5rem;    /* 56px mobile tab bar */
+  --z-tabbar: 10; --z-toast: 20;
+
+  /* Derived layout values (not in the guide's list; built from it) */
+  --gutter: var(--s-4);  /* 16px; 24px from 600px; 32px from 1024px */
+  --backdrop: rgb(13 35 64 / 0.45);
+}
+
+@media (min-width: 600px) { :root { --gutter: var(--s-5); } }
+@media (min-width: 768px) { :root { --text-h2: 1.75rem; --text-h1: 2.5rem; } }
+@media (min-width: 1024px) { :root { --gutter: var(--s-6); } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0.01ms; --dur: 0.01ms; --dur-slow: 0.01ms; }
+}

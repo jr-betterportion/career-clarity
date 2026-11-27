@@ -1,0 +1,142 @@
+import { Link } from 'react-router';
+import { catalog, content } from '../../content';
+import { assessmentConfig, FRAMEWORK_IDS, INTEREST_PROFILER_URL } from '../../rules/assessments';
+import { Disclosure } from '../components/Disclosure';
+import { Page } from '../components/Page';
+import { MAPPING } from '../components/SourceDrawer';
+
+export function About() {
+  const { source } = content.onet;
+  const { attribution } = content;
+  const reviewed = content.stories.filter((story) => story.humanReviewStatus !== 'not_reviewed').length;
+  return (
+    <Page title="About and sources" lead={<p className="lead">What Career Clarity is built from, what it does not claim, and where every job figure comes from.</p>}>
+      <div className="sections">
+        <section className="stack-sm" aria-labelledby="stories">
+          <h2 id="stories">What the stories are</h2>
+          <p>Every story is a made-up example written for Career Clarity. None is an interview. The settings, feelings and schedules are invented, and there are no real names, employers or photographs.</p>
+          <p>{content.claims}</p>
+          <p>
+            Review status: {reviewed === 0 ? `pending for all ${content.stories.length} stories. No one who does this work has reviewed them yet.` : `${reviewed} of ${content.stories.length} stories have been reviewed by someone who does the work; the rest are pending.`} The automated checks in this app test structure and wording limits. They are not a review by workers.
+          </p>
+          <p>The app shows {content.roles.length} roles. That is a small sample of the kinds of work that exist, not a full career finder, and no pay figures are supplied.</p>
+        </section>
+
+        <section className="stack-sm" aria-labelledby="onet">
+          <h2 id="onet">Job facts and O*NET</h2>
+          <p>
+            The figures under "About this job" come from the <a href={source.url} rel="noreferrer">{source.name}</a> (version {source.databaseVersion}, retrieved {source.retrievedAt}). They are shares of the workers or occupational experts O*NET surveyed. They describe an occupation, never you, and the surveys are small.
+          </p>
+          <p>{source.attribution}</p>
+          <p>What was changed: {source.modifications}</p>
+          <p>{attribution.text}</p>
+          <p>{attribution.changeDisclosure}</p>
+          <ul className="plain-list">
+            <li>
+              <a href={source.licenseUrl} rel="noreferrer">
+                Creative Commons Attribution 4.0 license
+              </a>
+            </li>
+            <li>
+              <a href={source.licenseTermsUrl} rel="noreferrer">
+                O*NET database license terms
+              </a>
+            </li>
+            <li>
+              <a href={attribution.sourceUrl} rel="noreferrer">
+                O*NET OnLine
+              </a>{' '}
+              and its{' '}
+              <a href={attribution.exceptionsUrl} rel="noreferrer">
+                license page
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section className="stack-sm" aria-labelledby="roles">
+          <h2 id="roles">Each role's source</h2>
+          <p>Each role leans on one O*NET occupation for its general tasks and its figures. Where that occupation is broader than the role, it says so.</p>
+          <ul className="source-list">
+            {catalog.roles().map((role) => (
+              <li key={role.id} className="stack-xs">
+                <h3>{role.title}</h3>
+                <p>
+                  O*NET {role.occupationCode} {role.occupationTitle}. {MAPPING[role.mappingKind]}
+                </p>
+                <p className="meta">{role.mappingNote}</p>
+                {catalog.sourcesFor(role).map((item) => (
+                  <p key={item.id} className="meta">
+                    <a href={item.url} rel="noreferrer">
+                      {item.title} profile
+                    </a>
+                    , {item.publisher}. Checked {item.checkedAt}. It supports: {item.supports.charAt(0).toLowerCase() + item.supports.slice(1)}
+                  </p>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="stack-sm" aria-labelledby="results">
+          <h2 id="results">Results you bring from other assessments</h2>
+          <p>You can enter results you already have from four frameworks. Whatever you enter is your own report: the app does not run these assessments, check your results or reproduce their reports, and it never treats a result as a fact about you or as evidence that a job would suit you.</p>
+          <p>Career Clarity is independent. It is not affiliated with, endorsed by or approved by the owners of these assessments, and their names belong to them.</p>
+          <ul className="plain-list">
+            {FRAMEWORK_IDS.map((framework) => (
+              <li key={framework}>
+                {assessmentConfig.frameworks[framework].label}:{' '}
+                {assessmentConfig.frameworks[framework].sourceUrls.map((url, index) => (
+                  <span key={url}>
+                    {index > 0 && ', '}
+                    <a href={url} rel="noreferrer">
+                      {new URL(url).hostname.replace(/^www\./, '')}
+                      {assessmentConfig.frameworks[framework].sourceUrls.length > 1 ? ` (${index + 1})` : ''}
+                    </a>
+                  </span>
+                ))}
+              </li>
+            ))}
+          </ul>
+          <p>
+            The free O*NET Interest Profiler lives on its own site: <a href={INTEREST_PROFILER_URL} rel="noreferrer">onetinterestprofiler.org</a>.
+          </p>
+        </section>
+
+        <section className="stack-sm" aria-labelledby="claims">
+          <h2 id="claims">What this app does not claim</h2>
+          <ul className="plain-list">
+            <li>It does not measure ability, and it does not predict how a job would go for you.</li>
+            <li>It shows no score or percentage about you. Suggestions are places to look, with the reasons in words.</li>
+            <li>A ten-minute written task is a small proxy. It cannot show the physical, people or workplace side of a job.</li>
+            <li>Entry questions are things to check with an employer or a training provider, not rulings on who can do the work.</li>
+          </ul>
+        </section>
+
+        <section className="stack-sm" aria-labelledby="device">
+          <h2 id="device">What stays on this device</h2>
+          <p>Your answers, notes, results and plans are saved in this browser only. Nothing is sent to a server, there is no account and there are no analytics. Clearing your browser data removes it.</p>
+          <p>
+            <Link to="/settings">Settings and your data</Link>
+          </p>
+        </section>
+
+        <section className="stack-sm" aria-labelledby="credits">
+          <h2 id="credits">Fonts and icons</h2>
+          <p>
+            Headings are set in Lora and text in Work Sans, both under the{' '}
+            <a href="https://openfontlicense.org/" rel="noreferrer">
+              SIL Open Font License 1.1
+            </a>{' '}
+            and served from this site through the Fontsource packages. The icons were drawn for this app.
+          </p>
+          <Disclosure summary="Technical details">
+            <p>
+              Content version {content.contentVersion}. Assessment wording version {assessmentConfig.configVersion}.
+            </p>
+          </Disclosure>
+        </section>
+      </div>
+    </Page>
+  );
+}

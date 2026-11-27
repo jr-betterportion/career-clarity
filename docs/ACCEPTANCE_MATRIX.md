@@ -79,6 +79,23 @@ Revision 3 adds optional existing-results intake and synthesized personal advice
 | A09 | Update, exclusion and privacy | Save/refresh/edit/exclude/delete regenerates advice correctly with no stale framework claims. Progress backup round-trips context; readable advice uses only opted-in context; app deletion removes all of it, without third-party transmission. |
 | A10 | Compatibility and real browser flow | Legacy version-1 progress without assessment fields imports intact. A browser run demonstrates optional intake -> changed personal reflection -> edit/exclude/remove, alongside a complete all-skipped path. |
 
+## Revision 4 additions (founder decisions of 2026-11-27)
+
+| ID | Scenario | Required observable outcome |
+| --- | --- | --- |
+| R01 | Dislikes from past work | The optional step lets a person tick dislikes across tasks, conditions and people/leadership, add their own words, skip entirely, and later edit or delete each one. It survives refresh and export/import. Own words are shown back as text and never interpreted. |
+| R02 | Dislike-to-task-mix matching | A ticked dislike is compared with each role's O*NET figures. The role shows a plain heads-up or "less of this" reason citing the actual figure. No role is hidden, and no compatibility value, batch or answer changes because of a dislike. |
+| R03 | Worth a look, no scores | Suggestions carry plain reasons tied to the task mix and the person's reactions. No per-role match score, percentage or number about the person appears anywhere. Too little evidence is said plainly. |
+| R04 | People moment in every story | Every story (all roles, both settings) shows one fictional people or leadership moment with a reaction control; reactions save and can be changed. |
+| R05 | Standalone scenarios | A separate set of short team and leadership scenarios can be reacted to, skipped and revisited. Reactions do not rank roles. |
+| R06 | Interview questions | Draining or valued people/leadership reactions and people dislikes become deduplicated "questions to ask in an interview" in the reflection and the readable export, each traceable to what the person said. Removing the reaction removes the question. |
+| R07 | O*NET job facts | Each role shows task-mix facts worded as facts about the job, with the O*NET-SOC code, database version, CC BY 4.0 attribution and modification disclosure reachable. Figures match the stored extract. |
+| R08 | Six new roles | K-12 teacher, fundraising, youth or campus ministry, registered nurse, counselor or social worker and marketing coordinator each have two distinct settings, a relevant taster, sources and pending-review status, and pass the same content validation as the original 12. |
+| R09 | Directions and print | The person can choose up to three directions (never auto-filled, a fourth is refused with a clear message), see them in the reflection and export, and print or save the reflection as a PDF with a clean print layout. |
+| R10 | Brand and audience | Better Portion look (porcelain, navy, terracotta; Lora and Work Sans, self-hosted), footer "Career Clarity by Better Portion", copy written for someone with some work, mission or campus-leadership experience. One optional faith reflection prompt; nothing else assumes faith. |
+
+Q06 for this revision: hosting is out of scope. Report `VERIFIED_LOCAL / HOSTING_BLOCKED`; do not deploy.
+
 ## Required evidence portfolio
 
 Use unit tests for recommendation invariants and state validation; integration tests for serialization/storage/recovery; and a compact set of end-to-end browser scenarios covering the primary path and critical failures. Browser scenarios can cover several matrix IDs. Do not create one shallow snapshot test per row or optimize toward an arbitrary coverage percentage.

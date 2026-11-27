@@ -2,6 +2,8 @@
 
 Revision 3 - 13 November 2026. This file supersedes earlier build briefs. Career Clarity is a working name. The founder has explicitly requested optional existing assessment intake in the first release, used to support comprehensive personal reflection without objective career/personality claims.
 
+> **Revision 4 (27 November 2026).** `docs/FOUNDER_DECISIONS_REV4.md` overrides this brief where they differ, and `docs/BUILD_PLAN.md` holds the shared contract for the additions. In short: the audience is departing SPO missionaries and campus-ministry students with some work experience; an optional dislikes-from-past-work step; O*NET task-mix facts per role (job facts only, which lifts the ban on task-frequency figures for job facts and nothing else); a people or leadership moment in every story plus standalone scenarios; six more roles (18 roles, 36 stories, 18 tasters); "worth a look" suggestions with reasons and no scores; interview questions and up to three chosen directions in a printable reflection; Better Portion brand in place of the green/sage/amber direction in section 8; local only, so the expected final status is `VERIFIED_LOCAL / HOSTING_BLOCKED`.
+
 ## 1. What this build must accomplish
 
 Build a complete, polished career-discovery web app for U.S. adults ages 18-26 who are unsure about an early career direction. Its promise is **See a day. Notice what fits. Try something small.**
