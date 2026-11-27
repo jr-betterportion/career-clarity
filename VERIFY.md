@@ -1,6 +1,6 @@
 # Verification
 
-- **Revision tested:** uncommitted working tree on top of `d7b8b9d` (branch `master`). The app has never been committed, so there is no commit that reproduces these results exactly.
+- **Revision tested:** uncommitted working tree on top of `8de6fc7` (branch `master`): the screen fixes, browser tests and documents are not committed yet, so no commit reproduces these results exactly.
 - **Date:** 2026-11-27
 - **Machine:** macOS (Darwin 23.6.0), Node v24.12.0, npm 11.6.2. The lockfile check used npm 10.9.11.
 - **Browser:** Playwright 1.64.1 with its bundled Chromium (build 1248), headless. No other browser and no real phone.
@@ -15,16 +15,18 @@ All run on 2026-11-27 against the tree above, after the last code change.
 | --- | --- | --- |
 | `npm run lint` | 0 | `eslint .` printed nothing |
 | `npm run typecheck` | 0 | `tsc --noEmit` printed nothing |
-| `npm run test:unit` | 0 | `Test Files 10 passed (10)`, `Tests 206 passed (206)` |
-| `npm run validate:content` | 0 | `Content validation passed.` 18 roles, 36 stories, 18 role tasters, 36 people moments, 10 scenarios, 22 dislikes (12 with an O*NET figure), 18 O*NET occupations |
-| `npm run build` | 0 | `built in 125ms`. One warning: a script chunk is larger than 500 kB (`App` 682 kB, 162 kB gzipped) |
-| `npm run test:e2e` (first run) | 0 | `54 passed (55.0s)` |
-| `npm run test:e2e` (second run, straight after) | 0 | `54 passed (57.8s)` |
-| `npx npm@10 ci --dry-run` | 0 | completed; lockfile and `package.json` agree under npm 10 |
-| `node scripts/fetch-onet.mjs --check` | 0 | `OK: data/onet_task_mix.json matches a fresh O*NET 31.0 extract` (downloads from onetcenter.org) |
-| `node scripts/screenshots.mjs` | 0 | `39 screenshots written to docs/screenshots/` |
+| `npm run test:unit` | 0 | `Tests 242 passed (242)` |
+| `npm run validate:content` | 0 | `Content validation passed.` 22 dislikes (11 with an O*NET figure), 18 O*NET occupations, 57 elements |
+| `npm run build` | 0 | built. One warning: a script chunk is larger than 500 kB |
+| `npm run test:e2e` (first run, 08:04) | 0 | `62 passed (56.1s)` |
+| `npm run test:e2e` (second run, straight after) | 0 | `62 passed (1.2m)` |
+| `node scripts/screenshots.mjs` | 0 | `44 screenshots written to docs/screenshots/` |
 
-The browser suite is 27 tests, each run at 360x740 (touch) and 1280x800, so 54 results: `journey` 3, `answers` 3, `rev4` 5, `next-steps` 4, `assessments` 3, `data` 6, `quality` 3. Retries are off, and there is no `test.skip`, `test.fixme` or fixed-time wait in `e2e/`. Every test also fails on any console error or warning, uncaught exception, failed request, HTTP error, or request to anything but localhost (`e2e/support.ts`).
+Not rerun in this phase: `npx npm@10 ci --dry-run` and `node scripts/fetch-onet.mjs --check` (no dependency or data file changed).
+
+The browser suite is 31 tests, each run at 360x740 (touch) and 1280x800, so 62 results: `journey` 3, `answers` 3, `rev4` 5, `next-steps` 4, `assessments` 4, `data` 6, `quality` 6. Retries are off, and there is no `test.skip`, `test.fixme` or fixed-time wait in `e2e/`. Every test also fails on any console error or warning, uncaught exception, failed request, HTTP error, or request to anything but localhost (`e2e/support.ts`).
+
+**Earlier runs the same day did not pass, and why.** Before the two runs above, eight full runs of the finished tests failed with between one and four tests timing out at the 90-second limit (a different set each time, never a failed assertion), and one never started. The power log (`pmset -g log`) shows the cause: the laptop was on battery at 1% charge and then, with its lid closed, went to sleep every few minutes; each failure lines up with a sleep. The two runs above each fell inside a period when it was awake (the second includes a 17-second sleep). A run on a machine that stays awake has not been done.
 
 **CI has not run.** `.github/workflows/ci.yml` (Node 22: `npm ci`, lint, typecheck, unit tests, content validation, build, install Chromium, browser tests) is written but there is no GitHub repository yet, so it has never executed. Node 22 itself was not used locally.
 
@@ -37,7 +39,7 @@ The browser suite is 27 tests, each run at 360x740 (touch) and 1280x800, so 54 r
 | ID | Evidence | Result | Gaps |
 | --- | --- | --- | --- |
 | P01 | e2e `journey` "P01 P02 P03 P09 P18 D01 R10: first visit, guided set of three..." | Pass | |
-| P02 | Same test; e2e `rev4` "P02: Not for this batch ... Undo"; unit `engine` and `actions` "batches" | Pass | |
+| P02 | Same test (the set starts with one example and the other two are chosen, once, when the person moves on; a second move picks nothing new); e2e `rev4` "P02: Swap this example ... Undo"; unit `engine` and `actions` lazy-fill tests | Pass | |
 | P03 | e2e `journey` "P01 P02 P03..." | Pass | |
 | P04 | e2e `journey` "P04 P12 A01: an all Not sure / Skip profile..."; unit `reflection` "honest with little evidence (P04, P12)" | Pass | |
 | P05 | e2e `answers` "P05 P06 P07: a No, an unfamiliar No, an edited Yes..."; unit `engine` "behavior cases B01-B15" | Pass | |
@@ -46,7 +48,7 @@ The browser suite is 27 tests, each run at 360x740 (touch) and 1280x800, so 54 r
 | P08 | e2e `answers` "P08 D01: a liked supporting task suggests nothing; priority order..."; unit `engine` "ranking", "priorities", "behavior cases B01-B15" | Pass | The weights and tie-breaks are proved in unit tests; the browser test shows one documented example changing with priority order |
 | P09 | e2e `journey` "P01 P02 P03 P09..." | Pass | |
 | P10 | e2e `answers` "P10: library search, filters, reset, empty result..." | Pass | |
-| P11 | e2e `next-steps` "P11 D01: comparison uses identical headings..."; unit `exports` "comparison and next-step options (P11, P13)" | Pass | See finding 2 below |
+| P11 | e2e `next-steps` "P11 D01: comparison uses identical headings..."; unit `exports` "comparison and next-step options (P11, P13)" | Pass | See open observations 2 to 4 |
 | P12 | e2e `journey` "P04 P12 A01" | Pass | |
 | P13 | e2e `rev4` "R08 P13: all 18 roles open in two distinct settings with their own taster..." | Pass | |
 | P14 | e2e `next-steps` "P14: the defect-log and dependency tasters..." | Pass | |
@@ -84,8 +86,8 @@ The browser suite is 27 tests, each run at 360x740 (touch) and 1280x800, so 54 r
 
 | ID | Evidence | Result | Gaps |
 | --- | --- | --- | --- |
-| Q01 | e2e `quality` "Q01 Q03 Q05: every route..." (25 routes with a full profile, 8 with nothing saved, opened panels and a dialog, at both sizes: one h1, no sideways overflow, no clipped control, targets at least 44px, text at least 14px) and "Q02 Q01: ...never sits under the tab bar". Screenshots looked at: see below | Pass | Looked at by Claude, not yet by the founder. Automated Chromium only |
-| Q02 | e2e `quality` "Q02: automated accessibility scan (WCAG 2.0 to 2.2, A and AA)..." (axe-core, zero violations on every route, four intake panels and forms, a form error, open disclosures, the Undo toast, both dialogs) and "Q02 Q01: the core path works with the keyboard alone..." (skip link, story, reactions with Space and arrow keys, next story, My clues, add and reorder priorities, download a backup, open and leave the delete dialog) | Partly | No screen reader was used. Library filters and the taster's task ordering are real buttons and passed the scan, but were clicked, not driven from the keyboard, in tests. An automated scan finds only part of what WCAG covers |
+| Q01 | e2e `quality` "Q01: the replace dialog opens at its top on a small phone, and large text or a narrow screen never spills an option or a tab label" (360x640; root font doubled at 360px; 320px); e2e `quality` "Q01 Q03 Q05: every route..." (25 routes with a full profile, 8 with nothing saved, opened panels and a dialog, at both sizes: one h1, no sideways overflow, no clipped control, targets at least 44px, text at least 14px) and "Q02 Q01: ...never sits under the tab bar". Screenshots looked at: see below | Pass | Looked at by Claude, not yet by the founder. Automated Chromium only |
+| Q02 | e2e `quality` "Q02: a reflection item is hidden and shown again from the keyboard..." (where focus lands after each Hide, Show again and Undo) and "Q02: on a phone the tab order follows the screen..."; e2e `quality` "Q02: automated accessibility scan (WCAG 2.0 to 2.2, A and AA)..." (axe-core, zero violations on every route, four intake panels and forms, a form error, open disclosures, the Undo toast, both dialogs) and "Q02 Q01: the core path works with the keyboard alone..." (skip link, story, reactions with Space and arrow keys, next story, My clues, add and reorder priorities, download a backup, open and leave the delete dialog) | Partly | No screen reader was used. Library filters and the taster's task ordering are real buttons and passed the scan, but were clicked, not driven from the keyboard, in tests. An automated scan finds only part of what WCAG covers |
 | Q03 | The fixture in `e2e/support.ts` on all 54 results; e2e `quality` "Q01 Q03 Q05" | Pass | |
 | Q04 | The command table above | Pass locally | CI never ran |
 | Q05 | e2e `quality` "Q01 Q03 Q05" (asset paths absolute and served with the right type, deep link returns the app, every route reloaded in place); all browser tests run against `dist/` | Pass | The preview server's fallback, not a real host's |
@@ -98,22 +100,22 @@ The browser suite is 27 tests, each run at 360x740 (touch) and 1280x800, so 54 r
 | --- | --- | --- | --- |
 | A01 | e2e `journey` "P04 P12 A01" | Pass | |
 | A02 | e2e `assessments` "A02 A03 A04 A05 A08 A09: all four frameworks accept partial entry, reject bad entry..."; unit `assessments` "Working Genius intake (A02)" | Pass | |
-| A03 | Same e2e test; unit "Myers-Briggs-style intake (A03)" | Pass | |
+| A03 | Same e2e test; unit "Myers-Briggs-style intake (A03)", which now includes a type entered with spaces inside it ("I N F J", "IN FJ") | Pass | The spaced entry is proved in the unit test, not typed in a browser |
 | A04 | Same e2e test; unit "CliftonStrengths intake (A04)" | Pass | |
 | A05 | Same e2e test; unit "O*NET interest intake (A05)" | Pass | |
-| A06 | e2e `assessments` "A06 A07 A09 A10: entered results change the reflection..."; unit `reflection` "personal reflection (A06)" | Pass | Whether the advice reads as useful is a human judgment not made here |
+| A06 | e2e `assessments` "A06 A07 A09 A10: entered results change the reflection..." (now asserts the "In short" overview is visible, comes before the detail and carries the entered result); unit `reflection` "personal reflection (A06)" | Pass | Whether the advice reads as useful is a human judgment not made here |
 | A07 | Same, and e2e "A07 A10: results alone produce questions, not strengths or directions..."; unit `reflection` "assessment cases in the reflection" | Pass | |
 | A08 | e2e `assessments` "A02 ... A08 A09" (ranking and the frozen set unchanged) | Pass | |
-| A09 | Both e2e tests above; unit `store` "JSON backup and import (D02, D03, A09...)", `exports` "readable reflection export (A09, R06, R09)" | Pass | |
-| A10 | e2e `assessments` "A06 A07 A09 A10" and "A07 A10" (a version-1 backup without these fields imports intact) | Pass | See finding 2 |
+| A09 | Both e2e tests above; e2e `assessments` "A09: hiding a statement about an entered result and then deleting the result leaves no trace of either" (saved data, screen, hidden list, text download and backup); unit `store` "JSON backup and import (D02, D03, A09...)", `exports` "readable reflection export (A09, R06, R09)" | Pass | |
+| A10 | e2e `assessments` "A06 A07 A09 A10" and "A07 A10" (a version-1 backup without these fields imports intact) | Pass | See open observation 2 |
 
 ### Revision 4
 
 | ID | Evidence | Result | Gaps |
 | --- | --- | --- | --- |
 | R01 | e2e `rev4` "R01 R02 R03: dislikes from past work are noted, matched to real job figures..."; unit `actions` "dislikes from past work (R01)" | Pass | |
-| R02 | Same e2e test (figures recomputed from the data files); unit `taskmix` "dislike matching (R02)" | Pass | |
-| R03 | Same e2e test; unit `taskmix` "worth a look (R03)" | Pass | |
+| R02 | Same e2e test; unit `taskmix` "dislike matching (R02)" | Pass | The browser check recomputes each figure from the same data file the app reads, so it proves the app shows what the file says, not that the file is right. Whether each dislike is matched to the right O*NET element rests on the content review (`CONTENT_REVIEW.md`) |
+| R03 | Same e2e test (now also: a role answered No throughout, in both of its examples, is absent from "Worth a look"); unit `taskmix` "worth a look (R03)" | Pass | |
 | R04 | e2e `journey` "R04 R07 C03" (all 36 stories); unit `content` | Pass | |
 | R05 | e2e `rev4` "R05 R06: scenarios can be reacted to, skipped and revisited..." | Pass | |
 | R06 | Same; unit `workplace` "interview questions (R06)" | Pass | |
@@ -124,29 +126,42 @@ The browser suite is 27 tests, each run at 360x740 (touch) and 1280x800, so 54 r
 
 ## What was looked at by eye
 
-`docs/screenshots/` holds 39 PNGs written by `node scripts/screenshots.mjs` from the built app: 30 at 360x740 and 9 at 1280x800. All 30 phone images were opened and read (the long full-page ones in slices). Of the desktop images, the six single-screen ones and `desktop-compare` were read in full; the top three quarters of `desktop-clues` and about half of `desktop-reflection-with-results` (the top and the directions part) were read, and the rest of those two was not opened. The same screens were read in full at phone size.
+`docs/screenshots/` holds 44 PNGs written by `node scripts/screenshots.mjs` from the built app: 35 at 360x740 and 9 at 1280x800. Every phone image was opened and read (the long full-page ones in slices). The desktop images were read through separate captures of the same screens at 1280x800 (Explore, a story, the library, My clues, the reflection, Compare, Settings and the end of a set), not all nine files themselves.
 
-Also looked at: a five-page A4 PDF of the reflection rendered with `page.pdf()` from a full profile. Sections now follow one another with no blank page; with the earlier rule put back (whole sections not allowed to break) the same content took six pages.
+Also looked at, from throwaway scripts outside the repository:
+
+- A first-time visitor walked end to end at 360x740 and at 1280x800 (20 captures each): Explore, starting the set, arriving at the questions, the recap and the way on, the resume card before and after the set is filled, a swapped example with its toast, the end of a set, a story opened from the library, the dislikes step, the library, My clues, the reflection, Next step, Compare and Settings.
+- The replace dialog and the delete dialog at 360x640; Explore, a story and a scenario with the root font size doubled at 360px and at normal size at 320px; Next step after an empty save, after a save, and with five saved steps.
+- A six-page A4 PDF of the reflection rendered with `page.pdf()` from a full profile, every page read: overview first, then the sections, no control and no per-line label. The last page holds only the end of the sources text.
+- An axe scan (WCAG 2.0 to 2.2, A and AA) of 20 routes with every disclosure open and every reflection section in its editing state, at both sizes, with a full profile and with nothing saved: 80 scans, no violation and no sideways overflow.
+
+Phone height of the two longest pages for the same full profile (28 answers, 12 reactions to people, 5 dislikes, 2 saved steps, 3 directions), before and after the screen fixes: `/reflection` 10,613px to 6,027px; `/clues` 7,998px to 5,599px. At 1280px both grew a little (6,943 to 7,403 and 6,521 to 6,749), because the sections stand open there and each answer has its own row.
 
 Things noticed and left as they are:
 
 1. In full-page phone screenshots the tab bar appears partway down the image. That is how a fixed bar is captured in a full-page image, not how the page looks.
-2. On a phone the "Replace what is on this browser?" dialog is taller than the screen. It opens with focus on Cancel, so it is scrolled to its buttons and the heading is off the top until the person scrolls up (`mobile-settings-import-replace-dialog.png`).
+2. In `mobile-settings-import-replace-dialog.png` the "Backup downloaded" message from the step before is visible under the dialog. It clears itself after five seconds.
+3. Several phone images were taken scrolled to one part of a page, so the header is cut at the top.
 
-## Findings from this phase
+## Reviews
 
-Fixed (requested): priority wording no longer uses a numeral about the person; reflection print layout flows across pages; the lint rule relaxation was removed by fixing `scripts/fetch-onet.mjs`; "Not for this batch" has an Undo.
+Two independent reviews were run on commit edcfc6a: one of behavior and data against the rules documents, one of the screens against `docs/DESIGN_GUIDE.md` in the running app. Their findings were fixed in the commits that follow it: rules, state and content in 8de6fc7, and the 18 screen findings in the tree tested here.
 
-The browser tests exposed no further app defect that needed a code change. Open observations:
+Neither review, and none of the tests, covered: real phones or tablets; Safari, Firefox or any browser but Chromium; screen readers; most of the story text, which no reviewer read.
 
-1. **Wording.** With one entry the app says "You entered Wonder as Working Genius geniuses" (plural for one item). Existing unit tests pin nearby phrasing, so it was left for a decision.
-2. **A saved comparison from an old backup is not shown until both stories are opened.** A version-1 backup that names a comparison pair but has no record of stories met imports intact (the pair is kept in storage), yet the Compare page says there are not two examples to compare until each story has been opened once. An existing unit test requires that Compare offers only stories the person has met, so this was left as is; the browser test opens the story first and says so.
-3. **Import dialog on a phone** opens scrolled to its buttons (above).
+## Open observations
+
+1. **Wording.** A scenario whose title is itself in quotation marks is quoted twice in the reflection (`""Make it better""`). The sentence is built in the rules layer from the content file; it was left for a decision.
+2. **A saved comparison from an old backup is not shown until both stories are opened.** An existing unit test requires that Compare offers only stories the person has met, so this was left.
+3. **Compare, one example chosen.** A full pair is kept across a reload. When only the second example has been chosen, it comes back in the first position after a reload, because the saved list has no empty slot.
+4. **Compare on a phone.** The closed select shows the role title in full. When both settings of one role can be chosen, the setting is added in brackets and can be cut short; the line under the select gives it in full.
+5. **The reflection's detail repeats its overview.** The overview is built from the same statements as the sections below it, so a sentence such as "finishing unsure is a real result" can be read once in each.
 
 ## Not tested
 
 - Any browser other than headless Chromium (no Safari, Firefox, or mobile browsers), and no real phone or tablet.
-- Screen readers, voice control, zoom to 200% or 400%, forced-colors mode. Dark mode is not offered.
+- Screen readers, voice control, zoom to 400%, forced-colors mode. Dark mode is not offered. Doubled text size was tested by doubling the root font size, not with a browser or system setting.
+- A skip-everything person and a keyboard-only person were not walked by hand a second time: they are covered by the browser tests "P04 P12 A01" and the three keyboard tests in `e2e/quality.spec.ts`, and by the `reflection-uncertain` screenshot.
 - A real private window, a really full disk, or two tabs handled by a person.
 - Paper printing.
 - Performance and load time; the script size warning was not acted on.

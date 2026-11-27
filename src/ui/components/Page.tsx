@@ -8,7 +8,7 @@ interface PageProps {
   width?: 'read' | 'wide' | 'library';
   /** Sits above the `h1` (batch progress, step line). */
   above?: ReactNode;
-  /** Sits under the `h1` inside the page head (setting, label, one-line purpose). */
+  /** Sits under the `h1` inside the page head (setting, label, one-line purpose). Its paragraphs are set at the guide's 18px lead size here, so no screen sets its own; a `meta` line stays 14px. */
   lead?: ReactNode;
   children?: ReactNode;
 }
@@ -23,7 +23,7 @@ export function Page({ title, heading, width = 'read', above, lead, children }: 
       <div className="page__head">
         {above}
         <h1 tabIndex={-1}>{heading ?? title}</h1>
-        {lead}
+        {lead && <div className="page__lead">{lead}</div>}
       </div>
       {children}
     </div>

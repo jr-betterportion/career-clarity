@@ -22,7 +22,7 @@ export function WorthALook() {
               return (
                 <li key={item.roleId} className="stack-xs">
                   <h3>
-                    <Link to={`/story/${item.storyId}`}>{catalog.role(item.roleId)?.title}</Link>
+                    <Link className="tap" to={`/story/${item.storyId}`}>{catalog.role(item.roleId)?.title}</Link>
                   </h3>
                   {story && <p className="meta">In this example: {story.setting}</p>}
                   {item.reasons.map((reason) => (reason.kind === 'reaction' ? <p key={reason.signalId}>{reason.text}</p> : null))}

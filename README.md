@@ -37,10 +37,10 @@ npm run preview    # serve dist/ at http://localhost:4173
 ```
 npm run lint
 npm run typecheck
-npm run test:unit          # vitest, 206 tests
+npm run test:unit          # vitest, 242 tests
 npm run validate:content   # checks data/ and prints counts
 npm run build
-npm run test:e2e           # Playwright: builds, serves dist/ on 4173, 27 tests at 360x740 and 1280x800
+npm run test:e2e           # Playwright: builds, serves dist/ on 4173, 31 tests at 360x740 and 1280x800
 node scripts/fetch-onet.mjs --check   # compares data/onet_task_mix.json with a fresh O*NET 31.0 download (needs internet)
 node scripts/screenshots.mjs          # after a build: rewrites docs/screenshots/
 ```

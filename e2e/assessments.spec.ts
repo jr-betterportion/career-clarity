@@ -179,10 +179,24 @@ test('A06 A07 A09 A10: entered results change the reflection with attributed, te
   await expect(section('optional_framework_context')).toContainText('You entered Learner and Analytical as CliftonStrengths themes');
   await expect(section('optional_framework_context')).toContainText('The <u>learner</u> part rings true.');
   await expect(page.locator('main u')).toHaveCount(0);
+  // Where a section's statements come from is said once, above them, in the core's own labels.
+  await expect(section('optional_framework_context').locator('[data-section] > .meta')).toHaveText('From a result you entered. They are prompts for reflection, not verified records or measurements.');
+  await expect(section('your_actual_reactions').locator('[data-section] > .meta')).toHaveText('From what you said.');
+  // A statement of a different kind from its section's is labelled on its own line.
+  await expect(section('agreements_and_tensions').locator('[data-section] > .meta')).toContainText('Questions to consider.');
+  expect(await mainText(page)).not.toContain('A question to consider\nYou said'); // a person's own answer is never labelled as the app's question
   const entered = section('optional_framework_context').locator('li.advice').first();
-  await expect(entered.locator('.advice__meta .meta')).toHaveText('From a result you entered');
+  await expect(entered.getByRole('link')).toHaveCount(0); // the way back to an answer is behind "Edit this section"
+  await section('optional_framework_context').getByRole('button', { name: 'Edit this section' }).click();
   await expect(entered.getByRole('link', { name: 'Change this result' })).toHaveAttribute('href', '/clues?open=results');
-  await expect(section('your_actual_reactions').locator('.advice__meta .meta').first()).toHaveText('From what you said');
+  await section('optional_framework_context').getByRole('button', { name: 'Done editing' }).click();
+
+  // A06: the overview is the first thing read, and it is built from the same statements.
+  const overview = page.locator('section[aria-labelledby=in-short]');
+  await expect(overview.getByRole('heading', { name: 'In short' })).toBeVisible();
+  await expect(overview.locator('.prose p').first()).toBeVisible();
+  await expect(overview).toContainText('You entered Wonder as a Working Genius genius and Tenacity as a Working Genius frustration.');
+  expect(await page.evaluate(() => !!(document.querySelector('#in-short')!.compareDocumentPosition(document.querySelector('#detail')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
 
   const mixed = section('agreements_and_tensions');
   await expect(mixed).toContainText('You entered Wonder among your Working Genius geniuses, and you said Yes to "Investigating problems". That may be a useful way to name what you enjoyed: a possibility to test, not confirmation.');
@@ -320,4 +334,42 @@ test('A07 A10: results alone produce questions, not strengths or directions; a v
   expect(text).not.toMatch(/Working Genius|Wonder|Tenacity|Results you entered/);
   await go(page, '/clues');
   await expect(page.locator('main')).toContainText('Imported from my old laptop.');
+});
+
+test('A09: hiding a statement about an entered result and then deleting the result leaves no trace of either', async ({ page }) => {
+  await go(page, '/questions?step=activities&n=1');
+  await page.getByRole('radio', { name: 'Yes', exact: true }).check();
+  await go(page, '/clues?open=results');
+  const p = await openPanel(page, 'Working Genius');
+  await p.getByRole('group', { name: 'Geniuses' }).getByRole('button', { name: 'Wonder' }).click();
+  await p.getByRole('button', { name: SAVE }).click();
+
+  // Hide the statement about the result.
+  await go(page, '/reflection');
+  expect(await mainText(page)).toContain('You entered Wonder as a Working Genius genius.');
+  const section = page.locator('section[aria-labelledby=optional_framework_context]');
+  await section.getByRole('button', { name: 'Edit this section' }).click();
+  await section.getByRole('button', { name: /^Hide this item: You entered Wonder/ }).click();
+  const hiddenIds: string[] = (await saved(page)).hiddenAdviceIds;
+  expect(hiddenIds.some((id) => id.startsWith('framework:workingGenius:'))).toBe(true);
+  await expect(page.locator('#hidden-items')).toContainText('You entered Wonder as a Working Genius genius.');
+
+  // Delete the result itself.
+  await go(page, '/clues?open=results');
+  await (await openPanel(page, 'Working Genius')).getByRole('button', { name: /^Delete your/ }).click();
+  const state = await saved(page);
+  expect(state.assessmentContext?.workingGenius ?? null).toBeNull(); // with no result left, the whole record is empty
+  expect(state.hiddenAdviceIds.filter((id: string) => id.startsWith('framework:'))).toEqual([]);
+  expect(JSON.stringify(state)).not.toMatch(/wonder|framework:workingGenius/i);
+
+  // Nothing on screen, nothing in the hidden list, nothing in either download.
+  await go(page, '/reflection');
+  expect(await mainText(page)).not.toMatch(/Working Genius|Wonder/);
+  await expect(page.locator('#hidden-items')).toHaveCount(0);
+  const plan = await download(page, page.getByRole('button', { name: 'Download as a text file' }).first());
+  expect(plan.text).not.toMatch(/Working Genius|Wonder/);
+  await go(page, '/settings');
+  const backup = (await download(page, page.getByRole('button', { name: 'Download a backup' }))).text;
+  expect(backup).not.toMatch(/wonder|framework:workingGenius/i);
+  expect(JSON.parse(backup).assessmentContext?.workingGenius ?? null).toBeNull();
 });

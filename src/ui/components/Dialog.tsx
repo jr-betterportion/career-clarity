@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { Button } from './Button';
+import { useToast } from './Toast';
 
 interface DialogProps {
   open: boolean;
@@ -22,7 +23,9 @@ export function Dialog({ open, onClose, title, children, actions }: DialogProps)
     if (!dialog || !open) return;
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     dialog.showModal();
-    dialog.querySelector<HTMLElement>('[data-autofocus]')?.focus();
+    // Focusing Cancel must not scroll a long body down to the buttons: the title and the warning are read first.
+    dialog.querySelector<HTMLElement>('[data-autofocus]')?.focus({ preventScroll: true });
+    dialog.querySelector('.dialog__body')?.scrollTo(0, 0);
     return () => {
       dialog.close();
       opener?.focus();
@@ -34,7 +37,7 @@ export function Dialog({ open, onClose, title, children, actions }: DialogProps)
       {open && (
         <>
           <h2 id={titleId}>{title}</h2>
-          {children}
+          <div className="dialog__body">{children}</div>
           <div className="actions">{actions}</div>
         </>
       )}
@@ -54,6 +57,7 @@ interface DeleteProps {
 
 /** The delete-everything confirm, shared by Settings and the recovery screen. Cancel is focused on open. */
 export function DeleteEverythingDialog({ open, onClose, onDelete, backupLabel, onBackup }: DeleteProps) {
+  const toast = useToast();
   return (
     <Dialog
       open={open}
@@ -68,6 +72,7 @@ export function DeleteEverythingDialog({ open, onClose, onDelete, backupLabel, o
             variant="danger"
             onClick={() => {
               onDelete();
+              toast.clear(); // an Undo left on screen must not bring anything back
               onClose();
             }}
           >

@@ -58,7 +58,6 @@ export function JobFacts({ roleId, tickedDislikeIds = [] }: { roleId: string; ti
           {data.sourceLine} <Link to="/about">About this data</Link>
         </p>
         {data.broaderMappingLine && <p>{data.broaderMappingLine}</p>}
-        {data.broaderMappingLine && <p>{data.mappingNote}</p>}
         {data.sampleNote && <p>{data.sampleNote}</p>}
       </div>
     </section>

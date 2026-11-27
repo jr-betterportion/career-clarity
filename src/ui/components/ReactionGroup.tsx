@@ -38,17 +38,17 @@ export interface ReactionGroupProps {
   reason?: Reason | null;
   /** Omit to hide the optional why after No. */
   onReason?: (reason: Reason | null) => void;
-  /** "This applies generally". Omit to hide it. */
+  /** "Make this my answer everywhere". Omit to hide it. */
   onApplyGenerally?: () => void;
 }
 
 /**
  * Yes / No / Not sure as native radios, with a quiet Skip, "Clear answer", the optional why after No and
- * "This applies generally". Presentational: `SignalReaction` below wires it to the saved state.
+ * "Make this my answer everywhere". Presentational: `SignalReaction` below wires it to the saved state.
  */
 export function ReactionGroup({ legend, tone, hint, value, onAnswer, onClear, reason, onReason, onApplyGenerally }: ReactionGroupProps) {
   const group = useRef<HTMLFieldSetElement>(null);
-  // Skip, Clear answer and "applies generally" remove the button that was pressed, so focus goes back to the group.
+  // Skip, Clear answer and "Make this my answer everywhere" remove the button that was pressed, so focus goes back to the group.
   const [refocus, setRefocus] = useState(0);
   useEffect(() => {
     if (refocus) group.current?.focus();
@@ -109,8 +109,8 @@ export function ReactionGroup({ legend, tone, hint, value, onAnswer, onClear, re
             )
           )}
           {value !== undefined && onApplyGenerally && (
-            <Button variant="quiet" onClick={thenRefocus(onApplyGenerally)} aria-label={`This applies generally: ${legend}`}>
-              This applies generally
+            <Button variant="quiet" onClick={thenRefocus(onApplyGenerally)} aria-label={`Make this my answer everywhere: ${legend}`}>
+              Make this my answer everywhere
             </Button>
           )}
         </div>

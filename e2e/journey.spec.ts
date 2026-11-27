@@ -65,7 +65,7 @@ test('P01 P02 P03 P09 P18 D01 R10: first visit, guided set of three, stable sess
 
   // D01 P09: refresh restores the set (still waiting for its other two), the position and every answer.
   await page.reload();
-  await expect(page.getByText('Story 1 of 3')).toBeVisible();
+  await expect(page.getByText('Story 1 of 3').first()).toBeVisible();
   expect((await saved(page)).batches.at(-1)).toMatchObject({ storyIds: ['quality_engineer_a'], pending: 2 });
   await expect(page.getByRole('group', { name: 'Look for a pattern in a recurring defect' }).getByRole('radio', { name: 'Yes', exact: true })).toBeChecked();
   await expect(page.getByRole('group', { name: 'Check measurements against a specification' }).getByText('Why: I have not tried it, so I cannot tell')).toBeVisible();
@@ -78,7 +78,7 @@ test('P01 P02 P03 P09 P18 D01 R10: first visit, guided set of three, stable sess
   await page.getByRole('radio', { name: 'Yes', exact: true }).check(); // "Creating and revising"
   await go(page, '/');
   await expect(page.getByRole('link', { name: 'Pick up where you left off' })).toHaveAttribute('href', '/story/quality_engineer_a');
-  await expect(page.getByText('The rest of this set is chosen when you move on from the first example, from what you have said by then.')).toBeVisible();
+  await expect(page.getByText('The other 2 examples are chosen when you move on from this one, from what you have said by then.')).toBeVisible();
   expect(await setLinks()).toEqual(['/story/quality_engineer_a']);
   expect((await saved(page)).batches.at(-1)).toMatchObject({ storyIds: ['quality_engineer_a'], pending: 2 });
 
@@ -104,14 +104,14 @@ test('P01 P02 P03 P09 P18 D01 R10: first visit, guided set of three, stable sess
   expect(chosen.slots).toEqual(['entry', 'supported', 'broadening']);
   await go(page, '/');
   await expect(page.getByRole('link', { name: 'Pick up where you left off' })).toHaveAttribute('href', `/story/${batch[1]}`);
-  await expect(page.getByText('The rest of this set is chosen')).toHaveCount(0);
+  await expect(page.getByText('are chosen when you move on from this one')).toHaveCount(0);
   expect(await setLinks()).toEqual(batch.map((id) => `/story/${id}`));
 
   // P02 P18: through the set with Back and Forward, to a clear ending.
   await page.getByRole('link', { name: 'Pick up where you left off' }).click();
   await page.waitForURL(`**/story/${batch[1]}`);
   await page.reload(); // D01: a refresh restores the filled set and the place in it
-  await expect(page.getByText('Story 2 of 3')).toBeVisible();
+  await expect(page.getByText('Story 2 of 3').first()).toBeVisible();
   expect((await saved(page)).batches.at(-1).storyIds).toEqual(batch);
   await page.goBack();
   await page.goForward();
@@ -119,19 +119,19 @@ test('P01 P02 P03 P09 P18 D01 R10: first visit, guided set of three, stable sess
   await page.waitForURL('**/story/quality_engineer_a');
   await page.getByRole('button', { name: 'Read the next story' }).click(); // moving on a second time picks nothing new
   await page.waitForURL(`**/story/${batch[1]}`);
-  await expect(page.getByText('Story 2 of 3')).toBeVisible();
+  await expect(page.getByText('Story 2 of 3').first()).toBeVisible();
   expect((await saved(page)).batches.at(-1).storyIds).toEqual(batch);
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.locator('h1')).toBeFocused();
   await page.getByRole('button', { name: 'Read the next story' }).click();
   await page.waitForURL(`**/story/${batch[2]}`);
-  await expect(page.getByText('Story 3 of 3')).toBeVisible();
+  await expect(page.getByText('Story 3 of 3').first()).toBeVisible();
   await page.goBack();
   await page.waitForURL(`**/story/${batch[1]}`);
-  await expect(page.getByText('Story 2 of 3')).toBeVisible();
+  await expect(page.getByText('Story 2 of 3').first()).toBeVisible();
   await page.goForward();
   await page.waitForURL(`**/story/${batch[2]}`);
-  await expect(page.getByText('Story 3 of 3')).toBeVisible();
+  await expect(page.getByText('Story 3 of 3').first()).toBeVisible();
   await page.getByRole('button', { name: 'See what you noticed' }).click();
   await expect(page.getByRole('heading', { name: 'You have finished that set' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Worth a look' })).toBeVisible();
@@ -146,7 +146,7 @@ test('P01 P02 P03 P09 P18 D01 R10: first visit, guided set of three, stable sess
   // P18: a new session keeps the profile and can be resumed after a reload.
   await page.getByRole('button', { name: 'Start a new set of three' }).click();
   await page.waitForURL('**/story/**');
-  await expect(page.getByText('Story 1 of 3')).toBeVisible();
+  await expect(page.getByText('Story 1 of 3').first()).toBeVisible();
   const before = state;
   state = await saved(page);
   expect(state.batches).toHaveLength(2);
@@ -281,12 +281,12 @@ test('P04 P12 A01: an all Not sure / Skip profile gets varied exploration, no in
   expect(second.storyIds.some((id: string) => batch.includes(id))).toBe(false);
   expect(second.sparseEvidence).toBe(true);
   await go(page, '/');
-  await expect(page.getByText('There is no evidence of what you prefer yet, so this set is a varied mix, not a suggestion.')).toBeVisible();
+  await expect(page.getByText('This set is a varied mix, not a suggestion: there is not enough in your answers yet to point toward one kind of work.')).toBeVisible();
 
   await go(page, '/clues');
   let text = await mainText(page);
-  expect(text).toMatch(/Wanted more of\s+Nothing yet/);
-  expect(text).toMatch(/Still unknown[\s\S]*You said Not sure/);
+  expect(text).toMatch(/Said yes to\s+Nothing yet/);
+  expect(text).toMatch(/Not sure or skipped[\s\S]*You said Not sure/);
   expect(text).toContain('There is not enough to go on yet.');
   expect(await worthALookTitles(page)).toEqual([]);
 
@@ -294,7 +294,9 @@ test('P04 P12 A01: an all Not sure / Skip profile gets varied exploration, no in
   await go(page, '/reflection');
   text = await mainText(page);
   expect(text).toContain('You have not said Yes to anything yet');
-  expect(text).toContain('Finishing unsure is a real result');
+  // Said once in the short overview (the detail below repeats the overview's statements by design), with no second closing line.
+  expect((await page.locator('section[aria-labelledby=in-short]').innerText()).match(/finishing unsure is a real result/gi)).toHaveLength(1);
+  await expect(page.getByText('Finishing unsure is a real result. You can come back and change anything.')).toHaveCount(0);
   expect(text).toContain('One next step');
   expect(text).toContain('Still unknown');
   expect(text).not.toMatch(/You said Yes|Worth a look:|You entered|Working Genius|Myers|Clifton|failed|incomplete|take (a|the) (test|assessment)|buy|purchase|unlock/i);

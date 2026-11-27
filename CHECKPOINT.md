@@ -1,6 +1,6 @@
 # Checkpoint
 
-**Status: VERIFIED_LOCAL / HOSTING_BLOCKED.** Updated 2026-11-27. Built and checked on this machine only; nothing is committed, pushed or hosted. Evidence is in `VERIFY.md`.
+**Status: VERIFIED_LOCAL / HOSTING_BLOCKED.** Updated 2026-11-27. Built and checked on this machine only; nothing is pushed or hosted. Evidence is in `VERIFY.md`.
 
 ## Done
 - Revision 3 build pack (2a41d97) and JR's revision 4 decisions (`docs/FOUNDER_DECISIONS_REV4.md`); plan in `docs/BUILD_PLAN.md`.
@@ -13,25 +13,26 @@
   - `scripts/screenshots.mjs` and 39 screenshots in `docs/screenshots/`.
   - Static hosting fallback files (`public/_redirects`, `vercel.json`), not used on any host.
   - `README.md`, `VERIFY.md`, `CONTENT_REVIEW.md`, `DEPLOYMENT.md`.
+- Review fixes (2026-11-27), after two independent reviews of edcfc6a:
+  - Rules, state and content (8de6fc7): 242 unit tests.
+  - Screens (working tree on 8de6fc7): the 18 UI/UX findings, 31 browser tests at phone and desktop size, screenshots regenerated. Evidence in `VERIFY.md`.
 
 ## Remaining
 1. **Founder screenshot approval.** JR has not seen the screens. Open `docs/screenshots/` for him before calling any visible work done.
 2. **Human content review.** No one who does this work has read any story, people moment, scenario or taster. The list to start from is in `CONTENT_REVIEW.md`.
-3. **Second-opinion review (phase C)** has not been run on this tree: two fresh reviewers, each finding checked against the code.
-4. **Open observations for a decision** (details in `VERIFY.md`, "Findings from this phase"): plural wording for a single entered result; a comparison pair from an old backup is hidden until both stories are opened; the import dialog opens scrolled to its buttons on a phone.
-5. **Partly covered scenarios:** C06 (retired ids proved in unit tests only), Q02 (no screen reader; filters and task ordering not driven by keyboard in a test), R10 (brand and audience judged from screenshots only). Q06 does not apply (local only).
-6. **GitHub repository:** none yet. Create a private `jr-betterportion` repository when JR asks; the first push will be the first CI run.
+3. **GitHub repository:** none yet. Create a private `jr-betterportion` repository when JR asks; the first push will be the first CI run.
+4. **Not covered by either review or by the tests:** real phones, Safari and Firefox, screen readers, and most of the story text (see `VERIFY.md`, "Not tested").
+5. **Partly covered scenarios:** C06 (retired ids proved in unit tests only), Q02 (no screen reader), R10 (brand and audience judged from screenshots only). Q06 does not apply (local only).
+6. **Open observations for a decision** (`VERIFY.md`, "Open observations").
 
 ## To resume
 - `npm ci`, then the commands in `README.md` ("Check it"). The browser tests need port 4173 free.
-- Nothing is committed: the whole app is uncommitted work on top of `d7b8b9d`. Do not discard the working tree.
+- The screen fixes are uncommitted work on top of `8de6fc7`. Do not discard the working tree.
 
 ## Not decided / later
 - Hosting: local only by founder decision. `DEPLOYMENT.md` says what it would take.
 - Match scores: not for now; revisit if real usage data supports it.
 
-## Second-opinion review: NOT finished (2026-11-27)
+## Second-opinion review: done (2026-11-27)
 
-Two independent reviewers were started on commit edcfc6a. The behavior and data reviewer stopped early because usage credits ran out (HTTP 429) and returned no findings. Until a review completes, treat the build as unreviewed.
-
-To resume: rerun both reviews (behavior/data against the rules documents and `VERIFY.md`; UI/UX against `docs/DESIGN_GUIDE.md` in the running app), check each finding against the code, fix, rerun every check, then open `docs/screenshots/` for JR's approval.
+Two independent reviews were run on commit edcfc6a: one of behavior and data against the rules documents, one of the screens against `docs/DESIGN_GUIDE.md` in the running app. Their findings were fixed in the commits that follow it: rules, state and content in 8de6fc7, and the screens, browser tests and these documents in the working tree on top of it (uncommitted at the time of writing). `VERIFY.md` has the evidence and what neither review covered.

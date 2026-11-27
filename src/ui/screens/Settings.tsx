@@ -2,25 +2,24 @@ import { useRef, useState, type ChangeEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { catalog } from '../../content';
 import * as actions from '../../state/actions';
-import { readableExportMarkdown } from '../../state/exports';
+import { readableExportText } from '../../state/exports';
 import { LIMITS } from '../../state/schema';
 import { summarizeState, type StateSummary } from '../../state/serialize';
 import type { ImportPreview } from '../../state/store';
 import { useAppState } from '../../state/useAppState';
 import { Button } from '../components/Button';
+import { Disclosure } from '../components/Disclosure';
 import { DeleteEverythingDialog, Dialog } from '../components/Dialog';
 import { TextField } from '../components/Field';
 import { Page } from '../components/Page';
 import { useToast } from '../components/Toast';
+import { longDate } from '../dates';
 import { backupFilename, downloadText } from '../download';
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-const day = (iso: string) => new Date(iso).toLocaleDateString(undefined, { dateStyle: 'long' });
 
-/** What a saved document holds, as counts of things the person entered. */
-function Holds({ summary }: { summary: StateSummary }) {
-  if (summary.isEmpty) return <p>Nothing saved.</p>;
-  const lines = [
+const parts = (summary: StateSummary) =>
+  [
     summary.reactions && count(summary.reactions, 'answer about activities and conditions', 'answers about activities and conditions'),
     summary.dislikes && count(summary.dislikes, 'thing that drained you', 'things that drained you'),
     summary.peopleReactions && count(summary.peopleReactions, 'reaction to people and leadership', 'reactions to people and leadership'),
@@ -28,12 +27,28 @@ function Holds({ summary }: { summary: StateSummary }) {
     summary.directions && count(summary.directions, 'chosen direction', 'chosen directions'),
     summary.nextSteps && count(summary.nextSteps, 'saved step', 'saved steps'),
     summary.notes && count(summary.notes, 'note', 'notes'),
-  ].filter(Boolean);
+  ].filter((line): line is string => !!line);
+
+/** What a saved document holds, as counts of things the person entered. */
+function Holds({ summary }: { summary: StateSummary }) {
+  if (summary.isEmpty) return <p>Nothing saved.</p>;
+  const lines = parts(summary);
   return (
     <ul className="plain-list">
-      <li>Last changed {day(summary.updatedAt)}</li>
-      {lines.length ? lines.map((line) => <li key={String(line)}>{line}</li>) : <li>Reading progress only</li>}
+      <li>Last changed {longDate(summary.updatedAt)}</li>
+      {lines.length ? lines.map((line) => <li key={line}>{line}</li>) : <li>Reading progress only</li>}
     </ul>
+  );
+}
+
+/** One side of the replace dialog in two short lines: when it was last changed and how much it holds. */
+function Side({ title, summary }: { title: string; summary: StateSummary }) {
+  const total = summary.reactions + summary.dislikes + summary.peopleReactions + summary.savedResults + summary.directions + summary.nextSteps + summary.notes;
+  return (
+    <div>
+      <h3 className="dialog__side">{title}</h3>
+      <p>{summary.isEmpty ? 'Nothing saved.' : `Last changed ${longDate(summary.updatedAt)}. ${total ? count(total, 'saved item', 'saved items') : 'Reading progress only'}.`}</p>
+    </div>
   );
 }
 
@@ -53,7 +68,7 @@ export function Settings() {
     toast.show({ message: 'Backup downloaded' });
   };
   const plan = () => {
-    downloadText(backupFilename('plan', 'md'), readableExportMarkdown(state, new Date().toISOString()), 'text/markdown');
+    downloadText(backupFilename('plan', 'txt'), readableExportText(state, new Date().toISOString()), 'text/plain');
     toast.show({ message: 'Plan downloaded' });
   };
   const choose = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -88,10 +103,29 @@ export function Settings() {
           <Holds summary={summary} />
         </section>
 
+        <section className="stack" aria-labelledby="session">
+          <div className="stack-xs">
+            <h2 id="session">Start a new set of examples</h2>
+            <p>Three more examples, picked from what you have said so far. Everything you have saved is kept.</p>
+          </div>
+          <div className="actions">
+            <Button
+              onClick={() => {
+                const result = dispatch(actions.startBatch, {});
+                if (!result.ok) return toast.show({ message: result.error?.message ?? 'The set could not be started.' });
+                const saved = store.getSnapshot().state;
+                navigate(`/story/${saved.batches.find((batch) => batch.id === saved.currentBatchId)?.storyIds[0] ?? catalog.firstStory().id}`);
+              }}
+            >
+              Start a new set of three
+            </Button>
+          </div>
+        </section>
+
         <section className="stack" aria-labelledby="copy">
           <div className="stack-xs">
             <h2 id="copy">Keep a copy</h2>
-            <p>A backup holds everything, including results you entered but left out of your reflection, and can be brought back in below. The plan is a readable text file of your reflection and next steps.</p>
+            <p>A backup holds everything, including results you entered but left out of your reflection, and can be brought back in below. The plan is a plain text file of your reflection and next steps, for reading or printing.</p>
           </div>
           <div className="actions">
             <Button icon="download" onClick={backup}>
@@ -111,35 +145,18 @@ export function Settings() {
           <TextField ref={file} type="file" accept=".json,application/json" label="Backup file" hint={`A .json file up to ${LIMITS.importMaxChars / 1_000_000} MB.`} error={importError} onChange={choose} />
         </section>
 
-        <section className="stack" aria-labelledby="session">
+        <section className="stack danger-zone" aria-labelledby="fresh">
           <div className="stack-xs">
-            <h2 id="session">Start a new set</h2>
-            <p>A new set of three examples, picked from what you have said so far. Everything you have saved is kept.</p>
-          </div>
-          <div className="actions">
-            <Button
-              onClick={() => {
-                const result = dispatch(actions.startBatch, {});
-                if (!result.ok) return toast.show({ message: result.error?.message ?? 'The set could not be started.' });
-                const saved = store.getSnapshot().state;
-                navigate(`/story/${saved.batches.find((batch) => batch.id === saved.currentBatchId)?.storyIds[0] ?? catalog.firstStory().id}`);
-              }}
-            >
-              Start a new set of three
-            </Button>
-          </div>
-        </section>
-
-        <section className="stack" aria-labelledby="fresh">
-          <div className="stack-xs">
-            <h2 id="fresh">Start fresh</h2>
+            <h2 id="fresh">Delete everything</h2>
             <p>This deletes your reactions, notes, results and plans from this browser and cannot be undone. Only Career Clarity's own data is removed; nothing else in your browser is touched.</p>
           </div>
           {summary.isEmpty && status.mode !== 'recovery' ? (
             <p className="meta">There is nothing to delete.</p>
           ) : (
             <div className="actions">
-              <Button onClick={() => setDeleting(true)}>Delete everything</Button>
+              <Button variant="danger-outline" onClick={() => setDeleting(true)}>
+                Delete everything
+              </Button>
             </div>
           )}
           <p role="status" className="saved-line">
@@ -184,10 +201,14 @@ export function Settings() {
         {preview && (
           <>
             <p>Importing replaces everything on this browser with what the file holds. The two are not merged.</p>
-            <h3>On this browser now</h3>
-            <Holds summary={preview.current} />
-            <h3>In the file</h3>
-            <Holds summary={preview.incoming} />
+            <Side title="On this browser now" summary={preview.current} />
+            <Side title="In the file" summary={preview.incoming} />
+            <Disclosure summary="See what each one holds" flush>
+              <p className="meta">On this browser now</p>
+              <Holds summary={preview.current} />
+              <p className="meta">In the file</p>
+              <Holds summary={preview.incoming} />
+            </Disclosure>
             {preview.unavailable.count > 0 && <p className="meta">Some items in the file refer to examples or activities this version no longer has. They are kept and not used.</p>}
           </>
         )}

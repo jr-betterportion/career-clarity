@@ -15,7 +15,7 @@ Counts printed by `npm run validate:content` from the data files (exit 0 on 2026
 | Workplace themes | 11 |
 | Role tasters | 18, plus 1 conversation planner |
 | Activity features / context features | 8 / 10 |
-| Things that drained you (dislikes) | 22: 12 matched to an O*NET figure, 4 with no figure, 6 about people and leadership |
+| Things that drained you (dislikes) | 22: 11 matched to an O*NET figure, 5 with no figure, 6 about people and leadership |
 | Sources (O*NET occupation profiles) | 18 |
 | O*NET occupations / work-context and activity elements in the extract | 18 / 57 |
 
@@ -46,7 +46,7 @@ Someone with experience of each field, ideally. In rough order of risk:
 3. **Campus ministry line about money** (`campus_minister_a`): "whether staff raise their own financial support differ[s] between organizations." Our audience includes departing SPO missionaries, for whom support-raising is a central fact. Is one closing sentence enough?
 4. **Standing figures that are lower than people expect.** O*NET reports 30% of registered nurses and 35% of secondary school teachers standing more than half the time (nurses surveyed 08/2021, 34 respondents; teachers 08/2025, 35 respondents). Because of this, "On my feet all day" produces no heads-up for either role. A nurse or teacher may find that plainly wrong.
 5. **Marketing coordinator and time pressure.** The extract reports 5% of experts saying time pressure is an every-day thing for Market Research Analysts and Marketing Specialists (20 experts, 08/2026), while story A is a week of due dates and contradicting edits. The figure describes a research-leaning occupation; the story describes a coordinator.
-6. **The four dislikes with no figure**: "Selling or asking people for money", "Paperwork and data entry", "No clear plan for the day", "Constant interruptions". The app records them and says there is no published figure, so they never produce a heads-up. For this audience, asking for money and paperwork are likely to be common answers; decide whether story-based notes are needed.
+6. **The five dislikes with no figure**: "Selling or asking people for money", "Paperwork and data entry", "No clear plan for the day", "Constant interruptions", "Working alone most of the day". Working alone was matched to a figure before and is not now: the only available O*NET element measures constant contact with others, and a low share of constant contact does not show that people work alone. The app records them and says there is no published figure, so they never produce a heads-up. For this audience, asking for money and paperwork are likely to be common answers; decide whether story-based notes are needed.
 7. **All 36 people moments and all 10 scenarios.** Written for this app and never read by anyone with experience of these workplaces. Check that the hard ones are fair to managers as well as staff, and that none reads as a real organization.
 8. **The six people-and-leadership dislikes and the interview questions they produce** (for example "How much say would I have over how I do my work day to day?"). Check that a person could actually ask each one in an interview.
 9. **The 18 tasters.** Each is a short written exercise with made-up materials. Check that each resembles something the role really does, and that the example approaches are sound (the bookkeeping, defect-log and dependency ones were exercised in tests for behavior, not judged for realism).

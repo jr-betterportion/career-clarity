@@ -36,22 +36,27 @@ test('D02 D04 D07: a real backup file restores every field after a delete; the r
   expect(JSON.stringify(backup)).not.toMatch(/narrative|hook|"stories"/); // the catalog is not copied into the person's data
 
   // D04: the readable export says what was actually said, what is unknown, the real task materials and true statuses.
-  const plan = (await download(page, page.getByRole('button', { name: 'Download your plan as text' }))).text;
-  expect(plan).toContain('# Your personal reflection');
-  expect(plan).toContain('# Your Career Clarity plan');
+  const planFile = await download(page, page.getByRole('button', { name: 'Download your plan as text' }));
+  expect(planFile.name).toMatch(/^career-clarity-plan-\d{4}-\d\d-\d\d\.txt$/);
+  const plan = planFile.text;
+  // Plain text: headings are plain lines, and there is no Markdown syntax for a text editor to show as clutter.
+  expect(plan).toMatch(/^YOUR PERSONAL REFLECTION$/m);
+  expect(plan).toMatch(/^YOUR CAREER CLARITY PLAN$/m);
+  expect(plan).toMatch(/^IN SHORT$/m); // the overview comes first
+  expect(plan).not.toMatch(/^#|\*\*|^---$/m);
   expect(plan).toContain('You said Yes to "Investigating problems" in general. You put it first among what matters to you.');
   expect(plan).toContain('You ticked these as things that drained you in past work: "Cold calling or lots of phone time", "Sitting at a desk all day" and "Being micromanaged".');
   expect(plan).toContain('In your own words: "Meetings with no agenda"');
   expect(plan).toMatch(/Still (unknown|unclear)/);
   expect(plan).toContain('Directions you chose: Quality engineer, K-12 teacher.');
-  expect(plan).toContain('### Find a mismatch in fictional records (Bookkeeping and accounting clerk)');
+  expect(plan).toMatch(/^Find a mismatch in fictional records \(Bookkeeping and accounting clerk\)$/m);
   expect(plan).toContain('- Status: Tried (self-reported)');
   expect(plan).toMatch(/1\. Which record needs checking\?\n\s+Your answer: Record B, the payment is lower\./);
   expect(plan).toMatch(/2\. Write a precise question about the difference\.\n\s+Your answer: not written yet/);
   for (const figure of ['120', '85', '58', '45']) expect(plan).toContain(figure); // the invoices the task supplied
   expect(plan).toContain('Example approach (you opened this; looking is not the same as completing): Record B differs by 27.');
   expect(plan).toContain('Your takeaway: I liked finding the mismatch.');
-  expect(plan).toContain('### Plan a conversation with someone doing the work (Quality engineer)');
+  expect(plan).toMatch(/^Plan a conversation with someone doing the work \(Quality engineer\)$/m);
   expect(plan).toContain('- Status: Planned, not started');
   expect(plan).toContain("- Who you plan to contact: Sam's aunt, who works in a plant");
   expect(plan).toContain('- Pay: At least 45,000 a year');
@@ -186,11 +191,11 @@ test('D05: with storage blocked or full the app works in memory, says plainly th
   await expect(page.getByText('This browser is blocking storage for this site, which is common in private windows.')).toBeVisible();
   await expect(page.locator('.save-line')).toHaveText('Not being saved');
   await page.getByRole('button', { name: 'Start a short set of three' }).click();
-  await expect(page.getByText('Story 1 of 3')).toBeVisible();
+  await expect(page.getByText('Story 1 of 3').first()).toBeVisible();
   await choose(page, 'Look for a pattern in a recurring defect', 'Yes');
   await expect(page.getByRole('heading', { name: 'What you have said so far' })).toBeVisible();
   await page.getByRole('button', { name: 'Read the next story' }).click();
-  await expect(page.getByText('Story 2 of 3')).toBeVisible();
+  await expect(page.getByText('Story 2 of 3').first()).toBeVisible();
   await expect(page.getByText('Your answers are not being saved on this browser.')).toBeVisible(); // the notice stays on every page
   await page.getByRole('link', { name: 'Settings', exact: true }).click(); // in-app navigation keeps the in-memory state
   await expect(page.getByText('Right now your answers are not being saved on this browser. A backup file is the way to keep them.')).toBeVisible();

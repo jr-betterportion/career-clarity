@@ -10,14 +10,14 @@ import { Button, LinkButton } from '../components/Button';
 import { IllustrativeLabel } from '../components/IllustrativeLabel';
 import { Page } from '../components/Page';
 import { Note } from '../components/Reason';
-import { StoryBody } from '../components/StoryBody';
+import { StoryBody, StoryPoints } from '../components/StoryBody';
 import { useToast } from '../components/Toast';
 import { WorthALook } from '../components/WorthALook';
 
 const storiesOf = (batch: Batch): Story[] => batch.storyIds.flatMap((id) => catalog.story(id) ?? []);
 
-/** Said once, plainly, when a set had to be filled without evidence of a preference. */
-const SPARSE = 'There is no evidence of what you prefer yet, so this set is a varied mix, not a suggestion.';
+/** Said once, plainly, when a set had to be filled without an answer pointing to it: what it was chosen from, nothing more. */
+const SPARSE = 'This set is a varied mix, not a suggestion: there is not enough in your answers yet to point toward one kind of work.';
 
 /** The stories of a set, in their frozen order, as plain links. */
 function SetList({ stories, note }: { stories: Story[]; note: (story: Story) => string | null }) {
@@ -93,7 +93,8 @@ export function Explore() {
     // The store has already committed, so the new set can be read straight back.
     const saved = store.getSnapshot().state;
     const created = saved.batches.find((b) => b.id === saved.currentBatchId);
-    navigate(`/story/${entryStoryId ?? created?.storyIds[0] ?? first.id}`);
+    // The first story has just been read here, so its page opens at the questions, not at the top again.
+    navigate(`/story/${entryStoryId ?? created?.storyIds[0] ?? first.id}`, entryStoryId ? { state: { to: 'want' } } : undefined);
   };
 
   // A set in progress: resume it.
@@ -101,14 +102,14 @@ export function Explore() {
     const stories = storiesOf(batch);
     const next = stories.find((story) => !batch.completedStoryIds.includes(story.id)) ?? stories.at(-1);
     const done = stories.filter((story) => batch.completedStoryIds.includes(story.id)).length;
+    const total = stories.length + (batch.pending ?? 0);
     return (
       <Page title="Explore" heading="Would this kind of day suit you?" width="wide" lead={<p className="lead">You have a set of three in progress. Read at your own pace; there is no clock.</p>}>
         <div className="sections">
           <section className="stack" aria-labelledby="set">
             <h2 id="set">Your set of three</h2>
-            <BatchProgress current={Math.min(done + 1, stories.length)} total={stories.length + (batch.pending ?? 0)} />
+            <BatchProgress current={Math.min(done + 1, stories.length)} total={total} />
             {batch.sparseEvidence && <p>{SPARSE}</p>}
-            {batch.pending && <p>The rest of this set is chosen when you move on from the first example, from what you have said by then.</p>}
             <div className="actions">
               {next && (
                 <LinkButton to={`/story/${next.id}`} variant="primary" main>
@@ -120,6 +121,7 @@ export function Explore() {
               </Button>
             </div>
             <SetList stories={stories} note={(story) => (batch.completedStoryIds.includes(story.id) ? 'Read' : story.id === next?.id ? 'Up next' : null)} />
+            {batch.pending && <p className="meta">The other {batch.pending === 1 ? 'example is' : `${batch.pending} examples are`} chosen when you move on from this one, from what you have said by then.</p>}
           </section>
           <OtherPaths />
         </div>
@@ -130,8 +132,9 @@ export function Explore() {
   // After a set: a clear ending with choices. Finishing unsure is a real result.
   if (lastBatch) {
     const stories = storiesOf(lastBatch);
+    const readAll = !lastBatch.pending && stories.every((story) => lastBatch.completedStoryIds.includes(story.id));
     return (
-      <Page title="Explore" heading="You have finished that set" width="wide" lead={<p className="lead">That is a natural place to pause. Finishing unsure is a real result.</p>}>
+      <Page title="Explore" heading={readAll ? 'You have finished that set' : 'You stopped that set early'} width="wide" lead={<p className="lead">That is a natural place to pause. Finishing unsure is a real result.</p>}>
         <div className="sections">
           <section className="stack" aria-labelledby="choices">
             <h2 id="choices">What would you like to do now?</h2>
@@ -159,7 +162,7 @@ export function Explore() {
           </section>
           <WorthALook />
           <section className="stack" aria-labelledby="last-set">
-            <h2 id="last-set">The set you just read</h2>
+            <h2 id="last-set">{readAll ? 'The set you just read' : stories.length === 1 ? 'The example in that set' : 'The examples in that set'}</h2>
             <SetList stories={stories} note={(story) => (state.signals.some((signal) => signal.scope === story.id) ? 'You reacted to this' : null)} />
             <p>
               <Link to="/clues">See everything you have noted in My clues</Link>
@@ -183,6 +186,7 @@ export function Explore() {
             <IllustrativeLabel story={first} />
           </div>
           <StoryBody story={first} />
+          <StoryPoints story={first} level="h3" />
           <div className="stack-sm">
             <div className="actions">
               <Button variant="primary" main onClick={() => start(first.id)}>
@@ -192,7 +196,7 @@ export function Explore() {
                 Browse all examples
               </LinkButton>
             </div>
-            <p className="meta">The set starts with this example, where you can say what you would and would not want in your day, then shows two more from different roles. You can stop at any point.</p>
+            <p className="meta">The set starts with this example: next you say what you would and would not want in your day. Then come two more from different roles, chosen from what you said. You can stop at any point.</p>
           </div>
         </article>
         {hasClues && <WorthALook />}

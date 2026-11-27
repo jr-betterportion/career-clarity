@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import * as actions from '../../state/actions';
-import { LIMITS, type WorkplaceAnswer } from '../../state/schema';
+import type { WorkplaceAnswer } from '../../state/schema';
 import { useAppState } from '../../state/useAppState';
 import { Button } from './Button';
 import { Disclosure } from './Disclosure';
-import { TextArea } from './Field';
+import { SavedTextArea } from './Field';
 import { OptionGroup, type Option } from './OptionGroup';
 import { useToast } from './Toast';
 
@@ -23,7 +23,7 @@ export interface WorkplaceReactionGroupProps {
   onAnswer: (answer: WorkplaceAnswer) => void;
   onClear?: () => void;
   note?: string;
-  /** Saves the note when the field loses focus. Return a message to show it as the field's error (the text is kept). */
+  /** Saves the note as it is typed. Return a message to show it as the field's error (the text is kept). */
   onNote?: (text: string) => string | undefined;
 }
 
@@ -31,7 +31,6 @@ export interface WorkplaceReactionGroupProps {
 export function WorkplaceReactionGroup({ legend, tone, value, onAnswer, onClear, note, onNote }: WorkplaceReactionGroupProps) {
   const group = useRef<HTMLFieldSetElement>(null);
   const [refocus, setRefocus] = useState(0);
-  const [noteError, setNoteError] = useState<string>();
   useEffect(() => {
     if (refocus) group.current?.focus();
   }, [refocus]);
@@ -42,19 +41,7 @@ export function WorkplaceReactionGroup({ legend, tone, value, onAnswer, onClear,
         <>
           {onNote && (
             <Disclosure summary={note ? 'Your note' : 'Add a note (optional)'} flush>
-              <TextArea
-                key={note}
-                label="A note for yourself"
-                hint="Saved when you leave the field. It is only shown back to you."
-                defaultValue={note}
-                error={noteError}
-                onBlur={(event) => {
-                  if (event.target.value.trim() !== (note ?? '')) setNoteError(onNote(event.target.value));
-                }}
-                onInput={(event) => {
-                  if (noteError && event.currentTarget.value.trim().length <= LIMITS.noteText) setNoteError(undefined);
-                }}
-              />
+              <SavedTextArea label="A note for yourself" hint="Saved as you type. It is only shown back to you." saved={note} onSave={onNote} />
             </Disclosure>
           )}
           {onClear && (

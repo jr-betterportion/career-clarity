@@ -10,7 +10,7 @@ import { findUnavailableReferences, summarizeState } from '../../state/serialize
 import { useAppState } from '../../state/useAppState';
 import { AssessmentIntake } from '../components/AssessmentIntake';
 import { Button, LinkButton } from '../components/Button';
-import { Disclosure } from '../components/Disclosure';
+import { Disclosure, Fold } from '../components/Disclosure';
 import { DislikesEditor } from '../components/DislikesEditor';
 import { EmptyState } from '../components/EmptyState';
 import { SavedTextArea, SelectField } from '../components/Field';
@@ -19,6 +19,7 @@ import { ReorderList } from '../components/ReorderList';
 import { useToast } from '../components/Toast';
 import { WORKPLACE_OPTIONS } from '../components/WorkplaceReactionGroup';
 import { WorthALook } from '../components/WorthALook';
+import { useMedia, WIDE } from '../useMedia';
 
 /** Where an answer was given, so "Change" goes back to the same question. Public ids and positions only. */
 function changeLink(insight: Insight, entry: InsightEntry): string | null {
@@ -27,52 +28,63 @@ function changeLink(insight: Insight, entry: InsightEntry): string | null {
   return `/questions?step=conditions&n=${content.contextDimensions.findIndex((dimension) => dimension.features.some((feature) => feature.id === insight.featureId)) + 1}`;
 }
 
-/** One group of statements. Every line is an answer the person gave, with the way to change it beside it. */
-function Bucket({ title, insights, empty }: { title: string; insights: Insight[]; empty?: string }) {
+/** A skipped question was not "said": word it as what happened. Everything else is the core's own sentence. */
+const answerText = (entry: InsightEntry) => entry.text.replace(/^You said Skipped/, 'You skipped this');
+
+/**
+ * One group of answers. Each activity or condition is one row, with every answer about it underneath: the general
+ * one first, then each example. The group folds away on a phone; an empty group says so in one line.
+ */
+function Bucket({ title, insights, empty, open }: { title: string; insights: Insight[]; empty?: string; open: boolean }) {
   const { dispatch } = useAppState();
   const toast = useToast();
   if (!insights.length && !empty) return null;
-  return (
-    <section className="stack-sm">
-      <h3>{title}</h3>
-      {insights.length === 0 ? (
+  if (!insights.length) {
+    return (
+      <section className="clue-empty stack-xs">
+        <h3>{title}</h3>
         <p className="meta">{empty}</p>
-      ) : (
-        <ul className="row-list">
-          {insights.flatMap((insight) =>
-            insight.entries.map((entry) => {
-              const to = changeLink(insight, entry);
-              return (
-                <li key={entry.signalId}>
-                  <span className="row-list__text">
-                    <strong>{insight.label}</strong>
-                    <span className="row-list__sub">{entry.text}</span>
-                  </span>
-                  <span className="cluster cluster--loose">
-                    {to && (
-                      <Link className="btn btn--quiet" to={to} aria-label={`Change your answer: ${insight.label}, ${entry.storyId ? 'in the example' : 'in general'}`}>
-                        Change
-                      </Link>
-                    )}
-                    {!to && (
-                      <Button
-                        variant="quiet"
-                        aria-label={`Clear your answer: ${insight.label}, ${entry.storyId ? 'in the example' : 'in general'}`}
-                        onClick={() => {
-                          const { removed } = dispatch(actions.clearReaction, { featureId: insight.featureId, scope: entry.scope });
-                          if (removed) toast.show({ message: 'Answer cleared.', undo: () => dispatch(actions.restoreReaction, { signal: removed }) });
-                        }}
-                      >
-                        Clear
-                      </Button>
-                    )}
-                  </span>
-                </li>
-              );
-            }),
-          )}
+      </section>
+    );
+  }
+  return (
+    <section>
+      <Fold title={title} count={insights.length} defaultOpen={open}>
+        <ul className="clue-list">
+          {insights.map((insight) => (
+            <li key={insight.featureId}>
+              <p className="clue-list__name">{insight.label}</p>
+              <ul className="row-list row-list--plain">
+                {insight.entries.map((entry) => {
+                  const to = changeLink(insight, entry);
+                  const where = `${insight.label}, ${entry.storyId ? 'in the example' : 'in general'}`;
+                  return (
+                    <li key={entry.signalId}>
+                      <span className="row-list__text">{answerText(entry)}</span>
+                      {to ? (
+                        <Link className="btn btn--quiet" to={to} aria-label={`Change your answer: ${where}`}>
+                          Change
+                        </Link>
+                      ) : (
+                        <Button
+                          variant="quiet"
+                          aria-label={`Clear your answer: ${where}`}
+                          onClick={() => {
+                            const { removed } = dispatch(actions.clearReaction, { featureId: insight.featureId, scope: entry.scope });
+                            if (removed) toast.show({ message: 'Answer cleared.', undo: () => dispatch(actions.restoreReaction, { signal: removed }) });
+                          }}
+                        >
+                          Clear
+                        </Button>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </li>
+          ))}
         </ul>
-      )}
+      </Fold>
     </section>
   );
 }
@@ -149,6 +161,7 @@ export function Clues() {
   const [params] = useSearchParams();
   const results = useRef<HTMLHeadingElement>(null);
   const wantsResults = params.get('open') === 'results';
+  const wide = useMedia(WIDE);
   // Arriving from "Bring results you already have": go to that section once the shell has finished its own scroll.
   useEffect(() => {
     if (!wantsResults) return;
@@ -199,6 +212,13 @@ export function Clues() {
   return (
     <Page title="My clues" width="wide" lead={<p className="lead">What you have said so far, and the answer each note rests on. You can change any of it here.</p>}>
       <div className="sections">
+        {!empty && (
+          <div className="actions page-links">
+            <LinkButton to="/reflection" main>
+              See your reflection
+            </LinkButton>
+          </div>
+        )}
         {empty ? (
           <EmptyState
             title="Nothing here yet"
@@ -212,13 +232,15 @@ export function Clues() {
           </EmptyState>
         ) : (
           <>
-            <section className="stack" aria-labelledby="answers">
+            <section className="stack-sm" aria-labelledby="answers">
               <h2 id="answers">From your answers</h2>
-              <Bucket title="Wanted more of" insights={insights.wanted} empty="Nothing yet. A Yes to an activity or a work condition shows up here." />
-              <Bucket title="Concerned you" insights={insights.concerns} empty="Nothing yet. A No shows up here. It is about interest, not ability." />
-              <Bucket title="Depends on the setting" insights={insights.mixed} />
-              <Bucket title="Questions to test" insights={insights.questions} />
-              <Bucket title="Still unknown" insights={insights.unknown} empty="Nothing marked Not sure or skipped." />
+              <div className="folds">
+                <Bucket open={wide} title="Said yes to" insights={insights.wanted} empty="Nothing yet. A Yes to an activity or a work condition shows up here." />
+                <Bucket open={wide} title="Said no to" insights={insights.concerns} empty="Nothing yet. A No shows up here. It is about interest, not ability." />
+                <Bucket open={wide} title="Yes in one place, no in another" insights={insights.mixed} />
+                <Bucket open={wide} title="Questions to test" insights={insights.questions} />
+                <Bucket open={wide} title="Not sure or skipped" insights={insights.unknown} empty="Nothing marked Not sure or skipped." />
+              </div>
               {insights.unavailable.length > 0 && <p className="meta">Some earlier answers are about questions this version no longer has. They are kept in your backup and not used.</p>}
             </section>
 

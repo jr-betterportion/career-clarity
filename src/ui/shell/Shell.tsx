@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, useLocation, useNavigationType } from 'react-router';
 import { useAppState } from '../../state/useAppState';
 import { Icon, type IconName } from '../components/Icon';
+import { useMedia, WIDE } from '../useMedia';
 import { RecoveryScreen } from './RecoveryScreen';
 import { StatusNotes } from './StatusNotes';
 
@@ -25,6 +26,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const location = useLocation();
   const navigationType = useNavigationType();
   const firstRender = useRef(true);
+  const wide = useMedia(WIDE);
 
   // After a navigation: new pages start at the top (Back and Forward keep the browser's restored position),
   // and focus moves to the page's h1 so keyboard and screen-reader users land on the new content.
@@ -36,6 +38,23 @@ export function Shell({ children }: { children: ReactNode }) {
     if (navigationType !== 'POP') window.scrollTo(0, 0);
     document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true });
   }, [location.pathname, location.search, navigationType]);
+
+  // One nav, placed where it is seen: in the header from 768px, and after everything else on a phone, where it is
+  // the bar fixed to the bottom of the screen. Focus order then follows the screen at both sizes.
+  const nav = (
+    <nav className="primary-nav" aria-label="Primary">
+      <ul>
+        {NAV.map((item) => (
+          <li key={item.to}>
+            <Link to={item.to} aria-current={item.owns.test(location.pathname) ? 'page' : undefined}>
+              <Icon name={item.icon} />
+              <span>{item.label}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
 
   return (
     <>
@@ -52,18 +71,7 @@ export function Shell({ children }: { children: ReactNode }) {
               {SAVE_LINE[status.mode]}
             </p>
           </div>
-          <nav className="primary-nav" aria-label="Primary">
-            <ul>
-              {NAV.map((item) => (
-                <li key={item.to}>
-                  <Link to={item.to} aria-current={item.owns.test(location.pathname) ? 'page' : undefined}>
-                    <Icon name={item.icon} />
-                    <span>{item.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {wide && nav}
           <Link to="/settings" className="header-link">
             Settings
           </Link>
@@ -92,6 +100,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </ul>
         </div>
       </footer>
+      {!wide && nav}
     </>
   );
 }

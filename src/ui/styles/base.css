@@ -23,7 +23,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, legend, hr { margin: 0; padding: 0; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset, legend, hr { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 fieldset { border: 0; min-width: 0; }
 legend { display: block; max-width: 100%; }
@@ -32,7 +32,7 @@ button, input, textarea, select { font: inherit; color: inherit; letter-spacing:
 button { touch-action: manipulation; }
 [hidden] { display: none !important; }
 
-h1, h2, h3, .hook {
+h1, h2, h3, h4, .hook {
   font-family: var(--font-display);
   font-weight: 500;
   line-height: var(--lh-heading);

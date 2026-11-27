@@ -19,7 +19,7 @@ export function Clues() {
     <Page title="My clues" width="wide" lead={<p className="lead">One line of purpose.</p>}>
       <div className="sections">          {/* 3rem between page sections */}
         <section className="stack">       {/* 1.5rem between blocks */}
-          <h2>Wanted more of</h2>
+          <h2>Said yes to</h2>
           ...
           <div className="actions">       {/* stacked full width on phones, a row from 600px */}
             <Button variant="primary" main>Choose a next step</Button>
@@ -62,10 +62,11 @@ export function Clues() {
 | `DislikesEditor` | none | The three lists plus own words with edit, remove and Undo. Drop it into My clues as is. |
 | `TextField`, `TextArea` | `label`, `hint?`, `error?`, `optional?`, plus all `<input>` / `<textarea>` props (including `ref`) | Error sets `aria-invalid` and shows the message. Native `<select>`: wrap in `<div className="field">` with a `<label>`. |
 | `Disclosure` | `summary`, `children`, `defaultOpen?`, `flush?` | Native `<details>`. |
+| `Fold` | `title`, `id`, `level?`, `count?`, `defaultOpen?`, `children` | A page section that folds: the heading is the summary, with a count. Closed on a phone, open from 768px: `defaultOpen={useMedia(WIDE)}` (`src/ui/useMedia.ts`). Prints open. |
 | `SourceDrawer` | `story` | "Sources for this example". |
 | `Dialog` | `open`, `onClose`, `title`, `children`, `actions` | Native modal. Put `data-autofocus` on Cancel. Only for delete-everything and import-and-replace. |
 | `DeleteEverythingDialog` | `open`, `onClose`, `onDelete`, `backupLabel`, `onBackup` | Ready for Settings: `onDelete={() => store.deleteEverything()}`. |
-| `useToast().show` | `{ message, undo? }` | 5s, or 8s with Undo. Every single removal: `toast.show({ message: 'Removed.', undo: () => dispatch(restoreAction, removed) })`. |
+| `useToast().show` | `{ message, undo?, at? }` | 5s, or 8s with Undo. Cleared when the route changes (pass `at: '/path'` when the action itself navigates there) and by `useToast().clear()`. Every single removal: `toast.show({ message: 'Removed.', undo: () => dispatch(restoreAction, removed) })`. |
 | `EmptyState` | `title`, `children?`, `action?` | `h2`, one sentence, one action. |
 | `BatchProgress` | `current`, `total`, `noun?` | "Story 2 of 3" plus segments. |
 | `WorthALook` | none | The "Worth a look" section (reasons and chips, no score). Used by Explore and My clues. |
@@ -100,3 +101,5 @@ Also: `downloadText(filename, text, type?)` and `backupFilename(kind?, extension
 | `plain-list`, `rule`, `field`, `field-row`, `field-legend`, `toggle` (button with `aria-pressed`), `visually-hidden`, `icon-line` | As named. |
 
 Breakpoints: 600px, 768px (nav moves to the header), 1024px. Hover styles only inside `@media (hover: hover)`. Motion uses the `--dur-*` tokens, which drop to 0.01ms under reduced motion.
+
+Dates on screen and in print go through `longDate` (`src/ui/dates.ts`): "November 27, 2026". `Button` has a `danger-outline` variant for the button that opens a destructive dialog.

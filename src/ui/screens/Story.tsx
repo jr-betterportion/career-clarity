@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { useEffect, useRef } from 'react';
+import { Link, useLocation, useNavigate, useNavigationType, useParams } from 'react-router';
 import { catalog, type Story } from '../../content';
-import { explainStory } from '../../rules/engine';
+import { storyRecap } from '../../rules/recap';
 import { roleTaskMixNotes } from '../../rules/taskmix';
 import * as actions from '../../state/actions';
 import { useAppState } from '../../state/useAppState';
@@ -14,7 +14,7 @@ import { PeopleMoment } from '../components/PeopleMoment';
 import { SignalReaction } from '../components/ReactionGroup';
 import { ReasonNote } from '../components/Reason';
 import { SourceDrawer } from '../components/SourceDrawer';
-import { StoryBody } from '../components/StoryBody';
+import { StoryBody, StoryPoints } from '../components/StoryBody';
 import { useToast } from '../components/Toast';
 import { NotFound } from './NotFound';
 
@@ -38,6 +38,21 @@ function StoryView({ story }: { story: Story }) {
   const role = catalog.role(story.roleId);
   const title = role?.title ?? 'Example';
 
+  // Arriving from "Start a short set" on Explore, where this story has just been read: go straight to the questions.
+  // Deferred so it runs after the shell has scrolled to the top and focused the h1. Back and Forward keep their place.
+  const want = useRef<HTMLHeadingElement>(null);
+  const arrival = useLocation().state as { to?: string } | null;
+  const navigationType = useNavigationType();
+  const toQuestions = arrival?.to === 'want' && navigationType !== 'POP';
+  useEffect(() => {
+    if (!toQuestions) return;
+    const timer = window.setTimeout(() => {
+      want.current?.scrollIntoView();
+      want.current?.focus({ preventScroll: true });
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [toQuestions]);
+
   // Exposure only: opening a story is not evidence of liking it.
   useEffect(() => {
     dispatch(actions.markStoryViewed, { storyId: story.id });
@@ -48,15 +63,9 @@ function StoryView({ story }: { story: Story }) {
   const position = batch ? batch.storyIds.indexOf(story.id) : -1;
   const inBatch = !!batch && position >= 0;
   const previousId = inBatch ? batch.storyIds[position - 1] : undefined;
-  const nextId = inBatch ? batch.storyIds[position + 1] : undefined;
 
-  const explanation = explainStory(story, state);
-  const said = [
-    ...(explanation.standing === 'supported' ? explanation.positives : []),
-    ...(explanation.tension ? [explanation.tension] : []),
-    ...explanation.supportingLikes,
-    ...explanation.contextNotes,
-  ];
+  // Every current answer for this story, in the person's own labels. Nothing is ranked or dropped.
+  const said = storyRecap(story, state);
   const ticked = state.dislikes?.ticked ?? [];
   const notes = roleTaskMixNotes(story.roleId, ticked);
   const moment = catalog.peopleMomentForStory(story.id);
@@ -81,6 +90,7 @@ function StoryView({ story }: { story: Story }) {
     const replacement = saved.batches.find((b) => b.id === saved.currentBatchId)?.storyIds[position];
     const removed = result.removed;
     toast.show({
+      at: replacement ? `/story/${replacement}` : undefined,
       message: 'Swapped for another example. Nothing was recorded as a dislike.',
       undo: removed
         ? () => {
@@ -93,11 +103,53 @@ function StoryView({ story }: { story: Story }) {
     if (replacement) navigate(`/story/${replacement}`, { replace: true });
   };
 
+  const total = inBatch ? batch.storyIds.length + (batch.pending ?? 0) : 0;
+  const facts = (
+    <div className="stack">
+      <JobFacts roleId={story.roleId} tickedDislikeIds={ticked} />
+      {[...notes.headsUps, ...notes.eases].map((match) => (
+        <ReasonNote key={match.dislikeId} kind={match.kind} said={match.said} fact={match.fact} />
+      ))}
+    </div>
+  );
+  const closer = (
+    <section className="stack-sm" aria-labelledby="try">
+      <h2 id="try">Ways to look closer</h2>
+      <ul className="link-list">
+        {otherSetting && (
+          <li>
+            <Link to={`/story/${otherSetting.id}`}>
+              <span>Read the same role in another setting</span>
+              <span className="meta">{otherSetting.setting}</span>
+            </Link>
+          </li>
+        )}
+        {taster && (
+          <li>
+            <Link to={`/taster/${taster.id}/${story.roleId}`}>
+              <span>Try a small task from this work</span>
+              <span className="meta">
+                {taster.title}. About {taster.minutes} minutes.
+              </span>
+            </Link>
+          </li>
+        )}
+        <li>
+          <Link to={`/taster/${conversation.id}/${story.roleId}`}>
+            <span>Plan a conversation with someone who does this</span>
+            <span className="meta">A real person can tell you what a short example cannot.</span>
+          </Link>
+        </li>
+      </ul>
+      <SourceDrawer story={story} />
+    </section>
+  );
+
   return (
     <Page
       title={`${title}, ${story.setting.charAt(0).toLowerCase()}${story.setting.slice(1)}`}
       heading={title}
-      above={inBatch ? <BatchProgress current={position + 1} total={batch.storyIds.length + (batch.pending ?? 0)} /> : undefined}
+      above={inBatch ? <BatchProgress current={position + 1} total={total} /> : undefined}
       lead={
         <>
           <p>{story.setting}</p>
@@ -107,90 +159,44 @@ function StoryView({ story }: { story: Story }) {
     >
       <article className="sections">
         <div className="stack">
-          {inBatch && batch.sparseEvidence && batch.slots[position] === 'fallback' && <p className="meta">There is no evidence of what you prefer yet, so this one was picked for variety, not as a suggestion.</p>}
+          {inBatch && batch.sparseEvidence && batch.slots[position] === 'fallback' && <p className="meta">Picked for variety, not as a suggestion: there is not enough in your answers yet to point toward one kind of work.</p>}
           <StoryBody story={story} />
-          <div className="story-points">
-            {[
-              ['The satisfying part', story.satisfyingPart],
-              ['The hard part', story.hardPart],
-              ['What the work is for', story.purpose],
-              ['What changes from place to place', story.variesByWorkplace],
-            ].map(([heading, text]) => (
-              <section key={heading}>
-                <h2 className="h3">{heading}</h2>
-                <p>{text}</p>
-              </section>
-            ))}
-          </div>
+          <StoryPoints story={story} />
         </div>
-
-        {moment && <PeopleMoment moment={moment} />}
 
         <section className="stack" aria-labelledby="want">
           <div className="stack-xs">
-            <h2 id="want">Would you want this in your day?</h2>
+            <h2 id="want" ref={want} tabIndex={-1}>
+              Would you want this in your day?
+            </h2>
             <p>About this example only. Every answer is optional and saves as you choose it.</p>
           </div>
           {story.activities.map((activity) => (
             <SignalReaction key={activity.id} featureId={activity.featureId} scope={story.id} legend={activity.label} origin={{ kind: 'activity', id: activity.id }} />
           ))}
+        </section>
+
+        {moment && <PeopleMoment moment={moment} />}
+
+        {/* What the person does ends here: the recap and the way on come straight after, the reference material below. */}
+        {(said.length > 0 || inBatch) && (
+        <div className="stack">
           {said.length > 0 && (
             <div className="stack-xs" role="status">
-              <h3>What you have said so far</h3>
+              <h2 className="h3">What you have said so far</h2>
               <ul className="plain-list">
-                {said.map((item) => (
-                  <li key={`${item.featureId}:${item.text}`}>{item.text}</li>
+                {said.map((entry) => (
+                  <li key={entry.kind === 'activity' ? entry.activityId : entry.momentId}>{entry.text}</li>
                 ))}
               </ul>
             </div>
           )}
-        </section>
-
-        <div className="stack">
-          <JobFacts roleId={story.roleId} tickedDislikeIds={ticked} />
-          {[...notes.headsUps, ...notes.eases].map((match) => (
-            <ReasonNote key={match.dislikeId} kind={match.kind} said={match.said} fact={match.fact} />
-          ))}
-        </div>
-
-        <section className="stack-sm" aria-labelledby="try">
-          <h2 id="try">Ways to look closer</h2>
-          <ul className="link-list">
-            {otherSetting && (
-              <li>
-                <Link to={`/story/${otherSetting.id}`}>
-                  <span>Read the same role in another setting</span>
-                  <span className="meta">{otherSetting.setting}</span>
-                </Link>
-              </li>
-            )}
-            {taster && (
-              <li>
-                <Link to={`/taster/${taster.id}/${story.roleId}`}>
-                  <span>Try a small task from this work</span>
-                  <span className="meta">
-                    {taster.title}. About {taster.minutes} minutes.
-                  </span>
-                </Link>
-              </li>
-            )}
-            <li>
-              <Link to={`/taster/${conversation.id}/${story.roleId}`}>
-                <span>Plan a conversation with someone who does this</span>
-                <span className="meta">A real person can tell you what a short example cannot.</span>
-              </Link>
-            </li>
-          </ul>
-          <SourceDrawer story={story} />
-        </section>
-
-        <nav className="stack" aria-label={inBatch ? 'Your set of three' : 'Where to go next'}>
-          <hr className="rule" />
-          {inBatch ? (
-            <>
+          {inBatch && (
+            <nav className="set-nav stack-sm" aria-label="Your set of three">
+              <BatchProgress current={position + 1} total={total} />
               <div className="actions">
                 <Button variant="primary" main onClick={goOn}>
-                  {nextId || batch.pending ? 'Read the next story' : 'See what you noticed'}
+                  {position + 1 < total ? 'Read the next story' : 'See what you noticed'}
                 </Button>
                 <Button
                   main
@@ -209,11 +215,21 @@ function StoryView({ story }: { story: Story }) {
                   </LinkButton>
                 )}
                 <Button variant="quiet" onClick={swap}>
-                  Not for this batch
+                  Swap this example
                 </Button>
               </div>
-            </>
-          ) : (
+              <p className="meta">More about this job, a small task to try and the sources are below.</p>
+            </nav>
+          )}
+        </div>
+        )}
+
+        {facts}
+        {closer}
+
+        {!inBatch && (
+          <nav className="stack" aria-label="Where to go next">
+            <hr className="rule" />
             <div className="actions">
               <LinkButton to="/library" variant="primary" main>
                 Back to all examples
@@ -224,8 +240,8 @@ function StoryView({ story }: { story: Story }) {
                 </LinkButton>
               )}
             </div>
-          )}
-        </nav>
+          </nav>
+        )}
       </article>
     </Page>
   );

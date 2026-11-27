@@ -126,7 +126,7 @@ The extract also carries `occupations[code].domainSource`, `workActivities[].sup
 }
 ```
 
-- `direction` defaults to `high`. With `low`, the dislike is about the low end of the element (for example working alone = little contact with others): a share at or under `lowShare` is the heads-up and a share at or over `highShare` is the eases reason. `factPhrase` words the job fact; `{share}` is the summed share, rounded.
+- `direction` defaults to `high`. With `low`, the dislike is about the low end of the element (a hypothetical example: a dislike of rarely being outdoors, read from the low end of an outdoor-work element; no dislike in the current content uses `low`): a share at or under `lowShare` is the heads-up and a share at or over `highShare` is the eases reason. `factPhrase` words the job fact; `{share}` is the summed share, rounded.
 - `group` is `task`, `condition` or `people`. Task and condition dislikes carry `onet` where a real O*NET element fits (thresholds in percent of respondents within the top `topCategories` categories); a few may have neither `onet` nor `themeId` and are simply noted. People dislikes carry `themeId` and never `onet`.
 - `tone` is `hard` or `supportive`. Across the 36 moments use a real mix (about one in four supportive) and every theme at least twice.
 - Themes cover at least: micromanagement, unclear direction, no feedback, hard customer or client, team conflict, decisions without a say, overload from above, credit not shared, supportive mentor, clear expectations.

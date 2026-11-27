@@ -77,7 +77,7 @@ export function DislikesEditor() {
             ref={addInput}
             label="Something else, in your own words"
             optional
-            hint="A few words is enough. It is saved as you wrote it."
+            hint={`A few words is enough, up to ${LIMITS.shortText} characters. It is saved as you wrote it.`}
             value={draft}
             error={addError}
             autoComplete="off"
@@ -91,7 +91,7 @@ export function DislikesEditor() {
           </Button>
         </form>
         {own.length > 0 && (
-          <ul className="row-list" ref={list} aria-label="Added in your own words">
+          <ul className="row-list row-list--open" ref={list} aria-label="Added in your own words">
             {own.map((item) =>
               editing?.id === item.id ? (
                 <li key={item.id}>

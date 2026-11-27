@@ -20,6 +20,13 @@
   details > *:not(summary) { display: block !important; }
   details::details-content { content-visibility: visible; height: auto; }
   summary .icon { display: none; }
+  /* On paper a section is not a control: no count beside its heading, and the heading and the line saying where
+     its statements come from stay with the first statement. */
+  .fold__count { display: none; }
+  .fold > summary { min-height: 0; padding-block: 8pt 2pt; }
+  .fold > summary, .fold__body > .stack-sm > .meta, [data-section] > .meta { break-after: avoid; }
+  .fold__body { padding-bottom: 8pt; }
+  .disclosure__body { font-size: 9pt; line-height: 1.4; }
   .advice > p:first-child, .prose, .lead { font-size: 11pt; line-height: 1.5; max-width: none; }
   .sections > * + * { margin-top: 18pt; }
   summary { text-decoration: none !important; font-weight: 600; }

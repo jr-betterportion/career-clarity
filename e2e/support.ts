@@ -84,7 +84,17 @@ export async function go(page: Page, path: string) {
 
 export const saved = (page: Page) => page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? 'null'), KEY);
 export const rawSaved = (page: Page) => page.evaluate((key) => localStorage.getItem(key), KEY);
-export const mainText = (page: Page) => page.locator('main').innerText();
+/**
+ * The text a person can read in `main`. The folding sections of My clues and the reflection are closed on a phone
+ * and open from 768px, so they are opened first: the text is then the same at both sizes.
+ */
+export const mainText = async (page: Page) => {
+  await page.evaluate(() => document.querySelectorAll<HTMLDetailsElement>('main details.fold').forEach((fold) => (fold.open = true)));
+  return page.locator('main').innerText();
+};
+
+/** "November 27, 2026" for a `2026-11-27` date, as the app shows dates. */
+export const longDate = (ymd: string) => new Date(`${ymd}T12:00:00`).toLocaleDateString('en-US', { dateStyle: 'long' });
 
 /** Chooses one option of a named question. The radio input covers its whole option, so it is checked, not clicked. */
 export async function choose(scope: Page | Locator, question: string | RegExp, option: string) {
@@ -117,7 +127,7 @@ export async function startFirstSet(page: Page): Promise<string[]> {
   await go(page, '/');
   await page.getByRole('button', { name: 'Start a short set of three' }).click();
   await page.waitForURL('**/story/quality_engineer_a');
-  await expect(page.getByText('Story 1 of 3')).toBeVisible();
+  await expect(page.getByText('Story 1 of 3').first()).toBeVisible();
   const batch = (await saved(page)).batches.at(-1);
   expect(batch).toMatchObject({ storyIds: ['quality_engineer_a'], slots: ['entry'], pending: 2 });
   return batch.storyIds;
@@ -126,7 +136,7 @@ export async function startFirstSet(page: Page): Promise<string[]> {
 /** "Read the next story" on the first story of a set: the rest of the set is chosen now. Returns the three frozen story ids. */
 export async function readOnFromFirstStory(page: Page): Promise<string[]> {
   await page.getByRole('button', { name: 'Read the next story' }).click();
-  await expect(page.getByText('Story 2 of 3')).toBeVisible();
+  await expect(page.getByText('Story 2 of 3').first()).toBeVisible();
   const batch = (await saved(page)).batches.at(-1);
   expect(batch.pending).toBeUndefined();
   expect(batch.storyIds).toHaveLength(3);

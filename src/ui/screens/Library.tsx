@@ -8,6 +8,7 @@ import { TextField } from '../components/Field';
 import { Icon } from '../components/Icon';
 import { Page } from '../components/Page';
 import { StoryCard } from '../components/StoryCard';
+import { useMedia, WIDE } from '../useMedia';
 
 /** Kept for this visit only (not in the URL, not in storage) so Back from a story returns to the same list. */
 let remembered: { query: string; filters: string[] } = { query: '', filters: [] };
@@ -36,6 +37,7 @@ export function Library() {
   };
   const ticked = state.dislikes?.ticked ?? [];
   const reacted = new Set(state.signals.map((signal) => signal.scope));
+  const wide = useMedia(WIDE);
 
   return (
     <Page title="All examples" width="library" lead={<p className="lead">{content.stories.length} made-up working days across {content.roles.length} roles, each in two settings.</p>}>
@@ -50,20 +52,26 @@ export function Library() {
               </Button>
             )}
           </div>
-          <fieldset>
-            <legend className="field-legend">Show examples that include</legend>
-            <div className="cluster">
-              {content.activityFeatures.map((feature) => {
-                const on = filters.includes(feature.id);
-                return (
-                  <button key={feature.id} type="button" className="toggle" aria-pressed={on} onClick={() => setFilters(on ? filters.filter((id) => id !== feature.id) : [...filters, feature.id])}>
-                    <Icon name="check" size={16} />
-                    {feature.label}
-                  </button>
-                );
-              })}
+          {/* Eight wrapping chips would push the first card off a phone screen, so they open on request there. */}
+          <details className="disclosure disclosure--flush" open={wide || undefined}>
+            <summary>
+              <Icon name="chevron" />
+              <span>Filter by kind of task{filters.length > 0 ? ` (${filters.length} on)` : ''}</span>
+            </summary>
+            <div className="disclosure__body">
+              <div className="cluster" role="group" aria-label="Show examples that include">
+                {content.activityFeatures.map((feature) => {
+                  const on = filters.includes(feature.id);
+                  return (
+                    <button key={feature.id} type="button" className="toggle" aria-pressed={on} onClick={() => setFilters(on ? filters.filter((id) => id !== feature.id) : [...filters, feature.id])}>
+                      <Icon name="check" size={16} />
+                      {feature.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </fieldset>
+          </details>
         </div>
         {results.length > 0 ? (
           <div className="card-grid card-grid--3">

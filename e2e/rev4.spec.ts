@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { choose, download, expect, expectNoFigureAboutThePerson, go, mainText, NEW_ROLE_IDS, onet, publishedShare, rev4, roles, readOnFromFirstStory, saved, seed, startFirstSet, stories, test, worthALookTitles } from './support';
+import { choose, download, expect, expectNoFigureAboutThePerson, go, longDate, mainText, NEW_ROLE_IDS, onet, publishedShare, rev4, roles, readOnFromFirstStory, saved, seed, startFirstSet, stories, test, worthALookTitles } from './support';
 
 interface Dislike {
   id: string;
@@ -144,6 +144,20 @@ test('R01 R02 R03: dislikes from past work are noted, matched to real job figure
   await expect(page.locator('article')).toHaveCount(36);
   await expect(page.locator('article', { hasText: 'Youth or campus minister' })).toHaveCount(2);
   await expect(page.locator('article', { hasText: 'Youth or campus minister' }).locator('.chip')).toHaveCount(0);
+
+  // R03: a role the person said No to throughout, in both of its examples, is not suggested.
+  await go(page, '/clues');
+  const suggested = await worthALookTitles(page);
+  expect(suggested.length).toBeGreaterThan(0);
+  const refused = roles.find((role) => role.title === suggested[0])!;
+  for (const story of stories.filter((s) => s.roleId === refused.id)) {
+    await go(page, `/story/${story.id}`);
+    const activities = page.locator('section[aria-labelledby=want] > fieldset.reaction');
+    await expect(activities).toHaveCount(3);
+    for (const activity of await activities.all()) await activity.getByRole('radio', { name: 'No', exact: true }).check();
+  }
+  await go(page, '/clues');
+  expect(await worthALookTitles(page)).not.toContain(refused.title);
 });
 
 test('R05 R06: scenarios can be reacted to, skipped and revisited; reactions become traceable interview questions and never rank roles', async ({ page }) => {
@@ -210,7 +224,7 @@ test('R05 R06: scenarios can be reacted to, skipped and revisited; reactions bec
 
   // The readable export carries the same questions and reasons.
   let plan = await download(page, page.getByRole('button', { name: 'Download as a text file' }).first());
-  expect(plan.name).toMatch(/^career-clarity-plan-\d{4}-\d\d-\d\d\.md$/);
+  expect(plan.name).toMatch(/^career-clarity-plan-\d{4}-\d\d-\d\d\.txt$/);
   expect(plan.text).toContain(micromanagement);
   expect(plan.text).toContain('You said the scenario "Everything gets rewritten" would be draining.');
   expect(plan.text).toContain(mentor);
@@ -218,7 +232,7 @@ test('R05 R06: scenarios can be reacted to, skipped and revisited; reactions bec
   expect(plan.text).not.toContain(feedback);
   // one question for its two sources: once in the short overview at the top and once in its own section, never twice in either
   expect(plan.text.split(micromanagement).length - 1).toBe(2);
-  expect(plan.text.split('## Questions to ask in an interview')[1]!.split(micromanagement).length - 1).toBe(1);
+  expect(plan.text.split('QUESTIONS TO ASK IN AN INTERVIEW')[1]!.split(micromanagement).length - 1).toBe(1);
 
   // Removing one of two sources keeps the question with the remaining reason; removing both removes it.
   await go(page, `/scenarios?s=${scenarios[0]!.id}`);
@@ -267,7 +281,7 @@ test('R08 P13: all 18 roles open in two distinct settings with their own taster,
       await expect(page.getByText('Review status: pending. No one who does this work has reviewed this example yet.')).toBeVisible();
       const source = rev4.sources.find((s: { url: string }) => s.url.endsWith(role.occupationCode));
       await expect(page.getByRole('link', { name: source.title, exact: true })).toHaveAttribute('href', source.url);
-      await expect(page.locator('main')).toContainText(`Checked ${source.checkedAt}.`);
+      await expect(page.locator('main')).toContainText(`Checked ${longDate(source.checkedAt)}.`);
     }
 
     // The taster link opens that role's own activity, and the conversation plan opens for the role.
@@ -363,10 +377,10 @@ test('R09: up to three chosen directions (never filled in, a fourth refused), sh
   expect(pages).toBeLessThanOrEqual(4);
 });
 
-test('P02: "Not for this batch" swaps one story without recording a dislike, and Undo puts the previous story back', async ({ page }) => {
+test('P02: "Swap this example" swaps one story without recording a dislike, and Undo puts the previous story back', async ({ page }) => {
   await startFirstSet(page);
   const batch = await readOnFromFirstStory(page);
-  await page.getByRole('button', { name: 'Not for this batch' }).click();
+  await page.getByRole('button', { name: 'Swap this example' }).click();
   await expect(page.getByText('Swapped for another example. Nothing was recorded as a dislike.')).toBeVisible();
   let state = await saved(page);
   const swapped: string[] = state.batches.at(-1).storyIds;
@@ -374,19 +388,19 @@ test('P02: "Not for this batch" swaps one story without recording a dislike, and
   expect(swapped[2]).toBe(batch[2]);
   expect(swapped[1]).not.toBe(batch[1]);
   await page.waitForURL(`**/story/${swapped[1]}`);
-  await expect(page.getByText('Story 2 of 3')).toBeVisible();
+  await expect(page.getByText('Story 2 of 3').first()).toBeVisible();
   expect(state.signals).toEqual([]);
   expect(state.dislikes).toBeUndefined();
 
   await page.getByRole('button', { name: 'Undo' }).click();
   await page.waitForURL(`**/story/${batch[1]}`);
-  await expect(page.getByText('Story 2 of 3')).toBeVisible();
+  await expect(page.getByText('Story 2 of 3').first()).toBeVisible();
   state = await saved(page);
   expect(state.batches.at(-1).storyIds).toEqual(batch);
   expect(state.batches.at(-1).dismissedRoleIds).toEqual([]);
   expect(state.batches.at(-1).viewedStoryIds).toEqual([batch[0], batch[1]]);
   await page.reload();
-  await expect(page.getByText('Story 2 of 3')).toBeVisible();
+  await expect(page.getByText('Story 2 of 3').first()).toBeVisible();
   await page.goBack(); // the swapped-in story was replaced in history, so Back leads to story 1, not to it
   await page.waitForURL(`**/story/${batch[0]}`);
 });

@@ -242,7 +242,7 @@ test('P16 P17 D01: a conversation plan, a try and a self-reported completion dif
   await expect(card.locator('.step-status')).toHaveText('Planned, not started');
   await expect(card).toContainText('This app did not book or send anything, and what you record is self-reported.');
   let text = await exported();
-  expect(text).toContain('### Plan a conversation with someone doing the work (Quality engineer)');
+  expect(text).toMatch(/^Plan a conversation with someone doing the work \(Quality engineer\)$/m);
   expect(text).toContain('- Kind: Conversation (self-reported; this app did not book or send anything)');
   expect(text).toContain('- Status: Planned, not started');
   expect(text).toContain("- Who you plan to contact: Sam's aunt, who works in a plant");
@@ -259,7 +259,7 @@ test('P16 P17 D01: a conversation plan, a try and a self-reported completion dif
 
   // Completed, by the person's own report, with a date that stays the day they typed.
   await checkIn('completed', 'Most of the day is meetings and follow-up.', '2026-12-05');
-  await expect(card.locator('.step-status')).toHaveText('Completed (self-reported), dated 2026-12-05');
+  await expect(card.locator('.step-status')).toHaveText('Completed (self-reported), dated December 5, 2026');
   conversation = await record(page, 'worker_conversation');
   expect(conversation).toMatchObject({ status: 'completed', date: '2026-12-05', conversation: { learned: 'Most of the day is meetings and follow-up.' } });
   text = await exported();
@@ -271,7 +271,7 @@ test('P16 P17 D01: a conversation plan, a try and a self-reported completion dif
   // D01: the plan and its check-in survive a reload.
   await go(page, '/next');
   await page.reload();
-  await expect(card.locator('.step-status')).toHaveText('Completed (self-reported), dated 2026-12-05');
+  await expect(card.locator('.step-status')).toHaveText('Completed (self-reported), dated December 5, 2026');
   await expect(card).toContainText('You wrote: "Most of the day is meetings and follow-up."');
   expect(await mainText(page)).not.toMatch(/verified|we booked|has been booked|interview confirmed/i);
 
@@ -296,7 +296,7 @@ test('P16 P17 D01: a conversation plan, a try and a self-reported completion dif
   await expect(page.locator('main')).toContainText('A thing to check about location, in your words: "Within an hour of Lincoln" This app has not checked it.');
   expect(await mainText(page)).not.toMatch(/meets your|fits your (budget|salary|pay)|within your budget|pays (about|around|\$)/i);
   text = await exported();
-  expect(text).toContain('## Things to check');
+  expect(text).toMatch(/^THINGS TO CHECK$/m);
   expect(text).toContain('These are your own notes. This app has no local job or pay data and did not check them.');
   expect(text).toContain('- Pay: At least 45,000 a year');
   expect(text).toContain('- Location: Within an hour of Lincoln');

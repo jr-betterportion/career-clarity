@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { catalog } from '../../content';
 import { nextStepOptions } from '../../rules/compare';
@@ -7,15 +7,17 @@ import { worthALook } from '../../rules/taskmix';
 import * as actions from '../../state/actions';
 import type { ExperimentRecord } from '../../state/schema';
 import { useAppState } from '../../state/useAppState';
-import { Button } from '../components/Button';
+import { Button, LinkButton } from '../components/Button';
 import { Disclosure } from '../components/Disclosure';
 import { TextArea, TextField } from '../components/Field';
 import { Page } from '../components/Page';
 import { StepCheckIn } from '../components/StepCheckIn';
+import { Note } from '../components/Reason';
 import { useToast } from '../components/Toast';
+import { longDate } from '../dates';
 
 /** One saved step: what it is, where the person says they are with it, and the check-in. */
-function SavedStep({ record }: { record: ExperimentRecord }) {
+function SavedStep({ record, level: Heading = 'h3', justSaved }: { record: ExperimentRecord; level?: 'h3' | 'h4'; /** Saved a moment ago on this page: say so here, where the person is now looking. */ justSaved?: boolean }) {
   const { dispatch } = useAppState();
   const toast = useToast();
   const experiment = catalog.experiment(record.experimentId);
@@ -24,14 +26,21 @@ function SavedStep({ record }: { record: ExperimentRecord }) {
   const openable = experiment && role && experiment.roleIds.includes(role.id);
   const learned = record.mode === 'conversation' ? record.conversation?.learned : record.takeaway;
   return (
-    <li className="card stack-sm">
+    <li className="card stack-sm" data-step={record.id}>
+      {justSaved && (
+        <Note icon="check" lead="Next step saved." role="status">
+          <p>It is listed here as planned, not started.</p>
+        </Note>
+      )}
       <div className="stack-xs">
-        <h3>{openable ? <Link to={`/taster/${experiment.id}/${role.id}`}>{title}</Link> : title}</h3>
+        <Heading className="h3" tabIndex={-1}>
+          {openable ? <Link to={`/taster/${experiment.id}/${role.id}`}>{title}</Link> : title}
+        </Heading>
         {role && <p className="meta">For the {role.title} example</p>}
       </div>
       <p className="step-status">
         <strong>{EXPERIMENT_STATUS_LABELS[record.status]}</strong>
-        {record.date && <span>, dated {record.date}</span>}
+        {record.date && <span>, dated {longDate(record.date)}</span>}
       </p>
       {record.description && <p>Your plan, in your words: "{record.description}"</p>}
       {record.mode === 'conversation' && <p className="meta">A conversation you arrange yourself. This app did not book or send anything, and what you record is self-reported.</p>}
@@ -62,23 +71,32 @@ function SavedStep({ record }: { record: ExperimentRecord }) {
 }
 
 /** A step in the person's own words. Also the next step when no direction stands out. */
-function OwnStep({ suggestion }: { suggestion: string }) {
-  const { dispatch } = useAppState();
+function OwnStep({ suggestion, onSaved }: { suggestion: string; onSaved: (id: string) => void }) {
+  const { dispatch, store } = useAppState();
+  const what = useRef<HTMLTextAreaElement>(null);
+  const when = useRef<HTMLInputElement>(null);
   const [description, setDescription] = useState('');
   const [date, setDate] = useState('');
   const [errors, setErrors] = useState<{ description?: string; date?: string }>({});
-  const [said, setSaid] = useState('');
   const save = () => {
+    const before = new Set(store.getSnapshot().state.experiments.map((record) => record.id));
     const result = dispatch(actions.saveExperiment, { description, ...(date ? { date } : {}) });
-    if (!result.ok) return setErrors(result.error?.code === 'invalid_date' ? { date: result.error.message } : { description: result.error?.message });
+    if (!result.ok) {
+      // Straight to the field that needs fixing.
+      const dateWrong = result.error?.code === 'invalid_date';
+      (dateWrong ? when : what).current?.focus();
+      return setErrors(dateWrong ? { date: result.error?.message } : { description: result.error?.message });
+    }
     setDescription('');
     setDate('');
     setErrors({});
-    setSaid('Next step saved. It is listed above as planned, not started.');
+    const created = store.getSnapshot().state.experiments.find((record) => !before.has(record.id));
+    if (created) onSaved(created.id);
   };
   return (
     <div className="stack">
       <TextArea
+        ref={what}
         label="What will you do?"
         hint="One small thing you can do yourself. It is saved as you wrote it."
         value={description}
@@ -86,28 +104,49 @@ function OwnStep({ suggestion }: { suggestion: string }) {
         onChange={(event) => {
           setDescription(event.target.value);
           setErrors({});
-          setSaid('');
         }}
       />
       <Button variant="quiet" onClick={() => setDescription(suggestion)}>
         Fill in a suggestion
       </Button>
-      <TextField label="Date" optional type="date" hint="The day you plan to do it." value={date} error={errors.date} onChange={(event) => setDate(event.target.value)} />
+      <TextField ref={when} label="Date" optional type="date" hint="The day you plan to do it." value={date} error={errors.date} onChange={(event) => setDate(event.target.value)} />
       <div className="actions">
         <Button variant="primary" main onClick={save}>
           Save next step
         </Button>
       </div>
-      <p role="status" className="saved-line">
-        {said}
-      </p>
     </div>
   );
 }
 
+const DONE = new Set(['completed', 'stopped']);
+/** More saved steps than this and the list is grouped by role, with finished and stopped ones folded away. */
+const MANY = 3;
+
 export function NextStep() {
   const { state } = useAppState();
   const records = [...state.experiments].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  // After "Save next step": the saved card is brought into view and focused, and says it was saved.
+  const [savedId, setSavedId] = useState<string>();
+  const list = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!savedId) return;
+    const card = list.current?.querySelector<HTMLElement>(`[data-step="${CSS.escape(savedId)}"]`);
+    card?.scrollIntoView({ block: 'center' });
+    card?.querySelector<HTMLElement>('h3, h4')?.focus({ preventScroll: true });
+  }, [savedId]);
+  const many = records.length > MANY;
+  const open = many ? records.filter((record) => !DONE.has(record.status) || record.id === savedId) : records;
+  const done = many ? records.filter((record) => !open.includes(record)) : [];
+  const groupName = (record: ExperimentRecord) => (record.roleId ? (catalog.role(record.roleId)?.title ?? 'A role that is no longer available') : 'Steps of your own');
+  const groups = [...new Set(open.map(groupName))].map((name) => ({ name, records: open.filter((record) => groupName(record) === name) }));
+  const cards = (items: ExperimentRecord[], level?: 'h3' | 'h4') => (
+    <ul className="stack">
+      {items.map((record) => (
+        <SavedStep key={record.id} record={record} level={level} justSaved={record.id === savedId} />
+      ))}
+    </ul>
+  );
   const statusOf = (experimentId: string, roleId: string) => state.experiments.find((record) => record.experimentId === experimentId && record.roleId === roleId)?.status;
 
   // Only roles the person chose, is comparing, or that their own answers point to. Each offers its own taster and a conversation.
@@ -126,14 +165,29 @@ export function NextStep() {
   return (
     <Page title="Next step" lead={<p className="lead">One small thing to try or ask. It is a way to learn something, not a commitment.</p>}>
       <div className="sections">
-        <section className="stack" aria-labelledby="saved">
+        <div className="actions">
+          <LinkButton to="/reflection" main>
+            See your reflection
+          </LinkButton>
+        </div>
+        <section className="stack" aria-labelledby="saved" ref={list}>
           <h2 id="saved">{records.length ? 'Your saved steps' : 'No next step yet'}</h2>
-          {records.length ? (
-            <ul className="stack">
-              {records.map((record) => (
-                <SavedStep key={record.id} record={record} />
+          {many ? (
+            <>
+              {groups.map((group) => (
+                <section key={group.name} className="stack-sm">
+                  <h3>{group.name}</h3>
+                  {cards(group.records, 'h4')}
+                </section>
               ))}
-            </ul>
+              {done.length > 0 && (
+                <Disclosure summary={`Completed and stopped steps (${done.length})`} flush>
+                  {cards(done, 'h4')}
+                </Disclosure>
+              )}
+            </>
+          ) : records.length ? (
+            cards(records)
           ) : (
             <p>{roles.length ? 'Pick one small step below. Opening one does not commit you to anything.' : 'You can still choose one small step below, even with no direction in mind.'}</p>
           )}
@@ -143,7 +197,7 @@ export function NextStep() {
           <section className="stack" aria-labelledby="options">
             <div className="stack-xs">
               <h2 id="options">Small steps for the roles you are looking at</h2>
-              <p>Each role has its own ten-minute task and a conversation you can plan. A written task is a small proxy, so a real conversation is worth planning too.</p>
+              <p>Each role has its own short task and a conversation you can plan. A written task is a small proxy, so a real conversation is worth planning too.</p>
             </div>
             {roles.map((role) => (
               <section key={role.id} className="stack-sm">
@@ -197,8 +251,9 @@ export function NextStep() {
             <h2 id="own">A step of your own</h2>
             <p>Describe something you will do yourself, such as a visit, a question for someone you know or a class to sit in on. The app records it; it does not arrange anything.</p>
           </div>
-          <OwnStep suggestion={suggestion} />
+          <OwnStep suggestion={suggestion} onSaved={setSavedId} />
         </section>
+
       </div>
     </Page>
   );

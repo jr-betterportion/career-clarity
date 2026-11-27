@@ -13,10 +13,10 @@ test('P05 P06 P07: a No, an unfamiliar No, an edited Yes and a story-specific an
   await answerPrompt(page, 'reconcile', 'No');
   expect((await saved(page)).signals).toMatchObject([{ featureId: 'reconcile', scope: 'global', answer: 'no', reason: null }]);
   await go(page, '/clues');
-  await expect(bucket(page, 'Concerned you')).toContainText('Checking details');
-  await expect(bucket(page, 'Concerned you')).toContainText('You said No in general.');
+  await expect(bucket(page, 'Said no to')).toContainText('Checking details');
+  await expect(bucket(page, 'Said no to')).toContainText('You said No in general.');
   await go(page, '/story/quality_engineer_a');
-  await expect(saidSoFar(page)).toContainText('You said No to "Checking details". This example includes it.');
+  await expect(saidSoFar(page)).toContainText('You said No to "Checking details" in general. Here that is: "Check measurements against a specification".');
   expect(await mainText(page)).not.toMatch(/not able|unable|cannot do|not good at|lack the|not suited|ruled out/i);
   await go(page, '/library');
   await expect(page.locator('article')).toHaveCount(36); // no career silently excluded
@@ -27,10 +27,10 @@ test('P05 P06 P07: a No, an unfamiliar No, an edited Yes and a story-specific an
   await page.getByRole('radio', { name: 'I have not tried it, so I cannot tell' }).check();
   await expect(page.getByRole('radio', { name: 'No', exact: true })).toBeChecked();
   await go(page, '/story/quality_engineer_a');
-  await expect(saidSoFar(page)).toContainText('You said No to "Checking details" because it is unfamiliar. That is a question to test, not a dislike of the work.');
-  await expect(saidSoFar(page)).not.toContainText('This example includes it.');
+  await expect(saidSoFar(page)).toContainText('You said No to "Checking details" in general, because it is unfamiliar. Here that is: "Check measurements against a specification".');
+  await expect(saidSoFar(page)).not.toContainText('You said No to "Checking details" in general. Here'); // the plain No is no longer what the page says
   await go(page, '/clues');
-  await expect(bucket(page, 'Concerned you')).not.toContainText('Checking details');
+  await expect(bucket(page, 'Said no to')).not.toContainText('Checking details');
   await expect(bucket(page, 'Questions to test')).toContainText('Checking details');
   await expect(bucket(page, 'Questions to test')).toContainText(/unfamiliar/);
 
@@ -39,7 +39,7 @@ test('P05 P06 P07: a No, an unfamiliar No, an edited Yes and a story-specific an
   await page.locator('summary', { hasText: 'Why:' }).click();
   await page.getByRole('radio', { name: 'I have not learned how to do it yet' }).check();
   await go(page, '/clues');
-  await expect(bucket(page, 'Concerned you')).not.toContainText('Checking details');
+  await expect(bucket(page, 'Said no to')).not.toContainText('Checking details');
   await expect(bucket(page, 'Questions to test')).toContainText('Checking details');
   expect(await mainText(page)).not.toMatch(/not able|unable|cannot do|not good at|weakness/i);
 
@@ -52,7 +52,7 @@ test('P05 P06 P07: a No, an unfamiliar No, an edited Yes and a story-specific an
   await expect(page.getByRole('list', { name: 'Your priorities' })).toContainText('Investigating problems');
   expect(await worthALookTitles(page)).toContain('Quality engineer');
   await go(page, '/story/quality_engineer_a');
-  await expect(saidSoFar(page)).toContainText('You said Yes to "Investigating problems". This example includes it: look for a pattern in a recurring defect.');
+  await expect(saidSoFar(page)).toContainText('You said Yes to "Investigating problems" in general. Here that is: "Look for a pattern in a recurring defect".');
 
   // P07: a story-specific answer changes that story only; the general answer still shows in the other setting.
   const pattern = page.getByRole('group', { name: 'Look for a pattern in a recurring defect' });
@@ -60,16 +60,16 @@ test('P05 P06 P07: a No, an unfamiliar No, an edited Yes and a story-specific an
   await expect(pattern).toContainText('This is your general answer. Choosing here changes it for this example only.');
   await choose(page, 'Look for a pattern in a recurring defect', 'No');
   await choose(page, 'Look for a pattern in a recurring defect', 'No'); // answering twice is one answer, not two votes
-  await expect(saidSoFar(page)).toContainText('You said No to "Look for a pattern in a recurring defect" in this example.'); // quoted as the story words it
+  await expect(saidSoFar(page)).toContainText('You said No to "Look for a pattern in a recurring defect".'); // quoted as the story words it
   await expect(saidSoFar(page)).not.toContainText('You said Yes to "Investigating problems"');
   let investigate = (await saved(page)).signals.filter((s: { featureId: string }) => s.featureId === 'investigate');
   expect(investigate.map((s: { scope: string; answer: string }) => [s.scope, s.answer]).sort()).toEqual([['global', 'yes'], ['quality_engineer_a', 'no']]);
   await go(page, '/story/quality_engineer_b');
   const missing = page.getByRole('group', { name: 'Identify what evidence is still missing' });
   await expect(missing.getByRole('radio', { name: 'Yes', exact: true })).toBeChecked();
-  await expect(saidSoFar(page)).toContainText('You said Yes to "Investigating problems". This example includes it: identify what evidence is still missing.');
+  await expect(saidSoFar(page)).toContainText('You said Yes to "Investigating problems" in general. Here that is: "Identify what evidence is still missing".');
   await go(page, '/clues');
-  await expect(bucket(page, 'Depends on the setting')).toContainText('Investigating problems');
+  await expect(bucket(page, 'Yes in one place, no in another')).toContainText('Investigating problems');
 
   // P06: the edit. Clear the story answer first so only the general one is in play.
   await go(page, '/story/quality_engineer_a');
@@ -82,8 +82,8 @@ test('P05 P06 P07: a No, an unfamiliar No, an edited Yes and a story-specific an
   await go(page, '/story/quality_engineer_a');
   await expect(page.getByText('You said Yes to "Investigating problems"')).toHaveCount(0);
   await go(page, '/clues');
-  await expect(bucket(page, 'Wanted more of')).not.toContainText('Investigating problems');
-  await expect(bucket(page, 'Still unknown')).toContainText('Investigating problems');
+  await expect(bucket(page, 'Said yes to')).not.toContainText('Investigating problems');
+  await expect(bucket(page, 'Not sure or skipped')).toContainText('Investigating problems');
   await expect(page.getByRole('region', { name: 'What matters most' })).toContainText('Nothing to rank yet.');
   expect(await worthALookTitles(page)).toEqual([]);
   await expect(page.getByText('There is not enough to go on yet.')).toBeVisible();
@@ -95,9 +95,10 @@ test('P08 D01: a liked supporting task suggests nothing; priority order changes 
   expect(qe.discoveryActivityFeatureIds).toEqual(['investigate', 'reconcile']);
   await go(page, '/story/quality_engineer_a');
   await choose(page, 'Discuss findings with the production team', 'Yes');
-  await expect(saidSoFar(page)).toContainText('You liked "Discuss findings with the production team" in this example. "Look for a pattern in a recurring defect" and "Check measurements against a specification" are still unclear.');
+  await expect(saidSoFar(page)).toContainText('You said Yes to "Discuss findings with the production team".');
+  await expect(saidSoFar(page).locator('li')).toHaveCount(1); // only what was answered is listed; nothing is claimed about the other two
   await go(page, '/clues');
-  await expect(bucket(page, 'Wanted more of')).toContainText('Explaining ideas'); // the reaction is kept and shown
+  await expect(bucket(page, 'Said yes to')).toContainText('Explaining ideas'); // the reaction is kept and shown
   expect(await worthALookTitles(page)).toEqual([]);
   await expect(page.getByText('There is not enough to go on yet.')).toBeVisible();
 
@@ -152,8 +153,12 @@ test('P10: library search, filters, reset, empty result, both settings of a role
   expect(page.url()).not.toContain('clinic');
 
   await search.fill('');
+  // On a phone the filters are behind a disclosure; from 768px it stands open.
+  const filters = page.locator('details', { has: page.locator('summary', { hasText: 'Filter by kind of task' }) });
+  if (!(await filters.evaluate((el: HTMLDetailsElement) => el.open))) await filters.locator('summary').click();
   const filter = page.getByRole('button', { name: 'Practical building and repair' });
   await filter.click();
+  await expect(filters.locator('summary')).toContainText('Filter by kind of task (1 on)');
   await expect(filter).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('article')).toHaveCount(withFeature('build_repair'));
   await page.getByRole('button', { name: 'Clear search and filters' }).click();

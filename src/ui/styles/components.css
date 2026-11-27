@@ -22,6 +22,8 @@
 }
 .btn--danger { background: var(--danger); color: var(--on-primary); }
 .btn--danger:active { background: var(--danger-hover); transform: scale(0.98); }
+.btn--danger-outline { background: var(--surface); border-color: var(--danger); color: var(--danger); }
+.btn--danger-outline:active { background: var(--danger-bg); }
 @media (hover: hover) {
   .btn--primary:hover { background: var(--primary-hover); color: var(--on-primary); }
   .btn--primary:active { background: var(--primary-pressed); }
@@ -29,6 +31,7 @@
   .btn--secondary:active { background: var(--selected-bg); }
   .btn--quiet:hover { color: var(--primary-hover); }
   .btn--danger:hover { background: var(--danger-hover); color: var(--on-primary); }
+  .btn--danger-outline:hover { background: var(--danger-bg); color: var(--danger); }
 }
 .btn:disabled, .btn[aria-disabled='true'] {
   background: var(--disabled-bg); border-color: transparent; color: var(--disabled-text);
@@ -45,9 +48,11 @@
 .reaction:focus { outline: none; }
 .reaction:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: var(--s-2); border-radius: var(--radius-md); }
 
-.options { display: grid; gap: var(--s-2); grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.options--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 480px) { .options--four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Columns follow the text size, not the screen: three across (two, then one, as the text grows), so a word never spills out of its box. */
+.reaction { container-type: inline-size; }
+.options { display: grid; gap: var(--s-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr)); }
+.options--four { grid-template-columns: repeat(auto-fit, minmax(max(8.5rem, calc(50% - var(--s-2))), 1fr)); } /* two by two; one per line at large text */
+@container (min-width: 35rem) { .options--four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .options--stack { grid-template-columns: minmax(0, 1fr); }
 
 .option {
@@ -220,10 +225,16 @@ input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; a
   border: 1px solid var(--border-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-overlay);
 }
 .dialog::backdrop { background: var(--backdrop); }
-.dialog[open] { animation: rise var(--dur) var(--ease); }
+.dialog[open] { display: flex; flex-direction: column; max-height: calc(100dvh - 2 * var(--s-4)); animation: rise var(--dur) var(--ease); }
 .dialog > * + * { margin-top: var(--s-4); }
-.dialog .actions { margin-top: var(--s-5); }
+.dialog__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.dialog__body > * + * { margin-top: var(--s-3); }
+.dialog__side { font-family: var(--font-text); font-size: var(--text-base); font-weight: 600; }
+.dialog .actions { margin-top: var(--s-5); flex: none; }
 @media (min-width: 600px) { .dialog .actions { justify-content: flex-end; } }
+
+/* Settings: deleting is set apart from everything else on the page. */
+.danger-zone { border-top: 1px solid var(--border-strong); padding-top: var(--s-7); }
 
 /* ---------- Toast ---------- */
 .toast-region {
@@ -273,12 +284,25 @@ input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; a
 .row-list > li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--s-4); padding-block: var(--s-1); border-top: 1px solid var(--border); }
 .row-list > li:last-child { border-bottom: 1px solid var(--border); }
 .row-list__text { flex: 1 1 12rem; min-width: 0; padding-block: var(--s-2); color: var(--text-heading); }
+/* My clues: one row per activity or condition, its answers underneath. */
+.clue-list > li { padding-block: var(--s-3); border-top: 1px solid var(--border); }
+.clue-list > li:first-child { border-top: 0; padding-top: 0; }
+.clue-list__name { font-weight: 600; color: var(--text-heading); }
+.row-list--plain > li, .row-list--plain > li:last-child { border: 0; padding-block: 0; }
+.row-list--plain .row-list__text { color: var(--text-body); padding-block: var(--s-1); }
+.clue-empty { padding-block: var(--s-4); }
+.sections > .page-links { margin-top: 0; }
 .row-list__edit { flex: 1 1 100%; padding-block: var(--s-3); }
+.row-list--open > li:last-child { border-bottom: 0; } /* a rule follows it already */
+/* A text link that stands alone gets a full-size target. */
+.tap { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* ---------- Story page ---------- */
 .story-points { max-width: var(--measure); border-top: 1px solid var(--border); padding-top: var(--s-5); }
 .story-points > section + section { margin-top: var(--s-4); }
 .story-points p { margin-top: var(--s-1); }
+/* The way on, straight after the last thing the person does on a story. */
+.set-nav { border-top: 1px solid var(--border); padding-top: var(--s-5); }
 [aria-current='step'].btn--quiet { color: var(--text-heading); font-weight: 600; text-decoration: none; }
 
 /* ---------- Phase B2b: My clues, compare, reflection, next step, tasters ---------- */
@@ -295,7 +319,17 @@ input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; a
 .compare-pair { gap: var(--s-5); }
 @media (min-width: 600px) { .field-pair, .compare-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .compare-name { font-weight: 600; color: var(--text-heading); }
-.field input[type='file'] { padding-block: 10px; height: auto; }
+/* The file picker: the browser's own control (keyboard and screen-reader behavior kept), dressed as a secondary button. */
+.field input[type='file'] { padding: 0; border: 0; background: none; border-radius: var(--radius-md); color: var(--text-body); cursor: pointer; }
+.field input[type='file']::file-selector-button {
+  min-height: 48px; margin-right: var(--s-3); padding: var(--s-2) 1.25rem;
+  background: var(--surface); border: 1px solid var(--border-control); border-radius: var(--radius-md);
+  font: inherit; font-weight: 500; color: var(--text-heading); cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+@media (hover: hover) { .field input[type='file']:hover::file-selector-button { background: var(--hover-bg); } }
+.field input[type='file'][aria-invalid='true'] { border: 0; }
+.field input[type='file'][aria-invalid='true']::file-selector-button { border: 2px solid var(--danger); }
 .field input[type='date'] { min-width: 0; }
 
 /* Framework panels: bordered rows that open in place, one at a time. */
@@ -316,6 +350,7 @@ input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; a
 .advice > p + p { margin-top: var(--s-1); }
 .advice__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-4); }
 .advice__meta .btn--quiet { font-size: var(--text-sm); }
+.reflection__tools { margin-top: calc(-1 * var(--s-3)); }
 
 /* Saved steps and taster materials */
 .step-status strong { font-weight: 600; }
@@ -332,3 +367,20 @@ input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; a
 
 .source-list > li { padding-block: var(--s-4); border-top: 1px solid var(--border); }
 .source-list > li:last-child { border-bottom: 1px solid var(--border); }
+
+/* ---------- Fold: a page section that opens in place (My clues, the reflection's detail) ---------- */
+.folds > * { border-top: 1px solid var(--border); }
+.folds > *:last-child { border-bottom: 1px solid var(--border); }
+.fold > summary {
+  display: flex; align-items: center; gap: var(--s-2);
+  min-height: 56px; padding-block: var(--s-2); cursor: pointer; list-style: none;
+}
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary > .icon { color: var(--link); transition: transform var(--dur) var(--ease); }
+.fold[open] > summary > .icon { transform: rotate(90deg); }
+.fold > summary > :is(h2, h3) { flex: 1; min-width: 0; }
+.fold__count { flex: none; font-variant-numeric: tabular-nums; }
+.fold__body { padding-bottom: var(--s-5); }
+.fold__body > * + * { margin-top: var(--s-4); }
+@media (hover: hover) { .fold > summary:hover > :is(h2, h3) { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; } }
+@media (prefers-reduced-motion: reduce) { .fold > summary > .icon { transition: none; } }

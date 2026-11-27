@@ -60,7 +60,7 @@ export function Compare() {
           }
         >
           <p>{only ? `You have met one example so far: ${label(only.id)}. A comparison needs two that you have opened or reacted to, and the app will not make up a second one.` : 'A comparison needs two examples that you have opened or reacted to, and the app will not make up a pair for you.'}</p>
-          <p>You can read more, plan a small step around one direction, or stop here. Finishing unsure is a real result.</p>
+          <p>You can read more, plan a small step around one direction, or stop here.</p>
         </EmptyState>
       </Page>
     );
@@ -70,7 +70,12 @@ export function Compare() {
   const missing = columns.some((column) => column === null);
   const pair = columns.length === 2 && !missing ? (columns as [ComparisonColumn, ComparisonColumn]) : null;
   const ticked = state.dislikes?.ticked ?? [];
-  const options = (other: string) => candidates.filter((story) => story.id !== other).map((story) => ({ value: story.id, label: label(story.id) }));
+  // The closed select shows the role alone so it is never cut short on a phone; the setting is added only to tell
+  // two settings of one role apart, and the line under each select always gives the chosen example's setting in full.
+  const twice = (roleId: string) => candidates.filter((story) => story.roleId === roleId).length > 1;
+  const short = (story: (typeof candidates)[number]) => `${catalog.role(story.roleId)?.title}${twice(story.roleId) ? ` (${story.setting})` : ''}`;
+  const options = (other: string) => candidates.filter((story) => story.id !== other).map((story) => ({ value: story.id, label: short(story) }));
+  const settingOf = (storyId: string) => catalog.story(storyId)?.setting;
 
   // Two settings of one role share a title, so the setting names each block instead.
   const sameRole = pair?.[0].roleTitle === pair?.[1].roleTitle;
@@ -92,9 +97,9 @@ export function Compare() {
     <Page title="Compare two examples" width="wide" lead={<p className="lead">Choose two examples you have met. They are set out on the same headings so the differences are easy to see.</p>}>
       <div className="sections">
         <section className="stack" aria-label="Examples to compare">
-          <div className="compare-pair">
-            <SelectField label="First example" placeholder="Choose an example" options={options(slots[1])} value={catalog.story(slots[0]) ? slots[0] : ''} onChange={(event) => choose(0, event.target.value)} />
-            <SelectField label="Second example" placeholder="Choose an example" options={options(slots[0])} value={catalog.story(slots[1]) ? slots[1] : ''} onChange={(event) => choose(1, event.target.value)} />
+          <div className="stack-sm">
+            <SelectField label="First example" placeholder="Choose an example" hint={settingOf(slots[0])} options={options(slots[1])} value={catalog.story(slots[0]) ? slots[0] : ''} onChange={(event) => choose(0, event.target.value)} />
+            <SelectField label="Second example" placeholder="Choose an example" hint={settingOf(slots[1])} options={options(slots[0])} value={catalog.story(slots[1]) ? slots[1] : ''} onChange={(event) => choose(1, event.target.value)} />
           </div>
           {missing && (
             <Note tone="caution" icon="alert" lead="An example you chose is no longer available.">
@@ -156,7 +161,7 @@ export function Compare() {
                   return all.length ? all.map((match) => <ReasonNote key={match.dislikeId} kind={match.kind} said={match.said} fact={match.fact} />) : <p className="meta">Nothing you ticked stands out in the published figures.</p>;
                 })}
               <p className="meta">
-                Job figures describe workers surveyed by O*NET, not you. <Link to="/about">About this data</Link>
+                Job figures describe the workers or occupational experts O*NET surveyed, not you. <Link to="/about">About this data</Link>
               </p>
             </section>
             <div className="stack-sm">

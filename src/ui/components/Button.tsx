@@ -3,8 +3,8 @@ import { Link, type LinkProps } from 'react-router';
 import { Icon, type IconName } from './Icon';
 
 interface Look {
-  /** One `primary` per view. `quiet` is the underlined text button (Skip, Clear answer, Edit, Undo). `danger` only inside the delete dialog. */
-  variant?: 'primary' | 'secondary' | 'quiet' | 'danger';
+  /** One `primary` per view. `quiet` is the underlined text button (Skip, Clear answer, Edit, Undo). `danger` only inside the delete dialog; `danger-outline` for the button that opens it. */
+  variant?: 'primary' | 'secondary' | 'quiet' | 'danger' | 'danger-outline';
   /** The page's main action: 48px tall. */
   main?: boolean;
   icon?: IconName;

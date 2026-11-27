@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { EXPERIMENT_MODE_LABELS, EXPERIMENT_STATUS_LABELS } from '../../rules/reflection';
 import type { ExperimentPatch } from '../../state/actions';
 import { EXPERIMENT_STATUSES, type ExperimentRecord, type ExperimentStatus } from '../../state/schema';
 import { Button } from './Button';
+import { longDate } from '../dates';
 import { SavedTextArea, SelectField, TextField } from './Field';
 
 interface Props {
@@ -25,7 +26,8 @@ interface Props {
   defaultStatus?: ExperimentStatus;
 }
 
-const STATUS_OPTIONS = EXPERIMENT_STATUSES.map((value) => ({ value, label: EXPERIMENT_STATUS_LABELS[value] }));
+// The hint under the choice says once that this is the person's own record, so the options do not each repeat it.
+const STATUS_OPTIONS = EXPERIMENT_STATUSES.map((value) => ({ value, label: EXPERIMENT_STATUS_LABELS[value].replace(' (self-reported)', '') }));
 
 /**
  * The check-in for one saved step: what was learned (saved as typed), an optional date-only date and where the
@@ -42,16 +44,24 @@ export function StepCheckIn({ record, write, setStatus, noteField = 'takeaway', 
   const [date, setDate] = useState(record?.date ?? '');
   const [errors, setErrors] = useState<{ date?: string; status?: string }>({});
   const [said, setSaid] = useState('');
+  const dateInput = useRef<HTMLInputElement>(null);
+  const statusInput = useRef<HTMLSelectElement>(null);
 
   const save = (next: ExperimentStatus) => {
     setSaid('');
     const dateError = write({ date });
-    if (dateError) return setErrors({ date: dateError });
+    if (dateError) {
+      dateInput.current?.focus();
+      return setErrors({ date: dateError });
+    }
     const statusError = setStatus(next);
-    if (statusError) return setErrors({ status: statusError });
+    if (statusError) {
+      statusInput.current?.focus();
+      return setErrors({ status: statusError });
+    }
     setErrors({});
     setLocalStatus(next);
-    setSaid(`Saved. Status: ${EXPERIMENT_STATUS_LABELS[next].toLowerCase()}${date ? `, dated ${date}` : ''}.`);
+    setSaid(`Saved. Status: ${EXPERIMENT_STATUS_LABELS[next].toLowerCase()}${date ? `, dated ${longDate(date)}` : ''}.`);
   };
 
   return (
@@ -66,7 +76,8 @@ export function StepCheckIn({ record, write, setStatus, noteField = 'takeaway', 
       <div className="field-pair">
         <SelectField
           label="Where are you with this?"
-          hint={record ? EXPERIMENT_MODE_LABELS[record.mode] : 'You say where you are. Nothing is checked or graded.'}
+          ref={statusInput}
+          hint={`This is your own record: nothing is checked or graded.${record && record.mode !== 'in_app' ? ` ${EXPERIMENT_MODE_LABELS[record.mode].replace(/ \(self-reported.*$/, '')}.` : ''}`}
           options={STATUS_OPTIONS}
           value={status}
           error={errors.status}
@@ -76,6 +87,7 @@ export function StepCheckIn({ record, write, setStatus, noteField = 'takeaway', 
           }}
         />
         <TextField
+          ref={dateInput}
           label="Date"
           optional
           type="date"

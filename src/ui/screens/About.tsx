@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { catalog, content } from '../../content';
 import { assessmentConfig, FRAMEWORK_IDS, INTEREST_PROFILER_URL } from '../../rules/assessments';
 import { Disclosure } from '../components/Disclosure';
+import { longDate } from '../dates';
 import { Page } from '../components/Page';
 import { MAPPING } from '../components/SourceDrawer';
 
@@ -25,7 +26,7 @@ export function About() {
         <section className="stack-sm" aria-labelledby="onet">
           <h2 id="onet">Job facts and O*NET</h2>
           <p>
-            The figures under "About this job" come from the <a href={source.url} rel="noreferrer">{source.name}</a> (version {source.databaseVersion}, retrieved {source.retrievedAt}). They are shares of the workers or occupational experts O*NET surveyed. They describe an occupation, never you, and the surveys are small.
+            The figures under "About this job" come from the <a href={source.url} rel="noreferrer">{source.name}</a> (version {source.databaseVersion}, retrieved {longDate(source.retrievedAt)}). They are shares of the workers or occupational experts O*NET surveyed. They describe an occupation, never you, and the surveys are small.
           </p>
           <p>{source.attribution}</p>
           <p>What was changed: {source.modifications}</p>
@@ -70,7 +71,7 @@ export function About() {
                     <a href={item.url} rel="noreferrer">
                       {item.title} profile
                     </a>
-                    , {item.publisher}. Checked {item.checkedAt}. It supports: {item.supports.charAt(0).toLowerCase() + item.supports.slice(1)}
+                    , {item.publisher}. Checked {longDate(item.checkedAt)}. It supports: {item.supports.charAt(0).toLowerCase() + item.supports.slice(1)}
                   </p>
                 ))}
               </li>
@@ -108,7 +109,7 @@ export function About() {
           <ul className="plain-list">
             <li>It does not measure ability, and it does not predict how a job would go for you.</li>
             <li>It shows no score or percentage about you. Suggestions are places to look, with the reasons in words.</li>
-            <li>A ten-minute written task is a small proxy. It cannot show the physical, people or workplace side of a job.</li>
+            <li>A short written task is a small proxy. It cannot show the physical, people or workplace side of a job.</li>
             <li>Entry questions are things to check with an employer or a training provider, not rulings on who can do the work.</li>
           </ul>
         </section>

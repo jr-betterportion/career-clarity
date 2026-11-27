@@ -58,12 +58,16 @@ try {
 
     await go(page, '/');
     await page.getByRole('button', { name: 'Start a short set of three' }).click();
-    await arrived(page);
-    await page.getByText('Story 1 of 3').waitFor();
+    // The story was just read on Explore, so its page opens at the questions with focus on their heading.
+    await page.waitForFunction(() => document.activeElement?.id === 'want');
+    await shot(page, 'story-arrives-at-questions');
+    await page.evaluate(() => window.scrollTo(0, 0));
     await shot(page, 'story-top');
     const moment = page.getByRole('group', { name: 'How would this sit with you?' });
     await moment.getByRole('radio', { name: 'Draining' }).check();
     await shot(page, 'story-people-moment', { at: moment });
+    await yes(page);
+    await shot(page, 'story-recap-and-next', { at: page.locator('nav.set-nav') });
     for (const next of ['Read the next story', 'Read the next story', 'See what you noticed']) {
       await yes(page);
       await page.getByRole('button', { name: next }).click();
@@ -79,6 +83,11 @@ try {
     await page.getByRole('group', { name: 'How would this sit with you?' }).getByRole('radio', { name: 'Energizing' }).check();
     await go(page, '/library');
     await shot(page, 'library');
+    const filters = page.locator('details', { has: page.locator('summary', { hasText: 'Filter by kind of task' }) });
+    if (!(await filters.evaluate((el) => el.open))) await filters.locator('summary').click();
+    await page.getByRole('button', { name: 'Practical building and repair' }).click();
+    await shot(page, 'library-filters-open');
+    await page.getByRole('button', { name: 'Practical building and repair' }).click();
     await page.getByLabel('Search roles, opening lines and tasks').fill('zzzz');
     await page.getByRole('button', { name: 'Clear search and filters' }).first().waitFor();
     await shot(page, 'library-empty-result');
@@ -89,6 +98,9 @@ try {
       await page.getByRole('region', { name: 'What matters most' }).getByRole('button', { name: 'Add' }).click();
     }
     await shot(page, 'clues', { full: true });
+    const saidYes = page.locator('details.fold', { has: page.locator('summary', { hasText: 'Said yes to' }) });
+    if (!(await saidYes.evaluate((el) => el.open))) await saidYes.locator('summary').click();
+    await shot(page, 'clues-section-open', { at: saidYes.locator('summary') });
     await go(page, '/reflection');
     await shot(page, 'reflection-without-results', { full: true });
     await go(page, '/clues?open=results');
@@ -104,6 +116,11 @@ try {
       await page.getByRole('region', { name: 'Directions you chose' }).getByRole('button', { name: 'Add' }).click();
     }
     await shot(page, 'reflection-with-results', { full: true });
+    const reacted = page.locator('section[aria-labelledby=your_actual_reactions]');
+    if (!(await reacted.locator('details').evaluate((el) => el.open))) await reacted.locator('summary').click();
+    await reacted.getByRole('button', { name: 'Edit this section' }).click();
+    await shot(page, 'reflection-section-being-edited', { at: reacted.locator('summary') });
+    await reacted.getByRole('button', { name: 'Done editing' }).click();
     await page.emulateMedia({ media: 'print' });
     await shot(page, 'reflection-print-layout', { full: true });
     await page.emulateMedia({ media: 'screen' });
@@ -125,7 +142,7 @@ try {
     await page.getByLabel(/Who could you ask/).fill('A family friend who works in a plant');
     await shot(page, 'conversation-plan');
     await go(page, '/next');
-    await shot(page, 'next-step');
+    await shot(page, 'next-step', { full: true });
 
     await go(page, '/settings');
     await shot(page, 'settings');

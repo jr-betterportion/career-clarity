@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { catalog, content, type Story } from '../../content';
+import { longDate } from '../dates';
 import { Disclosure } from './Disclosure';
 
 /** How a role relates to the O*NET occupation it cites, in plain words. Also used by About. */
@@ -28,7 +29,7 @@ export function SourceDrawer({ story }: { story: Story }) {
             <a href={source.url} rel="noreferrer">
               {source.title}
             </a>
-            , {source.publisher}. Checked {source.checkedAt}. <a href={source.licenseUrl} rel="noreferrer">License</a>
+            , {source.publisher}. Checked {longDate(source.checkedAt)}. <a href={source.licenseUrl} rel="noreferrer">License</a>
           </li>
         ))}
       </ul>

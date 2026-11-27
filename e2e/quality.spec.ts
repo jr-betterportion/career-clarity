@@ -50,7 +50,7 @@ async function expectSoundPage(page: Page, what: string) {
         .map(({ name }) => name),
       bodyFont: parseFloat(getComputedStyle(document.body).fontSize),
       smallText: [...document.querySelectorAll('main *, header *, footer *')].filter((el) => visible(el) && [...el.childNodes].some((node) => node.nodeType === 3 && node.textContent!.trim()) && parseFloat(getComputedStyle(el).fontSize) < 14).length,
-      smallTargets: [...document.querySelectorAll('button, .btn, summary, .option, .checklist__row, .primary-nav a, .header-link, .site-footer a, .link-list a, .field input, .field select, .field textarea')]
+      smallTargets: [...document.querySelectorAll('button, .btn, summary, .option, .checklist__row, .primary-nav a, .header-link, .wordmark, .tap, .site-footer a, .link-list a, .field input, .field select, .field textarea')]
         .filter(visible)
         .map((el) => ({ rect: el.getBoundingClientRect(), name: (el.textContent || el.getAttribute('aria-label') || el.tagName).trim().slice(0, 40) }))
         .filter(({ rect }) => rect.height < 43.5 || rect.width < 43.5)
@@ -263,24 +263,31 @@ test('Q02 Q01: the core path works with the keyboard alone, focus is always visi
   await tabTo(named('Start a short set of three'), 'Start');
   await page.keyboard.press('Enter');
   await page.waitForURL('**/story/quality_engineer_a');
-  await expect(page.locator('h1')).toBeFocused();
-  await tabTo((info) => info.type === 'radio' && ['draining', 'fine', 'energizing', 'not_sure'].includes(info.value), 'people-moment options');
-  await page.keyboard.press('Space');
+  // The story was read on Explore a moment ago, so its page opens at the questions, not at the top again.
+  const want = page.getByRole('heading', { name: 'Would you want this in your day?' });
+  await expect(want).toBeFocused();
+  await expect(want).toBeInViewport();
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(200);
   await tabTo((info) => info.type === 'radio' && info.value === 'yes', 'first activity options');
   await page.keyboard.press('Space');
   await page.keyboard.press('ArrowRight'); // arrow keys move between the options of one question
   expect(await page.evaluate(() => (document.activeElement as HTMLInputElement).value + ':' + (document.activeElement as HTMLInputElement).checked)).toBe('no:true');
   await page.keyboard.press('ArrowLeft');
   expect(page.url()).toContain('/story/quality_engineer_a'); // choosing never navigates
+  await tabTo((info) => info.type === 'radio' && ['draining', 'fine', 'energizing', 'not_sure'].includes(info.value), 'people-moment options');
+  await page.keyboard.press('Space');
+  // The way on comes straight after the last thing the person does: a few stops, not the whole page.
+  const stopsBefore = steps;
   await tabTo(named('Read the next story'), 'Read the next story');
+  expect(steps - stopsBefore).toBeLessThanOrEqual(8);
   await page.keyboard.press('Enter');
-  await expect(page.getByText('Story 2 of 3')).toBeVisible();
+  await expect(page.getByText('Story 2 of 3').first()).toBeVisible();
   let state = await saved(page);
   expect(state.signals).toMatchObject([{ featureId: 'investigate', scope: 'quality_engineer_a', answer: 'yes' }]);
   expect(Object.keys(state.workplaceReactions)).toEqual(['pm_quality_engineer_a']);
 
   // A second answer so there are two things to rank, then My clues through the primary navigation.
-  await tabTo((info) => info.type === 'radio' && info.value === 'draining', 'second story people moment');
+  await expect(page.locator('h1')).toBeFocused(); // a story not read yet opens at its top
   await tabTo((info) => info.type === 'radio' && info.value === 'yes', 'second story activity');
   await page.keyboard.press('Space');
   await page.keyboard.press('ArrowRight');
@@ -347,4 +354,148 @@ test('Q02 Q01: the core path works with the keyboard alone, focus is always visi
   expect((await saved(page)).priorities).toEqual([second, first]); // nothing was deleted
   expect(steps).toBeGreaterThan(60);
   if (mobile) expect(await page.evaluate(() => getComputedStyle(document.querySelector('.primary-nav')!).position)).toBe('fixed');
+});
+
+test('Q02: a reflection item is hidden and shown again from the keyboard, and focus always lands on something', async ({ page }) => {
+  for (const n of [1, 5]) {
+    await go(page, `/questions?step=activities&n=${n}`);
+    await page.getByRole('radio', { name: 'Yes', exact: true }).check();
+  }
+  await go(page, '/reflection');
+  const onBody = () => page.evaluate(() => !document.activeElement || document.activeElement === document.body);
+  const section = page.locator('section[aria-labelledby=your_actual_reactions]');
+  const summary = section.locator('summary');
+  // The detail is folded away on a phone and open from 768px.
+  expect(await section.locator('details').evaluate((el: HTMLDetailsElement) => el.open)).toBe(page.viewportSize()!.width >= 768);
+  await summary.focus();
+  if (!(await section.locator('details').evaluate((el: HTMLDetailsElement) => el.open))) await page.keyboard.press('Enter');
+
+  // Clean by default: where the statements come from is said once, and no item carries a control.
+  const items = section.locator('li.advice');
+  const count = await items.count();
+  expect(count).toBeGreaterThanOrEqual(2);
+  await expect(section.getByText('From what you said.', { exact: true })).toHaveCount(1);
+  await expect(items.locator('a, button')).toHaveCount(0);
+  const texts = await items.locator('p:first-child').allInnerTexts();
+
+  await section.getByRole('button', { name: 'Edit this section' }).focus();
+  await page.keyboard.press('Enter');
+  const hides = section.getByRole('button', { name: /^Hide this item/ });
+  await expect(hides).toHaveCount(count);
+  await expect(items.first().getByRole('link', { name: 'See this in My clues' })).toHaveAttribute('href', '/clues');
+
+  // Hide the first: focus moves to the Hide button of the item that took its place.
+  await hides.first().focus();
+  await page.keyboard.press('Enter');
+  await expect(hides).toHaveCount(count - 1);
+  await expect(hides.first()).toBeFocused();
+  expect(await onBody()).toBe(false);
+  await expect(items.first().locator('p:first-child')).toHaveText(texts[1]!);
+  expect((await saved(page)).hiddenAdviceIds).toHaveLength(1);
+  expect((await saved(page)).signals).toHaveLength(2); // hiding a statement never removes the answer behind it
+
+  // Hide the rest: the section is gone, so focus goes to the list of hidden items.
+  for (let left = count - 1; left > 0; left--) {
+    await expect(hides.first()).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(hides).toHaveCount(left - 1);
+    expect(await onBody()).toBe(false);
+  }
+  await expect(section).toHaveCount(0);
+  const hidden = page.locator('#hidden-items');
+  await expect(hidden.locator('summary')).toBeFocused();
+  await expect(hidden.locator('summary')).toHaveText(`Items you hid (${count})`);
+
+  // Show them again one by one: focus moves to the next "Show again", and after the last to the restored section.
+  await page.keyboard.press('Enter');
+  const shows = hidden.getByRole('button', { name: /^Show again/ });
+  await expect(shows).toHaveCount(count);
+  await shows.first().focus();
+  for (let left = count; left > 1; left--) {
+    await page.keyboard.press('Enter');
+    await expect(shows).toHaveCount(left - 1);
+    await expect(shows.first()).toBeFocused();
+  }
+  await page.keyboard.press('Enter');
+  await expect(hidden).toHaveCount(0);
+  await expect(summary).toBeFocused();
+  expect(await onBody()).toBe(false);
+  expect((await saved(page)).hiddenAdviceIds).toEqual([]);
+  expect(await section.locator('li.advice p:first-child').allTextContents()).toEqual(texts);
+
+  // The Undo in the toast: focus goes back to the page, never nowhere.
+  if (!(await section.locator('details').evaluate((el: HTMLDetailsElement) => el.open))) await page.keyboard.press('Enter');
+  await section.getByRole('button', { name: 'Edit this section' }).focus();
+  await page.keyboard.press('Enter');
+  await hides.first().focus();
+  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Undo' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(items).toHaveCount(count);
+  expect(await onBody()).toBe(false);
+});
+
+test('Q02: on a phone the tab order follows the screen, and from 768px the nav sits in the header', async ({ page }) => {
+  const mobile = page.viewportSize()!.width < 768;
+  await go(page, '/settings');
+  const order: string[] = [];
+  for (let i = 0; i < 60; i++) {
+    await page.keyboard.press('Tab');
+    const where = await page.evaluate(() => {
+      const el = document.activeElement;
+      if (!el || el === document.body) return null;
+      return el.matches('.skip-link') ? 'skip' : el.closest('.primary-nav') ? 'nav' : el.closest('header') ? 'header' : el.closest('main') ? 'main' : el.closest('footer') ? 'footer' : 'other';
+    });
+    if (!where) break; // past the last control, into the browser's own toolbar
+    if (order.at(-1) !== where) order.push(where);
+  }
+  // Phone: header, page, footer, then the bar fixed to the bottom of the screen. Wider: the nav is inside the header.
+  expect(order).toEqual(mobile ? ['skip', 'header', 'main', 'footer', 'nav'] : ['skip', 'header', 'nav', 'header', 'main', 'footer']);
+  await expect(page.locator('nav[aria-label=Primary]')).toHaveCount(1);
+});
+
+test('Q01: the replace dialog opens at its top on a small phone, and large text or a narrow screen never spills an option or a tab label', async ({ freshContext, watch }) => {
+  // 360x640: the title and the warning are in view while Cancel has focus.
+  const small = await freshContext({ viewport: { width: 360, height: 640 } });
+  const page = await small.newPage();
+  watch.page(page, 'small');
+  await buildRichProfile(page);
+  await go(page, '/settings');
+  const backup = await download(page, page.getByRole('button', { name: 'Download a backup' }));
+  await page.getByLabel('Backup file').setInputFiles(backup.path);
+  const dialog = page.getByRole('dialog', { name: 'Replace what is on this browser?' });
+  await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeFocused();
+  await expect(dialog.getByRole('heading', { name: 'Replace what is on this browser?' })).toBeInViewport({ ratio: 1 });
+  await expect(dialog.getByText('Importing replaces everything on this browser with what the file holds. The two are not merged.')).toBeInViewport({ ratio: 1 });
+  await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeInViewport({ ratio: 1 });
+  await expect(dialog.getByRole('button', { name: 'Replace with this file' })).toBeInViewport({ ratio: 1 });
+  expect(await dialog.evaluate((el) => [el.scrollTop, el.querySelector('.dialog__body')!.scrollTop])).toEqual([0, 0]);
+  const box = (await dialog.boundingBox())!;
+  expect(box.y).toBeGreaterThanOrEqual(0);
+  expect(box.y + box.height).toBeLessThanOrEqual(640);
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+
+  // Text that does not fit its box is clipped or spills: every option and tab label must hold its words.
+  const spills = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('.option, .primary-nav a, .btn, .toggle')]
+        .filter((el) => el.getClientRects().length > 0)
+        .filter((el) => {
+          const box = el.getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const text = range.getBoundingClientRect();
+          return text.right > box.right + 0.5 || text.left < box.left - 0.5 || el.scrollWidth > el.clientWidth + 1;
+        })
+        .map((el) => el.textContent!.trim().slice(0, 30)),
+    );
+  for (const [width, rootFontSize] of [[360, '200%'], [320, '100%']] as const) {
+    await page.setViewportSize({ width, height: 640 });
+    for (const route of ['/', '/story/quality_engineer_a', '/scenarios']) {
+      await go(page, route);
+      await page.evaluate((size) => (document.documentElement.style.fontSize = size), rootFontSize);
+      await expectNoOverflow(page, `${route} at ${width}px, root font ${rootFontSize}`);
+      expect(await spills(), `${route} at ${width}px, root font ${rootFontSize}`).toEqual([]);
+    }
+  }
 });
