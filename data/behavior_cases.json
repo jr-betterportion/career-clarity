@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Independent expected behavior for an editorial heuristic; not proof of assessment validity. Synthetic candidate IDs are test fixtures, not seed story IDs.",
+  "cases": [
+    {
+      "id": "B01",
+      "description": "Unknown and skipped answers do not become dislike or a positive match.",
+      "candidate": {
+        "id": "sample_a",
+        "featureIds": [
+          "investigate",
+          "reconcile"
+        ]
+      },
+      "signals": [
+        {
+          "id": "s1",
+          "featureId": "investigate",
+          "answer": "not_sure",
+          "reason": null,
+          "scope": "global",
+          "revision": 1
+        },
+        {
+          "id": "s2",
+          "featureId": "reconcile",
+          "answer": "skipped",
+          "reason": null,
+          "scope": "global",
+          "revision": 1
+        }
+      ],
+      "priorities": [],
+      "expected": {
+        "compatibility": null,
+        "usableFeatureCount": 0,
+        "positiveFeatureIds": [],
+        "negativeFeatureIds": []
+      }
+    },
+    {
+      "id": "B02",
+      "description": "Unfamiliarity is a question, not negative evidence.",
+      "candidate": {
+        "id": "sample_a",
+        "featureIds": [
+          "reconcile"
+        ]
+      },
+      "signals": [
+        {
+          "id": "s1",
+          "featureId": "reconcile",
+          "answer": "no",
+          "reason": "unfamiliar",
+          "scope": "global",
+          "revision": 1
+        }
+      ],
+      "priorities": [],
+      "expected": {
+        "compatibility": null,
+        "usableFeatureCount": 0,
+        "positiveFeatureIds": [],
+        "negativeFeatureIds": []
+      }
+    },
+    {
+      "id": "B03",
+      "description": "An explicitly disliked task is usable negative evidence.",
+      "candidate": {
+        "id": "sample_a",
+        "featureIds": [
+          "reconcile"
+        ]
+      },
+      "signals": [
+        {
+          "id": "s1",
+          "featureId": "reconcile",
+          "answer": "no",
+          "reason": "dislike_activity",
+          "scope": "global",
+          "revision": 1
+        }
+      ],
+      "priorities": [],
+      "expected": {
+        "compatibility": -1,
+        "usableFeatureCount": 1,
+        "positiveFeatureIds": [],
+        "negativeFeatureIds": [
+          "reconcile"
+        ]
+      }
+    },
+    {
+      "id": "B04",
+      "description": "A newer unknown replaces the old positive signal for the same logical key.",
+      "candidate": {
+        "id": "sample_a",
+        "featureIds": [
+          "investigate"
+        ]
+      },
+      "signals": [
+        {
+          "id": "old",
+          "featureId": "investigate",
+          "answer": "yes",
+          "reason": null,
+          "scope": "global",
+          "revision": 1
+        },
+        {
+          "id": "new",
+          "featureId": "investigate",
+          "answer": "not_sure",
+          "reason": null,
+          "scope": "global",
+          "revision": 2
+        }
+      ],
+      "priorities": [],
+      "expected": {
+        "compatibility": null,
+        "usableFeatureCount": 0,
+        "positiveFeatureIds": [],
+        "negativeFeatureIds": [],
+        "effectiveSignalIds": [
+          "new"
+        ]
+      }
+    },
+    {
+      "id": "B05",
+      "description": "A dislike scoped to one story overrides the general preference only there.",
+      "candidate": {
+        "id": "sample_a",
+        "featureIds": [
+          "investigate"
+        ]
+      },
+      "signals": [
+        {
+          "id": "general",
+          "featureId": "investigate",
+          "answer": "yes",
+          "reason": null,
+          "scope": "global",
+          "revision": 1
+        },
+        {
+          "id": "contextual",
+          "featureId": "investigate",
+          "answer": "no",
+          "reason": "dislike_activity",
+          "scope": "sample_a",
+          "revision": 1
+        }
+      ],
+      "priorities": [],
+      "expected": {
+        "compatibility": -1,
+        "usableFeatureCount": 1,
+        "positiveFeatureIds": [],
+        "negativeFeatureIds": [
+          "investigate"
+        ],
+        "effectiveSignalIds": [
+          "contextual"
+        ]
+      }
+    },
+    {
+      "id": "B06",
+      "description": "The general answer still applies to another story.",
+      "candidate": {
+        "id": "sample_b",
+        "featureIds": [
+          "investigate"
+        ]
+      },
+      "signals": [
+        {
+          "id": "general",
+          "featureId": "investigate",
+          "answer": "yes",
+          "reason": null,
+          "scope": "global",
+          "revision": 1
+        },
+        {
+          "id": "contextual",
+          "featureId": "investigate",
+          "answer": "no",
+          "reason": "dislike_activity",
+          "scope": "sample_a",
+          "revision": 1
+        }
+      ],
+      "priorities": [],
+      "expected": {
+        "compatibility": 1,
+        "usableFeatureCount": 1,
+        "positiveFeatureIds": [
+          "investigate"
+        ],
+        "negativeFeatureIds": [],
+        "effectiveSignalIds": [
+          "general"
+        ]
+      }
+    },
+    {
+      "id": "B07",
+      "description": "Repeated candidate features do not count the same answer twice.",
+      "candidate": {
+        "id": "sample_a",
+        "featureIds": [
+          "investigate",
+          "investigate"
+        ]
+      },
+      "signals": [
+        {
+          "id": "s1",
+          "featureId": "investigate",
+          "answer": "yes",
+          "reason": null,
+          "scope": "global",
+          "revision": 1
+        }
+      ],
+      "priorities": [],
+      "expected": {
+        "compatibility": 1,
+        "usableFeatureCount": 1,
+        "positiveFeatureIds": [
+          "investigate"
+        ],
+        "negativeFeatureIds": []
+      }
+    },
+    {
+      "id": "B08",
+      "description": "Prioritizing a liked feature changes a mixed candidate in the positive direction.",
+      "candidate": {
+        "id": "sample_a",
+        "featureIds": [
+          "investigate",
+          "reconcile"
+        ]
+      },
+      "signals": [
+        {
+          "id": "s1",
+          "featureId": "investigate",
+          "answer": "yes",
+          "reason": null,
+          "scope": "global",
+          "revision": 1
+        },
+        {
+          "id": "s2",
+          "featureId": "reconcile",
+          "answer": "no",
+          "reason": "dislike_activity",
+          "scope": "global",
+          "revision": 1
+        }
+      ],
+      "priorities": [
+        "investigate"
+      ],
+      "expected": {
+        "compatibility": 0.6,
+        "usableFeatureCount": 2,
+        "positiveFeatureIds": [
+          "investigate"
+        ],
+        "negativeFeatureIds": [
+          "reconcile"
+        ]
+      }
+    },
+    {
+      "id": "B09",
+      "description": "Prioritizing an explicitly avoided feature changes the same candidate in the negative direction.",
+      "candidate": {
+        "id": "sample_a",
+        "featureIds": [
+          "investigate",
+          "reconcile"
+        ]
+      },
+      "signals": [
+        {
+          "id": "s1",
+          "featureId": "investigate",
+          "answer": "yes",
+          "reason": null,
+          "scope": "global",
+          "revision": 1
+        },
+        {
+          "id": "s2",
+          "featureId": "reconcile",
+          "answer": "no",
+          "reason": "dislike_activity",
+          "scope": "global",
+          "revision": 1
+        }
+      ],
+      "priorities": [
+        "reconcile"
+      ],
+      "expected": {
+        "compatibility": -0.6,
+        "usableFeatureCount": 2,
+        "positiveFeatureIds": [
+          "investigate"
+        ],
+        "negativeFeatureIds": [
+          "reconcile"
+        ]
+      }
+    },
+    {
+      "id": "B10",
+      "description": "A contextual unknown shadows a broad Yes for that particular story.",
+      "candidate": {
+        "id": "sample_a",
+        "featureIds": [
+          "investigate"
+        ]
+      },
+      "signals": [
+        {
+          "id": "general",
+          "featureId": "investigate",
+          "answer": "yes",
+          "reason": null,
+          "scope": "global",
+          "revision": 1
+        },
+        {
+          "id": "contextual",
+          "featureId": "investigate",
+          "answer": "not_sure",
+          "reason": null,
+          "scope": "sample_a",
+          "revision": 1
+        }
+      ],
+      "priorities": [],
+      "expected": {
+        "compatibility": null,
+        "usableFeatureCount": 0,
+        "positiveFeatureIds": [],
+        "negativeFeatureIds": [],
+        "effectiveSignalIds": [
+          "contextual"
+        ]
+      }
+    },
+    {
+      "id": "B11",
+      "description": "Unstructured text is not silently converted into a preference.",
+      "candidate": {
+        "id": "sample_a",
+        "featureIds": [
+          "reconcile"
+        ]
+      },
+      "signals": [],
+      "notes": "I hate numbers.",
+      "priorities": [],
+      "expected": {
+        "compatibility": null,
+        "usableFeatureCount": 0,
+        "positiveFeatureIds": [],
+        "negativeFeatureIds": []
+      }
+    },
+    {
+      "id": "B12",
+      "description": "A skill gap is not an occupational dislike or inability judgment.",
+      "candidate": {
+        "id": "sample_a",
+        "featureIds": [
+          "build_repair"
+        ]
+      },
+      "signals": [
+        {
+          "id": "s1",
+          "featureId": "build_repair",
+          "answer": "no",
+          "reason": "skill_gap",
+          "scope": "global",
+          "revision": 1
+        }
+      ],
+      "priorities": [],
+      "expected": {
+        "compatibility": null,
+        "usableFeatureCount": 0,
+        "positiveFeatureIds": [],
+        "negativeFeatureIds": []
+      }
+    },
+    {
+      "id": "B13",
+      "description": "A current No is respected as a scoped negative interest without forcing an explanation; it does not imply inability or exclude a career.",
+      "candidate": {
+        "id": "sample_a",
+        "featureIds": [
+          "explain"
+        ]
+      },
+      "signals": [
+        {
+          "id": "s1",
+          "featureId": "explain",
+          "answer": "no",
+          "reason": null,
+          "scope": "global",
+          "revision": 1
+        }
+      ],
+      "priorities": [],
+      "expected": {
+        "compatibility": -1,
+        "usableFeatureCount": 1,
+        "positiveFeatureIds": [],
+        "negativeFeatureIds": [
+          "explain"
+        ]
+      }
+    },
+    {
+      "id": "B14",
+      "description": "Liking a generic supporting conversation does not establish interest in the distinctive quality-engineering work.",
+      "catalogStoryId": "quality_engineer_a",
+      "candidate": {
+        "id": "quality_engineer_a",
+        "featureIds": [
+          "investigate",
+          "reconcile",
+          "reactive_pace",
+          "active_setting",
+          "clear_procedures"
+        ]
+      },
+      "signals": [
+        {
+          "id": "supporting",
+          "featureId": "explain",
+          "answer": "yes",
+          "reason": null,
+          "scope": "global",
+          "revision": 1
+        }
+      ],
+      "priorities": [],
+      "expected": {
+        "compatibility": null,
+        "usableFeatureCount": 0,
+        "positiveFeatureIds": [],
+        "negativeFeatureIds": []
+      }
+    },
+    {
+      "id": "B15",
+      "description": "A role explanation uses the liked discovery activity, without adding a generic supporting task as ranking evidence.",
+      "catalogStoryId": "quality_engineer_a",
+      "candidate": {
+        "id": "quality_engineer_a",
+        "featureIds": [
+          "investigate",
+          "reconcile",
+          "reactive_pace",
+          "active_setting",
+          "clear_procedures"
+        ]
+      },
+      "signals": [
+        {
+          "id": "main",
+          "featureId": "investigate",
+          "answer": "yes",
+          "reason": null,
+          "scope": "global",
+          "revision": 1
+        },
+        {
+          "id": "supporting",
+          "featureId": "explain",
+          "answer": "yes",
+          "reason": null,
+          "scope": "global",
+          "revision": 1
+        }
+      ],
+      "priorities": [],
+      "expected": {
+        "compatibility": 1,
+        "usableFeatureCount": 1,
+        "positiveFeatureIds": [
+          "investigate"
+        ],
+        "negativeFeatureIds": [],
+        "effectiveSignalIds": [
+          "main"
+        ]
+      }
+    }
+  ]
+}

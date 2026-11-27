@@ -1,0 +1,2097 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026-11-12.2",
+  "audience": "U.S. adults ages 18-26 exploring an early career direction",
+  "claims": "These examples support reflection and exploration. They do not predict job success, assess aptitude, or represent actual employee interviews.",
+  "limits": {
+    "minStoryWords": 130,
+    "maxStoryWords": 180,
+    "guidedBatchSize": 3,
+    "maxPriorities": 3
+  },
+  "attribution": {
+    "text": "Occupational task information adapted from O*NET OnLine by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), under CC BY 4.0. Career Clarity has added original illustrative settings, narratives, reactions and editorial tags. USDOL/ETA has not approved, endorsed or tested these modifications. O*NET® is a trademark of USDOL/ETA.",
+    "sourceUrl": "https://www.onetonline.org/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "exceptionsUrl": "https://www.onetonline.org/help/license",
+    "changeDisclosure": "Stories, hooks, fictional data, activities phrasing and preference tags are adapted or original editorial material; no employee testimony or images are copied."
+  },
+  "activityFeatures": [
+    {
+      "id": "investigate",
+      "label": "Investigating problems",
+      "prompt": "Would you enjoy working out why a problem keeps happening?"
+    },
+    {
+      "id": "organize",
+      "label": "Organizing work",
+      "prompt": "Would you enjoy turning several loose tasks into a clear plan?"
+    },
+    {
+      "id": "explain",
+      "label": "Explaining ideas",
+      "prompt": "Would you enjoy making a confusing idea easier for someone to understand?"
+    },
+    {
+      "id": "support",
+      "label": "Supporting people",
+      "prompt": "Would you enjoy listening carefully and helping someone take their next step?"
+    },
+    {
+      "id": "create",
+      "label": "Creating and revising",
+      "prompt": "Would you enjoy making several versions of an idea and improving one?"
+    },
+    {
+      "id": "build_repair",
+      "label": "Practical building and repair",
+      "prompt": "Would you enjoy working with tools and seeing a physical result?"
+    },
+    {
+      "id": "reconcile",
+      "label": "Checking details",
+      "prompt": "Would you enjoy finding a small inconsistency in records or measurements?"
+    },
+    {
+      "id": "persuade",
+      "label": "Persuading and negotiating",
+      "prompt": "Would you enjoy understanding a need and making a case for a solution?"
+    }
+  ],
+  "contextDimensions": [
+    {
+      "id": "interaction",
+      "features": [
+        {
+          "id": "frequent_interaction",
+          "label": "Frequent interaction"
+        },
+        {
+          "id": "independent_focus",
+          "label": "Longer independent focus"
+        }
+      ]
+    },
+    {
+      "id": "pace",
+      "features": [
+        {
+          "id": "reactive_pace",
+          "label": "Responding to changing requests"
+        },
+        {
+          "id": "planned_pace",
+          "label": "Mostly planned blocks of work"
+        }
+      ]
+    },
+    {
+      "id": "setting",
+      "features": [
+        {
+          "id": "active_setting",
+          "label": "Moving around during work"
+        },
+        {
+          "id": "desk_setting",
+          "label": "Mostly desk-based work"
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "features": [
+        {
+          "id": "clear_procedures",
+          "label": "Working with clear procedures"
+        },
+        {
+          "id": "open_ended_work",
+          "label": "Finding an approach without a fixed recipe"
+        }
+      ]
+    },
+    {
+      "id": "variety",
+      "features": [
+        {
+          "id": "repeated_tasks",
+          "label": "Repeating familiar tasks"
+        },
+        {
+          "id": "changing_tasks",
+          "label": "Changing tasks and situations"
+        }
+      ]
+    }
+  ],
+  "broadeningRoleOrder": [
+    "quality_engineer",
+    "community_health_worker",
+    "graphic_designer",
+    "electrical_apprentice",
+    "bookkeeping",
+    "sales_representative",
+    "physical_therapist_assistant",
+    "it_support",
+    "shipping_inventory_clerk",
+    "chemical_technician",
+    "project_coordinator",
+    "customer_support"
+  ],
+  "sources": [
+    {
+      "id": "onet_17_2112_00",
+      "title": "Industrial Engineers",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/17-2112.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-12",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-12.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_43_3031_00",
+      "title": "Bookkeeping, Accounting, and Auditing Clerks",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/43-3031.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-12",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-12.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_43_4051_00",
+      "title": "Customer Service Representatives",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/43-4051.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-12",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-12.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_47_2111_00",
+      "title": "Electricians",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/47-2111.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-12",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-12.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_13_1082_00",
+      "title": "Project Management Specialists",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/13-1082.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-12",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-12.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_27_1024_00",
+      "title": "Graphic Designers",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/27-1024.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-12",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-12.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_19_4031_00",
+      "title": "Chemical Technicians",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/19-4031.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-12",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-12.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_21_1094_00",
+      "title": "Community Health Workers",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/21-1094.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-12",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-12.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_31_2021_00",
+      "title": "Physical Therapist Assistants",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/31-2021.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-12",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-12.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_15_1232_00",
+      "title": "Computer User Support Specialists",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/15-1232.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-12",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-12.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_41_4012_00",
+      "title": "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/41-4012.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-12",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-12.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_43_5071_00",
+      "title": "Shipping, Receiving, and Inventory Clerks",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/43-5071.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-12",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-12.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    }
+  ],
+  "roles": [
+    {
+      "id": "quality_engineer",
+      "title": "Quality engineer",
+      "occupationCode": "17-2112.00",
+      "occupationTitle": "Industrial Engineers",
+      "mappingKind": "reported_title",
+      "mappingNote": "This example is a narrower role or training stage within the cited occupational family; the profile does not establish that every opening has this title or responsibility.",
+      "entryQuestion": "What engineering training and experience does this particular opening require?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_17_2112_00"
+      ],
+      "experimentIds": [
+        "taster_quality_engineer",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "quality_engineer_a",
+        "quality_engineer_b"
+      ]
+    },
+    {
+      "id": "bookkeeping",
+      "title": "Bookkeeping and accounting clerk",
+      "occupationCode": "43-3031.00",
+      "occupationTitle": "Bookkeeping, Accounting, and Auditing Clerks",
+      "mappingKind": "occupation",
+      "mappingNote": "Occupational-family information; individual employers and roles vary.",
+      "entryQuestion": "Which bookkeeping software, training and experience does the employer expect?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_43_3031_00"
+      ],
+      "experimentIds": [
+        "taster_bookkeeping",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "bookkeeping_a",
+        "bookkeeping_b"
+      ]
+    },
+    {
+      "id": "customer_support",
+      "title": "Customer support representative",
+      "occupationCode": "43-4051.00",
+      "occupationTitle": "Customer Service Representatives",
+      "mappingKind": "occupation",
+      "mappingNote": "Occupational-family information; individual employers and roles vary.",
+      "entryQuestion": "What product knowledge, communication training and schedule does this employer require?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_43_4051_00"
+      ],
+      "experimentIds": [
+        "taster_customer_support",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "customer_support_a",
+        "customer_support_b"
+      ]
+    },
+    {
+      "id": "electrical_apprentice",
+      "title": "Electrical apprentice",
+      "occupationCode": "47-2111.00",
+      "occupationTitle": "Electricians",
+      "mappingKind": "training_stage_within_occupation",
+      "mappingNote": "This example is a narrower role or training stage within the cited occupational family; the profile does not establish that every opening has this title or responsibility.",
+      "entryQuestion": "What approved training, supervision and local registration or licensing apply to this apprenticeship?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_47_2111_00"
+      ],
+      "experimentIds": [
+        "taster_electrical_apprentice",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "electrical_apprentice_a",
+        "electrical_apprentice_b"
+      ]
+    },
+    {
+      "id": "project_coordinator",
+      "title": "Project coordinator",
+      "occupationCode": "13-1082.00",
+      "occupationTitle": "Project Management Specialists",
+      "mappingKind": "broader_occupation",
+      "mappingNote": "This example is a narrower role or training stage within the cited occupational family; the profile does not establish that every opening has this title or responsibility.",
+      "entryQuestion": "Which responsibilities belong to this coordinator, and which stay with the project lead?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_13_1082_00"
+      ],
+      "experimentIds": [
+        "taster_project_coordinator",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "project_coordinator_a",
+        "project_coordinator_b"
+      ]
+    },
+    {
+      "id": "graphic_designer",
+      "title": "Graphic designer",
+      "occupationCode": "27-1024.00",
+      "occupationTitle": "Graphic Designers",
+      "mappingKind": "occupation",
+      "mappingNote": "Occupational-family information; individual employers and roles vary.",
+      "entryQuestion": "What portfolio, software skills and collaboration process does this role require?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_27_1024_00"
+      ],
+      "experimentIds": [
+        "taster_graphic_designer",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "graphic_designer_a",
+        "graphic_designer_b"
+      ]
+    },
+    {
+      "id": "chemical_technician",
+      "title": "Chemical laboratory technician",
+      "occupationCode": "19-4031.00",
+      "occupationTitle": "Chemical Technicians",
+      "mappingKind": "occupation",
+      "mappingNote": "Occupational-family information; individual employers and roles vary.",
+      "entryQuestion": "Which laboratory training, supervised procedures and employer-specific qualifications apply?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_19_4031_00"
+      ],
+      "experimentIds": [
+        "taster_chemical_technician",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "chemical_technician_a",
+        "chemical_technician_b"
+      ]
+    },
+    {
+      "id": "community_health_worker",
+      "title": "Community health worker",
+      "occupationCode": "21-1094.00",
+      "occupationTitle": "Community Health Workers",
+      "mappingKind": "occupation",
+      "mappingNote": "Occupational-family information; individual employers and roles vary.",
+      "entryQuestion": "What local training, certification, language skills and organizational boundaries are required?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_21_1094_00"
+      ],
+      "experimentIds": [
+        "taster_community_health_worker",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "community_health_worker_a",
+        "community_health_worker_b"
+      ]
+    },
+    {
+      "id": "physical_therapist_assistant",
+      "title": "Physical therapist assistant",
+      "occupationCode": "31-2021.00",
+      "occupationTitle": "Physical Therapist Assistants",
+      "mappingKind": "occupation",
+      "mappingNote": "Occupational-family information; individual employers and roles vary.",
+      "entryQuestion": "What accredited training, local license or registration and supervision are required?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_31_2021_00"
+      ],
+      "experimentIds": [
+        "taster_physical_therapist_assistant",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "physical_therapist_assistant_a",
+        "physical_therapist_assistant_b"
+      ]
+    },
+    {
+      "id": "it_support",
+      "title": "IT user support specialist",
+      "occupationCode": "15-1232.00",
+      "occupationTitle": "Computer User Support Specialists",
+      "mappingKind": "occupation",
+      "mappingNote": "Occupational-family information; individual employers and roles vary.",
+      "entryQuestion": "Which systems knowledge, technical training and support responsibilities does the employer require?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_15_1232_00"
+      ],
+      "experimentIds": [
+        "taster_it_support",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "it_support_a",
+        "it_support_b"
+      ]
+    },
+    {
+      "id": "sales_representative",
+      "title": "Wholesale sales representative",
+      "occupationCode": "41-4012.00",
+      "occupationTitle": "Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",
+      "mappingKind": "occupation",
+      "mappingNote": "Occupational-family information; individual employers and roles vary.",
+      "entryQuestion": "What product knowledge, sales process and compensation structure apply to this particular role?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_41_4012_00"
+      ],
+      "experimentIds": [
+        "taster_sales_representative",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "sales_representative_a",
+        "sales_representative_b"
+      ]
+    },
+    {
+      "id": "shipping_inventory_clerk",
+      "title": "Shipping and inventory clerk",
+      "occupationCode": "43-5071.00",
+      "occupationTitle": "Shipping, Receiving, and Inventory Clerks",
+      "mappingKind": "occupation",
+      "mappingNote": "Occupational-family information; individual employers and roles vary.",
+      "entryQuestion": "What equipment training, physical tasks and record systems does this workplace require?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_43_5071_00"
+      ],
+      "experimentIds": [
+        "taster_shipping_inventory_clerk",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "shipping_inventory_clerk_a",
+        "shipping_inventory_clerk_b"
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "id": "quality_engineer_a",
+      "roleId": "quality_engineer",
+      "setting": "Manufacturing team",
+      "hook": "A small pattern can explain a stubborn problem.",
+      "narrative": "I am a quality engineer at a manufacturer. My morning starts with reports of products that did not meet a specification. I look for patterns: is the same fault appearing on one production line or with one supplier? I check the measurements, talk with the people making the product, and help work out what to change.\n\nLater, I write up what we found and how we will check whether the fix worked. Some days involve more analysis; other days bring meetings, follow-up emails, and repeated checks.\n\nThe satisfying part for me is turning a messy problem into a process that works more reliably. The frustrating part is that a useful fix can take time, and documenting it matters even when I would rather move on.\n\nIn this example, the work combines careful analysis, practical teamwork, and routine recordkeeping. The mix depends on the employer, product, and level of responsibility.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_17_2112_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "quality_engineer_a_task_1",
+          "featureId": "investigate",
+          "label": "Look for a pattern in a recurring defect"
+        },
+        {
+          "id": "quality_engineer_a_task_2",
+          "featureId": "reconcile",
+          "label": "Check measurements against a specification"
+        },
+        {
+          "id": "quality_engineer_a_task_3",
+          "featureId": "explain",
+          "label": "Discuss findings with the production team"
+        }
+      ],
+      "contextFeatureIds": [
+        "reactive_pace",
+        "active_setting",
+        "clear_procedures"
+      ],
+      "purpose": "Help make a production process more reliable.",
+      "satisfyingPart": "A repeat problem becomes understandable.",
+      "hardPart": "Follow-up and documentation continue after the interesting discovery.",
+      "variesByWorkplace": "The product, authority and balance of floor time and desk time differ.",
+      "experimentIds": [
+        "taster_quality_engineer",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "investigate",
+        "reconcile"
+      ]
+    },
+    {
+      "id": "quality_engineer_b",
+      "roleId": "quality_engineer",
+      "setting": "Supplier-quality follow-up",
+      "hook": "The fix is only useful if the evidence holds up.",
+      "narrative": "In this version of quality engineering, I spend more of my day following up with suppliers than responding on a production floor. I open a report about a recurring issue and compare it with the records we already have. Before our review, I write down what is known, what is missing, and which question would actually move the conversation forward.\n\nDuring a call, I ask the supplier to explain what changed. Afterwards, I update the record and agree with colleagues on what evidence we still need. I also review an older issue to see whether the corrective action appears to be holding.\n\nI enjoy being precise without turning every conversation into an argument. Waiting for useful information can be frustrating, and a tidy report does not always mean the underlying problem is solved.\n\nThis imagined day emphasizes patient investigation and follow-through. Another employer might involve more travel, testing, or urgent production support.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_17_2112_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "quality_engineer_b_task_1",
+          "featureId": "investigate",
+          "label": "Identify what evidence is still missing"
+        },
+        {
+          "id": "quality_engineer_b_task_2",
+          "featureId": "reconcile",
+          "label": "Compare new information with earlier records"
+        },
+        {
+          "id": "quality_engineer_b_task_3",
+          "featureId": "explain",
+          "label": "Ask a supplier clear follow-up questions"
+        }
+      ],
+      "contextFeatureIds": [
+        "planned_pace",
+        "desk_setting",
+        "frequent_interaction"
+      ],
+      "purpose": "Help suppliers and colleagues resolve recurring quality issues.",
+      "satisfyingPart": "A clear question unlocks useful evidence.",
+      "hardPart": "Progress can depend on someone else sending information.",
+      "variesByWorkplace": "Supplier contact, travel and production urgency vary.",
+      "experimentIds": [
+        "taster_quality_engineer",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "investigate",
+        "reconcile"
+      ]
+    },
+    {
+      "id": "bookkeeping_a",
+      "roleId": "bookkeeping",
+      "setting": "Internal finance team",
+      "hook": "The numbers are close. One of them is still wrong.",
+      "narrative": "I work with the records behind an organization's ordinary spending. Today I am matching invoices and payments, checking that the amounts and categories make sense. One payment does not line up with the invoice beside it. Instead of guessing, I look for the original record and ask a colleague what happened.\n\nLater I enter a few transactions, file their supporting documents, and update a list of items that still need an answer. The work is partly software, partly careful checking, and partly getting information from people who have their own busy days.\n\nI like the moment when the records agree and somebody else can rely on them. I find repeated small corrections tiring when several similar documents arrive together.\n\nThis fictional day is a picture of detail-focused support work, not financial advice. The responsibility, workload and amount of independent judgment depend on the employer and the position.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_43_3031_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "bookkeeping_a_task_1",
+          "featureId": "reconcile",
+          "label": "Match invoices with payment records"
+        },
+        {
+          "id": "bookkeeping_a_task_2",
+          "featureId": "organize",
+          "label": "Keep supporting documents findable"
+        },
+        {
+          "id": "bookkeeping_a_task_3",
+          "featureId": "explain",
+          "label": "Ask about an unresolved discrepancy"
+        }
+      ],
+      "contextFeatureIds": [
+        "desk_setting",
+        "clear_procedures",
+        "repeated_tasks"
+      ],
+      "purpose": "Keep ordinary financial records usable and accurate.",
+      "satisfyingPart": "Records agree and can be relied on.",
+      "hardPart": "Small corrections can repeat.",
+      "variesByWorkplace": "Software, responsibility and review processes vary.",
+      "experimentIds": [
+        "taster_bookkeeping",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "reconcile",
+        "organize"
+      ]
+    },
+    {
+      "id": "bookkeeping_b",
+      "roleId": "bookkeeping",
+      "setting": "Small bookkeeping practice",
+      "hook": "The details belong to several different businesses.",
+      "narrative": "I start this imagined day by checking which client records are ready to work on. One business has sent the documents I requested; another has sent only part of them. I organize what I have, update the missing-items list, and begin reconciling a set of transactions.\n\nChanging clients means changing context. I need to remember which question belongs to which account and avoid carrying an assumption from one set of records into another. I write a short message that asks for the exact document I need, rather than a vague request to send everything again.\n\nThe variety keeps me engaged, and I like making a confusing pile of information manageable. The difficult part is returning to a task after an interruption and checking that I have not skipped a step.\n\nA practice can divide work very differently. This example emphasizes organized follow-up and checking records, rather than promising a particular workload or level of accounting authority.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_43_3031_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "bookkeeping_b_task_1",
+          "featureId": "reconcile",
+          "label": "Reconcile one client's transaction records"
+        },
+        {
+          "id": "bookkeeping_b_task_2",
+          "featureId": "organize",
+          "label": "Track missing documents across clients"
+        },
+        {
+          "id": "bookkeeping_b_task_3",
+          "featureId": "explain",
+          "label": "Request a specific piece of information"
+        }
+      ],
+      "contextFeatureIds": [
+        "desk_setting",
+        "changing_tasks",
+        "reactive_pace"
+      ],
+      "purpose": "Make several clients' records easier to maintain.",
+      "satisfyingPart": "A disordered set of records becomes manageable.",
+      "hardPart": "Context switching makes missed details easier.",
+      "variesByWorkplace": "Client mix and responsibility vary.",
+      "experimentIds": [
+        "taster_bookkeeping",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "reconcile",
+        "organize"
+      ]
+    },
+    {
+      "id": "customer_support_a",
+      "roleId": "customer_support",
+      "setting": "Written customer service",
+      "hook": "A good answer has to be clear and useful.",
+      "narrative": "In this customer-service example, I work through written questions about orders and service. I read the message, check the relevant account information, and look up the policy before answering. One person mainly needs a simple explanation. Another has a problem that I need to pass to a colleague with different authority.\n\nAfter each exchange, I record what happened so the next person does not have to start from nothing. If a promised change has been made, I check that it actually addresses the original question.\n\nI enjoy turning a confusing situation into a clear next step. The repetitive questions can feel comforting or tiring depending on the day, and a frustrated message can stay with me longer than I expect.\n\nThis is an invented working day grounded in general customer-service tasks. Products, response expectations and the amount of discretion vary; it is not a picture of specialist technical support.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_43_4051_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "customer_support_a_task_1",
+          "featureId": "explain",
+          "label": "Turn a policy into a clear answer"
+        },
+        {
+          "id": "customer_support_a_task_2",
+          "featureId": "support",
+          "label": "Listen to the customer's actual concern"
+        },
+        {
+          "id": "customer_support_a_task_3",
+          "featureId": "organize",
+          "label": "Record an exchange for later follow-up"
+        }
+      ],
+      "contextFeatureIds": [
+        "desk_setting",
+        "reactive_pace",
+        "clear_procedures"
+      ],
+      "purpose": "Help customers understand options and resolve ordinary service issues.",
+      "satisfyingPart": "A confusing situation gains a clear next step.",
+      "hardPart": "Repetition and frustration can demand emotional energy.",
+      "variesByWorkplace": "Policies, discretion and response expectations differ.",
+      "experimentIds": [
+        "taster_customer_support",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "support",
+        "explain"
+      ]
+    },
+    {
+      "id": "customer_support_b",
+      "roleId": "customer_support",
+      "setting": "In-person service desk",
+      "hook": "The next person is already waiting.",
+      "narrative": "At this imagined service desk, I meet people face to face. Someone wants to understand a charge; the next person needs help with an order. I ask a few questions, check the information, and explain what I can do within the rules of the service.\n\nThe conversation rarely follows a perfect script. I sometimes need to slow down and repeat a step, while also noticing that somebody else is waiting. When I cannot resolve an issue, I make the handoff specific so the person knows what happens next.\n\nI like the immediate feedback when someone understands an answer. I find it harder to keep a steady tone when several people are impatient at once. Afterwards, there are still records and follow-up tasks to complete.\n\nThis example emphasizes interaction and interruptions. Another service role could be mostly written, appointment-based, or organized around very different products and policies.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_43_4051_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "customer_support_b_task_1",
+          "featureId": "support",
+          "label": "Find out what a person needs help with"
+        },
+        {
+          "id": "customer_support_b_task_2",
+          "featureId": "explain",
+          "label": "Explain the next available service step"
+        },
+        {
+          "id": "customer_support_b_task_3",
+          "featureId": "organize",
+          "label": "Make a specific handoff and record it"
+        }
+      ],
+      "contextFeatureIds": [
+        "frequent_interaction",
+        "reactive_pace",
+        "changing_tasks"
+      ],
+      "purpose": "Help people navigate ordinary service problems.",
+      "satisfyingPart": "Understanding is visible in the conversation.",
+      "hardPart": "Waiting customers and interruptions can create pressure.",
+      "variesByWorkplace": "The service, authority and contact format vary.",
+      "experimentIds": [
+        "taster_customer_support",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "support",
+        "explain"
+      ]
+    },
+    {
+      "id": "electrical_apprentice_a",
+      "roleId": "electrical_apprentice",
+      "setting": "Supervised new-building work",
+      "hook": "The plan becomes something you can point to.",
+      "narrative": "I am learning electrical work as an apprentice in this fictional example. Before the day's work, I review the plan with the qualified person supervising me. I need to understand the assigned task, the materials involved, and when I should stop and ask rather than make an assumption.\n\nSome of the day is practical work using tools under supervision. Some of it is checking a drawing, preparing materials, watching a demonstration, or cleaning up so the next task can begin properly. The visible progress is satisfying, but learning the process means repeating details that are easy to overlook.\n\nI enjoy working with my hands and seeing a physical result. I do not enjoy every uncomfortable position or the feeling of being slow while somebody more experienced watches.\n\nThis is a career illustration, not instructions for electrical work. Training arrangements, permitted tasks and site conditions vary, and an apprentice does not have the authority of a qualified electrician.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_47_2111_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "electrical_apprentice_a_task_1",
+          "featureId": "build_repair",
+          "label": "Help carry out an assigned practical task under supervision"
+        },
+        {
+          "id": "electrical_apprentice_a_task_2",
+          "featureId": "reconcile",
+          "label": "Check an assigned task against a drawing"
+        },
+        {
+          "id": "electrical_apprentice_a_task_3",
+          "featureId": "organize",
+          "label": "Prepare materials for the next task"
+        }
+      ],
+      "contextFeatureIds": [
+        "active_setting",
+        "clear_procedures",
+        "planned_pace"
+      ],
+      "purpose": "Learn to contribute to safe, properly supervised electrical work.",
+      "satisfyingPart": "Progress has a visible physical form.",
+      "hardPart": "Physical discomfort and slow learning can be frustrating.",
+      "variesByWorkplace": "Permitted tasks, supervision and site conditions vary.",
+      "experimentIds": [
+        "taster_electrical_apprentice",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "build_repair",
+        "reconcile"
+      ]
+    },
+    {
+      "id": "electrical_apprentice_b",
+      "roleId": "electrical_apprentice",
+      "setting": "Supervised maintenance team",
+      "hook": "A reported fault is the beginning of a question.",
+      "narrative": "In this apprentice example, I am with a maintenance team rather than working through the same stage of a new building. A reported problem changes the plan for the morning. My supervisor explains what we know, what needs checking, and the limits of what I am allowed to do.\n\nI help prepare the assigned materials and follow the qualified worker's direction. I also listen to how they ask questions about the reported problem. After the task, I help record what was done and return the equipment and materials to their places.\n\nI enjoy seeing how practical knowledge and investigation connect. The less enjoyable part is that a request can interrupt something I was just getting comfortable doing. I also need to admit quickly when I do not understand an instruction.\n\nThis imagined day highlights changing tasks and supervised learning. It does not explain repair procedures or establish the training requirements in a particular location.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_47_2111_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "electrical_apprentice_b_task_1",
+          "featureId": "build_repair",
+          "label": "Assist with a task assigned by a qualified supervisor"
+        },
+        {
+          "id": "electrical_apprentice_b_task_2",
+          "featureId": "investigate",
+          "label": "Listen to how a reported fault is investigated"
+        },
+        {
+          "id": "electrical_apprentice_b_task_3",
+          "featureId": "organize",
+          "label": "Record the task and return materials"
+        }
+      ],
+      "contextFeatureIds": [
+        "active_setting",
+        "reactive_pace",
+        "clear_procedures"
+      ],
+      "purpose": "Learn practical maintenance work with qualified supervision.",
+      "satisfyingPart": "Investigation connects with a tangible result.",
+      "hardPart": "Requests can interrupt the planned work.",
+      "variesByWorkplace": "Apprentice duties and local training rules differ.",
+      "experimentIds": [
+        "taster_electrical_apprentice",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "build_repair",
+        "investigate"
+      ]
+    },
+    {
+      "id": "project_coordinator_a",
+      "roleId": "project_coordinator",
+      "setting": "Internal operations project",
+      "hook": "Everyone has an update. Someone has to connect them.",
+      "narrative": "I help keep an internal project understandable to the people working on it. This morning I collect updates, compare them with our plan, and notice that one task depends on information we have not received. I ask the owner a specific question before changing the schedule.\n\nAt a short meeting, I record decisions and make sure the next actions have names beside them. Later I update the project documents and send a concise summary. I am supporting the project lead, not automatically making every budget or staffing decision myself.\n\nI enjoy making the next step clearer for a team. The frustrating part is that a neat plan cannot force someone to reply or make a delayed dependency disappear. Following up politely can take more energy than creating the original checklist.\n\nThis is a fictional coordinator-level example within a broader project-management family. Authority, project size and the mix of meetings and independent work depend on the actual role.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_13_1082_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "project_coordinator_a_task_1",
+          "featureId": "organize",
+          "label": "Connect updates to a project plan"
+        },
+        {
+          "id": "project_coordinator_a_task_2",
+          "featureId": "explain",
+          "label": "Write a concise decision summary"
+        },
+        {
+          "id": "project_coordinator_a_task_3",
+          "featureId": "investigate",
+          "label": "Identify a missing dependency"
+        }
+      ],
+      "contextFeatureIds": [
+        "desk_setting",
+        "frequent_interaction",
+        "planned_pace"
+      ],
+      "purpose": "Help a team see its commitments and next steps.",
+      "satisfyingPart": "A confusing project becomes easier to act on.",
+      "hardPart": "Progress may depend on replies and decisions outside your control.",
+      "variesByWorkplace": "Coordinator authority and project size vary.",
+      "experimentIds": [
+        "taster_project_coordinator",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "organize",
+        "explain"
+      ]
+    },
+    {
+      "id": "project_coordinator_b",
+      "roleId": "project_coordinator",
+      "setting": "Client-project coordination",
+      "hook": "A change for one client affects the rest of the day.",
+      "narrative": "In this imagined coordination role, I help organize work across several client projects. I begin by checking what is due and which decisions are still waiting. A client has changed a requirement, so I ask the project lead how that affects the current plan before I communicate a revised next step.\n\nI update the record, make sure the right people have the same information, and prepare for the next conversation. Moving between projects means that a small detail can matter in a different way for each team.\n\nI like translating a busy set of conversations into something people can follow. I find it tiring when the same issue needs explaining in several places or when I have to switch context just as I am concentrating.\n\nThis example involves coordination and communication rather than assuming complete project-management authority. Client expectations, deadlines and the number of projects handled at once can differ substantially.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_13_1082_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "project_coordinator_b_task_1",
+          "featureId": "organize",
+          "label": "Track commitments across projects"
+        },
+        {
+          "id": "project_coordinator_b_task_2",
+          "featureId": "explain",
+          "label": "Communicate an agreed change clearly"
+        },
+        {
+          "id": "project_coordinator_b_task_3",
+          "featureId": "support",
+          "label": "Help people find the next required decision"
+        }
+      ],
+      "contextFeatureIds": [
+        "desk_setting",
+        "reactive_pace",
+        "changing_tasks"
+      ],
+      "purpose": "Keep changing project information usable for clients and teams.",
+      "satisfyingPart": "A busy conversation turns into a clear agreement.",
+      "hardPart": "Repeated explanations and context switching can be tiring.",
+      "variesByWorkplace": "Project volume, expectations and authority differ.",
+      "experimentIds": [
+        "taster_project_coordinator",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "organize",
+        "explain"
+      ]
+    },
+    {
+      "id": "graphic_designer_a",
+      "roleId": "graphic_designer",
+      "setting": "In-house design team",
+      "hook": "The first version is a way to begin a conversation.",
+      "narrative": "I work on visual communication for one organization in this fictional day. I start with a brief for an upcoming event and check what the audience needs to understand first. Then I try several arrangements of the words and images rather than expecting the first layout to be the answer.\n\nA colleague reviews the draft and asks for a change. I need to understand whether the problem is the message, the hierarchy, or a preference we can discuss. Later I prepare the final files and check the small details that would be expensive or embarrassing to miss.\n\nI enjoy making information feel clear and intentional. The difficult part is letting go of an idea I like when it does not serve the brief, and keeping patience for another round of revisions.\n\nThis imagined setting combines creative decisions with practical constraints. Another design role might involve different media, more client contact, or a very different pace.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_27_1024_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "graphic_designer_a_task_1",
+          "featureId": "create",
+          "label": "Try and revise a visual layout"
+        },
+        {
+          "id": "graphic_designer_a_task_2",
+          "featureId": "explain",
+          "label": "Discuss the purpose of a design choice"
+        },
+        {
+          "id": "graphic_designer_a_task_3",
+          "featureId": "reconcile",
+          "label": "Check the final files against the brief"
+        }
+      ],
+      "contextFeatureIds": [
+        "desk_setting",
+        "open_ended_work",
+        "planned_pace"
+      ],
+      "purpose": "Make a message easier to see and understand.",
+      "satisfyingPart": "A layout communicates clearly and intentionally.",
+      "hardPart": "A favorite idea may need to change after feedback.",
+      "variesByWorkplace": "Medium, review process and pace vary.",
+      "experimentIds": [
+        "taster_graphic_designer",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "create",
+        "explain"
+      ]
+    },
+    {
+      "id": "graphic_designer_b",
+      "roleId": "graphic_designer",
+      "setting": "Small client studio",
+      "hook": "The problem changes when the client changes.",
+      "narrative": "In this fictional studio day, I move between two clients with different audiences. For one, I am refining a layout we have already discussed. For the other, I am still asking what the design needs to achieve. The same visual solution would not make sense for both.\n\nI make a small set of options, explain the differences, and use the feedback to choose what to develop. There is also routine production work: naming files clearly, checking text, and preparing the agreed version for its next use.\n\nI enjoy the changing problems and the chance to explore an approach. I find it harder when a request is vague or when a late change affects work I thought was finished. Being creative does not remove the need to communicate and organize.\n\nThis example is deliberately one possible studio experience. Client mix, deadlines, independence and the amount of purely visual work vary from role to role.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_27_1024_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "graphic_designer_b_task_1",
+          "featureId": "create",
+          "label": "Develop options for different audiences"
+        },
+        {
+          "id": "graphic_designer_b_task_2",
+          "featureId": "explain",
+          "label": "Explain trade-offs between design options"
+        },
+        {
+          "id": "graphic_designer_b_task_3",
+          "featureId": "organize",
+          "label": "Keep versions and production files clear"
+        }
+      ],
+      "contextFeatureIds": [
+        "desk_setting",
+        "changing_tasks",
+        "frequent_interaction"
+      ],
+      "purpose": "Create useful visual solutions for different briefs.",
+      "satisfyingPart": "A new audience brings a different creative problem.",
+      "hardPart": "Vague requests and late changes can unsettle finished work.",
+      "variesByWorkplace": "Client mix and independence vary.",
+      "experimentIds": [
+        "taster_graphic_designer",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "create",
+        "explain"
+      ]
+    },
+    {
+      "id": "chemical_technician_a",
+      "roleId": "chemical_technician",
+      "setting": "Product-quality laboratory",
+      "hook": "The result matters only if the record can be trusted.",
+      "narrative": "I work in a laboratory that supports product-quality checks in this imagined day. I begin by checking the sample information and preparing for the assigned test according to the laboratory's procedures. Getting the setup and recordkeeping right matters before there is an interesting result to discuss.\n\nAfter the test, I enter the observations, compare the results with the relevant information, and ask about a value that looks unusual. I also clean and maintain the equipment within my assigned responsibilities. A good day is not just the moment a result appears on a screen.\n\nI enjoy careful practical work that helps answer a concrete question. I find the repeated preparation and cleanup less exciting, even though skipping them would undermine the work.\n\nThis fictional example is about the experience of controlled testing and documentation, not instructions for handling chemicals. Products, methods, supervision and the amount of interpretation differ across laboratories.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_19_4031_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "chemical_technician_a_task_1",
+          "featureId": "reconcile",
+          "label": "Check sample records and test results"
+        },
+        {
+          "id": "chemical_technician_a_task_2",
+          "featureId": "investigate",
+          "label": "Ask about an unusual result"
+        },
+        {
+          "id": "chemical_technician_a_task_3",
+          "featureId": "build_repair",
+          "label": "Prepare and care for assigned laboratory equipment"
+        }
+      ],
+      "contextFeatureIds": [
+        "clear_procedures",
+        "repeated_tasks",
+        "active_setting"
+      ],
+      "purpose": "Produce useful laboratory information for quality decisions.",
+      "satisfyingPart": "Careful work answers a concrete question.",
+      "hardPart": "Preparation and cleanup repeat even when they feel unexciting.",
+      "variesByWorkplace": "Methods, supervision and interpretation duties differ.",
+      "experimentIds": [
+        "taster_chemical_technician",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "investigate",
+        "reconcile"
+      ]
+    },
+    {
+      "id": "chemical_technician_b",
+      "roleId": "chemical_technician",
+      "setting": "Research-support laboratory",
+      "hook": "An unexpected result creates another question.",
+      "narrative": "In this imagined laboratory role, I help a scientific team carry out a planned set of tests. I review the assignment, prepare the records and equipment within the procedure, and make sure I understand which observations need to be captured. I do not invent a new method just because the work would be faster.\n\nLater I organize the results so the team can compare them. An unexpected value leads to a discussion about what information is missing and whether something needs checking again. I also make time for the ordinary care of the workspace and equipment.\n\nI like contributing evidence to a question that is still open. The difficult part is accepting that a careful day can end without a satisfying explanation, and that a repeat check may be the useful next step.\n\nThis fictional setting emphasizes investigation within a defined process. Different laboratories divide planning, interpretation and practical responsibilities in different ways.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_19_4031_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "chemical_technician_b_task_1",
+          "featureId": "investigate",
+          "label": "Help identify what an unexpected result means to check next"
+        },
+        {
+          "id": "chemical_technician_b_task_2",
+          "featureId": "reconcile",
+          "label": "Organize observations for comparison"
+        },
+        {
+          "id": "chemical_technician_b_task_3",
+          "featureId": "organize",
+          "label": "Prepare a complete record of the assigned tests"
+        }
+      ],
+      "contextFeatureIds": [
+        "clear_procedures",
+        "planned_pace",
+        "changing_tasks"
+      ],
+      "purpose": "Help a scientific team build usable evidence.",
+      "satisfyingPart": "A careful observation advances an open question.",
+      "hardPart": "A good day may end with another check rather than an answer.",
+      "variesByWorkplace": "Research responsibility and methods vary.",
+      "experimentIds": [
+        "taster_chemical_technician",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "investigate",
+        "reconcile"
+      ]
+    },
+    {
+      "id": "community_health_worker_a",
+      "roleId": "community_health_worker",
+      "setting": "Clinic-linked navigation",
+      "hook": "The barrier is not always the information.",
+      "narrative": "In this community-health example, I help people understand and connect with available services. I start by following up with someone who had trouble completing a referral. Instead of assuming they ignored it, I ask what got in the way and check which next step is realistic.\n\nI explain the service information in plain language, coordinate with the appropriate organization, and record the agreed follow-up. I am working within my role and the program's boundaries, rather than diagnosing the person or promising that every service can accept them.\n\nI enjoy making an overwhelming process feel more manageable. The difficult part is that a useful conversation does not remove every barrier. A wait, an unavailable appointment, or a practical problem can leave both of us frustrated.\n\nThis is a fictional day about navigation, listening and follow-through. Community needs, training, responsibilities and the services available differ by program and location.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_21_1094_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "community_health_worker_a_task_1",
+          "featureId": "support",
+          "label": "Listen to the barrier behind a missed referral"
+        },
+        {
+          "id": "community_health_worker_a_task_2",
+          "featureId": "explain",
+          "label": "Explain a service's next step"
+        },
+        {
+          "id": "community_health_worker_a_task_3",
+          "featureId": "organize",
+          "label": "Record an agreed follow-up"
+        }
+      ],
+      "contextFeatureIds": [
+        "frequent_interaction",
+        "reactive_pace",
+        "changing_tasks"
+      ],
+      "purpose": "Help community members navigate available support.",
+      "satisfyingPart": "A complicated process becomes more manageable for someone.",
+      "hardPart": "Services may be limited despite good follow-through.",
+      "variesByWorkplace": "Local services and role boundaries differ.",
+      "experimentIds": [
+        "taster_community_health_worker",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "support",
+        "explain"
+      ]
+    },
+    {
+      "id": "community_health_worker_b",
+      "roleId": "community_health_worker",
+      "setting": "Community outreach program",
+      "hook": "A conversation starts before there is a referral.",
+      "narrative": "I spend part of this imagined day at a community outreach event. I explain what our program offers and listen to the questions people actually bring. Sometimes the useful response is a simple explanation; sometimes I need to check the right resource before suggesting a next step.\n\nBack with the team, I organize follow-up notes and compare what we heard with the information we prepared. I also help make a short explanation clearer for the next event. The work connects direct conversations with routine preparation and records.\n\nI enjoy meeting people and noticing when our approach becomes easier to understand. I find it difficult when a conversation raises a need that our particular program cannot meet. Being helpful includes being honest about that boundary.\n\nThis fictional example emphasizes outreach rather than a clinical role. Programs vary in their setting, training, services and responsibilities, so one event does not stand for the whole occupation.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_21_1094_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "community_health_worker_b_task_1",
+          "featureId": "support",
+          "label": "Listen to community members' questions"
+        },
+        {
+          "id": "community_health_worker_b_task_2",
+          "featureId": "explain",
+          "label": "Make program information easier to understand"
+        },
+        {
+          "id": "community_health_worker_b_task_3",
+          "featureId": "organize",
+          "label": "Prepare follow-up notes and outreach materials"
+        }
+      ],
+      "contextFeatureIds": [
+        "active_setting",
+        "frequent_interaction",
+        "changing_tasks"
+      ],
+      "purpose": "Connect community questions with appropriate resources.",
+      "satisfyingPart": "An explanation becomes easier to use.",
+      "hardPart": "A real need may fall outside the program's resources.",
+      "variesByWorkplace": "Program scope and training vary.",
+      "experimentIds": [
+        "taster_community_health_worker",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "support",
+        "explain"
+      ]
+    },
+    {
+      "id": "physical_therapist_assistant_a",
+      "roleId": "physical_therapist_assistant",
+      "setting": "Outpatient physical therapy",
+      "hook": "Encouragement and careful observation happen together.",
+      "narrative": "I am a physical therapist assistant in this fictional outpatient setting. I work within the treatment plan and supervision arrangements established by the physical therapist. During a session, I help a person understand the assigned activity, observe how it is going, and communicate relevant information to the therapist.\n\nBetween sessions, I record what happened and prepare for the next person. The work is not simply being enthusiastic about exercise. It involves attention, communication, appropriate boundaries and documentation, even when the visible progress is small.\n\nI enjoy helping someone notice an improvement they might otherwise miss. The difficult part is staying patient when progress is slower than either of us hopes, and keeping the records complete during a busy day.\n\nThis is a career illustration, not treatment advice or an invitation to practice clinical skills without qualifications. Training, legal scope, supervision and the physical demands of the work depend on the location and setting.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_31_2021_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "physical_therapist_assistant_a_task_1",
+          "featureId": "support",
+          "label": "Encourage a person within their assigned care plan"
+        },
+        {
+          "id": "physical_therapist_assistant_a_task_2",
+          "featureId": "explain",
+          "label": "Explain a therapist-assigned activity clearly"
+        },
+        {
+          "id": "physical_therapist_assistant_a_task_3",
+          "featureId": "reconcile",
+          "label": "Document observations for the physical therapist"
+        }
+      ],
+      "contextFeatureIds": [
+        "active_setting",
+        "frequent_interaction",
+        "clear_procedures"
+      ],
+      "purpose": "Support physical-therapy care within an established professional role.",
+      "satisfyingPart": "Someone recognizes a small improvement.",
+      "hardPart": "Progress can be slow while documentation still needs attention.",
+      "variesByWorkplace": "Legal scope, supervision and setting differ.",
+      "experimentIds": [
+        "taster_physical_therapist_assistant",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "support",
+        "reconcile"
+      ]
+    },
+    {
+      "id": "physical_therapist_assistant_b",
+      "roleId": "physical_therapist_assistant",
+      "setting": "Rehabilitation team",
+      "hook": "A small update can matter to the wider care team.",
+      "narrative": "In this imagined rehabilitation setting, I begin by checking the plan and the information the physical therapist needs me to follow. I help a person participate in the assigned activities within my role, pay attention to their response, and communicate observations rather than making an unsupported promise about recovery.\n\nAfterwards I document the session and coordinate the next practical steps with the team. A change in how someone is doing may mean I need clarification from the therapist before continuing as expected. The schedule includes both direct contact and less visible preparation.\n\nI enjoy being part of a team that notices useful details about a person's progress. I find it emotionally demanding when effort is not followed by a quick improvement, and physically active work can leave me tired.\n\nThis fictional example explores the working experience only. It does not specify a treatment, replace professional training, or establish the licensing rules where a reader lives.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_31_2021_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "physical_therapist_assistant_b_task_1",
+          "featureId": "support",
+          "label": "Help someone participate within the therapist's plan"
+        },
+        {
+          "id": "physical_therapist_assistant_b_task_2",
+          "featureId": "reconcile",
+          "label": "Observe and document the response"
+        },
+        {
+          "id": "physical_therapist_assistant_b_task_3",
+          "featureId": "explain",
+          "label": "Share a clear update with the care team"
+        }
+      ],
+      "contextFeatureIds": [
+        "active_setting",
+        "frequent_interaction",
+        "changing_tasks"
+      ],
+      "purpose": "Contribute observations and support to a rehabilitation team.",
+      "satisfyingPart": "A small observation helps the team understand progress.",
+      "hardPart": "The work may be emotionally and physically demanding.",
+      "variesByWorkplace": "Patient needs, schedules and permitted duties vary.",
+      "experimentIds": [
+        "taster_physical_therapist_assistant",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "support",
+        "reconcile"
+      ]
+    },
+    {
+      "id": "it_support_a",
+      "roleId": "it_support",
+      "setting": "Internal help desk",
+      "hook": "The useful question is often simpler than the first guess.",
+      "narrative": "I help colleagues with computer-use problems in this fictional internal support role. A message says that something is not working, but it does not yet say what the person expected or what they tried. I ask a few focused questions, check the relevant information, and work through a sensible next step.\n\nSome requests are straightforward. Others need a more experienced colleague or a supplier, so I record the symptoms and the checks already made before handing them over. Later I update a short guide to help someone avoid a repeated problem.\n\nI enjoy finding an explanation and making technology feel less mysterious. I find it frustrating when an interruption breaks my concentration or a vague report leads me down the wrong path.\n\nThis imagined day combines investigation, explanation and follow-through. It does not mean every support worker has the same system access, repair authority, or responsibility for wider infrastructure.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_15_1232_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "it_support_a_task_1",
+          "featureId": "investigate",
+          "label": "Ask questions to narrow a reported problem"
+        },
+        {
+          "id": "it_support_a_task_2",
+          "featureId": "explain",
+          "label": "Explain a practical next step to the user"
+        },
+        {
+          "id": "it_support_a_task_3",
+          "featureId": "organize",
+          "label": "Record the issue and checks before a handoff"
+        }
+      ],
+      "contextFeatureIds": [
+        "desk_setting",
+        "reactive_pace",
+        "frequent_interaction"
+      ],
+      "purpose": "Help people use their computer tools effectively.",
+      "satisfyingPart": "A confusing problem gains a useful explanation.",
+      "hardPart": "Interruptions and vague reports can slow progress.",
+      "variesByWorkplace": "System access and technical authority vary.",
+      "experimentIds": [
+        "taster_it_support",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "investigate",
+        "explain"
+      ]
+    },
+    {
+      "id": "it_support_b",
+      "roleId": "it_support",
+      "setting": "Support provider serving several organizations",
+      "hook": "The same symptom can arrive in a different environment.",
+      "narrative": "In this imagined support role, I work with users from several organizations. I start by checking the request and the record for that customer before assuming their setup matches the last one I saw. I ask what changed and try to separate what we know from what we are guessing.\n\nAfter a support conversation, I record the outcome and make the next handoff clear if the issue needs someone else. I also prepare a simple explanation for a user who needs to understand what will happen next, without overwhelming them with the whole technical investigation.\n\nI like learning how different setups work and making a difficult situation calmer. The challenging part is switching between contexts and accepting that some answers depend on another team's response.\n\nThis is an invented example of user support. Customer systems, access permissions, specialization and service expectations vary, so it is not a universal picture of an IT career.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_15_1232_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "it_support_b_task_1",
+          "featureId": "investigate",
+          "label": "Separate known facts from assumptions"
+        },
+        {
+          "id": "it_support_b_task_2",
+          "featureId": "explain",
+          "label": "Give a user a clear next-step explanation"
+        },
+        {
+          "id": "it_support_b_task_3",
+          "featureId": "organize",
+          "label": "Track a customer-specific request and handoff"
+        }
+      ],
+      "contextFeatureIds": [
+        "desk_setting",
+        "changing_tasks",
+        "reactive_pace"
+      ],
+      "purpose": "Help users navigate technical issues across different environments.",
+      "satisfyingPart": "A technical problem becomes calmer and clearer.",
+      "hardPart": "Context switching and dependencies can delay the answer.",
+      "variesByWorkplace": "Permissions, specialization and service expectations differ.",
+      "experimentIds": [
+        "taster_it_support",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "investigate",
+        "explain"
+      ]
+    },
+    {
+      "id": "sales_representative_a",
+      "roleId": "sales_representative",
+      "setting": "Inside sales for a distributor",
+      "hook": "A useful recommendation starts with a better question.",
+      "narrative": "I sell ordinary business supplies in this fictional inside-sales role. I begin with a customer question, but I need to understand the intended use before recommending a product. I check the available information, explain the relevant options, and prepare a clear quote when the conversation is ready for one.\n\nThere is also follow-up. I contact someone who asked for information, update the record of our conversation, and check an existing order with a colleague. A sale involves administration and ongoing questions as well as the moment somebody decides to buy.\n\nI enjoy understanding a need and making a case for a sensible solution. I find it difficult when a conversation goes nowhere or when I need to follow up without becoming pushy. Hearing no is an ordinary part of this imagined day.\n\nThe products, targets, discretion and pay arrangements vary by employer. This example describes one possible working experience, not a promise about earnings.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_41_4012_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "sales_representative_a_task_1",
+          "featureId": "persuade",
+          "label": "Recommend an option based on the customer's need"
+        },
+        {
+          "id": "sales_representative_a_task_2",
+          "featureId": "explain",
+          "label": "Explain a quote and its trade-offs"
+        },
+        {
+          "id": "sales_representative_a_task_3",
+          "featureId": "organize",
+          "label": "Record and follow up on a conversation"
+        }
+      ],
+      "contextFeatureIds": [
+        "desk_setting",
+        "frequent_interaction",
+        "reactive_pace"
+      ],
+      "purpose": "Connect a business need with an appropriate product.",
+      "satisfyingPart": "A recommendation fits a real customer need.",
+      "hardPart": "Unanswered follow-ups and rejection can be discouraging.",
+      "variesByWorkplace": "Products, targets and pay structures differ.",
+      "experimentIds": [
+        "taster_sales_representative",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "persuade",
+        "explain"
+      ]
+    },
+    {
+      "id": "sales_representative_b",
+      "roleId": "sales_representative",
+      "setting": "Outside sales for business supplies",
+      "hook": "A meeting is useful even when it ends without an order.",
+      "narrative": "In this imagined outside-sales role, part of my day is organized around visiting business customers. Before a meeting, I check our earlier notes and decide which questions will help me understand what has changed. I bring the relevant product information rather than assuming every customer needs the same pitch.\n\nDuring the conversation, I explain options, listen for constraints, and agree on a sensible next step. Afterwards I record what was discussed and coordinate any promised quote or follow-up. Travel and preparation occupy space around the face-to-face part.\n\nI enjoy the conversations and the chance to build a useful working relationship. The difficult part is that a good meeting may still lead to no order, and promises need following through after I have moved on to the next visit.\n\nThis fictional day is one possible sales setting. Territory, products, travel, targets and compensation can make other roles feel quite different.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_41_4012_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "sales_representative_b_task_1",
+          "featureId": "persuade",
+          "label": "Make a case that fits a customer's constraints"
+        },
+        {
+          "id": "sales_representative_b_task_2",
+          "featureId": "support",
+          "label": "Listen to what has changed for a customer"
+        },
+        {
+          "id": "sales_representative_b_task_3",
+          "featureId": "organize",
+          "label": "Follow through on a promised next step"
+        }
+      ],
+      "contextFeatureIds": [
+        "active_setting",
+        "frequent_interaction",
+        "planned_pace"
+      ],
+      "purpose": "Build useful product relationships with business customers.",
+      "satisfyingPart": "A conversation develops trust and a sensible next step.",
+      "hardPart": "A good meeting may not produce an order.",
+      "variesByWorkplace": "Territory, travel, targets and compensation vary.",
+      "experimentIds": [
+        "taster_sales_representative",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "persuade",
+        "support"
+      ]
+    },
+    {
+      "id": "shipping_inventory_clerk_a",
+      "roleId": "shipping_inventory_clerk",
+      "setting": "Warehouse receiving",
+      "hook": "The shipment and the paperwork need to tell the same story.",
+      "narrative": "I work with incoming goods in this fictional receiving role. I compare what arrived with the record, check the quantities, and note a damaged or missing item rather than making the paperwork look tidy. When something does not match, I ask the appropriate person what should happen next.\n\nLater I update the inventory information, prepare the required documents, and help keep the items organized for the next stage. The job involves both records and physical goods, so an entry on a screen connects with something somebody else needs to find or use.\n\nI enjoy seeing a shipment move from uncertain arrival to an orderly place in the system. The difficult part is keeping attention on small details when the work repeats or several things arrive close together.\n\nThis imagined setting does not establish particular lifting requirements or permission to operate equipment. Materials, training, physical demands and responsibility differ across workplaces.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_43_5071_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "shipping_inventory_clerk_a_task_1",
+          "featureId": "reconcile",
+          "label": "Compare received goods with the shipment record"
+        },
+        {
+          "id": "shipping_inventory_clerk_a_task_2",
+          "featureId": "organize",
+          "label": "Keep items and inventory information findable"
+        },
+        {
+          "id": "shipping_inventory_clerk_a_task_3",
+          "featureId": "investigate",
+          "label": "Ask about a missing or damaged item"
+        }
+      ],
+      "contextFeatureIds": [
+        "active_setting",
+        "clear_procedures",
+        "repeated_tasks"
+      ],
+      "purpose": "Keep incoming goods and their records aligned.",
+      "satisfyingPart": "A shipment becomes organized and usable.",
+      "hardPart": "Repeated checks still need full attention.",
+      "variesByWorkplace": "Equipment, physical demands and materials vary.",
+      "experimentIds": [
+        "taster_shipping_inventory_clerk",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "reconcile",
+        "organize"
+      ]
+    },
+    {
+      "id": "shipping_inventory_clerk_b",
+      "roleId": "shipping_inventory_clerk",
+      "setting": "Small dispatch operation",
+      "hook": "A deadline does not make an incorrect label correct.",
+      "narrative": "In this fictional dispatch setting, I help prepare outgoing orders. I check the items against the order record, make sure the shipment information is consistent, and prepare the documents needed for the next step. A missing detail needs resolving before I treat the order as ready.\n\nA collection time shapes the day, but other requests arrive around it. I may need to ask about a changed quantity, update a record, or coordinate with a colleague about how an item should be routed. The practical task and the information task stay connected.\n\nI enjoy getting a complete order ready so another person can carry it forward. I find it frustrating when the last small inconsistency appears close to the deadline or when an interrupted check has to be started again.\n\nThis is an invented day rather than an account of a particular operation. Products, equipment, collection schedules and the division of packing and recordkeeping vary.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_43_5071_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "shipping_inventory_clerk_b_task_1",
+          "featureId": "reconcile",
+          "label": "Check an outgoing order against its records"
+        },
+        {
+          "id": "shipping_inventory_clerk_b_task_2",
+          "featureId": "organize",
+          "label": "Prepare consistent dispatch information"
+        },
+        {
+          "id": "shipping_inventory_clerk_b_task_3",
+          "featureId": "explain",
+          "label": "Clarify a changed quantity with a colleague"
+        }
+      ],
+      "contextFeatureIds": [
+        "active_setting",
+        "reactive_pace",
+        "clear_procedures"
+      ],
+      "purpose": "Prepare outgoing orders with consistent items and information.",
+      "satisfyingPart": "A complete order is ready for its next step.",
+      "hardPart": "Late inconsistencies can conflict with collection deadlines.",
+      "variesByWorkplace": "Packing duties, products and schedules vary.",
+      "experimentIds": [
+        "taster_shipping_inventory_clerk",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "reconcile",
+        "organize"
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "id": "taster_quality_engineer",
+      "roleIds": [
+        "quality_engineer"
+      ],
+      "kind": "defect_log",
+      "title": "Find a pattern in a fictional defect log",
+      "minutes": 10,
+      "brief": "These are invented product-check records. Look for a pattern worth investigating; this is not a test of engineering aptitude.",
+      "materials": {
+        "rows": [
+          {
+            "line": "A",
+            "batch": "1",
+            "issue": "Label error",
+            "count": 2
+          },
+          {
+            "line": "B",
+            "batch": "1",
+            "issue": "Loose cap",
+            "count": 8
+          },
+          {
+            "line": "A",
+            "batch": "2",
+            "issue": "Label error",
+            "count": 1
+          },
+          {
+            "line": "B",
+            "batch": "2",
+            "issue": "Loose cap",
+            "count": 7
+          },
+          {
+            "line": "C",
+            "batch": "2",
+            "issue": "Scratched pack",
+            "count": 2
+          }
+        ]
+      },
+      "questions": [
+        "Which repeated pattern would you investigate first?",
+        "What would you ask before deciding the cause?"
+      ],
+      "exampleApproach": "Loose-cap reports repeat on line B across both batches. That is a useful lead, not proof of a cause. Ask about the process and measurement before recommending a change."
+    },
+    {
+      "id": "taster_project_coordinator",
+      "roleIds": [
+        "project_coordinator"
+      ],
+      "kind": "dependency_plan",
+      "title": "Make a small project plan usable",
+      "minutes": 10,
+      "brief": "A fictional team needs a sign-up page. Arrange the tasks and explain what changes if the copy arrives late.",
+      "materials": {
+        "tasks": [
+          {
+            "id": "A",
+            "label": "Agree the page requirements",
+            "dependsOn": []
+          },
+          {
+            "id": "B",
+            "label": "Write the page copy",
+            "dependsOn": [
+              "A"
+            ]
+          },
+          {
+            "id": "C",
+            "label": "Draft the page layout",
+            "dependsOn": [
+              "A"
+            ]
+          },
+          {
+            "id": "D",
+            "label": "Build the draft page",
+            "dependsOn": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "E",
+            "label": "Review the complete draft",
+            "dependsOn": [
+              "D"
+            ]
+          }
+        ],
+        "change": "Copy task B will arrive one day later than planned."
+      },
+      "questions": [
+        "Place the tasks in an order consistent with the dependencies.",
+        "Which downstream step would you discuss with the team after the delay?"
+      ],
+      "exampleApproach": "A precedes B and C; B and C can be parallel in the plan; D follows both, then E. A late B may affect D and E. Ask about options instead of silently promising an unchanged date."
+    },
+    {
+      "id": "taster_bookkeeping",
+      "roleIds": [
+        "bookkeeping"
+      ],
+      "kind": "guided_taster",
+      "title": "Find a mismatch in fictional records",
+      "minutes": 10,
+      "brief": "Use only the fictional information supplied. Try the activity and notice your reaction; the example is not an aptitude score.",
+      "materials": {
+        "invoices": [
+          {
+            "id": "A",
+            "amount": 120,
+            "payment": 120
+          },
+          {
+            "id": "B",
+            "amount": 85,
+            "payment": 58
+          },
+          {
+            "id": "C",
+            "amount": 45,
+            "payment": 45
+          }
+        ]
+      },
+      "questions": [
+        "Which record needs checking?",
+        "Write a precise question about the difference."
+      ],
+      "exampleApproach": "Record B differs by 27. Check the source record rather than assuming whether the invoice or payment is wrong."
+    },
+    {
+      "id": "taster_customer_support",
+      "roleIds": [
+        "customer_support"
+      ],
+      "kind": "guided_taster",
+      "title": "Write a clear service response",
+      "minutes": 10,
+      "brief": "Use only the fictional information supplied. Try the activity and notice your reaction; the example is not an aptitude score.",
+      "materials": {
+        "policy": "This fictional shop accepts unopened returns within 30 days. A return request is a request for review, not an automatic refund.",
+        "request": "I bought this 12 days ago and have not opened it. How do I start a return?"
+      },
+      "questions": [
+        "Write a helpful answer using only the policy given.",
+        "Which information would you avoid promising?"
+      ],
+      "exampleApproach": "Explain that an unopened item is within the stated window and describe asking for the return-review step. Do not invent a refund date or a process not in the policy."
+    },
+    {
+      "id": "taster_electrical_apprentice",
+      "roleIds": [
+        "electrical_apprentice"
+      ],
+      "kind": "guided_taster",
+      "title": "Read an imaginary work brief",
+      "minutes": 10,
+      "brief": "Use only the fictional information supplied. Try the activity and notice your reaction; the example is not an aptitude score.",
+      "materials": {
+        "brief": "A supervisor asks you to prepare a materials list from a nontechnical room sketch. Room A lists 2 labeled fixtures; room B lists 3. You have 4 matching labels in the materials tray."
+      },
+      "questions": [
+        "What quantity discrepancy would you raise?",
+        "Write the question you would ask the supervisor before proceeding."
+      ],
+      "exampleApproach": "The sketch lists 5 labeled fixtures while the tray has 4 labels. Ask about the discrepancy. This is reading and clarification only, not electrical installation practice."
+    },
+    {
+      "id": "taster_graphic_designer",
+      "roleIds": [
+        "graphic_designer"
+      ],
+      "kind": "guided_taster",
+      "title": "Choose the hierarchy for an event poster",
+      "minutes": 10,
+      "brief": "Use only the fictional information supplied. Try the activity and notice your reaction; the example is not an aptitude score.",
+      "materials": {
+        "brief": "A fictional free community event needs a poster. Details: Saturday, 2-4 pm; River Room; board games; bring a friend; accessible entrance on Oak Street."
+      },
+      "questions": [
+        "Choose what readers should notice first, second and third.",
+        "Write a headline and explain one trade-off in your choices."
+      ],
+      "exampleApproach": "Several hierarchies can work. Make the event and practical attendance details easy to find; explain how your choice helps a reader instead of judging whether your taste is correct."
+    },
+    {
+      "id": "taster_chemical_technician",
+      "roleIds": [
+        "chemical_technician"
+      ],
+      "kind": "guided_taster",
+      "title": "Notice an odd value in fictional test notes",
+      "minutes": 10,
+      "brief": "Use only the fictional information supplied. Try the activity and notice your reaction; the example is not an aptitude score.",
+      "materials": {
+        "readings": {
+          "set_A": [
+            4.2,
+            4.3,
+            4.1
+          ],
+          "set_B": [
+            4.2,
+            9.4,
+            4.3
+          ]
+        },
+        "note": "These numbers are invented and have no chemical, medical or safety interpretation."
+      },
+      "questions": [
+        "Which value would you ask about?",
+        "Name a record or process question before drawing a conclusion."
+      ],
+      "exampleApproach": "The 9.4 value stands out relative to the other supplied values. Checking a record, method or repeat measurement is more defensible than inventing a cause. No real testing is performed."
+    },
+    {
+      "id": "taster_community_health_worker",
+      "roleIds": [
+        "community_health_worker"
+      ],
+      "kind": "guided_taster",
+      "title": "Make a fictional resource list understandable",
+      "minutes": 10,
+      "brief": "Use only the fictional information supplied. Try the activity and notice your reaction; the example is not an aptitude score.",
+      "materials": {
+        "resources": [
+          {
+            "service": "Food collection",
+            "window": "Tuesday 9 am-noon",
+            "contact": "Ask the organizer about booking"
+          },
+          {
+            "service": "Paperwork help",
+            "window": "Wednesday 2-4 pm",
+            "contact": "Ask whether an appointment is required"
+          }
+        ],
+        "situation": "A fictional person can travel Tuesday 10-11 am and wants help finding food support."
+      },
+      "questions": [
+        "Which listed service would you ask about first?",
+        "What availability or access question still needs checking?"
+      ],
+      "exampleApproach": "The food-collection window overlaps the stated travel window. Confirm booking, eligibility and practical access rather than promising the person will be served."
+    },
+    {
+      "id": "taster_physical_therapist_assistant",
+      "roleIds": [
+        "physical_therapist_assistant"
+      ],
+      "kind": "guided_taster",
+      "title": "Communicate an observation clearly",
+      "minutes": 10,
+      "brief": "Use only the fictional information supplied. Try the activity and notice your reaction; the example is not an aptitude score.",
+      "materials": {
+        "scenario": "A fictional therapist asks for a concise observation from an assigned session. Notes say: the person asked to pause twice, said the instructions were confusing, and completed the agreed conversation about next steps. No treatment details are supplied."
+      },
+      "questions": [
+        "Write a factual update without inventing a diagnosis or recovery prediction.",
+        "What would you clarify with the therapist?"
+      ],
+      "exampleApproach": "Report the pauses and the stated confusion, and ask what clarification is needed. This is a communication exercise, not treatment guidance or a clinical-competence assessment."
+    },
+    {
+      "id": "taster_it_support",
+      "roleIds": [
+        "it_support"
+      ],
+      "kind": "guided_taster",
+      "title": "Ask better questions about an imaginary support request",
+      "minutes": 10,
+      "brief": "Use only the fictional information supplied. Try the activity and notice your reaction; the example is not an aptitude score.",
+      "materials": {
+        "request": "The printer does not work.",
+        "known": [
+          "One user has reported the issue.",
+          "No error message or last successful print is recorded."
+        ]
+      },
+      "questions": [
+        "Write two questions that would narrow the problem.",
+        "Write a calm next-step explanation without claiming the cause is known."
+      ],
+      "exampleApproach": "Ask what happens when printing, any error message, when it last worked, and whether others are affected. Do not invent a confirmed diagnosis or request a real password."
+    },
+    {
+      "id": "taster_sales_representative",
+      "roleIds": [
+        "sales_representative"
+      ],
+      "kind": "guided_taster",
+      "title": "Understand a fictional buying need",
+      "minutes": 10,
+      "brief": "Use only the fictional information supplied. Try the activity and notice your reaction; the example is not an aptitude score.",
+      "materials": {
+        "request": "A small business needs a storage product.",
+        "options": [
+          {
+            "label": "A",
+            "capacity": "5 units",
+            "delivery": "Next day"
+          },
+          {
+            "label": "B",
+            "capacity": "8 units",
+            "delivery": "Three days"
+          }
+        ],
+        "missing": [
+          "Required capacity",
+          "Deadline",
+          "Budget"
+        ]
+      },
+      "questions": [
+        "What would you ask before recommending either option?",
+        "Explain one trade-off without inventing a product claim."
+      ],
+      "exampleApproach": "Capacity, deadline and budget could change the recommendation. A faster delivery and a larger capacity are different benefits; do not assume which matters more."
+    },
+    {
+      "id": "taster_shipping_inventory_clerk",
+      "roleIds": [
+        "shipping_inventory_clerk"
+      ],
+      "kind": "guided_taster",
+      "title": "Compare a fictional shipment with its record",
+      "minutes": 10,
+      "brief": "Use only the fictional information supplied. Try the activity and notice your reaction; the example is not an aptitude score.",
+      "materials": {
+        "expectedBoxes": 10,
+        "receivedBoxes": 9,
+        "damagedAmongReceived": 1,
+        "policy": "Record all received boxes and flag damage separately. Ask the supervisor about the next action."
+      },
+      "questions": [
+        "How would you record quantity and damage separately?",
+        "Which discrepancy needs a follow-up question?"
+      ],
+      "exampleApproach": "Record 9 boxes received, including 1 damaged, against 10 expected. There are 8 apparently undamaged boxes, but that does not change the received total. Ask about the missing box and damage procedure."
+    },
+    {
+      "id": "worker_conversation",
+      "roleIds": [
+        "quality_engineer",
+        "bookkeeping",
+        "customer_support",
+        "electrical_apprentice",
+        "project_coordinator",
+        "graphic_designer",
+        "chemical_technician",
+        "community_health_worker",
+        "physical_therapist_assistant",
+        "it_support",
+        "sales_representative",
+        "shipping_inventory_clerk"
+      ],
+      "kind": "conversation_plan",
+      "title": "Plan a conversation with someone doing the work",
+      "minutes": 15,
+      "brief": "Choose someone you can actually contact yourself. Saving this plan does not book or complete a conversation.",
+      "questions": [
+        "What did you spend time doing yesterday?",
+        "Which part is satisfying, and which is draining?",
+        "What changes most across employers or settings?"
+      ],
+      "exampleApproach": "Save a role, your own proposed contact or contact-finding step, and three questions. Later record what was learned. Do not send any message automatically."
+    }
+  ]
+}

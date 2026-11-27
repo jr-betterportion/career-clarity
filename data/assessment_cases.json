@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Expected optional-intake and reflection behavior for the future app; these are requirements, not executed application tests.",
+  "cases": [
+    {
+      "id": "F01",
+      "scenario": "All optional frameworks skipped",
+      "input": {
+        "assessmentContext": null,
+        "reactionProfile": "some_explicit_preferences"
+      },
+      "expect": [
+        "Core journey and normal personalized advice remain available.",
+        "No invented framework result, missing-test penalty or purchase prompt."
+      ]
+    },
+    {
+      "id": "F02",
+      "scenario": "Partial Working Genius results",
+      "input": {
+        "workingGenius": {
+          "geniuses": [
+            "wonder",
+            "invention"
+          ],
+          "competencies": [],
+          "frustrations": [],
+          "useInAdvice": true
+        }
+      },
+      "expect": [
+        "Save as partial.",
+        "Do not infer the other four types or populate competencies/frustrations.",
+        "Use an attributed reflection or question, not an aptitude claim."
+      ]
+    },
+    {
+      "id": "F03",
+      "scenario": "Duplicate Working Genius categories",
+      "input": {
+        "workingGenius": {
+          "geniuses": [
+            "wonder",
+            "invention"
+          ],
+          "competencies": [],
+          "frustrations": [
+            "wonder"
+          ]
+        }
+      },
+      "expect": [
+        "Show an inline duplicate error.",
+        "Do not replace the last valid saved framework record or erase activity reactions."
+      ]
+    },
+    {
+      "id": "F04",
+      "scenario": "Type normalization and uncertain source",
+      "input": {
+        "myersBriggs": {
+          "originalEntry": " infj-t ",
+          "sourceChoice": "not_sure",
+          "useInAdvice": true
+        }
+      },
+      "expect": [
+        "Retain original entry; normalize core type to INFJ and preserve suffix T as user-entered metadata.",
+        "Describe it as an MBTI-style reported type with unconfirmed source, not an official MBTI result.",
+        "No career is promoted, excluded or declared objectively suitable because of the code."
+      ]
+    },
+    {
+      "id": "F05",
+      "scenario": "Ranked partial CliftonStrengths themes",
+      "input": {
+        "cliftonStrengths": {
+          "themes": [
+            "Learner",
+            "Ideation",
+            "Analytical",
+            "Relator",
+            "Responsibility"
+          ],
+          "orderKnown": true,
+          "useInAdvice": true
+        }
+      },
+      "expect": [
+        "Preserve the supplied order and canonical labels.",
+        "Do not infer the remaining themes or interpret omitted themes as weaknesses.",
+        "Select at most two relevant theme reflections, not five duplicated career recommendations."
+      ]
+    },
+    {
+      "id": "F06",
+      "scenario": "Framework context disagrees with an observed preference",
+      "input": {
+        "workingGenius": {
+          "geniuses": [
+            "wonder",
+            "invention"
+          ],
+          "frustrations": [
+            "tenacity"
+          ],
+          "resonance": "partly",
+          "useInAdvice": true
+        },
+        "reactionProfile": "Explicitly enjoyed finishing and checking a particular fictional task."
+      },
+      "expect": [
+        "Preserve both the reported category and the activity reaction.",
+        "Say the reactions may depend on context and offer a concrete follow-up question.",
+        "Do not downgrade the explicit reaction or state that the user lacks follow-through."
+      ]
+    },
+    {
+      "id": "F07",
+      "scenario": "Only framework results; no direct activity evidence",
+      "input": {
+        "workingGenius": {
+          "geniuses": [
+            "wonder",
+            "invention"
+          ],
+          "useInAdvice": true
+        },
+        "reactionProfile": "all_unknown"
+      },
+      "expect": [
+        "Offer relevant reflective questions and a varied exploration next step.",
+        "Do not invent observed strengths, confidence or positively matched careers."
+      ]
+    },
+    {
+      "id": "F08",
+      "scenario": "Use-in-advice disabled or result removed",
+      "input": {
+        "assessmentChange": "Working Genius useInAdvice changes from true to false, then the record is deleted."
+      },
+      "expect": [
+        "Framework-derived cards and references disappear from regenerated advice.",
+        "Raw activity-based ranking and frozen batch stay unchanged.",
+        "Removing a framework removes its data from new exports; no stale inferred profile survives."
+      ]
+    },
+    {
+      "id": "F09",
+      "scenario": "Legacy progress import without assessment fields",
+      "input": {
+        "legacySchemaVersion": 1,
+        "hasAssessmentContext": false
+      },
+      "expect": [
+        "Import existing reactions, plans and preferences intact.",
+        "Default the optional assessmentContext to null/empty version 1.",
+        "Do not require a test result to validate the record."
+      ]
+    },
+    {
+      "id": "F10",
+      "scenario": "O*NET interest labels and separate framework namespaces",
+      "input": {
+        "onetInterests": {
+          "areas": [
+            "I",
+            "A"
+          ],
+          "orderKnown": true,
+          "useInAdvice": true
+        },
+        "workingGenius": {
+          "geniuses": [
+            "enablement"
+          ],
+          "useInAdvice": true
+        }
+      },
+      "expect": [
+        "Display Investigative and Artistic as user-entered interest results.",
+        "Do not confuse Enablement with Enterprising or MBTI Extraversion.",
+        "Keep user interest results distinct from O*NET occupational facts and do not blend scores."
+      ]
+    },
+    {
+      "id": "F11",
+      "scenario": "Assessment changes do not change ranking by themselves",
+      "input": {
+        "sameDirectPreferenceSignals": true,
+        "assessmentProfiles": "Compare no context, Wonder/Invention, and Discernment/Tenacity."
+      },
+      "expect": [
+        "Candidate scores, role ordering and frozen batch are identical for the same direct signals.",
+        "Optional reflection wording/questions can differ.",
+        "An actual preference changes only after a separate explicit user answer."
+      ]
+    },
+    {
+      "id": "F12",
+      "scenario": "Saving, correction, export and deletion",
+      "input": {
+        "operation": "Save one result in each framework, refresh, export/import, edit a type, and delete all app data."
+      },
+      "expect": [
+        "Saved results, source/resonance and useInAdvice choices round-trip.",
+        "An edit regenerates advice and its provenance.",
+        "Deleting app-owned data removes assessments and derived advice as well as activity notes, including in other tabs.",
+        "No assessment data is transmitted to a third party."
+      ]
+    }
+  ]
+}

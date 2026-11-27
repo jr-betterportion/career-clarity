@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 1,
+  "configVersion": "2026-11-13.1",
+  "purpose": "Optional existing results enrich attributed personal reflection. Reflection associations below are original editorial prompts; they are not validated crosswalks, objective traits or career-fit weights.",
+  "intakeMode": "manual_existing_results_only",
+  "useByDefault": false,
+  "copy": {
+    "entryLabel": "Bring results you already have (optional)",
+    "intro": "Use familiar assessment language as another way to reflect on your reactions. You can skip this, edit it, or leave any result out of your advice.",
+    "sourceLabel": "Results you entered",
+    "interpretationLabel": "A reflection to consider",
+    "resonancePrompt": "How useful does this result feel to you now?"
+  },
+  "resonanceValues": [
+    "resonates",
+    "partly",
+    "does_not_resonate",
+    "not_sure"
+  ],
+  "frameworks": {
+    "workingGenius": {
+      "label": "Working Genius",
+      "groups": [
+        "geniuses",
+        "competencies",
+        "frustrations"
+      ],
+      "maximumPerGroup": 2,
+      "disjointGroups": true,
+      "allowPartial": true,
+      "inferUnenteredGroups": false,
+      "types": [
+        {
+          "id": "wonder",
+          "label": "Wonder",
+          "reflectionFeatureIds": [
+            "investigate"
+          ],
+          "question": "What questions or unmet needs would you enjoy having time to explore?"
+        },
+        {
+          "id": "invention",
+          "label": "Invention",
+          "reflectionFeatureIds": [
+            "create"
+          ],
+          "question": "Where would you like room to generate alternatives before choosing an approach?"
+        },
+        {
+          "id": "discernment",
+          "label": "Discernment",
+          "reflectionFeatureIds": [
+            "investigate",
+            "reconcile"
+          ],
+          "question": "When do you enjoy weighing an idea and noticing what might need refining?"
+        },
+        {
+          "id": "galvanizing",
+          "label": "Galvanizing",
+          "reflectionFeatureIds": [
+            "persuade",
+            "explain"
+          ],
+          "question": "What kinds of invitations to action feel energizing rather than pressuring?"
+        },
+        {
+          "id": "enablement",
+          "label": "Enablement",
+          "reflectionFeatureIds": [
+            "support"
+          ],
+          "question": "Which forms of helping someone move forward feel satisfying to you?"
+        },
+        {
+          "id": "tenacity",
+          "label": "Tenacity",
+          "reflectionFeatureIds": [
+            "organize",
+            "reconcile"
+          ],
+          "question": "What kind of follow-through makes completing a result feel worthwhile to you?"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.workinggenius.com/files/wg_teammap_fillable.pdf",
+        "https://files.tablegroup.com/wp-content/uploads/2021/02/02131649/capapro_library_post_six_geniuses_introduction.pdf"
+      ]
+    },
+    "myersBriggs": {
+      "label": "Myers-Briggs / MBTI-style type",
+      "validTypes": [
+        "ESTJ",
+        "ESTP",
+        "ESFJ",
+        "ESFP",
+        "ENTJ",
+        "ENTP",
+        "ENFJ",
+        "ENFP",
+        "ISTJ",
+        "ISTP",
+        "ISFJ",
+        "ISFP",
+        "INTJ",
+        "INTP",
+        "INFJ",
+        "INFP"
+      ],
+      "sourceChoices": [
+        "official_mbti",
+        "other_type_tool",
+        "not_sure"
+      ],
+      "preserveOriginalEntry": true,
+      "letterQuestions": {
+        "E": "Would talking a problem through help you get started, or would a quieter beginning work better in this setting?",
+        "I": "Would a quiet block to think before a conversation help you get started in this setting?",
+        "S": "Would working through a concrete example make this task easier to engage with?",
+        "N": "Would seeing the broader possibility before the details make this task more appealing?",
+        "T": "What kinds of reasoning or evidence would you enjoy weighing while still considering the people affected?",
+        "F": "How would understanding the effects on people help you engage with a decision while still checking the evidence?",
+        "J": "Would clear plans and defined finish points help this day work better for you?",
+        "P": "Would leaving room to adapt the plan help you engage with this kind of day?"
+      },
+      "axes": [
+        {
+          "id": "EI",
+          "letters": [
+            "E",
+            "I"
+          ],
+          "question": "What balance of conversation and independent reflection would you like to test in a working day?",
+          "reflectionFeatureIds": [
+            "frequent_interaction",
+            "independent_focus"
+          ]
+        },
+        {
+          "id": "SN",
+          "letters": [
+            "S",
+            "N"
+          ],
+          "question": "When learning a new task, what mix of concrete examples and broader possibilities helps you engage?",
+          "reflectionFeatureIds": [
+            "clear_procedures",
+            "create"
+          ]
+        },
+        {
+          "id": "TF",
+          "letters": [
+            "T",
+            "F"
+          ],
+          "question": "What balance of evidence, consistency and effects on people would you like in the decisions you make?",
+          "reflectionFeatureIds": [
+            "investigate",
+            "support"
+          ]
+        },
+        {
+          "id": "JP",
+          "letters": [
+            "J",
+            "P"
+          ],
+          "question": "What mix of planning and adapting would you like to try, rather than assume from a type label?",
+          "reflectionFeatureIds": [
+            "planned_pace",
+            "reactive_pace"
+          ]
+        }
+      ],
+      "sourceUrls": [
+        "https://www.myersbriggs.org/my-mbti-personality-type/the-mbti-preferences/"
+      ]
+    },
+    "cliftonStrengths": {
+      "label": "CliftonStrengths / StrengthsFinder",
+      "minimumThemesWhenProvided": 1,
+      "maximumThemes": 34,
+      "allowPartial": true,
+      "rankMeans": "Order supplied by the user, not ability or fit in an occupation.",
+      "themes": [
+        {
+          "id": "achiever",
+          "label": "Achiever",
+          "reflectionFeatureIds": [
+            "organize"
+          ],
+          "question": "What kind of progress feels meaningful, rather than merely busy?"
+        },
+        {
+          "id": "activator",
+          "label": "Activator",
+          "reflectionFeatureIds": [
+            "build_repair",
+            "create"
+          ],
+          "question": "When does trying a small next step help you learn?"
+        },
+        {
+          "id": "adaptability",
+          "label": "Adaptability",
+          "reflectionFeatureIds": [
+            "reactive_pace",
+            "changing_tasks"
+          ],
+          "question": "Which changes feel engaging, and which interrupt work you care about?"
+        },
+        {
+          "id": "analytical",
+          "label": "Analytical",
+          "reflectionFeatureIds": [
+            "investigate",
+            "reconcile"
+          ],
+          "question": "What questions do you enjoy answering by checking the evidence?"
+        },
+        {
+          "id": "arranger",
+          "label": "Arranger",
+          "reflectionFeatureIds": [
+            "organize"
+          ],
+          "question": "Which combinations of people, tasks or resources do you enjoy arranging?"
+        },
+        {
+          "id": "belief",
+          "label": "Belief",
+          "reflectionFeatureIds": [],
+          "question": "What values would you want your daily work to respect?"
+        },
+        {
+          "id": "command",
+          "label": "Command",
+          "reflectionFeatureIds": [
+            "persuade"
+          ],
+          "question": "When does speaking clearly or taking a position feel useful to you?"
+        },
+        {
+          "id": "communication",
+          "label": "Communication",
+          "reflectionFeatureIds": [
+            "explain"
+          ],
+          "question": "What ideas would you enjoy helping other people understand?"
+        },
+        {
+          "id": "competition",
+          "label": "Competition",
+          "reflectionFeatureIds": [],
+          "question": "What kind of comparison motivates you without narrowing your attention to a score?"
+        },
+        {
+          "id": "connectedness",
+          "label": "Connectedness",
+          "reflectionFeatureIds": [
+            "support"
+          ],
+          "question": "When does seeing how your work connects with other people feel meaningful?"
+        },
+        {
+          "id": "consistency",
+          "label": "Consistency",
+          "reflectionFeatureIds": [
+            "clear_procedures"
+          ],
+          "question": "What rules or expectations would help a workplace feel fair to you?"
+        },
+        {
+          "id": "context",
+          "label": "Context",
+          "reflectionFeatureIds": [
+            "investigate"
+          ],
+          "question": "When does understanding what happened before help you enjoy a task?"
+        },
+        {
+          "id": "deliberative",
+          "label": "Deliberative",
+          "reflectionFeatureIds": [
+            "reconcile"
+          ],
+          "question": "Which decisions would you like time to examine before committing?"
+        },
+        {
+          "id": "developer",
+          "label": "Developer",
+          "reflectionFeatureIds": [
+            "support"
+          ],
+          "question": "What kinds of small growth in another person would you enjoy supporting?"
+        },
+        {
+          "id": "discipline",
+          "label": "Discipline",
+          "reflectionFeatureIds": [
+            "clear_procedures",
+            "organize"
+          ],
+          "question": "Which routines help you do work you enjoy, and which feel constraining?"
+        },
+        {
+          "id": "empathy",
+          "label": "Empathy",
+          "reflectionFeatureIds": [
+            "support"
+          ],
+          "question": "When does understanding another person feel energizing, and when do you need a boundary?"
+        },
+        {
+          "id": "focus",
+          "label": "Focus",
+          "reflectionFeatureIds": [
+            "planned_pace"
+          ],
+          "question": "What would you like uninterrupted time to work toward?"
+        },
+        {
+          "id": "futuristic",
+          "label": "Futuristic",
+          "reflectionFeatureIds": [
+            "create"
+          ],
+          "question": "What possibilities would you enjoy helping a team picture more clearly?"
+        },
+        {
+          "id": "harmony",
+          "label": "Harmony",
+          "reflectionFeatureIds": [
+            "support"
+          ],
+          "question": "How do you like helping people make progress when their preferences differ?"
+        },
+        {
+          "id": "ideation",
+          "label": "Ideation",
+          "reflectionFeatureIds": [
+            "create"
+          ],
+          "question": "What kinds of alternative ideas do you enjoy developing?"
+        },
+        {
+          "id": "includer",
+          "label": "Includer",
+          "reflectionFeatureIds": [
+            "support"
+          ],
+          "question": "When would making it easier for someone to participate feel satisfying?"
+        },
+        {
+          "id": "individualization",
+          "label": "Individualization",
+          "reflectionFeatureIds": [
+            "support"
+          ],
+          "question": "What do you enjoy noticing about how different people work?"
+        },
+        {
+          "id": "input",
+          "label": "Input",
+          "reflectionFeatureIds": [
+            "investigate"
+          ],
+          "question": "What information do you like collecting, and when does collecting stop being useful?"
+        },
+        {
+          "id": "intellection",
+          "label": "Intellection",
+          "reflectionFeatureIds": [
+            "independent_focus"
+          ],
+          "question": "What questions would you enjoy having time to think through?"
+        },
+        {
+          "id": "learner",
+          "label": "Learner",
+          "reflectionFeatureIds": [
+            "investigate"
+          ],
+          "question": "What would you like to keep learning through the daily work itself?"
+        },
+        {
+          "id": "maximizer",
+          "label": "Maximizer",
+          "reflectionFeatureIds": [
+            "create",
+            "reconcile"
+          ],
+          "question": "When do you enjoy improving something that already works?"
+        },
+        {
+          "id": "positivity",
+          "label": "Positivity",
+          "reflectionFeatureIds": [
+            "support"
+          ],
+          "question": "What kinds of encouragement feel natural and helpful to you?"
+        },
+        {
+          "id": "relator",
+          "label": "Relator",
+          "reflectionFeatureIds": [
+            "support"
+          ],
+          "question": "How much opportunity for ongoing working relationships would you like?"
+        },
+        {
+          "id": "responsibility",
+          "label": "Responsibility",
+          "reflectionFeatureIds": [
+            "organize"
+          ],
+          "question": "Which commitments would you feel glad to own, with clear and reasonable boundaries?"
+        },
+        {
+          "id": "restorative",
+          "label": "Restorative",
+          "reflectionFeatureIds": [
+            "investigate",
+            "build_repair"
+          ],
+          "question": "What kinds of problems do you enjoy helping put right?"
+        },
+        {
+          "id": "self_assurance",
+          "label": "Self-Assurance",
+          "reflectionFeatureIds": [],
+          "question": "When do you trust your judgment, and what information helps you check it?"
+        },
+        {
+          "id": "significance",
+          "label": "Significance",
+          "reflectionFeatureIds": [],
+          "question": "What impact would make a working day feel worthwhile to you?"
+        },
+        {
+          "id": "strategic",
+          "label": "Strategic",
+          "reflectionFeatureIds": [
+            "organize",
+            "investigate"
+          ],
+          "question": "When do you enjoy comparing possible routes to a goal?"
+        },
+        {
+          "id": "woo",
+          "label": "Woo",
+          "reflectionFeatureIds": [
+            "frequent_interaction"
+          ],
+          "question": "What kinds of new conversations do you enjoy starting?"
+        }
+      ],
+      "sourceUrls": [
+        "https://www.gallup.com/cliftonstrengths/en/253715/34-cliftonstrengths-themes.aspx",
+        "https://www.gallup.com/cliftonstrengths/en/strengthsfinder.aspx"
+      ]
+    },
+    "onetInterests": {
+      "label": "Existing O*NET Interest Profiler / RIASEC results",
+      "maximumAreas": 3,
+      "allowPartial": true,
+      "areas": [
+        {
+          "id": "R",
+          "label": "Realistic",
+          "reflectionFeatureIds": [
+            "build_repair"
+          ],
+          "question": "Which daily activities would help you test whether this reported interest feels right to you?"
+        },
+        {
+          "id": "I",
+          "label": "Investigative",
+          "reflectionFeatureIds": [
+            "investigate"
+          ],
+          "question": "Which daily activities would help you test whether this reported interest feels right to you?"
+        },
+        {
+          "id": "A",
+          "label": "Artistic",
+          "reflectionFeatureIds": [
+            "create"
+          ],
+          "question": "Which daily activities would help you test whether this reported interest feels right to you?"
+        },
+        {
+          "id": "S",
+          "label": "Social",
+          "reflectionFeatureIds": [
+            "support",
+            "explain"
+          ],
+          "question": "Which daily activities would help you test whether this reported interest feels right to you?"
+        },
+        {
+          "id": "E",
+          "label": "Enterprising",
+          "reflectionFeatureIds": [
+            "persuade"
+          ],
+          "question": "Which daily activities would help you test whether this reported interest feels right to you?"
+        },
+        {
+          "id": "C",
+          "label": "Conventional",
+          "reflectionFeatureIds": [
+            "organize",
+            "reconcile"
+          ],
+          "question": "Which daily activities would help you test whether this reported interest feels right to you?"
+        }
+      ],
+      "scoreInputRequired": false,
+      "sourceUrls": [
+        "https://www.onetcenter.org/IP.html",
+        "https://onetinterestprofiler.org/"
+      ]
+    }
+  },
+  "adviceContract": {
+    "rankingEffect": "none_automatically",
+    "reflectionAssociations": "Suggestions for relating framework language to an explicit reaction or a question to test; never create an answer or a job ranking from them.",
+    "defaultOverviewWords": [
+      180,
+      300
+    ],
+    "expandedAdviceMaximumWords": 650,
+    "maximumFrameworkReflections": 3,
+    "maximumHighlightedCliftonThemes": 2,
+    "sections": [
+      "your_actual_reactions",
+      "optional_framework_context",
+      "agreements_and_tensions",
+      "work_conditions_to_test",
+      "directions_to_explore",
+      "one_next_step"
+    ],
+    "provenanceKinds": [
+      "direct_reaction",
+      "user_reported_framework",
+      "user_endorsed_interpretation",
+      "occupational_information",
+      "editorial_reflection_prompt"
+    ],
+    "neverInfer": [
+      "assessment_type_from_reactions",
+      "unentered_results",
+      "career_aptitude",
+      "objective_personality",
+      "fixed_inability",
+      "framework_agreement_as_independent_validation"
+    ],
+    "forbiddenClaims": [
+      "This proves you are suited to this job.",
+      "Your type means you cannot do this work.",
+      "Three assessments confirm your ideal career."
+    ]
+  }
+}

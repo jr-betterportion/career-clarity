@@ -1,0 +1,34 @@
+# Founder decisions, revision 4 (JR, 27 November 2026)
+
+These answers come from JR in a question round on 2026-11-27. They **override** the "working assumptions" in `BUILD_BRIEF.md` and `docs/PREBUILD_AUDIT.md` wherever they differ. Everything else in revision 3 stands.
+
+## The core idea, in JR's words
+
+> "the goal is to stimulate pain points of people like a salesman would do since people often remember negative experiences better than other experiences and so they can easily remember once given a realistic scenario or example or story what they didn't like about doing that job or task or role or how they didn't like leadership or something. so the goal wouldn't be only to narrow down possible jobs (although it is still that) it is also to gather feedback about the person to help them realize what work suits them and would bless them"
+
+So the app has two jobs, equally important:
+1. **Surface what drains people.** Realistic stories and scenarios jog memories of what they disliked in past work: tasks, settings, pace, people, leadership. Capturing that is a result in itself.
+2. **Narrow the options.** Use those reactions, plus what they liked, against each job's real task mix to suggest roles worth a look.
+
+## Decisions
+
+| Topic | Decision |
+|---|---|
+| **Audience** | First: SPO missionaries finishing their years with SPO, and college students in campus ministry. Later: any 18–26 year old. Write for someone who has done some work (a job, a mission year, campus leadership), not someone with no experience. |
+| **Dislikes from past work** | An early, optional step: tick dislikes from a list plus add their own words. Covers tasks ("cold calling", "sitting all day"), conditions ("no clear plan", "constant interruptions") and people/leadership ("micromanaged", "no feedback", "toxic team"). The app **takes note**; it does not hide roles. |
+| **What a dislike does** | It is a signal about the person, matched against each role's task mix. It feeds the "worth a look" suggestions and the reflection. Never hide a role because of it. |
+| **Faith** | Plain career tool. One optional reflection prompt about calling or how their work serves others. |
+| **Release** | **Local only for now.** Build and verify on this Mac. No hosting, no deployment, no accounts. Progress saved in the browser. (Prepare static hosting config, but do not deploy. `HOSTING_BLOCKED` is expected and fine.) |
+| **Roles** | Keep the 12 supplied roles and **add about 6** that these groups often consider: K-12 teacher, nonprofit development/fundraising, youth or campus ministry, registered nurse, counselor or social worker, marketing coordinator. Write them to the same standard as the 12 (2 stories each, a relevant taster, sources), marked pending human review. |
+| **Stories** | Made-up illustrative examples only, clearly labeled. No real interviews planned. |
+| **Task mix data** | Use **O*NET** (U.S. Department of Labor, CC BY 4.0) for each role's task mix: work activities and work context, e.g. time spent sitting, contact with the public, deadline pressure, physical work, working with a team. Show these as **facts about the job** ("about 70% of the day at a desk", O*NET-sourced, with attribution and the O*NET-SOC code). This replaces the brief's ban on task-frequency figures **for job facts only**. Still no percentages or fit scores about the person. |
+| **People and leadership pain** | All three: (a) every story includes a realistic people or leadership moment (a micromanaging lead, unclear direction, a hard customer, a supportive mentor); (b) a separate set of short standalone team/leadership scenarios people can react to; (c) the work tasks themselves. People/leadership reactions feed the reflection and become **questions to ask in an interview** ("How are decisions made here?"). They describe workplaces, not occupations, so they do not rank roles. |
+| **Recommendations** | "Worth a look" suggestions with plain reasons tied to the task mix and the person's reactions ("less phone time, more hands-on problem solving"). **No match score per role for now**; maybe later if real usage data supports it. |
+| **Assessments** | All four, optional: Working Genius, Myers-Briggs (MBTI-style), CliftonStrengths, O*NET interests (RIASEC). Rules in `docs/OPTIONAL_ASSESSMENTS.md` stand. |
+| **Ending** | Both: the personal reflection (what drew them, what drained them, how their assessments connect, interview questions to ask, one next step) **and** a short list of up to three directions they chose. Printable / save as PDF. |
+| **Brand and name** | "Career Clarity", a Better Portion product. Better Portion's look: porcelain / navy / terracotta, Lora headings + Work Sans text (see `~/dev/betterportion-site` for tokens). Footer: "Career Clarity by Better Portion". |
+
+## What changes in the acceptance work
+
+- Add acceptance scenarios for: the dislikes step (tick, own words, skip, edit, delete), dislike-to-task-mix matching with reasons, people/leadership moments in every story, the standalone scenarios, interview questions in the reflection, the O*NET task-mix display with attribution, the 6 new roles, and the up-to-three directions list.
+- Hosting is out of scope: report `VERIFIED_LOCAL`.
