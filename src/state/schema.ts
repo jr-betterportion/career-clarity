@@ -53,12 +53,17 @@ export const signalSchema = z.object({
 
 export const batchSchema = z.object({
   id,
-  /** Frozen once created. Only "Not for this batch" changes it. */
+  /** Frozen once chosen. Only "Not for this batch" changes it (and, once, the filling of `pending` slots). */
   storyIds: z.array(id).min(1).max(6),
   /** Why each story is in the batch, same order as `storyIds`. */
   slots: z.array(z.enum(['entry', 'supported', 'broadening', 'fallback'])).max(6),
   /** True when there was not enough positive evidence to fill the supported slots. */
   sparseEvidence: z.boolean(),
+  /**
+   * How many slots are still to be chosen. Only set on a set started from a story, until the person moves on
+   * from that story; then the slots are filled once and this field is removed. Absent on every frozen set.
+   */
+  pending: z.number().int().min(1).max(5).optional(),
   viewedStoryIds: z.array(id).max(6).default([]),
   completedStoryIds: z.array(id).max(6).default([]),
   /** Roles the person swapped out with "Not for this batch". Not a dislike. */

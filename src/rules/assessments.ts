@@ -153,13 +153,18 @@ export function validateWorkingGenius(input: WorkingGeniusInput): IntakeResult<W
   return finish(errors, { ...(groups as Pick<WorkingGenius, WorkingGeniusGroup>), ...shared });
 }
 
-/** `" infj-t "` becomes type INFJ with suffix T; the entry as typed is kept. The suffix is stored, never interpreted. */
+/**
+ * `" infj-t "` becomes type INFJ with suffix T, and the entry is kept as typed apart from the surrounding spaces.
+ * Spaces between the four letters are fine ("I N F J"); a suffix follows a hyphen or a space ("INFJ-T", "infj t");
+ * a hyphen with nothing after it is ignored ("INFJ-"). The suffix is stored, never interpreted.
+ */
 export function validateMyersBriggs(input: MyersBriggsInput): IntakeResult<MyersBriggs> {
   const errors: IntakeError[] = [];
   const { validTypes, sourceChoices } = assessmentConfig.frameworks.myersBriggs;
-  const originalEntry = input.originalEntry ?? '';
-  const normalized = originalEntry.trim().toUpperCase();
-  const match = /^([A-Z]{4})(?:\s*-\s*([A-Z0-9]{1,8}))?$/.exec(normalized);
+  const originalEntry = (input.originalEntry ?? '').trim();
+  const normalized = originalEntry.toUpperCase();
+  const parts = /^([A-Z])\s*([A-Z])\s*([A-Z])\s*([A-Z])(?:\s*-\s*([A-Z0-9]{1,8})?|\s+([A-Z0-9]{1,8}))?$/.exec(normalized);
+  const match = parts && [parts[0], parts.slice(1, 5).join(''), parts[5] ?? parts[6]];
   if (!normalized) errors.push({ field: 'originalEntry', code: 'empty', message: 'Nothing is entered yet. Type a four-letter type such as INFJ, or skip this result.' });
   else if (originalEntry.length > 40 || !match || !validTypes.includes(match[1]!)) {
     errors.push({ field: 'originalEntry', code: 'invalid_type', message: 'That is not a four-letter type. Use letters like INFJ.' });
@@ -213,6 +218,7 @@ export function validateAssessment<F extends FrameworkId>(framework: F, input: A
 // Attributed display wording
 
 const list = (items: string[]) => (items.length <= 1 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
+const WG_SINGULAR: Record<WorkingGeniusGroup, string> = { geniuses: 'genius', competencies: 'competency', frustrations: 'frustration' };
 
 export function workingGeniusLabel(id: string): string {
   return assessmentConfig.frameworks.workingGenius.types.find((t) => t.id === id)?.label ?? id;
@@ -235,7 +241,7 @@ export function describeAssessment<F extends FrameworkId>(framework: F, record: 
   switch (framework) {
     case 'workingGenius': {
       const r = record as WorkingGenius;
-      const parts = WG_GROUPS.filter((g) => r[g].length).map((g) => `${list(r[g].map(workingGeniusLabel))} as Working Genius ${g}`);
+      const parts = WG_GROUPS.filter((g) => r[g].length).map((g) => `${list(r[g].map(workingGeniusLabel))} as ${r[g].length > 1 ? `Working Genius ${g}` : `a Working Genius ${WG_SINGULAR[g]}`}`);
       return `You entered ${list(parts)}.`;
     }
     case 'myersBriggs': {
@@ -246,11 +252,13 @@ export function describeAssessment<F extends FrameworkId>(framework: F, record: 
     }
     case 'cliftonStrengths': {
       const r = record as CliftonStrengths;
+      if (r.themes.length === 1) return `You entered ${cliftonLabel(r.themes[0]!)} as a CliftonStrengths theme.`;
       return `You entered ${list(r.themes.map(cliftonLabel))} as CliftonStrengths themes${r.orderKnown ? ', in that order' : ', in no particular order'}.`;
     }
     default: {
       const r = record as OnetInterests;
-      return `You entered ${list(r.areas.map(interestLabel))} as O*NET interest areas from an interest profiler${r.orderKnown ? ', in that order' : ''}. These are your reported interests, not facts about any occupation.`;
+      const many = r.areas.length > 1;
+      return `You entered ${list(r.areas.map(interestLabel))} as ${many ? 'O*NET interest areas' : 'an O*NET interest area'} from an interest profiler${many && r.orderKnown ? ', in that order' : ''}. ${many ? 'These are your reported interests' : 'This is your reported interest'}, not ${many ? 'facts' : 'a fact'} about any occupation.`;
     }
   }
 }

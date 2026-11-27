@@ -106,8 +106,9 @@ export function Explore() {
         <div className="sections">
           <section className="stack" aria-labelledby="set">
             <h2 id="set">Your set of three</h2>
-            <BatchProgress current={Math.min(done + 1, stories.length)} total={stories.length} />
+            <BatchProgress current={Math.min(done + 1, stories.length)} total={stories.length + (batch.pending ?? 0)} />
             {batch.sparseEvidence && <p>{SPARSE}</p>}
+            {batch.pending && <p>The rest of this set is chosen when you move on from the first example, from what you have said by then.</p>}
             <div className="actions">
               {next && (
                 <LinkButton to={`/story/${next.id}`} variant="primary" main>

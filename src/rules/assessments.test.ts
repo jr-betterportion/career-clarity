@@ -44,9 +44,10 @@ describe('Working Genius intake (A02)', () => {
 });
 
 describe('Myers-Briggs-style intake (A03)', () => {
-  it('F04: " infj-t " becomes INFJ with suffix T, the entry is kept, and the source stays unconfirmed', () => {
+  it('F04: " infj-t " becomes INFJ with suffix T, the entry is kept as typed without the surrounding spaces, and the source stays unconfirmed', () => {
+    expect(input('F04').myersBriggs.originalEntry).toBe(' infj-t ');
     const record = value(validateMyersBriggs(input('F04').myersBriggs));
-    expect(record).toEqual({ typeCode: 'INFJ', originalEntry: ' infj-t ', suffix: 'T', sourceChoice: 'not_sure', useInAdvice: true });
+    expect(record).toEqual({ typeCode: 'INFJ', originalEntry: 'infj-t', suffix: 'T', sourceChoice: 'not_sure', useInAdvice: true });
     const described = describeAssessment('myersBriggs', record);
     expect(described).toContain('You entered INFJ as an MBTI-style type (source not confirmed).');
     expect(described).toContain('not interpreted');
@@ -55,10 +56,29 @@ describe('Myers-Briggs-style intake (A03)', () => {
 
   it('accepts all sixteen types and rejects everything else with a fixable message', () => {
     for (const type of assessmentConfig.frameworks.myersBriggs.validTypes) expect(value(validateMyersBriggs({ originalEntry: type.toLowerCase() })).typeCode).toBe(type);
-    for (const bad of ['INFX', 'INF', 'INFJJ', 'IN FJ', 'XXXX', 'INFJ-', '1234']) expect(codes(validateMyersBriggs({ originalEntry: bad }))).toEqual(['originalEntry:invalid_type']);
+    for (const bad of ['INFX', 'INF', 'INFJJ', 'INFJT', 'XXXX', '1234', 'I-N-F-J', 'INFJ--T', 'INFJ-T-A', 'INFJ T A', 'INFJ-TOOLONGSUFFIX', 'I N F', 'JFNI', 'INFJ.', `INFJ-${'A'.repeat(40)}`]) {
+      expect(codes(validateMyersBriggs({ originalEntry: bad })), bad).toEqual(['originalEntry:invalid_type']);
+    }
     expect(codes(validateMyersBriggs({ originalEntry: '  ' }))).toEqual(['originalEntry:empty']);
     expect(codes(validateMyersBriggs({ originalEntry: 'ENTP', sourceChoice: 'a_friend' }))).toEqual(['sourceChoice:invalid_choice']);
     expect(describeAssessment('myersBriggs', value(validateMyersBriggs({ originalEntry: 'ENTP', sourceChoice: 'official_mbti' })))).toContain('you reported from an official MBTI assessment');
+  });
+
+  it('accepts spaces between the letters and a trailing or spaced suffix, as the field hint says', () => {
+    const entries: [typed: string, typeCode: string, suffix: string | undefined, kept: string][] = [
+      ['I N F J', 'INFJ', undefined, 'I N F J'],
+      ['infj t', 'INFJ', 'T', 'infj t'],
+      ['INFJ-', 'INFJ', undefined, 'INFJ-'],
+      [' infj-t ', 'INFJ', 'T', 'infj-t'],
+      ['IN FJ', 'INFJ', undefined, 'IN FJ'],
+      ['e n t p - a', 'ENTP', 'A', 'e n t p - a'],
+      ['\tISTJ -\n', 'ISTJ', undefined, 'ISTJ -'],
+      ['INFJ  T2', 'INFJ', 'T2', 'INFJ  T2'],
+    ];
+    for (const [typed, typeCode, suffix, kept] of entries) {
+      const record = value(validateMyersBriggs({ originalEntry: typed }));
+      expect(record, typed).toEqual({ typeCode, originalEntry: kept, ...(suffix ? { suffix } : {}), sourceChoice: 'not_sure', useInAdvice: false });
+    }
   });
 });
 
@@ -77,7 +97,7 @@ describe('CliftonStrengths intake (A04)', () => {
     expect(codes(validateCliftonStrengths({ themes: ['Learner', 'learner'] }))).toEqual(['themes:duplicate']);
     expect(codes(validateCliftonStrengths({ themes: ['Wonder'] }))).toEqual(['themes:unknown_value']);
     expect(codes(validateCliftonStrengths({ themes: [] }))).toEqual(['themes:empty']);
-    expect(describeAssessment('cliftonStrengths', value(validateCliftonStrengths({ themes: ['Woo'] })))).toContain('in no particular order');
+    expect(describeAssessment('cliftonStrengths', value(validateCliftonStrengths({ themes: ['Woo', 'Learner'] })))).toContain('in no particular order');
   });
 });
 
@@ -113,5 +133,15 @@ describe('shared fields', () => {
     const record = value(validateOnetInterests({ areas: ['R'], sourceDescription: ' school careers office ', resultDate: '2024-05', resonance: 'partly', note: ' fits the workshop part ' }));
     expect(record).toEqual({ areas: ['R'], orderKnown: false, sourceDescription: 'school careers office', resultDate: '2024-05', resonance: 'partly', note: 'fits the workshop part', useInAdvice: false });
     expect(codes(validateOnetInterests({ areas: ['R'], resultDate: 'last spring', resonance: 'totally', note: 'x'.repeat(501) }))).toEqual(['note:too_long', 'resultDate:invalid_date', 'resonance:invalid_choice']);
+  });
+});
+
+describe('one entered item is worded in the singular', () => {
+  it('a single genius, frustration, theme or interest area', () => {
+    expect(describeAssessment('workingGenius', value(validateWorkingGenius({ geniuses: ['wonder'] })))).toBe('You entered Wonder as a Working Genius genius.');
+    expect(describeAssessment('workingGenius', value(validateWorkingGenius({ competencies: ['invention'], frustrations: ['tenacity'] })))).toBe('You entered Invention as a Working Genius competency and Tenacity as a Working Genius frustration.');
+    expect(describeAssessment('workingGenius', value(validateWorkingGenius({ geniuses: ['wonder', 'invention'] })))).toBe('You entered Wonder and Invention as Working Genius geniuses.');
+    expect(describeAssessment('cliftonStrengths', value(validateCliftonStrengths({ themes: ['Woo'], orderKnown: true })))).toBe('You entered Woo as a CliftonStrengths theme.');
+    expect(describeAssessment('onetInterests', value(validateOnetInterests({ areas: ['S'], orderKnown: true })))).toBe('You entered Social as an O*NET interest area from an interest profiler. This is your reported interest, not a fact about any occupation.');
   });
 });

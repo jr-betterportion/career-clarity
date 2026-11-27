@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { content } from '../content';
 import { composeReflection } from '../rules/reflection';
 import { rankStories } from '../rules/engine';
-import { FakeStorage, richState, T0 } from '../testing/helpers';
+import { build, FakeStorage, fresh, richState, step, T0 } from '../testing/helpers';
 import * as a from './actions';
 import { LIMITS, RECOVERY_KEY, STATE_KEY, stateSchema, type AppState } from './schema';
-import { exportJson, findUnavailableReferences, parseStateDocument } from './serialize';
+import { exportJson, findUnavailableReferences, parseStateDocument, summarizeState } from './serialize';
 import { createStore } from './store';
 
 function open(storage: FakeStorage | null = new FakeStorage()) {
@@ -250,7 +250,7 @@ describe('JSON backup and import (D02, D03, A09, F09, F12)', () => {
     expect(store.applyImport(preview).ok).toBe(true);
     expect(withoutClock(state())).toEqual(withoutClock(before));
     expect(state().assessmentContext!.onetInterests!.useInAdvice).toBe(false);
-    expect(state().assessmentContext!.myersBriggs).toMatchObject({ originalEntry: ' infj-t ', suffix: 'T', sourceChoice: 'not_sure' });
+    expect(state().assessmentContext!.myersBriggs).toMatchObject({ originalEntry: 'infj-t', suffix: 'T', sourceChoice: 'not_sure' });
     expect(withoutClock(stored(storage))).toEqual(withoutClock(before));
     expect(withoutClock(open(storage).state())).toEqual(withoutClock(before));
     expect(rankStories(state())).toEqual(rankStories(before));
@@ -373,5 +373,63 @@ describe('JSON backup and import (D02, D03, A09, F09, F12)', () => {
     expect(state().signals.map((s) => s.featureId)).toEqual(['persuade']);
     expect(state().revision).toBeGreaterThan(richState().revision);
     expect(stored(storage).signals).toHaveLength(1);
+  });
+});
+
+describe('"is there anything to delete?" (D05)', () => {
+  const isEmpty = (state: AppState) => summarizeState(state).isEmpty;
+
+  it('a fresh document is empty whatever its revision and timestamp', () => {
+    expect(isEmpty(fresh())).toBe(true);
+    expect(isEmpty({ ...fresh(), revision: 41, updatedAt: '2027-01-01T00:00:00.000Z' })).toBe(true);
+  });
+
+  it('one story opened plus a comparison is stored data, although every count is zero', () => {
+    const state = build([step(a.markStoryViewed, { storyId: 'quality_engineer_a' }), step(a.setComparison, { storyIds: ['quality_engineer_a', 'bookkeeping_a'] })]);
+    expect(summarizeState(state)).toMatchObject({ reactions: 0, dislikes: 0, peopleReactions: 0, savedResults: 0, nextSteps: 0, directions: 0, notes: 0, isEmpty: false });
+  });
+
+  it('every field that can hold something counts, one at a time', () => {
+    const base = fresh();
+    const withOne: Partial<AppState>[] = [
+      { seenStoryIds: ['quality_engineer_a'] },
+      { comparison: ['quality_engineer_a'] },
+      { hiddenAdviceIds: ['faith:prompt'] },
+      { priorities: ['investigate'] },
+      { currentBatchId: 'b1' },
+      { practicalNotes: { flaggedStoryIds: ['quality_engineer_a'] } },
+      { practicalNotes: { pay: 'rent' } },
+      { notes: { general: 'x' } },
+      { directions: ['quality_engineer'] },
+      { faithNote: 'x' },
+      { dislikes: { ticked: [], own: [{ id: 'o1', text: 'x' }] } },
+      { workplaceReactions: { sc_one_priority: { answer: 'fine', updatedAt: T0 } } },
+      { signals: richState().signals.slice(0, 1) },
+      { batches: richState().batches },
+      { experiments: richState().experiments.slice(0, 1) },
+      { assessmentContext: richState().assessmentContext },
+    ];
+    for (const part of withOne) expect(isEmpty({ ...base, ...part }), Object.keys(part)[0]).toBe(false);
+    // every state field is either covered above or is one of the five document fields
+    const covered = new Set([...withOne.flatMap((part) => Object.keys(part)), 'app', 'schemaVersion', 'contentVersion', 'revision', 'updatedAt']);
+    expect(Object.keys(stateSchema.shape).filter((key) => !covered.has(key))).toEqual([]);
+  });
+
+  it('containers left behind after everything in them was removed are still nothing to delete', () => {
+    const emptied = build([
+      step(a.toggleDislike, { dislikeId: 'sitting' }),
+      step(a.toggleDislike, { dislikeId: 'sitting' }),
+      step(a.setWorkplaceReaction, { id: 'sc_one_priority', answer: 'fine' }),
+      step(a.clearWorkplaceReaction, { id: 'sc_one_priority' }),
+      step(a.toggleStoryFlag, { storyId: 'quality_engineer_a' }),
+      step(a.toggleStoryFlag, { storyId: 'quality_engineer_a' }),
+      step(a.addDirection, { roleId: 'quality_engineer' }),
+      step(a.removeDirection, { roleId: 'quality_engineer' }),
+      step(a.saveAssessment, { framework: 'myersBriggs', input: { originalEntry: 'INFJ' } }),
+      step(a.deleteAssessment, { framework: 'myersBriggs' }),
+    ]);
+    expect(emptied.dislikes).toEqual({ ticked: [], own: [] });
+    expect(isEmpty(emptied)).toBe(true);
+    expect(isEmpty(richState())).toBe(false);
   });
 });

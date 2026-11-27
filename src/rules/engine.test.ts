@@ -179,7 +179,8 @@ describe('reasons', () => {
     const explanation = explainStory(story('quality_engineer_a'), { signals: [sig('6', 'explain', 'yes')], priorities: [] });
     expect(explanation.positives).toEqual([]);
     expect(explanation.standing).toBe('unscored');
-    expect(explanation.supportingLikes[0]!.text).toBe('You liked "Explaining ideas" in this example. "Investigating problems" and "Checking details" are still unclear.');
+    // "Explaining ideas" is the general prompt the person answered; the unanswered ones are named as this story words them.
+    expect(explanation.supportingLikes[0]!.text).toBe('You liked "Explaining ideas" in this example. "Look for a pattern in a recurring defect" and "Check measurements against a specification" are still unclear.');
   });
 
   it('lists every unanswered candidate feature as a visible unknown and invents nothing', () => {
@@ -207,7 +208,8 @@ describe('reasons', () => {
     const explanation = explainStory(story('quality_engineer_a'), { signals: [sig('g', 'investigate', 'yes'), sig('o', 'investigate', 'no', { scope: 'quality_engineer_a', reason: 'different_setting' })], priorities: [] });
     expect(explanation.tension).toMatchObject({ evidence: 'question', signalId: 'o' });
     expect(explanation.tension!.text).toContain('a question to test');
-    expect(explanation.contextNotes.map((n) => n.text)).toEqual(['Your reaction to "Investigating problems" differs in this example.']);
+    expect(explanation.tension!.text).toBe('You said No to "Look for a pattern in a recurring defect" because you would want a different setting. That is a question to test, not a dislike of the work.');
+    expect(explanation.contextNotes.map((n) => n.text)).toEqual(['Your answer to "Look for a pattern in a recurring defect" here differs from your general answer to "Investigating problems".']);
     expect(explainStory(story('quality_engineer_b'), { signals: [sig('g', 'investigate', 'yes'), sig('o', 'investigate', 'no', { scope: 'quality_engineer_a' })], priorities: [] }).positives[0]!.signalId).toBe('g');
   });
 });

@@ -67,8 +67,19 @@ export function summarizeState(state: AppState): StateSummary {
     directions: state.directions?.length ?? 0,
     notes: Object.keys(state.notes).length + Object.values(state.practicalNotes).filter((v) => typeof v === 'string').length + (state.faithNote ? 1 : 0),
   };
-  const { updatedAt: _updatedAt, ...counts } = summary;
-  return { ...summary, isEmpty: Object.values(counts).every((n) => n === 0) && state.batches.length === 0 };
+  return { ...summary, isEmpty: holdsNothing(state) };
+}
+
+const DOCUMENT_FIELDS = new Set(['app', 'schemaVersion', 'contentVersion', 'revision', 'updatedAt']);
+const isBlank = (value: unknown): boolean =>
+  value === null || value === undefined || value === '' || (typeof value === 'object' && Object.values(value).every(isBlank));
+
+/**
+ * True only when the document equals a fresh one apart from its revision and timestamp: every field that can hold
+ * something the person did (stories opened, a comparison, hidden items, priorities, anything added later) is blank.
+ */
+function holdsNothing(state: AppState): boolean {
+  return Object.entries(state).every(([key, value]) => DOCUMENT_FIELDS.has(key) || isBlank(value));
 }
 
 export interface UnavailableReferences {

@@ -1,6 +1,6 @@
 // Interview questions from people and leadership reactions. These describe workplaces, not occupations,
 // so nothing here ranks a role. Pure.
-import { catalog, type ContentIndex } from '../content';
+import { catalog, type ContentIndex, type PeopleMoment, type Scenario } from '../content';
 
 export type WorkplaceAnswer = 'draining' | 'fine' | 'energizing' | 'not_sure';
 
@@ -28,6 +28,15 @@ export interface InterviewQuestion {
 }
 
 /**
+ * What the person saw, in words they would recognize: a scenario by its title, a people moment by its story.
+ * Never the theme label, which they were not shown and which can read as the opposite of a hard moment.
+ */
+export function reactionTargetName(target: PeopleMoment | Scenario, index: ContentIndex = catalog): string {
+  if ('title' in target) return `the scenario "${target.title}"`;
+  return `the people moment in the ${index.role(index.story(target.storyId)?.roleId ?? '')?.title ?? 'story'} example`;
+}
+
+/**
  * A draining reaction to a hard moment or scenario, an energizing reaction to a supportive one, or a ticked
  * people dislike adds that theme's interview question. One question per theme, in content theme order.
  * Remove the reaction or untick the dislike and the question goes with it.
@@ -41,14 +50,11 @@ export function interviewQuestions(input: WorkplaceInput, index: ContentIndex = 
     if (!target) continue; // unavailable after a content update: kept in state, says nothing
     const counts = (reaction.answer === 'draining' && target.tone === 'hard') || (reaction.answer === 'energizing' && target.tone === 'supportive');
     if (!counts) continue;
-    const isScenario = 'title' in target;
-    const story = isScenario ? undefined : index.story(target.storyId);
-    const where = isScenario ? `the scenario "${target.title}"` : `the people moment in the ${index.role(story?.roleId ?? '')?.title ?? 'story'} example`;
     add(target.themeId, {
-      kind: isScenario ? 'scenario' : 'people_moment',
+      kind: 'title' in target ? 'scenario' : 'people_moment',
       id,
       sourceId: `workplace:${id}`,
-      text: `You said ${where} would be ${reaction.answer}.`,
+      text: `You said ${reactionTargetName(target, index)} would be ${reaction.answer}.`,
     });
   }
   for (const id of new Set(input.dislikes?.ticked ?? [])) {

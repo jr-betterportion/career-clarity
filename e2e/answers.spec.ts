@@ -60,7 +60,7 @@ test('P05 P06 P07: a No, an unfamiliar No, an edited Yes and a story-specific an
   await expect(pattern).toContainText('This is your general answer. Choosing here changes it for this example only.');
   await choose(page, 'Look for a pattern in a recurring defect', 'No');
   await choose(page, 'Look for a pattern in a recurring defect', 'No'); // answering twice is one answer, not two votes
-  await expect(saidSoFar(page)).toContainText('You said No to "Investigating problems" in this example.');
+  await expect(saidSoFar(page)).toContainText('You said No to "Look for a pattern in a recurring defect" in this example.'); // quoted as the story words it
   await expect(saidSoFar(page)).not.toContainText('You said Yes to "Investigating problems"');
   let investigate = (await saved(page)).signals.filter((s: { featureId: string }) => s.featureId === 'investigate');
   expect(investigate.map((s: { scope: string; answer: string }) => [s.scope, s.answer]).sort()).toEqual([['global', 'yes'], ['quality_engineer_a', 'no']]);
@@ -95,7 +95,7 @@ test('P08 D01: a liked supporting task suggests nothing; priority order changes 
   expect(qe.discoveryActivityFeatureIds).toEqual(['investigate', 'reconcile']);
   await go(page, '/story/quality_engineer_a');
   await choose(page, 'Discuss findings with the production team', 'Yes');
-  await expect(saidSoFar(page)).toContainText('You liked "Explaining ideas" in this example. "Investigating problems" and "Checking details" are still unclear.');
+  await expect(saidSoFar(page)).toContainText('You liked "Discuss findings with the production team" in this example. "Look for a pattern in a recurring defect" and "Check measurements against a specification" are still unclear.');
   await go(page, '/clues');
   await expect(bucket(page, 'Wanted more of')).toContainText('Explaining ideas'); // the reaction is kept and shown
   expect(await worthALookTitles(page)).toEqual([]);

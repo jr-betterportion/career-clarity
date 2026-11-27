@@ -66,7 +66,11 @@ function StoryView({ story }: { story: Story }) {
 
   const goOn = () => {
     dispatch(actions.markStoryCompleted, { storyId: story.id });
-    if (nextId) return navigate(`/story/${nextId}`);
+    // Moving on from the first story of a set is what chooses the rest of it, so the next story is read after the save.
+    const saved = store.getSnapshot().state;
+    const ids = saved.batches.find((b) => b.id === saved.currentBatchId)?.storyIds ?? [];
+    const next = ids[ids.indexOf(story.id) + 1];
+    if (next) return navigate(`/story/${next}`);
     dispatch(actions.endBatch, undefined);
     navigate('/');
   };
@@ -93,7 +97,7 @@ function StoryView({ story }: { story: Story }) {
     <Page
       title={`${title}, ${story.setting.charAt(0).toLowerCase()}${story.setting.slice(1)}`}
       heading={title}
-      above={inBatch ? <BatchProgress current={position + 1} total={batch.storyIds.length} /> : undefined}
+      above={inBatch ? <BatchProgress current={position + 1} total={batch.storyIds.length + (batch.pending ?? 0)} /> : undefined}
       lead={
         <>
           <p>{story.setting}</p>
@@ -186,7 +190,7 @@ function StoryView({ story }: { story: Story }) {
             <>
               <div className="actions">
                 <Button variant="primary" main onClick={goOn}>
-                  {nextId ? 'Read the next story' : 'See what you noticed'}
+                  {nextId || batch.pending ? 'Read the next story' : 'See what you noticed'}
                 </Button>
                 <Button
                   main

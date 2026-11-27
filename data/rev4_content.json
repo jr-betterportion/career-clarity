@@ -1555,17 +1555,7 @@
     {
       "id": "working_alone",
       "group": "condition",
-      "label": "Working alone most of the day",
-      "onet": {
-        "elementId": "4.C.1.a.4",
-        "topCategories": 1,
-        "highShare": 80,
-        "lowShare": 45,
-        "lessPhrase": "more time working on your own",
-        "morePhrase": "constant contact with people",
-        "factPhrase": "{share}% of {respondents} reported constant contact with others",
-        "direction": "low"
-      }
+      "label": "Working alone most of the day"
     },
     {
       "id": "micromanaged",

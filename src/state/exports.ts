@@ -1,8 +1,8 @@
-// Readable Markdown exports (PRODUCT_RULES section 9, OPTIONAL_ASSESSMENTS section 3). Everything is recomputed
-// from the current state: actual reasons, unknowns, materials and statuses. Only opted-in results appear.
+// Readable exports, as Markdown or as plain text (PRODUCT_RULES section 9, OPTIONAL_ASSESSMENTS section 3).
+// Everything is recomputed from the current state: actual reasons, unknowns, materials and statuses. Only opted-in results appear.
 import { catalog, type ContentIndex, type Experiment } from '../content';
 import { explainStory, rankStories, bestVariantPerRole } from '../rules/engine';
-import { composeReflection, EXPERIMENT_MODE_LABELS, EXPERIMENT_STATUS_LABELS, PROVENANCE_LABELS, type AdviceSection } from '../rules/reflection';
+import { composeReflection, EXPERIMENT_MODE_LABELS, EXPERIMENT_STATUS_LABELS, PROVENANCE_LABELS, type AdviceSection, type ProvenanceKind } from '../rules/reflection';
 import { jobFacts, roleTaskMixNotes } from '../rules/taskmix';
 import type { AppState, ExperimentRecord } from './schema';
 
@@ -10,8 +10,23 @@ const humanize = (key: string) => {
   const spaced = key.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/_/g, ' ').toLowerCase();
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 };
+const oneLine = (text: string) => text.replace(/\s+/g, ' ').trim();
 /** User text goes on one line with Markdown control characters escaped, so it stays text. */
-const plain = (text: string) => text.replace(/\s+/g, ' ').trim().replace(/([\\`*_[\]<>#|])/g, '\\$1');
+const plain = (text: string) => oneLine(text).replace(/([\\`*_[\]<>#|])/g, '\\$1');
+const lowerFirst = (value: string) => value.charAt(0).toLowerCase() + value.slice(1);
+
+/** The two renderings differ only here. Anything the person typed, and any sentence that quotes it, goes through `text`. */
+interface Format {
+  h1: (title: string) => string;
+  h2: (title: string) => string;
+  h3: (title: string) => string;
+  /** One line that cannot start a heading, a list or a new section, whatever it contains. */
+  text: (value: string) => string;
+  /** Markdown labels every reflection line; plain text says once per section where its lines come from. */
+  provenance: 'per_item' | 'per_section';
+}
+const MARKDOWN: Format = { h1: (t) => `# ${t}`, h2: (t) => `## ${t}`, h3: (t) => `### ${t}`, text: plain, provenance: 'per_item' };
+const TEXT: Format = { h1: (t) => t.toUpperCase(), h2: (t) => t.toUpperCase(), h3: (t) => t, text: oneLine, provenance: 'per_section' };
 const scalar = (value: unknown) => (typeof value === 'object' && value !== null ? JSON.stringify(value) : String(value));
 
 /** Supplied taster materials as plain Markdown, whatever their shape. */
@@ -36,41 +51,41 @@ export function materialsToMarkdown(materials: Experiment['materials']): string[
   return lines;
 }
 
-function stepLines(record: ExperimentRecord, index: ContentIndex): string[] {
+function stepLines(record: ExperimentRecord, index: ContentIndex, f: Format): string[] {
   const experiment = index.experiment(record.experimentId);
   const role = record.roleId ? index.role(record.roleId) : undefined;
   const title = experiment?.title ?? (record.mode === 'independent' ? 'A step you described' : 'An activity that is no longer available');
-  const lines = [`### ${title}${role ? ` (${role.title})` : ''}`, '', `- Kind: ${EXPERIMENT_MODE_LABELS[record.mode]}`, `- Status: ${EXPERIMENT_STATUS_LABELS[record.status]}`];
+  const lines = [f.h3(`${title}${role ? ` (${role.title})` : ''}`), '', `- Kind: ${EXPERIMENT_MODE_LABELS[record.mode]}`, `- Status: ${EXPERIMENT_STATUS_LABELS[record.status]}`];
   if (record.date) lines.push(`- Date you set: ${record.date}`);
-  if (record.description) lines.push(`- Your plan, in your words: ${plain(record.description)}`);
+  if (record.description) lines.push(`- Your plan, in your words: ${f.text(record.description)}`);
   if (record.mode === 'conversation') {
-    lines.push(`- Who you plan to contact: ${record.conversation?.contact ? plain(record.conversation.contact) : 'not written yet'}`);
+    lines.push(`- Who you plan to contact: ${record.conversation?.contact ? f.text(record.conversation.contact) : 'not written yet'}`);
     lines.push('', 'Questions to ask:');
-    for (const q of record.conversation?.questions?.length ? record.conversation.questions : (experiment?.questions ?? [])) lines.push(`- ${plain(q)}`);
-    if (record.conversation?.learned) lines.push('', `What you learned (self-reported): ${plain(record.conversation.learned)}`);
+    for (const q of record.conversation?.questions?.length ? record.conversation.questions : (experiment?.questions ?? [])) lines.push(`- ${f.text(q)}`);
+    if (record.conversation?.learned) lines.push('', `What you learned (self-reported): ${f.text(record.conversation.learned)}`);
   } else if (experiment) {
     lines.push('', experiment.brief, '', ...materialsToMarkdown(experiment.materials), '');
     experiment.questions.forEach((question, i) => {
       lines.push(`${i + 1}. ${question}`);
       const answer = record.responses[String(i)];
-      lines.push(`   Your answer: ${answer?.trim() ? plain(answer) : 'not written yet'}`);
+      lines.push(`   Your answer: ${answer?.trim() ? f.text(answer) : 'not written yet'}`);
     });
     const extra = Object.entries(record.responses).filter(([key, value]) => !/^\d+$/.test(key) && value.trim());
-    for (const [key, value] of extra) lines.push(`- ${humanize(key)}: ${plain(value)}`);
+    for (const [key, value] of extra) lines.push(`- ${humanize(key)}: ${f.text(value)}`);
     if (record.revealed) lines.push('', `Example approach (you opened this; looking is not the same as completing): ${experiment.exampleApproach}`);
   }
-  if (record.takeaway) lines.push('', `Your takeaway: ${plain(record.takeaway)}`);
+  if (record.takeaway) lines.push('', `Your takeaway: ${f.text(record.takeaway)}`);
   return [...lines, ''];
 }
 
-function roleLines(roleId: string, state: AppState, index: ContentIndex): string[] {
+function roleLines(roleId: string, state: AppState, index: ContentIndex, f: Format): string[] {
   const role = index.role(roleId);
-  if (!role) return [`### A role that is no longer available (${plain(roleId)})`, ''];
+  if (!role) return [f.h3(`A role that is no longer available (${f.text(roleId)})`), ''];
   const story = bestVariantPerRole(rankStories(state, index)).find((r) => r.story.roleId === roleId)!.story;
   const explanation = explainStory(story, state, index);
   const notes = roleTaskMixNotes(roleId, state.dislikes?.ticked ?? [], index);
   const facts = jobFacts(roleId, state.dislikes?.ticked ?? [], index);
-  const lines = [`### ${role.title}`, '', `Example: ${story.setting}. ${story.provenanceLabel}.`, ''];
+  const lines = [f.h3(role.title), '', `Example: ${story.setting}. ${story.provenanceLabel}.`, ''];
   lines.push(`- What drew you: ${explanation.positives.length ? explanation.positives.map((r) => r.text).join(' ') : 'nothing recorded yet.'}`);
   lines.push(`- Possible tension: ${explanation.tension ? explanation.tension.text : 'none recorded.'}`);
   lines.push(`- Still unknown: ${explanation.unknowns.length ? explanation.unknowns.map((u) => u.text.replace('Still unclear: ', '').replace(/\.$/, '')).join(', ') : 'nothing listed.'}`);
@@ -85,9 +100,9 @@ function roleLines(roleId: string, state: AppState, index: ContentIndex): string
   return [...lines, ''];
 }
 
-function header(title: string, state: AppState, index: ContentIndex, now: string): string[] {
+function header(title: string, state: AppState, index: ContentIndex, now: string, f: Format): string[] {
   return [
-    `# ${title}`,
+    f.h1(title),
     '',
     `Exported ${now.slice(0, 10)} from Career Clarity by Better Portion. Content version ${index.content.contentVersion}; data format version ${state.schemaVersion}.`,
     '',
@@ -96,36 +111,36 @@ function header(title: string, state: AppState, index: ContentIndex, now: string
   ];
 }
 
-function sourcesFooter(index: ContentIndex): string[] {
+function sourcesFooter(index: ContentIndex, f: Format): string[] {
   const { source } = index.content.onet;
-  return ['## Sources', '', source.attribution, '', `License: ${source.licenseUrl}`, '', index.content.attribution.changeDisclosure, ''];
+  return [f.h2('Sources'), '', source.attribution, '', `License: ${source.licenseUrl}`, '', index.content.attribution.changeDisclosure, ''];
 }
 
-/** The plan: chosen directions and compared examples with exact reasons and sources, then every saved next step. */
-export function planMarkdown(state: AppState, now: string, index: ContentIndex = catalog): string {
-  const lines = header('Your Career Clarity plan', state, index, now);
+function planLines(state: AppState, now: string, index: ContentIndex, f: Format): string[] {
+  const lines = header('Your Career Clarity plan', state, index, now, f);
   const roleIds = [...new Set([...(state.directions ?? []), ...state.comparison.flatMap((id) => index.story(id)?.roleId ?? []), ...state.experiments.flatMap((e) => e.roleId ?? [])])];
 
-  lines.push('## Directions and examples', '');
-  if (state.directions?.length) lines.push(`Directions you chose: ${state.directions.map((id) => index.role(id)?.title ?? `unavailable (${plain(id)})`).join(', ')}.`, '');
+  lines.push(f.h2('Directions and examples'), '');
+  const chosen = state.directions ?? [];
+  if (chosen.length) lines.push(`${chosen.length > 1 ? 'Directions' : 'Direction'} you chose: ${chosen.map((id) => index.role(id)?.title ?? `unavailable (${f.text(id)})`).join(', ')}.`, '');
   else lines.push('You have not chosen a direction. That is a fine place to stop.', '');
-  for (const roleId of roleIds) lines.push(...roleLines(roleId, state, index));
+  for (const roleId of roleIds) lines.push(...roleLines(roleId, state, index, f));
 
-  lines.push('## Next steps', '');
+  lines.push(f.h2('Next steps'), '');
   if (!state.experiments.length) lines.push('No next step is saved yet.', '');
-  for (const record of [...state.experiments].sort((a, b) => a.createdAt.localeCompare(b.createdAt))) lines.push(...stepLines(record, index));
+  for (const record of [...state.experiments].sort((a, b) => a.createdAt.localeCompare(b.createdAt))) lines.push(...stepLines(record, index, f));
 
   const practical = (['location', 'pay', 'training', 'schedule'] as const).filter((field) => state.practicalNotes[field]?.trim());
   if (practical.length || state.practicalNotes.flaggedStoryIds?.length) {
-    lines.push('## Things to check', '', 'These are your own notes. This app has no local job or pay data and did not check them.', '');
-    for (const field of practical) lines.push(`- ${humanize(field)}: ${plain(state.practicalNotes[field]!)}`);
+    lines.push(f.h2('Things to check'), '', 'These are your own notes. This app has no local job or pay data and did not check them.', '');
+    for (const field of practical) lines.push(`- ${humanize(field)}: ${f.text(state.practicalNotes[field]!)}`);
     for (const id of state.practicalNotes.flaggedStoryIds ?? []) {
       const story = index.story(id);
       lines.push(`- You flagged ${story ? `the ${index.role(story.roleId)?.title} example (${story.setting})` : 'an example that is no longer available'} as possibly conflicting with a need of yours.`);
     }
     lines.push('');
   }
-  return [...lines, ...sourcesFooter(index)].join('\n');
+  return lines;
 }
 
 const SECTION_ORDER_NOTE: Partial<Record<AdviceSection, string>> = {
@@ -133,34 +148,69 @@ const SECTION_ORDER_NOTE: Partial<Record<AdviceSection, string>> = {
   interview_questions: 'Each question comes from something you said.',
 };
 
-/** The personal reflection as text. Hidden items and results the person left out of their advice do not appear. */
-export function reflectionMarkdown(state: AppState, now: string, index: ContentIndex = catalog): string {
+/**
+ * Hidden items and results the person left out of their advice do not appear. Every item is written through
+ * `f.text`, because an item can quote anything the person typed (a note on a result, a dislike in their own words).
+ */
+function reflectionLines(state: AppState, now: string, index: ContentIndex, f: Format): string[] {
   const reflection = composeReflection(state, index);
-  const lines = header('Your personal reflection', state, index, now);
+  const lines = header('Your personal reflection', state, index, now, f);
   lines.push(reflection.purposeNote, '');
+  if (reflection.overview) {
+    lines.push(f.h2('In short'), '');
+    for (const paragraph of reflection.overview.split('\n\n')) lines.push(f.text(paragraph), '');
+  }
   for (const section of reflection.sections) {
     const visible = section.items.filter((item) => !item.hidden);
     if (!visible.length) continue;
-    lines.push(`## ${section.title}`, '');
+    lines.push(f.h2(section.title), '');
     if (SECTION_ORDER_NOTE[section.id]) lines.push(SECTION_ORDER_NOTE[section.id]!, '');
-    for (const item of visible) lines.push(`- ${item.text}${item.basis ? ` (${item.basis})` : ''} [${PROVENANCE_LABELS[item.kind]}]`);
+    if (f.provenance === 'per_section') {
+      const kinds = [...new Set(visible.map((item) => item.kind))] as ProvenanceKind[];
+      lines.push(`Where these come from: ${kinds.map((kind) => lowerFirst(PROVENANCE_LABELS[kind])).join('; ')}.`, '');
+    }
+    for (const item of visible) lines.push(`- ${f.text(item.text)}${item.basis ? ` (${f.text(item.basis)})` : ''}${f.provenance === 'per_item' ? ` [${PROVENANCE_LABELS[item.kind]}]` : ''}`);
     lines.push('');
   }
-  if (reflection.stillUnknown.length) lines.push('## Still unknown', '', `Nothing yet for: ${reflection.stillUnknown.join('; ')}.`, '');
+  if (reflection.stillUnknown.length) lines.push(f.h2('Still unknown'), '', `Nothing yet for: ${reflection.stillUnknown.join('; ')}.`, '');
   const notes = Object.entries(state.notes).filter(([, text]) => text.trim());
   if (notes.length) {
-    lines.push('## Your notes', '');
+    lines.push(f.h2('Your notes'), '');
     for (const [key, text] of notes) {
       const story = index.story(key);
-      lines.push(`- ${key === 'general' ? 'General' : story ? `${index.role(story.roleId)?.title} (${story.setting})` : 'An example that is no longer available'}: ${plain(text)}`);
+      lines.push(`- ${key === 'general' ? 'General' : story ? `${index.role(story.roleId)?.title} (${story.setting})` : 'An example that is no longer available'}: ${f.text(text)}`);
     }
     lines.push('');
   }
-  return [...lines, ...sourcesFooter(index)].join('\n');
+  return lines;
 }
 
-/** Both readable exports in one document. */
+const withSources = (lines: string[], index: ContentIndex, f: Format) => [...lines, ...sourcesFooter(index, f)].join('\n');
+
+/** The plan: chosen directions and compared examples with exact reasons and sources, then every saved next step. */
+export function planMarkdown(state: AppState, now: string, index: ContentIndex = catalog): string {
+  return withSources(planLines(state, now, index, MARKDOWN), index, MARKDOWN);
+}
+
+/** The personal reflection as Markdown. */
+export function reflectionMarkdown(state: AppState, now: string, index: ContentIndex = catalog): string {
+  return withSources(reflectionLines(state, now, index, MARKDOWN), index, MARKDOWN);
+}
+
+// The two documents are joined as lists of lines, so nothing the person typed can be mistaken for a section boundary.
+const both = (state: AppState, now: string, index: ContentIndex, f: Format, between: string[]) =>
+  withSources([...reflectionLines(state, now, index, f), ...between, ...planLines(state, now, index, f)], index, f);
+
+/** Both readable exports in one Markdown document, for anyone who wants Markdown. */
 export function readableExportMarkdown(state: AppState, now: string, index: ContentIndex = catalog): string {
-  const reflection = reflectionMarkdown(state, now, index).split('\n## Sources')[0]!;
-  return `${reflection.trimEnd()}\n\n---\n\n${planMarkdown(state, now, index)}`;
+  return both(state, now, index, MARKDOWN, ['---', '']);
+}
+
+/**
+ * Both readable exports as plain text: no Markdown syntax, headings as plain lines in capitals, simple hyphen
+ * lists, and where each section's statements come from said once under its heading. This is the one behind
+ * "Download as a text file" (save it as `.txt`, `text/plain`).
+ */
+export function readableExportText(state: AppState, now: string, index: ContentIndex = catalog): string {
+  return both(state, now, index, TEXT, ['', '']);
 }

@@ -5,8 +5,10 @@ import * as a from '../state/actions';
 import type { AppState } from '../state/schema';
 import { assessmentSteps, build, fresh, HARD_MOMENT, reactionSteps, richState, step } from '../testing/helpers';
 import { assessmentConfig } from './assessments';
-import { evaluateStory, rankStories, selectBatch } from './engine';
-import { ADVICE_SECTIONS, composeReflection, type AdviceItem, type Reflection } from './reflection';
+import { readableExportMarkdown, readableExportText } from '../state/exports';
+import { evaluateStory, explainStory, rankStories, selectBatch } from './engine';
+import { storyRecap } from './recap';
+import { ADVICE_SECTIONS, composeReflection, PROVENANCE_LABELS, type AdviceItem, type Reflection } from './reflection';
 import { worthALook } from './taskmix';
 import { interviewQuestions } from './workplace';
 
@@ -16,6 +18,10 @@ const fromAssessments = (r: Reflection) => r.items.filter((i) => i.sourceIds.som
 const frameworkReflections = (r: Reflection) => r.items.filter((i) => /^framework:.+:(differs|connects|question)$/.test(i.id));
 const engineView = (state: AppState) => ({ ranked: rankStories(state), batch: selectBatch(state), worth: worthALook(state), evaluations: content.stories.map((s) => evaluateStory(s, state)) });
 const caseIds = cases.cases.map((c) => c.id);
+/** Items whose id ends in a hash of their text are found by their slot. */
+const slot = (id: string) => id.replace(/^((?:reaction|drained|condition|direction):(?:yes:more|energizing|unclear|none|ticked|people|no|noted|comparison)):[a-z0-9]+$/, '$1');
+const bySlot = (r: Reflection, id: string) => r.items.find((i) => slot(i.id) === id);
+const KINDS = [...assessmentConfig.adviceContract.provenanceKinds, 'app_note'];
 
 /** Every provenance id must point at something that is really in the state or the content. */
 function expectRealSources(state: AppState, reflection: Reflection) {
@@ -50,7 +56,8 @@ describe('personal reflection (A06)', () => {
     expect(reflection.sections.map((s) => s.id)).toEqual([...ADVICE_SECTIONS]);
     expect(reflection.stillUnknown).toEqual([]);
     expectRealSources(state, reflection);
-    for (const item of reflection.items) expect(assessmentConfig.adviceContract.provenanceKinds).toContain(item.kind);
+    for (const item of reflection.items) expect(KINDS).toContain(item.kind);
+    expect(Object.keys(PROVENANCE_LABELS).sort()).toEqual([...KINDS].sort()); // the five supplied kinds plus the app's own note
     expect(new Set(reflection.items.map((i) => i.id)).size).toBe(reflection.items.length);
     expect(reflection.inputRevision).toBe(state.revision);
   });
@@ -66,7 +73,7 @@ describe('personal reflection (A06)', () => {
   it('names the actual reactions, drains and conditions', () => {
     const reactions = inSection(reflection, 'your_actual_reactions').map((i) => i.text);
     expect(reactions[0]).toBe('You said Yes to "Investigating problems" in general. You put it first among what matters to you.');
-    expect(reactions).toContain('You said Yes to "Checking details" in the Quality engineer example (Manufacturing team).');
+    expect(reactions).toContain('You said Yes to "Check measurements against a specification" in the Quality engineer example (Manufacturing team).');
     expect(reactions).toContain('You said No to "Persuading and negotiating" in general, because it is unfamiliar. That is a question to test, not a dislike of the work.');
     expect(reactions).toContain('Still unclear: "Supporting people".');
     const drained = inSection(reflection, 'what_drained_you').map((i) => i.text);
@@ -94,7 +101,7 @@ describe('personal reflection (A06)', () => {
     const headsUp = directions.find((i) => i.id.startsWith('direction:customer_support:heads_up'))!;
     expect(headsUp.kind).toBe('occupational_information');
     expect(headsUp.text).toBe('Heads-up for Customer support representative. You ticked "Cold calling or lots of phone time" as something that drained you. 100% of workers surveyed reported telephone conversations every day.');
-    expect(directions.some((i) => i.id === 'direction:comparison')).toBe(true);
+    expect(directions.some((i) => slot(i.id) === 'direction:comparison')).toBe(true);
     expect(directions.filter((i) => i.id.startsWith('worth_a_look:')).every((i) => !state.directions!.includes(i.roleId!))).toBe(true);
     const next = inSection(reflection, 'one_next_step');
     expect(next).toHaveLength(1);
@@ -183,10 +190,10 @@ describe('assessment cases in the reflection', () => {
     const tension = reflection.items.find((i) => i.id === 'framework:workingGenius:frustrations:tenacity:differs')!;
     expect(tension.section).toBe('agreements_and_tensions');
     expect(tension.text).toBe(
-      'You said Yes to "Checking details", even though you entered Tenacity among your reported Working Genius frustrations. Both can stand. The kind of task, the level of ownership or the working conditions may matter more to you than the label suggests. A question to test: What kind of follow-through makes completing a result feel worthwhile to you?',
+      'You said Yes to "Match invoices with payment records", even though you entered Tenacity among your reported Working Genius frustrations. Both can stand. The kind of task, the level of ownership or the working conditions may matter more to you than the label suggests. A question to test: What kind of follow-through makes completing a result feel worthwhile to you?',
     );
     expect(tension.sourceIds).toEqual(['assessment:workingGenius:frustrations:tenacity', `signal:${state.signals[0]!.id}`]);
-    expect(reflection.items.find((i) => i.id === 'framework:workingGenius:entered')!.text).toContain('Tenacity as Working Genius frustrations');
+    expect(reflection.items.find((i) => i.id === 'framework:workingGenius:entered')!.text).toContain('Tenacity as a Working Genius frustration');
     expect(frameworkReflections(reflection)[0]!.id).toBe(tension.id); // the difference is kept first, not dropped
     expect(texts(reflection)).not.toMatch(/you lack|lack of|follow-through problem|inconsistent|you cannot|you are unable|unable to/i);
     // the explicit reaction is untouched
@@ -204,7 +211,7 @@ describe('assessment cases in the reflection', () => {
     expect(prompts.map((i) => i.id)).toEqual(['framework:workingGenius:geniuses:wonder:question', 'framework:workingGenius:geniuses:invention:question']);
     expect(prompts[0]!.text).toBe('You entered Wonder among your Working Genius geniuses. A question to consider: What questions or unmet needs would you enjoy having time to explore?');
     expect(prompts.every((i) => i.sourceIds.every((s) => s.startsWith('assessment:')))).toBe(true);
-    expect(reflection.items.filter((i) => i.kind === 'direct_reaction').map((i) => i.id)).toEqual(['reaction:unclear']);
+    expect(reflection.items.filter((i) => i.kind === 'direct_reaction').map((i) => slot(i.id))).toEqual(['reaction:unclear']);
     expect(inSection(reflection, 'agreements_and_tensions')).toEqual([]);
     expect(inSection(reflection, 'directions_to_explore').map((i) => i.id)).toEqual(['direction:none']);
     expect(inSection(reflection, 'one_next_step').map((i) => i.id)).toEqual(['next:uncertain']);
@@ -238,7 +245,7 @@ describe('assessment cases in the reflection', () => {
     const reflection = composeReflection(state);
     const all = texts(reflection);
     expect(all).toContain('You entered Investigative and Artistic as O*NET interest areas from an interest profiler, in that order. These are your reported interests, not facts about any occupation.');
-    expect(all).toContain('You entered Enablement as Working Genius geniuses.');
+    expect(all).toContain('You entered Enablement as a Working Genius genius.');
     expect(all).not.toMatch(/Enterprising|Extraver|score/i);
     for (const item of fromAssessments(reflection)) {
       expect(item.kind).not.toBe('occupational_information');
@@ -291,7 +298,7 @@ describe('honest with little evidence (P04, P12)', () => {
   it('an empty profile gets a short, candid reflection and no padding', () => {
     const reflection = composeReflection(fresh());
     expect(reflection.sparse).toBe(true);
-    expect(reflection.items.map((i) => i.id)).toEqual(['reaction:none', 'direction:none', 'next:uncertain', 'faith:prompt']);
+    expect(reflection.items.map((i) => slot(i.id))).toEqual(['reaction:none', 'direction:none', 'next:uncertain', 'faith:prompt']);
     expect(reflection.items[0]!.text).toContain('There is not enough to go on yet.');
     expect(reflection.overviewWordCount).toBeLessThan(90);
     expect(reflection.stillUnknown).toEqual(['What drained you', 'Where the picture is clear or mixed', 'Conditions worth testing', 'Questions to ask in an interview']);
@@ -300,7 +307,7 @@ describe('honest with little evidence (P04, P12)', () => {
   it('someone who said No to everything finishes with an unknown and a step, not a failure', () => {
     const state = build(content.activityFeatures.map((f) => step(a.answerReaction, { featureId: f.id, scope: 'global', answer: 'no' as const })));
     const reflection = composeReflection(state);
-    expect(reflection.items.find((i) => i.id === 'reaction:none')!.text).toBe('You have not said Yes to anything yet. That is a real result, not a failure: it tells you what to keep looking past.');
+    expect(bySlot(reflection, 'reaction:none')!.text).toBe('You have not said Yes to anything yet. That is a real result, not a failure: it tells you what to keep looking past.');
     expect(inSection(reflection, 'directions_to_explore').map((i) => i.id)).toEqual(['direction:none']);
     expect(inSection(reflection, 'one_next_step')).toHaveLength(1);
   });
@@ -374,6 +381,225 @@ describe('language (PRODUCT_RULES section 10)', () => {
       const ownWords = /^(drained:own:|framework:\w+:note$|condition:practical:|next:takeaway:)/;
       const visibleWords = reflection.items.filter((i) => i.section !== 'faith_prompt' && i.section !== 'interview_questions' && !ownWords.test(i.id)).reduce((n, i) => n + i.text.split(/\s+/).length, 0);
       expect(visibleWords).toBeLessThanOrEqual(assessmentConfig.adviceContract.expandedAdviceMaximumWords);
+      // a line labelled "A question to consider" is a question; the app's own statements and suggestions are not labelled as one
+      for (const item of reflection.items) {
+        expect(KINDS).toContain(item.kind);
+        if (item.kind === 'editorial_reflection_prompt') expect(item.text, item.id).toContain('?');
+        if (item.section === 'one_next_step' || /^(reaction|direction):none/.test(item.id)) expect(item.kind, item.id).not.toBe('editorial_reflection_prompt');
+      }
+      // no theme label is ever quoted or used to sum up a reaction: the person was never shown one
+      for (const theme of content.workplaceThemes) expect(texts(reflection), theme.label).not.toContain(`"${theme.label}"`);
+      // the same sentences reach the story recap, the worth-a-look list and both exports
+      const others = [
+        ...content.stories.flatMap((story) => storyRecap(story, state).map((entry) => entry.text)),
+        ...worthALook(state).items.flatMap((item) => [...item.reasons.map((r) => r.text), item.tension ?? '']),
+        ...content.stories.flatMap((story) => {
+          const e = explainStory(story, state);
+          return [...e.positives, ...(e.tension ? [e.tension] : []), ...e.unknowns, ...e.supportingLikes, ...e.contextNotes].map((r) => r.text);
+        }),
+      ].join('\n').toLowerCase();
+      for (const phrase of banned) expect(others, `"${phrase}"`).not.toContain(phrase);
     }
+  });
+});
+
+describe('quoting what the person actually saw (PRODUCT_RULES section 10)', () => {
+  const nurse = catalog.story('registered_nurse_b')!;
+  const explainHere = step(a.answerReaction, { featureId: 'explain', scope: nurse.id, answer: 'yes' as const, origin: { kind: 'activity' as const, id: 'registered_nurse_b_task_1' } });
+
+  it('an answer given inside a story is quoted by its activity label, never by the category name', () => {
+    const state = build([explainHere, step(a.addPriority, { featureId: 'explain' })]);
+    const reflection = composeReflection(state);
+    expect(bySlot(reflection, 'reaction:yes:explain')!.text).toBe(
+      `You said Yes to "Go over a provider's written instructions with a patient" in the Registered nurse example (${nurse.setting}). You put explaining ideas first among what matters to you.`,
+    );
+    expect(`${texts(reflection)}\n${reflection.overview}`).not.toContain('"Explaining ideas"');
+    expect(explainStory(nurse, state).positives[0]!.text).toBe(`You said Yes to "Go over a provider's written instructions with a patient" in this example.`);
+    expect(JSON.stringify(worthALook(state))).not.toContain('\\"Explaining ideas\\"');
+    expect(readableExportText(state, '2026-11-27T12:00:00.000Z')).not.toContain('"Explaining ideas"');
+  });
+
+  it('a general answer keeps the label its prompt showed', () => {
+    const state = build([step(a.answerReaction, { featureId: 'explain', scope: 'global', answer: 'yes', origin: { kind: 'prompt', id: 'explain' } }), step(a.addPriority, { featureId: 'explain' })]);
+    expect(bySlot(composeReflection(state), 'reaction:yes:explain')!.text).toBe('You said Yes to "Explaining ideas" in general. You put it first among what matters to you.');
+  });
+
+  it('every kind of sentence follows the same rule: No, a clarified No, Not sure, a mixed reaction and a result that connects', () => {
+    const no = (featureId: string, activity: string, reason?: 'unfamiliar') => step(a.answerReaction, { featureId, scope: nurse.id, answer: 'no' as const, reason, origin: { kind: 'activity' as const, id: activity } });
+    const state = build([
+      step(a.answerReaction, { featureId: 'support', scope: 'global', answer: 'yes' }),
+      no('support', 'registered_nurse_b_task_2'),
+      no('explain', 'registered_nurse_b_task_1'),
+      no('organize', 'registered_nurse_b_task_3', 'unfamiliar'),
+      step(a.answerReaction, { featureId: 'reconcile', scope: 'registered_nurse_a', answer: 'not_sure' }),
+      step(a.saveAssessment, { framework: 'onetInterests', input: { areas: ['S'], useInAdvice: true } }),
+    ]);
+    const reflection = composeReflection(state);
+    const all = texts(reflection);
+    expect(bySlot(reflection, 'drained:no')!.text).toBe(`You said No to "Go over a provider's written instructions with a patient". That is about interest in that task as described, not about ability.`);
+    expect(all).toContain(`You said No to "Work through a queue of phone messages" in the Registered nurse example (${nurse.setting}), because it is unfamiliar. That is a question to test, not a dislike of the work.`);
+    expect(all).toContain('Still unclear: "Check each record twice before acting".');
+    expect(all).toContain(`Your reaction to supporting people depends on where it happens. You said Yes to "Supporting people" in general. You said No to "Listen to a caller who wants to be seen today" in the Registered nurse example (${nurse.setting}). The setting may matter more than the activity itself.`);
+    for (const label of ['Explaining ideas', 'Organizing work', 'Checking details']) expect(all, label).not.toContain(`"${label}"`);
+    // in the story itself
+    const explanation = explainStory(nurse, state);
+    expect(explanation.tension!.text).toBe(`You said No to "Go over a provider's written instructions with a patient" in this example.`);
+    expect(explanation.contextNotes.map((n) => n.text)).toEqual(['Your answer to "Listen to a caller who wants to be seen today" here differs from your general answer to "Supporting people".']);
+  });
+
+  it('falls back to naming the kind of work, unquoted, when the activity or the story is gone', () => {
+    const base = fresh();
+    const orphaned: AppState = {
+      ...base,
+      signals: [
+        { id: 's1', featureId: 'create', scope: 'retired_story', answer: 'yes', reason: null, revision: 1, updatedAt: base.updatedAt, origin: { kind: 'activity', id: 'retired_task' } },
+        { id: 's2', featureId: 'build_repair', scope: nurse.id, answer: 'no', reason: null, revision: 1, updatedAt: base.updatedAt },
+        // a retired activity id on a story that still has an activity of that kind: that activity is the one quoted
+        { id: 's3', featureId: 'support', scope: nurse.id, answer: 'yes', reason: null, revision: 1, updatedAt: base.updatedAt, origin: { kind: 'activity', id: 'retired_task' } },
+      ],
+    };
+    const all = texts(composeReflection(orphaned));
+    expect(all).toContain('You said Yes to creating and revising in an example that is no longer available.');
+    expect(all).toContain('You said No to practical building and repair. That is about interest in that task as described, not about ability.');
+    expect(all).toContain(`You said Yes to "Listen to a caller who wants to be seen today" in the Registered nurse example (${nurse.setting}).`);
+    expect(all).not.toMatch(/"Creating and revising"|"Practical building and repair"|undefined|null/);
+  });
+});
+
+describe('people and leadership reactions are described by what the person saw (R05, R06)', () => {
+  const HARD_SCENARIO = 'sc_six_months_no_word';
+  const SUPPORTIVE_SCENARIO = 'sc_someone_makes_time';
+
+  it('energizing on a hard scenario and draining on a supportive one are stated literally, never as the theme', () => {
+    expect(catalog.reactionTarget(HARD_SCENARIO)).toMatchObject({ tone: 'hard', title: 'Six months, no word', themeId: 'no_feedback' });
+    const state = build([step(a.setWorkplaceReaction, { id: HARD_SCENARIO, answer: 'energizing' }), step(a.setWorkplaceReaction, { id: SUPPORTIVE_SCENARIO, answer: 'draining' })]);
+    const reflection = composeReflection(state);
+    expect(bySlot(reflection, 'reaction:energizing')).toMatchObject({ kind: 'direct_reaction', sourceIds: [`workplace:${HARD_SCENARIO}`], text: 'You said the scenario "Six months, no word" would be energizing.' });
+    expect(bySlot(reflection, 'drained:people')).toMatchObject({ kind: 'direct_reaction', sourceIds: [`workplace:${SUPPORTIVE_SCENARIO}`], text: 'You said the scenario "Someone who makes time" would be draining.' });
+    const everything = `${texts(reflection)}\n${reflection.overview}\n${readableExportText(state, '2026-11-27T12:00:00.000Z')}`;
+    expect(everything).not.toMatch(/Feedback on your work|A mentor who makes time/);
+    // the interview-question rule is unchanged: neither reaction asks for one
+    expect(interviewQuestions(state)).toEqual([]);
+    expect(inSection(reflection, 'interview_questions')).toEqual([]);
+  });
+
+  it('a people moment is named by its story, several are listed, and the usual pairings still give interview questions', () => {
+    const state = build([
+      step(a.setWorkplaceReaction, { id: HARD_MOMENT, answer: 'draining' }),
+      step(a.setWorkplaceReaction, { id: HARD_SCENARIO, answer: 'draining' }),
+      step(a.setWorkplaceReaction, { id: SUPPORTIVE_SCENARIO, answer: 'energizing' }),
+      step(a.setWorkplaceReaction, { id: 'sc_one_priority', answer: 'fine' }),
+      step(a.toggleDislike, { dislikeId: 'micromanaged' }),
+    ]);
+    const reflection = composeReflection(state);
+    expect(bySlot(reflection, 'drained:people')!.text).toBe('You said these would be draining: the people moment in the Quality engineer example and the scenario "Six months, no word".');
+    expect(bySlot(reflection, 'reaction:energizing')!.text).toBe('You said the scenario "Someone who makes time" would be energizing.');
+    expect(bySlot(reflection, 'drained:ticked')!.text).toBe('You ticked "Being micromanaged" as something that drained you in past work.');
+    expect(interviewQuestions(state).map((q) => q.themeId)).toEqual(['micromanagement', 'unclear_direction', 'no_feedback', 'supportive_mentor']);
+    expect(inSection(reflection, 'interview_questions').map((q) => q.basis)).toContain('You said the scenario "Six months, no word" would be draining.');
+    for (const theme of content.workplaceThemes) expect(texts(reflection)).not.toContain(`"${theme.label}"`);
+  });
+});
+
+describe('a hidden statement stays hidden only while it says the same thing', () => {
+  it('"what you ticked" shows again when the list changes, and is hidden again when the list is back as it was', () => {
+    const one = build([step(a.toggleDislike, { dislikeId: 'sitting' }), step(a.toggleDislike, { dislikeId: 'deadlines' })]);
+    const id = bySlot(composeReflection(one), 'drained:ticked')!.id;
+    expect(id).toMatch(/^drained:ticked:[a-z0-9]+$/);
+    expect(bySlot(composeReflection(build([step(a.answerReaction, { featureId: 'create', scope: 'global', answer: 'yes' })], one)), 'drained:ticked')!.id).toBe(id); // unrelated change: same id
+    const hidden = build([step(a.hideAdvice, { id })], one);
+    expect(bySlot(composeReflection(hidden), 'drained:ticked')!.hidden).toBe(true);
+    const more = build([step(a.toggleDislike, { dislikeId: 'long_hours' })], hidden);
+    expect(bySlot(composeReflection(more), 'drained:ticked')).toMatchObject({ hidden: false, text: 'You ticked these as things that drained you in past work: "Sitting at a desk all day", "Constant deadlines" and "Working long hours".' });
+    const back = build([step(a.toggleDislike, { dislikeId: 'long_hours' })], more);
+    expect(bySlot(composeReflection(back), 'drained:ticked')).toMatchObject({ id, hidden: true });
+  });
+
+  it('every statement that gathers several answers, or quotes words the person can edit, has an id that follows its text', () => {
+    const state = build([step(a.setWorkplaceReaction, { id: 'sc_one_priority', answer: 'draining' }), step(a.setPracticalNote, { field: 'pay', text: 'Rent by June.' })], richState());
+    const before = composeReflection(state);
+    const changed = composeReflection(
+      build(
+        [
+          step(a.answerReaction, { featureId: 'organize', scope: 'global', answer: 'no' }),
+          step(a.answerReaction, { featureId: 'build_repair', scope: 'global', answer: 'not_sure' }),
+          step(a.setWorkplaceReaction, { id: 'sc_one_priority', answer: 'energizing' }),
+          step(a.toggleDislike, { dislikeId: 'interruptions' }),
+          step(a.editOwnDislike, { id: state.dislikes!.own[0]!.id, text: 'being talked over' }),
+          step(a.setPracticalNote, { field: 'pay', text: 'Rent by August.' }),
+          step(a.setComparison, { storyIds: ['quality_engineer_a', 'bookkeeping_a'] }),
+        ],
+        state,
+      ),
+    );
+    const prefixes = ['reaction:energizing:', 'reaction:unclear:', 'drained:ticked:', 'drained:own:', 'drained:people:', 'drained:no:', 'condition:noted:', 'condition:practical:pay:', 'direction:comparison:'];
+    for (const prefix of prefixes) {
+      const was = before.items.find((i) => i.id.startsWith(prefix))!;
+      const now = changed.items.find((i) => i.id.startsWith(prefix))!;
+      expect(now.text, prefix).not.toBe(was.text);
+      expect(now.id, prefix).not.toBe(was.id);
+    }
+    // recomputing the same state gives the same ids
+    expect(composeReflection(state).items.map((i) => i.id)).toEqual(before.items.map((i) => i.id));
+  });
+});
+
+describe('worth a look in the reflection (R03, PRODUCT_RULES section 5)', () => {
+  const NOW = '2026-11-27T12:00:00.000Z';
+  const dislikes = [step(a.toggleDislike, { dislikeId: 'phone_time' }), step(a.toggleDislike, { dislikeId: 'sitting' })];
+  const chem = catalog.story('chemical_technician_a')!;
+
+  it('a role the person said No to is never presented as worth a look, on the page or in either export', () => {
+    const before = build(dislikes);
+    expect(texts(composeReflection(before))).toContain('Worth a look: Chemical laboratory technician');
+    const state = build(chem.activities.map((activity) => step(a.answerReaction, { featureId: activity.featureId, scope: chem.id, answer: 'no' as const, reason: 'dislike_activity' as const, origin: { kind: 'activity' as const, id: activity.id } })), before);
+    expect(worthALook(state).items.map((i) => i.roleId)).not.toContain('chemical_technician');
+    const reflection = composeReflection(state);
+    expect(reflection.items.filter((i) => i.id.startsWith('worth_a_look:')).length).toBeGreaterThan(0);
+    for (const text of [texts(reflection), reflection.overview, readableExportText(state, NOW), readableExportMarkdown(state, NOW)]) expect(text).not.toMatch(/Worth a look: Chemical laboratory technician/);
+    // the No itself is still there, in the person's own labels
+    expect(bySlot(reflection, 'drained:no')!.text).toContain('"Ask about an unusual result"');
+  });
+
+  it('a suggestion says the No or open question that goes with it, and cites that answer', () => {
+    const state = build(
+      [
+        step(a.answerReaction, { featureId: 'investigate', scope: chem.id, answer: 'yes', origin: { kind: 'activity', id: 'chemical_technician_a_task_2' } }),
+        step(a.answerReaction, { featureId: 'reconcile', scope: chem.id, answer: 'no', origin: { kind: 'activity', id: 'chemical_technician_a_task_1' } }),
+      ],
+      build(dislikes),
+    );
+    const item = composeReflection(state).items.find((i) => i.id === 'worth_a_look:chemical_technician')!;
+    expect(item.text).toMatch(/^Worth a look: Chemical laboratory technician \(.+\)\. You ticked "Cold calling or lots of phone time" as something that drained you\. \d+% of workers surveyed reported telephone conversations every day\. .+ You said No to "Check sample records and test results" in this example\.$/);
+    expect(item.sourceIds).toContain(`signal:${state.signals.find((s) => s.featureId === 'reconcile')!.id}`);
+    for (const text of [readableExportText(state, NOW), readableExportMarkdown(state, NOW)]) expect(text).toContain('You said No to "Check sample records and test results" in this example.');
+  });
+});
+
+describe('the overview (OPTIONAL_ASSESSMENTS section 5)', () => {
+  const sentences = (r: Reflection) => r.items.filter((i) => !i.hidden).map((i) => (i.section === 'interview_questions' ? `A question to ask in an interview: ${i.text}` : i.text));
+
+  it('says only what the visible items say, in the same words, as a few short paragraphs', () => {
+    for (const state of [richState(), build(reactionSteps), fresh()]) {
+      const reflection = composeReflection(state);
+      let rest = reflection.overview;
+      for (const sentence of sentences(reflection)) rest = rest.replace(sentence, '');
+      expect(rest.trim()).toBe(''); // nothing in the overview that is not an item
+      expect(reflection.overview.split('\n\n').length).toBeLessThanOrEqual(4);
+    }
+    const rich = composeReflection(richState());
+    expect(rich.overview.split('\n\n')).toHaveLength(4);
+    expect(rich.overview).toContain('You said Yes to "Investigating problems" in general. You put it first among what matters to you.');
+    expect(rich.overview).not.toMatch(/"Checking details"|"Feedback on your work"/);
+  });
+
+  it('is short when there is little to say, and is not padded', () => {
+    const empty = composeReflection(fresh());
+    expect(empty.overview.split('\n\n')).toHaveLength(2);
+    expect(empty.overviewWordCount).toBeLessThan(90);
+    const one = composeReflection(build([step(a.toggleDislike, { dislikeId: 'paperwork' })]));
+    expect(one.overview).toContain('You ticked "Paperwork and data entry" as something that drained you in past work.');
+    expect(one.overviewWordCount).toBe(one.items.filter((i) => i.section !== 'faith_prompt').reduce((n, i) => n + i.text.split(/\s+/).length, 0)); // every item, nothing more
+    expect(one.overviewWordCount).toBeLessThan(assessmentConfig.adviceContract.defaultOverviewWords[0]);
   });
 });

@@ -205,16 +205,20 @@ export interface WorthALookInput extends EngineInput {
 
 /**
  * BUILD_PLAN "Behavior added by revision 4" item 3. A role qualifies when its best variant has positive
- * compatibility or at least one eases reason. Order: positive compatibility first in the engine's order,
- * then eases minus heads-ups, then broadening role order. The sort keys stay internal.
+ * compatibility, or when it has at least one eases reason and no variant of it has negative compatibility
+ * (a role the person said No to is never suggested because of a dislike alone; PRODUCT_RULES section 5).
+ * Order: positive compatibility first in the engine's order, then eases minus heads-ups, then broadening
+ * role order. The sort keys stay internal.
  */
 export function worthALook(input: WorthALookInput, index: ContentIndex = catalog): WorthALook {
   const ticked = input.dislikes?.ticked ?? [];
-  const candidates = bestVariantPerRole(rankStories(input, index)).map((ranked) => ({
+  const all = rankStories(input, index);
+  const rejectedRoles = new Set(all.filter((r) => (r.evaluation.compatibility ?? 0) < 0).map((r) => r.story.roleId));
+  const candidates = bestVariantPerRole(all).map((ranked) => ({
     ranked,
     notes: roleTaskMixNotes(ranked.story.roleId, ticked, index),
   }));
-  const qualifying = candidates.filter((c) => c.ranked.supported || c.notes.eases.length > 0);
+  const qualifying = candidates.filter((c) => c.ranked.supported || (c.notes.eases.length > 0 && !rejectedRoles.has(c.ranked.story.roleId)));
   const net = (c: (typeof candidates)[number]) => c.notes.eases.length - c.notes.headsUps.length;
   // `candidates` is already in engine order, so supported roles keep it; the stable sort only arranges the rest.
   qualifying.sort((a, b) => {

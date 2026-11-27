@@ -198,7 +198,7 @@ test('D05: with storage blocked or full the app works in memory, says plainly th
   expect(backup.signals).toMatchObject([{ featureId: 'investigate', scope: 'quality_engineer_a', answer: 'yes' }]);
   expect(backup.batches[0].storyIds).toHaveLength(3);
   const plan = (await download(page, page.getByRole('button', { name: 'Download your plan as text' }))).text;
-  expect(plan).toContain('Investigating problems');
+  expect(plan).toContain('You said Yes to "Look for a pattern in a recurring defect"'); // quoted as the story worded it
 
   // Full: reads work, writes fail.
   const full = await freshContext();

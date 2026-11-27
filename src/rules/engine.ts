@@ -15,6 +15,8 @@ export interface SignalLike {
   reason?: Reason | null;
   revision?: number;
   updatedAt?: string;
+  /** Where the answer was given. For an answer inside a story, `id` is the activity the person reacted to. */
+  origin?: { kind: string; id: string };
 }
 
 export interface EngineInput<S extends SignalLike = SignalLike> {
@@ -250,11 +252,30 @@ export function questionPhrase(reason: Reason | null | undefined): string {
 
 const lowerFirst = (value: string) => value.charAt(0).toLowerCase() + value.slice(1);
 
+/**
+ * The words the person saw when they gave an answer: the story activity's label for an answer given inside a
+ * story (the activity they reacted to, else the story's activity of that kind), the feature label for a general
+ * answer, which is what the prompt showed. Null when the story, activity or feature is no longer in the content.
+ */
+export function shownLabel(signal: Pick<SignalLike, 'featureId' | 'scope' | 'origin'>, index: ContentIndex = catalog): string | null {
+  if (signal.scope === GLOBAL_SCOPE) return index.feature(signal.featureId)?.label ?? null;
+  return activityFor(index.story(signal.scope), signal)?.label ?? null;
+}
+
+function activityFor(story: Story | undefined, signal: Pick<SignalLike, 'featureId' | 'origin'>) {
+  const ofKind = (story?.activities ?? []).filter((a) => a.featureId === signal.featureId);
+  return ofKind.find((a) => a.id === signal.origin?.id) ?? ofKind[0];
+}
+
 /** Reasons for one story, recomputed from current signals. Every positive and tension carries a real signal id. */
 export function explainStory(story: Story, input: EngineInput, index: ContentIndex = catalog): StoryExplanation {
   const evaluation = evaluateStory(story, input);
   const label = (featureId: string) => index.feature(featureId)?.label ?? featureId;
   const activityLabel = (featureId: string) => story.activities.find((a) => a.featureId === featureId)?.label;
+  // Quote what the person saw: this story's own activity wording for an answer given here (or not given yet),
+  // the general label only for a general answer.
+  const shown = (featureId: string, signal: SignalLike | undefined) =>
+    (signal?.scope === GLOBAL_SCOPE ? undefined : signal ? activityFor(story, signal)?.label : activityLabel(featureId)) ?? label(featureId);
   const here = (f: FeatureEvaluation) => f.signal!.scope !== GLOBAL_SCOPE;
   const byWeight = (a: FeatureEvaluation, b: FeatureEvaluation) => b.weight - a.weight;
   const withEvidence = (evidence: Evidence) => evaluation.features.filter((f) => f.evidence === evidence).sort(byWeight);
@@ -271,7 +292,7 @@ export function explainStory(story: Story, input: EngineInput, index: ContentInd
         storyId: story.id,
         signalId: f.signal!.id,
         scope: f.signal!.scope,
-        text: here(f) ? `You said Yes to "${label(f.featureId)}" in this example.` : `You said Yes to "${label(f.featureId)}". ${includes}`,
+        text: here(f) ? `You said Yes to "${shown(f.featureId, f.signal)}" in this example.` : `You said Yes to "${label(f.featureId)}". ${includes}`,
       };
     });
 
@@ -287,9 +308,9 @@ export function explainStory(story: Story, input: EngineInput, index: ContentInd
         text:
           tensionFeature.evidence === 'negative'
             ? here(tensionFeature)
-              ? `You said No to "${label(tensionFeature.featureId)}" in this example.`
+              ? `You said No to "${shown(tensionFeature.featureId, tensionFeature.signal)}" in this example.`
               : `You said No to "${label(tensionFeature.featureId)}". This example includes it.`
-            : `You said No to "${label(tensionFeature.featureId)}" because ${questionPhrase(tensionFeature.signal!.reason)}. That is a question to test, not a dislike of the work.`,
+            : `You said No to "${shown(tensionFeature.featureId, tensionFeature.signal)}" because ${questionPhrase(tensionFeature.signal!.reason)}. That is a question to test, not a dislike of the work.`,
       }
     : null;
 
@@ -298,25 +319,25 @@ export function explainStory(story: Story, input: EngineInput, index: ContentInd
     storyId: story.id,
     signalId: f.signal?.id ?? null,
     state: f.signal ? (f.signal.answer === 'skipped' ? 'skipped' : 'not_sure') : 'no_answer',
-    text: `Still unclear: "${label(f.featureId)}".`,
+    text: `Still unclear: "${shown(f.featureId, f.signal)}".`,
   }));
 
   const discovery = new Set(story.discoveryActivityFeatureIds);
   const stillUnclear = story.discoveryActivityFeatureIds
     .filter((id) => !evaluation.positiveFeatureIds.includes(id))
-    .map((id) => `"${label(id)}"`);
+    .map((id) => `"${shown(id, effectiveSignal(input.signals, id, story.id))}"`);
   const supportingLikes = [...new Set(story.activities.map((a) => a.featureId))]
     .filter((featureId) => !discovery.has(featureId))
     .flatMap((featureId) => {
       const signal = effectiveSignal(input.signals, featureId, story.id);
       if (evidenceOf(signal) !== 'positive') return [];
       const unclear = stillUnclear.length ? ` ${stillUnclear.join(' and ')} ${stillUnclear.length > 1 ? 'are' : 'is'} still unclear.` : '';
-      return [{ featureId, signalId: signal!.id, text: `You liked "${label(featureId)}" in this example.${unclear}` }];
+      return [{ featureId, signalId: signal!.id, text: `You liked "${shown(featureId, signal)}" in this example.${unclear}` }];
     });
 
   const contextNotes = evaluation.features
     .filter((f) => f.differsFromGeneral)
-    .map((f) => ({ featureId: f.featureId, signalId: f.signal!.id, text: `Your reaction to "${label(f.featureId)}" differs in this example.` }));
+    .map((f) => ({ featureId: f.featureId, signalId: f.signal!.id, text: `Your answer to "${shown(f.featureId, f.signal)}" here differs from your general answer to "${label(f.featureId)}".` }));
 
   return {
     storyId: story.id,
@@ -349,6 +370,8 @@ export interface InsightEntry {
   answer: Answer;
   reason: Reason | null;
   evidence: Evidence;
+  /** What the person saw when they answered (`shownLabel`): quote this, not the feature label, for a story answer. */
+  shown: string | null;
   text: string;
 }
 
@@ -405,6 +428,7 @@ export function summarizeInsights(input: EngineInput, index: ContentIndex = cata
         answer: s.answer,
         reason: s.reason ?? null,
         evidence,
+        shown: shownLabel(s, index),
         text: `You said ${ANSWER_WORD[s.answer]} ${where}${why}.`,
       };
     });
@@ -474,33 +498,46 @@ function pickBroadening(input: BatchInput, index: ContentIndex, selected: readon
  * Unseen stories win ties. The result is frozen by the caller.
  */
 export function selectBatch(input: BatchInput, options: { entryStoryId?: string } = {}, index: ContentIndex = catalog): BatchSelection {
+  const entry = options.entryStoryId ? index.story(options.entryStoryId) : undefined;
+  return fillBatchSlots({ storyIds: entry ? [entry.id] : [], slots: entry ? ['entry'] : [] }, input, index);
+}
+
+/**
+ * Fills the open slots of a batch by the rules of `selectBatch`, from the evidence as it stands now. The stories
+ * already in the batch keep their place and their slot; roles swapped out earlier are not offered again.
+ * Used once for a set started from a story, when the person moves on from that story (PRODUCT_RULES section 6).
+ */
+export function fillBatchSlots(
+  existing: { storyIds: readonly string[]; slots: readonly BatchSlot[]; dismissedRoleIds?: readonly string[] },
+  input: BatchInput,
+  index: ContentIndex = catalog,
+): BatchSelection {
   const size = index.content.limits.guidedBatchSize;
-  const selected: Story[] = [];
-  const slots: BatchSlot[] = [];
-  const roles = new Set<string>();
+  const storyIds = [...existing.storyIds];
+  const slots = [...existing.slots];
+  const selected: Story[] = storyIds.flatMap((id) => index.story(id) ?? []);
+  const roles = new Set<string>([...selected.map((s) => s.roleId), ...(existing.dismissedRoleIds ?? [])]);
   const add = (story: Story, slot: BatchSlot) => {
+    storyIds.push(story.id);
     selected.push(story);
     slots.push(slot);
     roles.add(story.roleId);
   };
 
-  const entry = options.entryStoryId ? index.story(options.entryStoryId) : undefined;
-  if (entry) add(entry, 'entry');
-
-  let supportedWanted = Math.max(0, size - 1 - selected.length);
+  let supportedWanted = Math.max(0, size - 1 - storyIds.length);
   while (supportedWanted > 0) {
     const story = pickSupported(input, index, roles);
     if (!story) break;
     add(story, 'supported');
     supportedWanted--;
   }
-  const sparseEvidence = supportedWanted > 0;
-  while (selected.length < size) {
+  const sparseEvidence = supportedWanted > 0 || slots.includes('fallback');
+  while (storyIds.length < size) {
     const story = pickBroadening(input, index, selected, roles);
     if (!story) break;
     add(story, supportedWanted-- > 0 ? 'fallback' : 'broadening');
   }
-  return { storyIds: selected.map((s) => s.id), slots, sparseEvidence };
+  return { storyIds, slots, sparseEvidence };
 }
 
 /**

@@ -68,8 +68,9 @@ All are used as `dispatch(actions.name, payload)`.
 | `clearReaction` | `{ featureId, scope }` | "Clear answer". Returns `removed` (the signal). Undo: `restoreReaction({ signal: removed })`. |
 | `applyGenerally` | `{ featureId, storyId }` | "This applies generally". |
 | `addPriority` / `removePriority` / `movePriority` | `{ featureId, position? }` / `{ featureId }` / `{ featureId, direction: 'up' \| 'down' }` | Max 3. `movePriority` past an end is refused with `error.code === 'at_end'` (keep the button focusable). `removePriority` returns `{ featureId, position }` for `addPriority`. |
-| `startBatch` | `{ entryStoryId? }` | Creates and freezes a three-story batch. Pass the story the person is on for the first batch. |
-| `markStoryViewed` / `markStoryCompleted` | `{ storyId }` | Call `markStoryViewed` when any story page opens. |
+| `startBatch` | `{ entryStoryId? }` | With `entryStoryId` (the first set): the batch holds that story only, plus `pending: 2`. The other two are chosen once, when the person moves on, then frozen. Without it: three stories chosen and frozen at once. |
+| `fillBatch` | `undefined` | Chooses the pending stories now, from the answers as they stand. Use it if a screen needs the full set before the person moves on ("What is next?"). Does nothing to a filled or ended batch. |
+| `markStoryViewed` / `markStoryCompleted` | `{ storyId }` | Call `markStoryViewed` when any story page opens. `markStoryCompleted` also fills a pending batch, so read the next story id from the store after dispatching it (`store.getSnapshot().state`), not from the batch you rendered. |
 | `swapBatchStoryAction` | `{ storyId }` | "Not for this batch". Returns `removed` for `restoreBatchStory(removed)` (Undo; refused once that position changed again). |
 | `endBatch` | `undefined` | "Stop here" / end of the set. |
 | `toggleDislike` | `{ dislikeId, ticked? }` | Saves as ticked. |
@@ -84,7 +85,7 @@ All are used as `dispatch(actions.name, payload)`.
 | `removeExperiment` | `{ id }` | Returns the record for `restoreExperiment({ record })`. |
 | `saveAssessment` | `{ framework, input }` | `framework`: `workingGenius`, `myersBriggs`, `cliftonStrengths`, `onetInterests`. Validates; on error nothing changes and `error.fields` is `[{ field, code, message }]` for inline display. Input shapes: `WorkingGeniusInput`, `MyersBriggsInput`, `CliftonStrengthsInput`, `OnetInterestsInput` in `../rules/assessments`. `useInAdvice` defaults to false. |
 | `setAssessmentUse` | `{ framework, useInAdvice }` | Include or leave out of the reflection. |
-| `deleteAssessment` | `{ framework }` | Returns `{ framework, record }` for `restoreAssessment`. |
+| `deleteAssessment` | `{ framework }` | Also removes the hide choices for that result's advice items (`framework:<framework>:...`). Returns `removed` (`DeletedAssessment`: `{ framework, record, hiddenAdviceIds? }`); pass it whole to `restoreAssessment` for Undo. Saving a result with changed content also drops its hide choices; switching `useInAdvice` does not. |
 | `hideAdvice` / `unhideAdvice` | `{ id }` | Advice item ids from `composeReflection`. |
 | `setNote` | `{ key, text }` | `key` is a story id or `'general'`. Empty text removes it and returns `{ key, text }`. |
 | `setPracticalNote` | `{ field, text }` | `field`: `location`, `pay`, `training`, `schedule`. |
@@ -97,7 +98,7 @@ Store-level (not actions): `store.deleteEverything()`, `store.exportJson()`, `st
 
 ### `/` Explore
 - First story: `catalog.firstStory()`. Render it complete before any question.
-- Current batch: `state.batches.find((b) => b.id === state.currentBatchId)`. Fields: `storyIds` (frozen), `slots` (`entry`, `supported`, `broadening`, `fallback`), `sparseEvidence` (true: say plainly there is no evidence of a preference yet), `viewedStoryIds`, `completedStoryIds`. "Pick up where you left off" when it exists and has no `endedAt`.
+- Current batch: `state.batches.find((b) => b.id === state.currentBatchId)`. Fields: `storyIds` (frozen), `slots` (`entry`, `supported`, `broadening`, `fallback`), `sparseEvidence` (true: say plainly there is no evidence of a preference yet), `viewedStoryIds`, `completedStoryIds`, `pending?` (how many stories are not chosen yet; absent once the set is filled, and on every set saved before this field existed). Show progress out of `storyIds.length + (batch.pending ?? 0)`. "Pick up where you left off" when it exists and has no `endedAt`.
 - Start: `dispatch(actions.startBatch, { entryStoryId })`. New set later: `dispatch(actions.startBatch, {})`.
 - Worth a look: `worthALook(state)` from `../rules/taskmix` returns `{ items, notEnoughYet }`; each item has `roleId`, `storyId`, `reasons` (`kind: 'reaction' | 'eases'`, `text`, `chip?`), `headsUps`, `tension`. There is no score to show, by design.
 
@@ -105,6 +106,7 @@ Store-level (not actions): `store.deleteEverything()`, `store.exportJson()`, `st
 - `catalog.story(id)`; `undefined` means "That example is not available."
 - On open: `dispatch(actions.markStoryViewed, { storyId })`.
 - Reactions to each `story.activities[]` item: `answerReaction` with `scope: story.id`, `featureId: activity.featureId`, `origin: { kind: 'activity', id: activity.id }`. Current answer: `effectiveSignal(state.signals, featureId, story.id)` from `../rules/engine` (its `scope` tells you whether it is this story's answer or the general one).
+- "What you have said so far": `storyRecap(story, state)` from `../rules/recap` returns one entry for every current answer in this story, in story order: `{ kind: 'activity', activityId, featureId, label, answer, reason, general, signalId, text }` for each answered activity (`general: true` when the general answer applies here; Not sure and Skip are included) and `{ kind: 'people_moment', momentId, answer, note?, sourceId, text }` last. Render `text`. Use this for the recap, not `explainStory`, which keeps at most two reasons and one tension.
 - Reasons and notes: `explainStory(story, state)` returns `standing` (`supported`, `contrast`, `unscored`), `positives` (max 2), `tension`, `unknowns`, `supportingLikes`, `contextNotes`, each with ready `text`. Use positive wording only when `standing === 'supported'`.
 - People moment: `catalog.peopleMomentForStory(story.id)`; reaction in `state.workplaceReactions?.[moment.id]`; save with `setWorkplaceReaction`.
 - Job facts: `jobFacts(story.roleId, state.dislikes?.ticked)` from `../rules/taskmix` returns `facts[]` (`text`, `share` for the bar, `n`, `date`, `relatedDislikeIds`), `topActivities`, `sourceLine`, `broaderMappingLine` (show when not null), `mappingNote`, `sampleNote` (show once by the source line), `attribution`, `licenseUrl`. Facts tied to a ticked dislike are already first. Null only for an unknown role.
@@ -137,7 +139,11 @@ Store-level (not actions): `store.deleteEverything()`, `store.exportJson()`, `st
 - Columns: `compareStories(state.comparison, state)` returns one column per id (`activities`, `setting`, `possibleAttraction`, `possibleTension`, `importantUnknowns`, `entryQuestion`, `nextExperiment`), or `null` for an id that no longer exists. Save the choice with `setComparison`.
 
 ### `/reflection`
-- `composeReflection(state)` from `../rules/reflection` returns `sections` (`id`, `title`, `items`), `items`, `overview`, `stillUnknown` (list once), `sparse`, `purposeNote`.
+- `composeReflection(state)` from `../rules/reflection` returns `sections` (`id`, `title`, `items`), `items`, `overview`, `overviewWordCount`, `stillUnknown` (list once), `sparse`, `purposeNote`.
+- Show `overview` first (split on a blank line into up to four short paragraphs), with the sections below it as the detail. It is built only from visible items, in their own words, and is never padded.
+- Provenance kinds: `direct_reaction`, `user_reported_framework`, `user_resonance_or_note`, `occupation_evidence`, `editorial_reflection_prompt` ("A question to consider", always a question) and `app_note` ("A note from Career Clarity": the suggested next step and the plain statements that there is nothing to report yet).
+- Wording rule: an answer given inside a story is quoted by the activity label the person saw (`shownLabel(signal)` from `../rules/engine`; falls back to the category, unquoted, if the activity is gone); a general answer by its prompt label. People reactions are named by what was shown (`reactionTargetName(target)` from `../rules/workplace`: the scenario title, or "the people moment in the X example"), never by the theme label.
+- Ids: statements that gather several answers or quote editable words end in a hash of their text (`drained:ticked:<hash>`, `reaction:unclear:<hash>`, ...), so a hidden one shows again when what it says changes. Always take ids from the items; never hard-code one. Stable by design: per-answer ids (`reaction:yes:<featureId>`), `framework:*`, `worth_a_look:<roleId>`, `interview:<themeId>`, `faith:prompt`, `faith:note`.
 - Each `AdviceItem`: `id`, `section`, `kind` (label with `PROVENANCE_LABELS[kind]`), `text`, `basis?` (the "because you said" line for interview questions), `sourceIds`, `roleId?`, `storyId?`, `experimentId?`, `optional?`, `hidden`. Hide and show with `hideAdvice` / `unhideAdvice`; skip hidden items when rendering and offer a way to bring them back.
 - Section ids in order: `your_actual_reactions`, `what_drained_you`, `optional_framework_context`, `agreements_and_tensions`, `work_conditions_to_test`, `interview_questions`, `directions_to_explore`, `one_next_step`, `faith_prompt`.
 - Directions: `state.directions`; `addDirection`, `removeDirection`. Faith note: `state.faithNote`; `setFaithNote`. The prompt text is the `faith:prompt` item (or `content.faithPrompt`).
@@ -156,9 +162,9 @@ Store-level (not actions): `store.deleteEverything()`, `store.exportJson()`, `st
 
 ### `/settings`
 - Backup: `store.exportJson()` (download as `.json`).
-- Readable exports from `../state/exports`: `readableExportMarkdown(state, new Date().toISOString())`, or `planMarkdown` / `reflectionMarkdown` separately.
+- Readable exports from `../state/exports`: for "Download as a text file" use `readableExportText(state, new Date().toISOString())` and save it as `.txt` (`text/plain`): plain headings, hyphen lists, no Markdown syntax, the overview first, and where each section comes from said once. `readableExportMarkdown` (and `planMarkdown` / `reflectionMarkdown` separately) give the same content as Markdown.
 - Import: `const preview = store.previewImport(text)`. If `!preview.ok`, show `preview.message` inline (codes: `too_large`, `invalid_json`, `not_a_backup`, `unsupported_version`, `wrong_shape`). Otherwise open the replace dialog with `preview.current` and `preview.incoming` (counts and `updatedAt`), mention `preview.unavailable.count` if above 0, and call `store.applyImport(preview)` on confirm. Cancel calls nothing.
-- Delete: `store.deleteEverything()` after the confirm dialog. `summarizeState(state).isEmpty` (from `../state/serialize`) tells you whether there is anything to delete.
+- Delete: `store.deleteEverything()` after the confirm dialog. `summarizeState(state).isEmpty` (from `../state/serialize`) tells you whether there is anything to delete: it is true only when the document holds nothing at all apart from its version, revision and timestamp, whatever the counts say.
 
 ### `/about`
 - `content.attribution`, `content.claims`, `content.sources`, `content.onet.source` (`name`, `databaseVersion`, `url`, `licenseUrl`, `licenseTermsUrl`, `attribution`, `modifications`, `retrievedAt`), each role's `occupationCode`, `mappingKind`, `mappingNote`. Assessment owner links: `assessmentConfig.frameworks.*.sourceUrls`.

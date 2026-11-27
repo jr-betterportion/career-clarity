@@ -13,7 +13,7 @@ export const seed = readJson('seed_content.json');
 export const rev4 = readJson('rev4_content.json');
 export const onet = readJson('onet_task_mix.json');
 export const roles: { id: string; title: string; occupationCode: string; mappingKind: string }[] = [...seed.roles, ...rev4.roles];
-export const stories: { id: string; roleId: string; setting: string; activities: { featureId: string; label: string }[] }[] = [...seed.stories, ...rev4.stories];
+export const stories: { id: string; roleId: string; setting: string; discoveryActivityFeatureIds: string[]; activities: { featureId: string; label: string }[] }[] = [...seed.stories, ...rev4.stories];
 export const NEW_ROLE_IDS: string[] = rev4.roles.map((role: { id: string }) => role.id);
 
 /** The published share for one dislike and one role, worked out from the data files exactly as documented in docs/BUILD_PLAN.md. */
@@ -109,13 +109,29 @@ export async function download(page: Page, trigger: Locator): Promise<{ name: st
 /** The role titles under "Worth a look", in the order shown. */
 export const worthALookTitles = (page: Page) => page.locator('section[aria-labelledby=worth] h3').allInnerTexts();
 
-/** Starts the first guided set from the first-visit page and returns its frozen story ids. */
+/**
+ * Starts the first guided set from the first-visit page. The set holds only the first story at this point:
+ * the other two are chosen when the person moves on from it (docs/PRODUCT_RULES.md section 6).
+ */
 export async function startFirstSet(page: Page): Promise<string[]> {
   await go(page, '/');
   await page.getByRole('button', { name: 'Start a short set of three' }).click();
   await page.waitForURL('**/story/quality_engineer_a');
   await expect(page.getByText('Story 1 of 3')).toBeVisible();
-  return (await saved(page)).batches.at(-1).storyIds;
+  const batch = (await saved(page)).batches.at(-1);
+  expect(batch).toMatchObject({ storyIds: ['quality_engineer_a'], slots: ['entry'], pending: 2 });
+  return batch.storyIds;
+}
+
+/** "Read the next story" on the first story of a set: the rest of the set is chosen now. Returns the three frozen story ids. */
+export async function readOnFromFirstStory(page: Page): Promise<string[]> {
+  await page.getByRole('button', { name: 'Read the next story' }).click();
+  await expect(page.getByText('Story 2 of 3')).toBeVisible();
+  const batch = (await saved(page)).batches.at(-1);
+  expect(batch.pending).toBeUndefined();
+  expect(batch.storyIds).toHaveLength(3);
+  await page.waitForURL(`**/story/${batch.storyIds[1]}`);
+  return batch.storyIds;
 }
 
 /**

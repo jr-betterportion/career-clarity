@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { catalog, content } from '../content';
 import { evaluateStory, explainStory, rankStories } from '../rules/engine';
 import { worthALook } from '../rules/taskmix';
-import { build, fresh, makeCtx, richState, step } from '../testing/helpers';
+import { composeReflection } from '../rules/reflection';
+import { build, fresh, makeCtx, reactionSteps, richState, step } from '../testing/helpers';
 import * as a from './actions';
 import { LIMITS, stateSchema, type AppState } from './schema';
+import { exportJson, parseStateDocument } from './serialize';
 
 const run = <P, R>(state: AppState, action: a.Action<P, R>, payload: P) => action(state, payload, makeCtx());
 const qeA = catalog.story('quality_engineer_a')!;
@@ -101,14 +103,108 @@ describe('priorities', () => {
 });
 
 describe('batches', () => {
-  it('starts a frozen three-story batch that later edits do not reorder (P02, P09)', () => {
-    const started = build([step(a.answerReaction, { featureId: 'create', scope: 'global', answer: 'yes' }), step(a.startBatch, { entryStoryId: 'quality_engineer_a' })]);
+  const reparsed = (state: AppState) => stateSchema.parse(JSON.parse(JSON.stringify(state)));
+  const startFromStory = step(a.startBatch, { entryStoryId: 'quality_engineer_a' });
+  const moveOn = step(a.markStoryCompleted, { storyId: 'quality_engineer_a' });
+
+  it('a set started from a story holds that story, with the other two not chosen yet (PRODUCT_RULES section 6)', () => {
+    const started = build([startFromStory]);
     const batch = started.batches[0]!;
-    expect(batch).toMatchObject({ storyIds: ['quality_engineer_a', 'graphic_designer_a', 'campus_minister_b'], slots: ['entry', 'supported', 'broadening'], sparseEvidence: false, contentVersion: content.contentVersion });
+    expect(batch).toMatchObject({ storyIds: ['quality_engineer_a'], slots: ['entry'], pending: 2, sparseEvidence: false, contentVersion: content.contentVersion });
     expect(started.currentBatchId).toBe(batch.id);
-    const edited = build([step(a.answerReaction, { featureId: 'create', scope: 'global', answer: 'no' }), step(a.answerReaction, { featureId: 'build_repair', scope: 'global', answer: 'yes' }), step(a.toggleDislike, { dislikeId: 'sitting' }), step(a.addPriority, { featureId: 'build_repair' })], started);
-    expect(edited.batches).toEqual(started.batches);
+    // answers, dislikes and opening other stories do not choose anything yet
+    const busy = build([step(a.answerReaction, { featureId: 'create', scope: 'global', answer: 'yes' }), step(a.toggleDislike, { dislikeId: 'sitting' }), step(a.markStoryViewed, { storyId: 'quality_engineer_a' }), step(a.markStoryViewed, { storyId: 'bookkeeping_a' })], started);
+    expect(busy.batches[0]).toMatchObject({ storyIds: ['quality_engineer_a'], pending: 2 });
+    expect(reparsed(busy)).toEqual(busy); // a refresh restores the set exactly as it is, still waiting
+    expect(build([step(a.endBatch, undefined), step(a.fillBatch, undefined)], busy).batches[0]!.storyIds).toEqual(['quality_engineer_a']); // "Stop here" leaves it unfilled
+  });
+
+  it('the other two are chosen once, from the answers as they stand when the person moves on, and are frozen from then on (P02, P09)', () => {
+    // nothing said yet: an honest varied fallback
+    const unsaid = build([startFromStory, moveOn]);
+    expect(unsaid.batches[0]).toMatchObject({ storyIds: ['quality_engineer_a', 'campus_minister_a', 'marketing_coordinator_a'], slots: ['entry', 'fallback', 'broadening'], sparseEvidence: true, completedStoryIds: ['quality_engineer_a'] });
+    expect('pending' in unsaid.batches[0]!).toBe(false);
+
+    // a general answer given after the set started (the optional questions) decides the supported slot
+    const answered = build([startFromStory, step(a.answerReaction, { featureId: 'create', scope: 'global', answer: 'yes' }), moveOn]);
+    const batch = answered.batches[0]!;
+    expect(batch).toMatchObject({ storyIds: ['quality_engineer_a', 'graphic_designer_a', 'campus_minister_b'], slots: ['entry', 'supported', 'broadening'], sparseEvidence: false });
+    expect('pending' in batch).toBe(false);
+    expect(reparsed(answered)).toEqual(answered); // a refresh restores the filled set
+
+    // frozen: later edits, moving on again and asking again change nothing in the set
+    const edited = build(
+      [
+        step(a.answerReaction, { featureId: 'create', scope: 'global', answer: 'no' }),
+        step(a.answerReaction, { featureId: 'build_repair', scope: 'global', answer: 'yes' }),
+        step(a.toggleDislike, { dislikeId: 'sitting' }),
+        step(a.addPriority, { featureId: 'build_repair' }),
+        moveOn,
+        step(a.fillBatch, undefined),
+      ],
+      answered,
+    );
+    expect(edited.batches).toEqual(answered.batches);
     expect(explainStory(catalog.story('graphic_designer_a')!, edited).positives).toEqual([]); // insights did update
+  });
+
+  it('an answer given on the first story reaches the other two when the person makes it general; a story-only answer stays with that story', () => {
+    const yesHere = step(a.answerReaction, { featureId: 'investigate', scope: 'quality_engineer_a', answer: 'yes', origin: { kind: 'activity', id: 'quality_engineer_a_task_1' } });
+    const general = build([startFromStory, yesHere, step(a.applyGenerally, { featureId: 'investigate', storyId: 'quality_engineer_a' }), moveOn]).batches[0]!;
+    expect(general).toMatchObject({ slots: ['entry', 'supported', 'broadening'], sparseEvidence: false });
+    expect(general.storyIds[1]).toBe('electrical_apprentice_b');
+    expect(catalog.story(general.storyIds[1]!)!.discoveryActivityFeatureIds).toContain('investigate');
+    // A reaction inside a story is about that story (PRODUCT_RULES section 2): it supports no other example, and the set says so.
+    const storyOnly = build([startFromStory, yesHere, moveOn]).batches[0]!;
+    expect(storyOnly).toMatchObject({ storyIds: ['quality_engineer_a', 'campus_minister_a', 'marketing_coordinator_a'], slots: ['entry', 'fallback', 'broadening'], sparseEvidence: true });
+    expect(new Set(general.storyIds.map((id) => catalog.story(id)!.roleId)).size).toBe(3);
+  });
+
+  it('"What is next?" chooses the rest without finishing the first story, and moving on afterwards picks nothing again', () => {
+    const asked = build([startFromStory, step(a.answerReaction, { featureId: 'create', scope: 'global', answer: 'yes' }), step(a.fillBatch, undefined)]);
+    expect(asked.batches[0]).toMatchObject({ storyIds: ['quality_engineer_a', 'graphic_designer_a', 'campus_minister_b'], completedStoryIds: [] });
+    const moved = build([step(a.answerReaction, { featureId: 'create', scope: 'global', answer: 'no' }), moveOn], asked);
+    expect(moved.batches[0]!.storyIds).toEqual(asked.batches[0]!.storyIds);
+    expect(moved.batches[0]!.completedStoryIds).toEqual(['quality_engineer_a']);
+  });
+
+  it('swap and Undo work while the set is waiting and after it is filled; a swapped-out role is not chosen later', () => {
+    const waiting = build([startFromStory]);
+    const swapped = run(waiting, a.swapBatchStoryAction, { storyId: 'quality_engineer_a' });
+    expect(swapped.state.batches[0]).toMatchObject({ pending: 2, dismissedRoleIds: ['quality_engineer'] });
+    expect(swapped.state.batches[0]!.storyIds).toHaveLength(1);
+    const first = swapped.state.batches[0]!.storyIds[0]!;
+    const filled = run(run(swapped.state, a.answerReaction, { featureId: 'investigate', scope: 'global', answer: 'yes' }).state, a.markStoryCompleted, { storyId: first }).state.batches[0]!;
+    expect(filled.storyIds).toHaveLength(3);
+    expect(filled.storyIds[0]).toBe(first);
+    expect(filled.storyIds.map((id) => catalog.story(id)!.roleId)).not.toContain('quality_engineer'); // although its stories are the best match for the Yes
+    expect(run(swapped.state, a.restoreBatchStory, swapped.removed!).state.batches).toEqual(waiting.batches);
+
+    const full = build([startFromStory, moveOn]);
+    const second = full.batches[0]!.storyIds[1]!;
+    const after = run(full, a.swapBatchStoryAction, { storyId: second });
+    expect(after.state.batches[0]!.storyIds[1]).not.toBe(second);
+    expect(after.state.batches[0]!.storyIds[2]).toBe(full.batches[0]!.storyIds[2]);
+    expect(run(after.state, a.restoreBatchStory, after.removed!).state.batches).toEqual(full.batches);
+  });
+
+  it('a saved three-story set from before this change stays valid and is never re-picked', () => {
+    const legacy = stateSchema.parse({
+      ...JSON.parse(JSON.stringify(fresh())),
+      batches: [{ id: 'b1', storyIds: ['quality_engineer_a', 'graphic_designer_a', 'bookkeeping_a'], slots: ['entry', 'broadening', 'broadening'], sparseEvidence: false, contentVersion: content.contentVersion, createdAt: fresh().updatedAt }],
+      currentBatchId: 'b1',
+    });
+    const after = build([step(a.answerReaction, { featureId: 'support', scope: 'global', answer: 'yes' }), step(a.fillBatch, undefined), step(a.markStoryCompleted, { storyId: 'quality_engineer_a' })], legacy);
+    expect(after.batches[0]!.storyIds).toEqual(['quality_engineer_a', 'graphic_designer_a', 'bookkeeping_a']);
+    expect(after.batches[0]!.slots).toEqual(['entry', 'broadening', 'broadening']);
+    expect(stateSchema.safeParse({ ...legacy, batches: [{ ...legacy.batches[0]!, pending: 0 }] }).success).toBe(false); // a filled set carries no pending count
+  });
+
+  it('a set started without a story is chosen and frozen at once, as before', () => {
+    const started = build([step(a.answerReaction, { featureId: 'create', scope: 'global', answer: 'yes' }), step(a.startBatch, {})]);
+    expect(started.batches[0]).toMatchObject({ storyIds: ['graphic_designer_a', 'marketing_coordinator_a', 'quality_engineer_a'], slots: ['supported', 'supported', 'broadening'], sparseEvidence: false });
+    expect('pending' in started.batches[0]!).toBe(false);
+    expect(build([step(a.answerReaction, { featureId: 'create', scope: 'global', answer: 'no' }), step(a.fillBatch, undefined)], started).batches).toEqual(started.batches);
   });
 
   it('tracks viewed and completed positions, and exposure is not a reaction', () => {
@@ -299,7 +395,7 @@ describe('results the person already has (A02-A05, A09)', () => {
 
   it('saves, edits, excludes and deletes each framework on its own', () => {
     const all = richState();
-    expect(all.assessmentContext).toMatchObject({ version: 1, myersBriggs: { typeCode: 'INFJ', suffix: 'T', originalEntry: ' infj-t ' }, cliftonStrengths: { themes: ['learner', 'ideation', 'analytical', 'relator', 'responsibility'] } });
+    expect(all.assessmentContext).toMatchObject({ version: 1, myersBriggs: { typeCode: 'INFJ', suffix: 'T', originalEntry: 'infj-t' }, cliftonStrengths: { themes: ['learner', 'ideation', 'analytical', 'relator', 'responsibility'] } });
     const edited = build([step(a.saveAssessment, { framework: 'myersBriggs', input: { originalEntry: 'entp', sourceChoice: 'official_mbti', useInAdvice: true } })], all);
     expect(edited.assessmentContext!.myersBriggs).toEqual({ typeCode: 'ENTP', originalEntry: 'entp', sourceChoice: 'official_mbti', useInAdvice: true });
     expect(edited.assessmentContext!.workingGenius).toEqual(all.assessmentContext!.workingGenius);
@@ -311,6 +407,48 @@ describe('results the person already has (A02-A05, A09)', () => {
     const none = build((['workingGenius', 'myersBriggs', 'cliftonStrengths', 'onetInterests'] as const).map((framework) => step(a.deleteAssessment, { framework })), all);
     expect(none.assessmentContext).toBeNull();
     expect(none.signals).toEqual(all.signals);
+  });
+
+  it('deleting a result also removes the hide choices that named it, and Undo puts both back', () => {
+    const saved = build([
+      ...reactionSteps,
+      step(a.saveAssessment, { framework: 'workingGenius', input: { geniuses: ['wonder'], frustrations: ['tenacity'], resonance: 'partly', note: 'Sounds like me.', useInAdvice: true } }),
+      step(a.saveAssessment, { framework: 'myersBriggs', input: { originalEntry: 'INFJ', note: 'From a free quiz.', useInAdvice: true } }),
+    ]);
+    const ofFrameworks = composeReflection(saved).items.filter((i) => i.sourceIds.some((s) => s.startsWith('assessment:')));
+    // every id shape: the listing, the note, and the "connects" and "differs" reflections
+    expect(ofFrameworks.map((i) => i.id).sort()).toEqual(
+      ['framework:myersBriggs:SN:connects', 'framework:myersBriggs:entered', 'framework:myersBriggs:note', 'framework:workingGenius:entered', 'framework:workingGenius:frustrations:tenacity:differs', 'framework:workingGenius:geniuses:wonder:connects', 'framework:workingGenius:note'].sort(),
+    );
+    const hidden = build([...ofFrameworks.map((i) => step(a.hideAdvice, { id: i.id })), step(a.hideAdvice, { id: 'reaction:yes:investigate' })], saved);
+    expect(hidden.hiddenAdviceIds).toHaveLength(8);
+
+    const first = run(hidden, a.deleteAssessment, { framework: 'workingGenius' });
+    expect(first.removed!.hiddenAdviceIds).toHaveLength(4);
+    expect(first.state.hiddenAdviceIds.filter((id) => id.includes('workingGenius'))).toEqual([]);
+    const second = run(first.state, a.deleteAssessment, { framework: 'myersBriggs' });
+    expect(second.state.hiddenAdviceIds).toEqual(['reaction:yes:investigate']); // an unrelated hide choice is kept
+    const backup = exportJson(second.state);
+    expect(backup).not.toMatch(/workingGenius|myersBriggs|wonder|tenacity|INFJ|free quiz|Sounds like me/i);
+    expect(parseStateDocument(backup)).toMatchObject({ ok: true });
+
+    // Undo restores exactly what the delete removed
+    const undone = run(run(second.state, a.restoreAssessment, second.removed!).state, a.restoreAssessment, first.removed!).state;
+    expect(undone.assessmentContext).toMatchObject({ workingGenius: hidden.assessmentContext!.workingGenius, myersBriggs: hidden.assessmentContext!.myersBriggs });
+    expect([...undone.hiddenAdviceIds].sort()).toEqual([...hidden.hiddenAdviceIds].sort());
+    expect(composeReflection(undone).items.filter((i) => i.hidden).map((i) => i.id).sort()).toEqual([...hidden.hiddenAdviceIds].sort());
+    // an Undo payload cannot smuggle in ids that belong to something else
+    expect(run(second.state, a.restoreAssessment, { ...second.removed!, hiddenAdviceIds: ['drained:no:x', 'framework:workingGenius:entered', 'framework:myersBriggs:entered'] }).state.hiddenAdviceIds).toEqual(['reaction:yes:investigate', 'framework:myersBriggs:entered']);
+  });
+
+  it('an edited result shows again what was hidden about the old one; switching it off or saving it unchanged does not', () => {
+    const entry = { originalEntry: 'INFJ', note: 'From a free quiz.', useInAdvice: true };
+    const hidden = build([step(a.saveAssessment, { framework: 'myersBriggs', input: entry }), step(a.hideAdvice, { id: 'framework:myersBriggs:entered' }), step(a.hideAdvice, { id: 'reaction:none:x' })]);
+    expect(run(hidden, a.setAssessmentUse, { framework: 'myersBriggs', useInAdvice: false }).state.hiddenAdviceIds).toEqual(hidden.hiddenAdviceIds);
+    expect(run(hidden, a.saveAssessment, { framework: 'myersBriggs', input: { ...entry, useInAdvice: false } }).state.hiddenAdviceIds).toEqual(hidden.hiddenAdviceIds);
+    const edited = run(hidden, a.saveAssessment, { framework: 'myersBriggs', input: { ...entry, originalEntry: 'ENTP' } }).state;
+    expect(edited.hiddenAdviceIds).toEqual(['reaction:none:x']);
+    expect(composeReflection(edited).items.find((i) => i.id === 'framework:myersBriggs:entered')).toMatchObject({ hidden: false, text: 'You entered ENTP as an MBTI-style type (source not confirmed).' });
   });
 });
 

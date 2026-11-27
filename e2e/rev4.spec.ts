@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { choose, download, expect, expectNoFigureAboutThePerson, go, mainText, NEW_ROLE_IDS, onet, publishedShare, rev4, roles, saved, seed, startFirstSet, stories, test, worthALookTitles } from './support';
+import { choose, download, expect, expectNoFigureAboutThePerson, go, mainText, NEW_ROLE_IDS, onet, publishedShare, rev4, roles, readOnFromFirstStory, saved, seed, startFirstSet, stories, test, worthALookTitles } from './support';
 
 interface Dislike {
   id: string;
@@ -30,8 +30,9 @@ function expectedNotes(roleId: string, ticked: string[]) {
 const notesOnScreen = async (page: Page, lead: string) => (await page.locator('.note', { has: page.locator('.note__lead', { hasText: lead }) }).locator('.note__body').allInnerTexts()).map((text) => text.replace(lead, '').replace(/\n+/g, '').trim());
 
 test('R01 R02 R03: dislikes from past work are noted, matched to real job figures, and never hide a role or show a score', async ({ page }) => {
-  const batch = await startFirstSet(page);
+  await startFirstSet(page);
   await choose(page, 'Look for a pattern in a recurring defect', 'Yes');
+  const batch = await readOnFromFirstStory(page); // the set is chosen and frozen from here on
   const signalsBefore = (await saved(page)).signals;
   await go(page, '/clues');
   const worthBefore = await worthALookTitles(page);
@@ -215,7 +216,9 @@ test('R05 R06: scenarios can be reacted to, skipped and revisited; reactions bec
   expect(plan.text).toContain(mentor);
   expect(plan.text).toContain(theme('overload'));
   expect(plan.text).not.toContain(feedback);
-  expect(plan.text.split(micromanagement).length - 1).toBe(1);
+  // one question for its two sources: once in the short overview at the top and once in its own section, never twice in either
+  expect(plan.text.split(micromanagement).length - 1).toBe(2);
+  expect(plan.text.split('## Questions to ask in an interview')[1]!.split(micromanagement).length - 1).toBe(1);
 
   // Removing one of two sources keeps the question with the remaining reason; removing both removes it.
   await go(page, `/scenarios?s=${scenarios[0]!.id}`);
@@ -361,9 +364,8 @@ test('R09: up to three chosen directions (never filled in, a fourth refused), sh
 });
 
 test('P02: "Not for this batch" swaps one story without recording a dislike, and Undo puts the previous story back', async ({ page }) => {
-  const batch = await startFirstSet(page);
-  await page.getByRole('button', { name: 'Read the next story' }).click();
-  await page.waitForURL(`**/story/${batch[1]}`);
+  await startFirstSet(page);
+  const batch = await readOnFromFirstStory(page);
   await page.getByRole('button', { name: 'Not for this batch' }).click();
   await expect(page.getByText('Swapped for another example. Nothing was recorded as a dislike.')).toBeVisible();
   let state = await saved(page);

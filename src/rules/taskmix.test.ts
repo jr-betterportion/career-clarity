@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { catalog, content, indexContent, type Content } from '../content';
+import { catalog, content, indexContent, type Content, type Dislike } from '../content';
 import { evaluateStory, rankStories, selectBatch, type SignalLike } from './engine';
 import { jobFacts, matchDislike, roleTaskMixNotes, worthALook } from './taskmix';
 
@@ -92,13 +92,30 @@ describe('dislike matching (R02)', () => {
     }
   });
 
-  it('`direction: low` flips which side is the heads-up but not the phrase', () => {
+  it('`direction: low` flips which side is the heads-up but not the phrase (synthetic dislike: no shipped dislike uses it)', () => {
+    expect(content.dislikes.filter((d) => d.onet?.direction === 'low')).toEqual([]);
+    const sitting = dislike('sitting');
+    // The same element and thresholds as "Sitting at a desk all day", read from the other end.
+    const restless: Dislike = { id: 'synthetic_rarely_sitting', group: 'condition', label: 'Hardly ever getting to sit down', onet: { ...sitting.onet!, direction: 'low' } };
+    const index = indexContent({ ...content, dislikes: [...content.dislikes, restless] });
+    expect(matchDislike(sitting, role('graphic_designer'))).toMatchObject({ kind: 'heads_up', phrase: 'a lot of sitting' });
+    expect(matchDislike(restless, role('graphic_designer'), index)).toMatchObject({ kind: 'eases', phrase: 'a lot of sitting', chip: 'A lot of sitting' });
+    expect(matchDislike(sitting, role('k12_teacher'))).toMatchObject({ kind: 'eases', phrase: 'less sitting' });
+    expect(matchDislike(restless, role('k12_teacher'), index)).toMatchObject({ kind: 'heads_up', phrase: 'less sitting', chip: 'Heads-up: less sitting' });
+    expect(roleTaskMixNotes('k12_teacher', [restless.id, 'sitting'], index)).toMatchObject({ headsUps: [{ dislikeId: restless.id }], eases: [{ dislikeId: 'sitting' }] });
+    // in the middle band it says nothing, whichever end it is read from
+    const middle = content.roles.find((r) => matchDislike(sitting, r) === null && !content.noTaskMixMatching.includes(r.id) && catalog.onetForRole(r.id)!.workContext[sitting.onet!.elementId]?.suppress === false)!;
+    expect(matchDislike(restless, middle, index)).toBeNull();
+  });
+
+  it('"Working alone most of the day" is only noted: constant contact is not a measure of working alone', () => {
     const alone = dislike('working_alone');
-    const nonstop = dislike('people_nonstop');
-    expect(matchDislike(alone, role('graphic_designer'))).toMatchObject({ kind: 'heads_up', phrase: 'more time working on your own' });
-    expect(matchDislike(nonstop, role('graphic_designer'))).toMatchObject({ kind: 'eases', phrase: 'less constant contact with people' });
-    expect(matchDislike(alone, role('registered_nurse'))).toMatchObject({ kind: 'eases', phrase: 'constant contact with people' });
-    expect(matchDislike(nonstop, role('registered_nurse'))).toMatchObject({ kind: 'heads_up', phrase: 'constant contact with people' });
+    expect(alone.onet).toBeUndefined();
+    for (const r of content.roles) expect(matchDislike(alone, r)).toBeNull();
+    // the reviewer's case: 95% of graphic designers surveyed report contact most of the time or constantly
+    expect(roleTaskMixNotes('graphic_designer', ['working_alone'])).toEqual({ headsUps: [], eases: [] });
+    expect(jobFacts('graphic_designer', ['working_alone'])!.facts.every((f) => f.relatedDislikeIds.length === 0)).toBe(true);
+    expect(worthALook({ signals: [], priorities: [], dislikes: { ticked: ['working_alone'] } })).toEqual({ items: [], notEnoughYet: true });
   });
 
   it('suppressed or missing data, dislikes without an element, and unknown ids say nothing', () => {
@@ -153,6 +170,35 @@ describe('worth a look (R03)', () => {
     // then eases minus heads-ups (2, 2, 2), then broadening role order
     expect(result.items.slice(1, 4).map((i) => i.roleId)).toEqual(['k12_teacher', 'chemical_technician', 'physical_therapist_assistant']);
     expect(result.items.slice(1).every((i) => i.reasons.every((r) => r.kind === 'eases'))).toBe(true);
+  });
+
+  it('a role the person said No to is never suggested because of a dislike alone', () => {
+    const ticked = ['phone_time', 'sitting'];
+    const no = (id: string, featureId: string, scope: string): SignalLike => ({ id, featureId, answer: 'no', scope, reason: 'dislike_activity', revision: 1 });
+    const roleIds = (signals: SignalLike[]) => worthALook({ signals, priorities: [], dislikes: { ticked } }).items.map((i) => i.roleId);
+    expect(roleTaskMixNotes('chemical_technician', ticked).eases).toHaveLength(2);
+    expect(roleIds([])).toContain('chemical_technician'); // through eases alone, with no answer about it
+
+    // No to every activity of either example of the role: the whole role is out, not just that example
+    for (const storyId of ['chemical_technician_a', 'chemical_technician_b']) {
+      const rejected = catalog.story(storyId)!.activities.map((activity, i) => no(`n${i}`, activity.featureId, storyId));
+      expect(evaluateStory(catalog.story(storyId)!, { signals: rejected, priorities: [] }).compatibility).toBe(-1);
+      expect(roleIds(rejected), storyId).not.toContain('chemical_technician');
+    }
+    // a general No rules out, through eases alone, every role whose examples it makes negative
+    const general = [no('g1', 'investigate', 'global'), no('g2', 'reconcile', 'global')];
+    const negativeRoles = new Set(rankStories({ signals: general, priorities: [] }).filter((r) => (r.evaluation.compatibility ?? 0) < 0).map((r) => r.story.roleId));
+    expect(negativeRoles.has('chemical_technician')).toBe(true);
+    expect(roleIds(general).filter((id) => negativeRoles.has(id))).toEqual([]);
+
+    // no answer, or a Yes and a No that balance, can still qualify through eases, with the No shown beside it
+    const balanced: SignalLike[] = [{ id: 'y', featureId: 'investigate', answer: 'yes', scope: 'chemical_technician_a', reason: null, revision: 1 }, no('n', 'reconcile', 'chemical_technician_a')];
+    expect(evaluateStory(catalog.story('chemical_technician_a')!, { signals: balanced, priorities: [] }).compatibility).toBe(0);
+    const item = worthALook({ signals: balanced, priorities: [], dislikes: { ticked } }).items.find((i) => i.roleId === 'chemical_technician')!;
+    expect(item.reasons.map((r) => r.kind)).toEqual(['eases', 'eases']);
+    expect(item.tension).toBe('You said No to "Check sample records and test results" in this example.');
+    // and a Yes that outweighs still qualifies on its own
+    expect(roleIds([{ id: 'y', featureId: 'investigate', answer: 'yes', scope: 'chemical_technician_a', reason: null, revision: 1 }])).toContain('chemical_technician');
   });
 
   it('a heads-up stays visible on a suggested role and never removes it', () => {

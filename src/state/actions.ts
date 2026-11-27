@@ -3,7 +3,7 @@
 // Removals return what they removed so an Undo can hand it straight back to the matching add/restore action.
 import { catalog, type ContentIndex } from '../content';
 import { validateAssessment, type AssessmentInputs, type AssessmentRecords, type IntakeError } from '../rules/assessments';
-import { currentSignals, eligiblePriorityFeatureIds, GLOBAL_SCOPE, selectBatch, swapBatchStory } from '../rules/engine';
+import { currentSignals, eligiblePriorityFeatureIds, fillBatchSlots, GLOBAL_SCOPE, selectBatch, swapBatchStory } from '../rules/engine';
 import {
   assessmentContextSchema,
   dateOnly,
@@ -169,12 +169,28 @@ const mapCurrentBatch = (state: AppState, change: (batch: Batch) => Batch): AppS
 });
 
 /**
- * Starts a new guided batch from current evidence and freezes it. The profile and earlier plans are kept.
- * Pass `entryStoryId` when the person came in through a story (the first visit): it becomes the first of the three.
+ * The open slots of a set that was started from a story are chosen here, once, from the answers as they stand
+ * at that moment (PRODUCT_RULES section 6). After that the set is frozen like any other.
+ */
+function withFilledBatch(state: AppState, index: ContentIndex): AppState {
+  const batch = state.batches.find((b) => b.id === state.currentBatchId);
+  if (!batch?.pending || batch.endedAt) return state;
+  const { pending: _pending, ...filled } = batch;
+  return mapCurrentBatch(state, () => ({ ...filled, ...fillBatchSlots(batch, state, index) }));
+}
+
+/**
+ * Starts a new guided batch. The profile and earlier plans are kept.
+ * Without `entryStoryId` the three stories are chosen from current evidence and frozen at once.
+ * With `entryStoryId` (the person came in through a story, as on the first visit) that story joins at once and
+ * the other slots stay `pending` until the person moves on from it (`markStoryCompleted`) or asks what is next
+ * (`fillBatch`), so they can reflect what was said on the first story and in the optional questions.
  */
 export const startBatch: Action<{ entryStoryId?: string }> = (state, p, ctx) => {
   const index = ctx.index ?? catalog;
-  const selection = selectBatch(state, { entryStoryId: p.entryStoryId }, index);
+  const entry = p.entryStoryId ? index.story(p.entryStoryId) : undefined;
+  const open = index.content.limits.guidedBatchSize - 1;
+  const selection = entry && open > 0 ? { storyIds: [entry.id], slots: ['entry' as const], sparseEvidence: false, pending: open } : selectBatch(state, {}, index);
   if (!selection.storyIds.length) return refuse(state, 'no_stories', 'The examples could not be loaded.');
   const batch: Batch = {
     id: ctx.newId(),
@@ -205,11 +221,15 @@ export const markStoryViewed: Action<{ storyId: string }> = (state, p) => {
   return ok(inBatch ? mapCurrentBatch(next, (b) => ({ ...b, viewedStoryIds: [...b.viewedStoryIds, p.storyId] })) : next);
 };
 
-/** Marks a batch story as finished ("Read the next story"). */
-export const markStoryCompleted: Action<{ storyId: string }> = (state, p) => {
+/** "What is next?" on a set whose other stories are not chosen yet: chooses them now. A no-op for any other set. */
+export const fillBatch: Action<void> = (state, _p, ctx) => ok(withFilledBatch(state, ctx.index ?? catalog));
+
+/** Marks a batch story as finished ("Read the next story"). Moving on from the first story of a set also chooses the rest of it. */
+export const markStoryCompleted: Action<{ storyId: string }> = (state, p, ctx) => {
   const batch = state.batches.find((b) => b.id === state.currentBatchId);
-  if (!batch || !batch.storyIds.includes(p.storyId) || batch.completedStoryIds.includes(p.storyId)) return ok(state);
-  return ok(mapCurrentBatch(state, (b) => ({ ...b, completedStoryIds: [...b.completedStoryIds, p.storyId] })));
+  if (!batch || !batch.storyIds.includes(p.storyId)) return ok(state);
+  const marked = batch.completedStoryIds.includes(p.storyId) ? state : mapCurrentBatch(state, (b) => ({ ...b, completedStoryIds: [...b.completedStoryIds, p.storyId] }));
+  return ok(withFilledBatch(marked, ctx.index ?? catalog));
 };
 
 /** What "Not for this batch" took out of the batch, for Undo. */
@@ -491,6 +511,9 @@ export const restoreExperiment: Action<{ record: ExperimentRecord }> = (state, p
 // ---------------------------------------------------------------------------------------------------------
 // Results the person already has. These never touch signals, priorities, batches or anything the engine reads.
 
+/** Every reflection item built from one framework has an id under this prefix (see `composeReflection`). */
+const adviceOf = (framework: FrameworkId) => (id: string) => id.startsWith(`framework:${framework}:`);
+
 function withFramework(state: AppState, framework: FrameworkId, record: AssessmentContext[FrameworkId], now: string): AppState {
   const base: AssessmentContext = state.assessmentContext ?? { version: 1, updatedAt: now, workingGenius: null, myersBriggs: null, cliftonStrengths: null, onetInterests: null };
   const next = { ...base, [framework]: record, updatedAt: now } as AssessmentContext;
@@ -507,7 +530,11 @@ export type SaveAssessmentPayload = { [F in FrameworkId]: { framework: F; input:
 export const saveAssessment: Action<SaveAssessmentPayload> = (state, p, ctx) => {
   const result = validateAssessment(p.framework, p.input as never);
   if (!result.ok) return refuse(state, 'invalid_assessment', result.errors[0]!.message, result.errors);
-  return ok(withFramework(state, p.framework, result.value as AssessmentContext[FrameworkId], ctx.now));
+  const previous = state.assessmentContext?.[p.framework];
+  const next = withFramework(state, p.framework, result.value as AssessmentContext[FrameworkId], ctx.now);
+  // An edited result is a new statement: anything hidden about the old one is shown again.
+  const edited = !!previous && JSON.stringify({ ...previous, useInAdvice: 0 }) !== JSON.stringify({ ...result.value, useInAdvice: 0 });
+  return ok(edited ? { ...next, hiddenAdviceIds: next.hiddenAdviceIds.filter((id) => !adviceOf(p.framework)(id)) } : next);
 };
 
 /** "Use in my reflection" on or off. The saved result stays either way. */
@@ -517,17 +544,28 @@ export const setAssessmentUse: Action<{ framework: FrameworkId; useInAdvice: boo
   return ok(withFramework(state, p.framework, { ...record, useInAdvice: p.useInAdvice } as AssessmentContext[FrameworkId], ctx.now));
 };
 
-export const deleteAssessment: Action<{ framework: FrameworkId }, { framework: FrameworkId; record: AssessmentRecords[FrameworkId] }> = (state, p, ctx) => {
+/** What deleting a result took out: the record, and the hide choices that named it. */
+export interface DeletedAssessment {
+  framework: FrameworkId;
+  record: AssessmentRecords[FrameworkId];
+  hiddenAdviceIds?: string[];
+}
+
+/** Deletes one framework's result and every trace of it, including the ids of reflection items hidden about it. */
+export const deleteAssessment: Action<{ framework: FrameworkId }, DeletedAssessment> = (state, p, ctx) => {
   const record = state.assessmentContext?.[p.framework];
   if (!record) return ok(state);
-  return ok(withFramework(state, p.framework, null, ctx.now), { framework: p.framework, record });
+  const next = withFramework(state, p.framework, null, ctx.now);
+  const hiddenAdviceIds = state.hiddenAdviceIds.filter(adviceOf(p.framework));
+  return ok({ ...next, hiddenAdviceIds: state.hiddenAdviceIds.filter((id) => !adviceOf(p.framework)(id)) }, { framework: p.framework, record, hiddenAdviceIds });
 };
 
-/** Undo for `deleteAssessment`. */
-export const restoreAssessment: Action<{ framework: FrameworkId; record: AssessmentRecords[FrameworkId] }> = (state, p, ctx) => {
+/** Undo for `deleteAssessment`: the record comes back, and so do the hide choices that went with it. */
+export const restoreAssessment: Action<DeletedAssessment> = (state, p, ctx) => {
   const next = withFramework(state, p.framework, p.record as AssessmentContext[FrameworkId], ctx.now);
   if (!assessmentContextSchema.nullable().safeParse(next.assessmentContext).success) return refuse(state, 'invalid', 'That result could not be restored.');
-  return ok(next);
+  const hidden = (p.hiddenAdviceIds ?? []).filter((id) => typeof id === 'string' && id.length <= 200 && adviceOf(p.framework)(id));
+  return ok({ ...next, hiddenAdviceIds: [...new Set([...next.hiddenAdviceIds, ...hidden])].slice(-500) });
 };
 
 // ---------------------------------------------------------------------------------------------------------

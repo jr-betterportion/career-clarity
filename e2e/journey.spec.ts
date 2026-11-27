@@ -1,4 +1,4 @@
-import { choose, expect, expectNoFigureAboutThePerson, go, mainText, onet, publishedShare, rev4, roles, saved, startFirstSet, stories, test, worthALookTitles } from './support';
+import { choose, expect, expectNoFigureAboutThePerson, go, mainText, onet, publishedShare, readOnFromFirstStory, rev4, roles, saved, startFirstSet, stories, test, worthALookTitles } from './support';
 
 const roleOf = (storyId: string) => stories.find((story) => story.id === storyId)!.roleId;
 
@@ -32,11 +32,8 @@ test('P01 P02 P03 P09 P18 D01 R10: first visit, guided set of three, stable sess
   await page.goBack();
   await page.waitForURL(/\/$/);
 
-  // P02: three distinct roles, progress, working reactions.
-  const batch = await startFirstSet(page);
-  expect(batch).toHaveLength(3);
-  expect(batch[0]).toBe('quality_engineer_a');
-  expect(new Set(batch.map(roleOf)).size).toBe(3);
+  // P02: the set starts with the story just read; the other two are not chosen until the person moves on.
+  expect(await startFirstSet(page)).toEqual(['quality_engineer_a']);
 
   await choose(page, 'Look for a pattern in a recurring defect', 'Yes');
   await expect(page.getByRole('heading', { name: 'What you have said so far' })).toBeVisible();
@@ -66,32 +63,64 @@ test('P01 P02 P03 P09 P18 D01 R10: first visit, guided set of three, stable sess
 
   await choose(page, 'How would this sit with you?', 'Draining');
 
-  // D01 P09: refresh restores the frozen set, the position and every answer.
+  // D01 P09: refresh restores the set (still waiting for its other two), the position and every answer.
   await page.reload();
   await expect(page.getByText('Story 1 of 3')).toBeVisible();
+  expect((await saved(page)).batches.at(-1)).toMatchObject({ storyIds: ['quality_engineer_a'], pending: 2 });
   await expect(page.getByRole('group', { name: 'Look for a pattern in a recurring defect' }).getByRole('radio', { name: 'Yes', exact: true })).toBeChecked();
   await expect(page.getByRole('group', { name: 'Check measurements against a specification' }).getByText('Why: I have not tried it, so I cannot tell')).toBeVisible();
   await expect(page.getByRole('group', { name: 'Discuss findings with the production team' }).getByText('Skipped')).toBeVisible();
   await expect(page.getByRole('group', { name: 'How would this sit with you?' }).getByRole('radio', { name: 'Draining' })).toBeChecked();
 
-  // P09: answers given elsewhere update what the app says but never reorder the cards of the current set.
-  for (const [n, option] of [[5, 'Yes'], [6, 'Yes'], [8, 'No']] as const) {
+  // PRODUCT_RULES section 6: the optional questions come before the rest of the set is chosen, and they decide it.
+  const setLinks = () => page.locator('section[aria-labelledby=set] ol a').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+  await go(page, '/questions?step=activities&n=5');
+  await page.getByRole('radio', { name: 'Yes', exact: true }).check(); // "Creating and revising"
+  await go(page, '/');
+  await expect(page.getByRole('link', { name: 'Pick up where you left off' })).toHaveAttribute('href', '/story/quality_engineer_a');
+  await expect(page.getByText('The rest of this set is chosen when you move on from the first example, from what you have said by then.')).toBeVisible();
+  expect(await setLinks()).toEqual(['/story/quality_engineer_a']);
+  expect((await saved(page)).batches.at(-1)).toMatchObject({ storyIds: ['quality_engineer_a'], pending: 2 });
+
+  // P02: moving on chooses three distinct roles, once. The Yes just given fills the supported slot.
+  await page.getByRole('link', { name: 'Pick up where you left off' }).click();
+  const batch = await readOnFromFirstStory(page);
+  expect(batch[0]).toBe('quality_engineer_a');
+  expect(new Set(batch.map(roleOf)).size).toBe(3);
+  let chosen = (await saved(page)).batches.at(-1);
+  expect(chosen.slots).toEqual(['entry', 'supported', 'broadening']);
+  expect(chosen.sparseEvidence).toBe(false);
+  expect(stories.find((story) => story.id === batch[1])!.discoveryActivityFeatureIds).toContain('create');
+
+  // P09: answers given from here on update what the app says but never reorder or re-pick the cards of the set.
+  for (const [n, option] of [[5, 'No'], [6, 'Yes'], [8, 'No']] as const) {
     await go(page, `/questions?step=activities&n=${n}`);
     await page.getByRole('radio', { name: option, exact: true }).check();
   }
   await go(page, '/questions?step=dislikes');
   await page.getByLabel('Sitting at a desk all day').check();
-  expect((await saved(page)).batches.at(-1).storyIds).toEqual(batch);
+  chosen = (await saved(page)).batches.at(-1);
+  expect(chosen.storyIds).toEqual(batch);
+  expect(chosen.slots).toEqual(['entry', 'supported', 'broadening']);
   await go(page, '/');
-  await expect(page.getByRole('link', { name: 'Pick up where you left off' })).toHaveAttribute('href', '/story/quality_engineer_a');
-  const setLinks = await page.locator('section[aria-labelledby=set] ol a').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
-  expect(setLinks).toEqual(batch.map((id) => `/story/${id}`));
+  await expect(page.getByRole('link', { name: 'Pick up where you left off' })).toHaveAttribute('href', `/story/${batch[1]}`);
+  await expect(page.getByText('The rest of this set is chosen')).toHaveCount(0);
+  expect(await setLinks()).toEqual(batch.map((id) => `/story/${id}`));
 
   // P02 P18: through the set with Back and Forward, to a clear ending.
   await page.getByRole('link', { name: 'Pick up where you left off' }).click();
-  await page.getByRole('button', { name: 'Read the next story' }).click();
+  await page.waitForURL(`**/story/${batch[1]}`);
+  await page.reload(); // D01: a refresh restores the filled set and the place in it
+  await expect(page.getByText('Story 2 of 3')).toBeVisible();
+  expect((await saved(page)).batches.at(-1).storyIds).toEqual(batch);
+  await page.goBack();
+  await page.goForward();
+  await page.getByRole('link', { name: 'Back to the previous story' }).click();
+  await page.waitForURL('**/story/quality_engineer_a');
+  await page.getByRole('button', { name: 'Read the next story' }).click(); // moving on a second time picks nothing new
   await page.waitForURL(`**/story/${batch[1]}`);
   await expect(page.getByText('Story 2 of 3')).toBeVisible();
+  expect((await saved(page)).batches.at(-1).storyIds).toEqual(batch);
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.locator('h1')).toBeFocused();
   await page.getByRole('button', { name: 'Read the next story' }).click();
@@ -210,8 +239,15 @@ test('R04 R07 C03: every story has a people moment with a reaction, labelled pro
 });
 
 test('P04 P12 A01: an all Not sure / Skip profile gets varied exploration, no invented likes and a useful uncertain ending', async ({ page }) => {
-  const batch = await startFirstSet(page);
+  let batch = await startFirstSet(page);
   for (let i = 0; i < 3; i++) {
+    if (i === 1) {
+      // Nothing but Not sure and Skip was said on the first story: the rest of the set is an honest varied mix.
+      const chosen = (await saved(page)).batches.at(-1);
+      expect(chosen).toMatchObject({ slots: ['entry', 'fallback', 'broadening'], sparseEvidence: true });
+      batch = chosen.storyIds;
+      expect(new Set(batch.map(roleOf)).size).toBe(3);
+    }
     await page.waitForURL(`**/story/${batch[i]}`);
     const groups = page.locator('fieldset.reaction');
     await expect(groups).toHaveCount(4); // the people moment and three activities

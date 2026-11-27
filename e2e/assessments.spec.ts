@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
-import { choose, download, expect, expectNoFigureAboutThePerson, go, mainText, panel, rawSaved, saved, startFirstSet, test, worthALookTitles } from './support';
+import { choose, download, expect, expectNoFigureAboutThePerson, go, mainText, panel, rawSaved, readOnFromFirstStory, saved, startFirstSet, test, worthALookTitles } from './support';
 
 const SAVE = 'Save and use in my reflection';
 const FORBIDDEN = /As an INFJ|you are an? (INFJ|introvert|learner)|your true type|perfect (career|job|fit)|aptitude|you would be good at|you are suited|not suited|weakness|% match|fit score|scientifically/i;
@@ -17,8 +17,9 @@ const addChoice = async (p: ReturnType<typeof panel>, field: string, label: stri
 
 /** Three plain Yes answers and one story reaction, entered through the app. */
 async function answerSomeQuestions(page: Page) {
-  const batch = await startFirstSet(page);
+  await startFirstSet(page);
   await choose(page, 'Look for a pattern in a recurring defect', 'Yes');
+  const batch = await readOnFromFirstStory(page); // the set is chosen and frozen from here on
   for (const n of [1, 2, 5]) {
     await go(page, `/questions?step=activities&n=${n}`);
     await page.getByRole('radio', { name: 'Yes', exact: true }).check();
@@ -45,7 +46,7 @@ test('A02 A03 A04 A05 A08 A09: all four frameworks accept partial entry, reject 
   await p.getByRole('radio', { name: 'Partly' }).check();
   await p.getByRole('button', { name: SAVE }).click();
   expect((await saved(page)).assessmentContext.workingGenius).toMatchObject({ geniuses: ['wonder', 'invention'], competencies: [], frustrations: ['tenacity'], resonance: 'partly', useInAdvice: true });
-  await expect(p.getByText('You entered Wonder and Invention as Working Genius geniuses and Tenacity as Working Genius frustrations.')).toBeVisible();
+  await expect(p.getByText('You entered Wonder and Invention as Working Genius geniuses and Tenacity as a Working Genius frustration.')).toBeVisible();
   await expect(p).not.toContainText(/competenc/i);
 
   // A02: the same type in two groups is refused, and the last valid record stays exactly as it was.
@@ -72,7 +73,7 @@ test('A02 A03 A04 A05 A08 A09: all four frameworks accept partial entry, reject 
   await expect(p.getByText('That is not a four-letter type')).toHaveCount(0);
   await p.getByRole('group', { name: 'Where did this type come from?' }).getByRole('radio', { name: 'Not sure', exact: true }).check();
   await p.getByRole('button', { name: SAVE }).click();
-  expect((await saved(page)).assessmentContext.myersBriggs).toMatchObject({ typeCode: 'INFJ', suffix: 'T', originalEntry: ' infj-t ', sourceChoice: 'not_sure', useInAdvice: true });
+  expect((await saved(page)).assessmentContext.myersBriggs).toMatchObject({ typeCode: 'INFJ', suffix: 'T', originalEntry: 'infj-t', sourceChoice: 'not_sure', useInAdvice: true });
   await expect(p.getByText(/You entered INFJ as an MBTI-style type \(source not confirmed\)/)).toBeVisible();
   // A03: a later invalid edit cannot erase this record or any other.
   await p.getByRole('button', { name: 'Edit' }).click();
@@ -173,7 +174,7 @@ test('A06 A07 A09 A10: entered results change the reflection with attributed, te
   await go(page, '/reflection');
   const section = (id: string) => page.locator(`section[aria-labelledby=${id}]`);
   await expect(section('optional_framework_context').getByRole('heading', { name: 'Results you entered' })).toBeVisible();
-  await expect(section('optional_framework_context')).toContainText('You entered Wonder as Working Genius geniuses and Tenacity as Working Genius frustrations.');
+  await expect(section('optional_framework_context')).toContainText('You entered Wonder as a Working Genius genius and Tenacity as a Working Genius frustration.');
   await expect(section('optional_framework_context')).toContainText('You entered INFJ as an MBTI-style type (source not confirmed).');
   await expect(section('optional_framework_context')).toContainText('You entered Learner and Analytical as CliftonStrengths themes');
   await expect(section('optional_framework_context')).toContainText('The <u>learner</u> part rings true.');
@@ -229,7 +230,7 @@ test('A06 A07 A09 A10: entered results change the reflection with attributed, te
 
   await go(page, '/reflection');
   text = await mainText(page);
-  expect(text).toContain('You entered Wonder as Working Genius geniuses.');
+  expect(text).toContain('You entered Wonder as a Working Genius genius.');
   expect(text).not.toMatch(/Tenacity|INFJ|MBTI|Learner|Analytical|CliftonStrengths|rings true/);
   expect(text).toContain('You said Yes to "Organizing work" in general.'); // the answer itself is untouched
   plan = await download(page, page.getByRole('button', { name: 'Download as a text file' }).first());

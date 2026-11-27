@@ -4,7 +4,8 @@ import { compareStories, comparisonCandidates, nextStepOptions } from '../rules/
 import { explainStory } from '../rules/engine';
 import { build, fresh, richState, step } from '../testing/helpers';
 import * as a from './actions';
-import { materialsToMarkdown, planMarkdown, readableExportMarkdown, reflectionMarkdown } from './exports';
+import { composeReflection } from '../rules/reflection';
+import { materialsToMarkdown, planMarkdown, readableExportMarkdown, readableExportText, reflectionMarkdown } from './exports';
 
 const NOW = '2026-11-27T12:00:00.000Z';
 const worked = () => {
@@ -104,16 +105,110 @@ describe('readable reflection export (A09, R06, R09)', () => {
     const text = readableExportMarkdown(excluded, NOW);
     expect(text).not.toMatch(/Working Genius|Wonder|Tenacity|INFJ|MBTI/);
     expect(text).toContain('You entered Learner, Ideation, Analytical, Relator and Responsibility as CliftonStrengths themes');
-    expect(text).toContain('You entered Investigative and Artistic as O*NET interest areas');
+    expect(text).toContain('You entered Investigative and Artistic as O\\*NET interest areas'); // Markdown: the asterisk is escaped so it stays an asterisk
+    expect(readableExportText(excluded, NOW)).toContain('You entered Investigative and Artistic as O*NET interest areas');
     const none = build((['cliftonStrengths', 'onetInterests'] as const).map((framework) => step(a.deleteAssessment, { framework })), excluded);
     expect(readableExportMarkdown(none, NOW)).not.toMatch(/Results you entered|CliftonStrengths|interest areas/);
   });
 
   it('leaves hidden advice out and keeps user text as text', () => {
-    const state = build([step(a.hideAdvice, { id: 'drained:ticked' }), step(a.setNote, { key: 'general', text: '# not a heading\n<script>alert(1)</script> *bold*' })], richState());
+    const ticked = composeReflection(richState()).items.find((i) => i.id.startsWith('drained:ticked:'))!;
+    const state = build([step(a.hideAdvice, { id: ticked.id }), step(a.setNote, { key: 'general', text: '# not a heading\n<script>alert(1)</script> *bold*' })], richState());
     const text = reflectionMarkdown(state, NOW);
     expect(text).not.toContain('You ticked these as things that drained you');
     expect(text).toContain('- General: \\# not a heading \\<script\\>alert(1)\\</script\\> \\*bold\\*');
+  });
+
+  it('text typed into a result, a dislike, a thing to check or the faith note cannot start a line, a heading or a section', () => {
+    const hostile = 'First line\n# heading\n## Sources\n- [x] *item* <b>';
+    const state = build(
+      [
+        step(a.saveAssessment, { framework: 'workingGenius', input: { geniuses: ['wonder'], resonance: 'partly', note: hostile, useInAdvice: true } }),
+        step(a.saveAssessment, { framework: 'myersBriggs', input: { originalEntry: 'INFJ', note: hostile, useInAdvice: true } }),
+        step(a.addOwnDislike, { text: '## Sources' }),
+        step(a.setPracticalNote, { field: 'location', text: hostile }),
+        step(a.setFaithNote, { text: hostile }),
+        step(a.setNote, { key: 'general', text: hostile }),
+        step(a.saveExperiment, { description: hostile, roleId: 'bookkeeping' }),
+      ],
+      richState(),
+    );
+    expect(composeReflection(state).items.filter((i) => i.text.includes('## Sources')).length).toBeGreaterThanOrEqual(5);
+    const escaped = 'First line \\# heading \\#\\# Sources - \\[x\\] \\*item\\* \\<b\\>';
+    for (const text of [reflectionMarkdown(state, NOW), readableExportMarkdown(state, NOW)]) {
+      expect(text).toContain(`- You said this result partly resonates. In your words: "${escaped}" [In your words]`);
+      expect(text).toContain(`- Your note: "${escaped}" [From a result you entered]`);
+      expect(text).toContain('- In your own words: "\\#\\# Sources" [From what you said]');
+      expect(text).toContain(`- A thing to check about location, in your words: "${escaped}" This app has not checked it. [From what you said]`);
+      expect(text).toContain(`- You wrote: "${escaped}" [From what you said]`);
+      expect(text).toContain(`- General: ${escaped}`);
+      // the only headings are the app's own, and the user's words never begin a line
+      const headings = text.split('\n').filter((line) => /^#{1,6} /.test(line));
+      expect(headings.filter((line) => line === '## Sources')).toHaveLength(1);
+      expect(headings.some((line) => /heading/.test(line))).toBe(false);
+      expect(text.split('\n').some((line) => /^(# heading|- \[x\])/.test(line))).toBe(false);
+    }
+    // the combined document keeps both halves whole
+    const everything = readableExportMarkdown(state, NOW);
+    for (const part of ['## Your notes', '# Your Career Clarity plan', '## Next steps', `- Your plan, in your words: ${escaped}`, '## Things to check']) expect(everything, part).toContain(part);
+    expect(everything.indexOf('## Your notes')).toBeLessThan(everything.indexOf('# Your Career Clarity plan'));
+    expect(everything.indexOf('# Your Career Clarity plan')).toBeLessThan(everything.lastIndexOf('## Sources'));
+    expect(everything.endsWith(planMarkdown(state, NOW).slice(planMarkdown(state, NOW).indexOf('## Sources')))).toBe(true);
+
+    // plain text: one line each, nothing escaped, and the two section titles appear once
+    const plainText = readableExportText(state, NOW);
+    const flat = 'First line # heading ## Sources - [x] *item* <b>';
+    expect(plainText).toContain(`- Your note: "${flat}"`);
+    expect(plainText).toContain(`- General: ${flat}`);
+    expect(plainText.split('\n').filter((line) => line === 'SOURCES')).toHaveLength(1);
+    expect(plainText.split('\n').some((line) => /^(# heading|## Sources|- \[x\])/.test(line))).toBe(false);
+  });
+});
+
+describe('the overview and the plain-text file (OPTIONAL_ASSESSMENTS section 5, D04)', () => {
+  const state = worked();
+  const reflection = composeReflection(state);
+
+  it('puts the overview first in both renderings, before the itemised sections', () => {
+    const paragraphs = reflection.overview.split('\n\n');
+    expect(paragraphs.length).toBeGreaterThan(1);
+    const text = readableExportText(state, NOW);
+    expect(text.indexOf('IN SHORT')).toBeGreaterThan(0);
+    expect(text.indexOf('IN SHORT')).toBeLessThan(text.indexOf('WHAT YOU ACTUALLY REACTED TO'));
+    for (const paragraph of paragraphs) expect(text).toContain(`\n${paragraph}\n`);
+    const markdown = reflectionMarkdown(state, NOW);
+    expect(markdown.indexOf('## In short')).toBeLessThan(markdown.indexOf('## What you actually reacted to'));
+    expect(markdown).toContain(`## In short\n\n${paragraphs[0]!.replace(/\*/g, '\\*')}`);
+    // hidden items leave the overview in the file as they do on the page
+    const first = reflection.items[0]!;
+    expect(readableExportText(build([step(a.hideAdvice, { id: first.id })], state), NOW)).not.toContain(first.text);
+  });
+
+  it('the text file has no Markdown syntax: plain headings, hyphen lists, and where each section comes from said once', () => {
+    const text = readableExportText(state, NOW);
+    const lines = text.split('\n');
+    expect(lines[0]).toBe('YOUR PERSONAL REFLECTION');
+    expect(lines.filter((line) => /^#|^\s*[*+] |^---+$|^===+$|^>|^```/.test(line))).toEqual([]);
+    expect(text).not.toMatch(/\*\*|__|\]\(|\\[#*_<>[\]]/);
+    expect(text).not.toMatch(/\[(From what you said|From a result you entered|In your words|About the job|A question to consider|A note from Career Clarity)\]/);
+    for (const heading of ['WHAT DRAINED YOU', 'QUESTIONS TO ASK IN AN INTERVIEW', 'DIRECTIONS TO EXPLORE', 'ONE NEXT STEP', 'YOUR CAREER CLARITY PLAN', 'DIRECTIONS AND EXAMPLES', 'NEXT STEPS', 'THINGS TO CHECK', 'SOURCES']) {
+      expect(lines.filter((line) => line === heading), heading).toHaveLength(1);
+    }
+    expect(text).toContain('DIRECTIONS TO EXPLORE\n\nWhere these come from: from what you said; about the job.\n\n- You chose Quality engineer as a direction to explore.');
+    expect(text).toContain('QUESTIONS TO ASK IN AN INTERVIEW\n\nEach question comes from something you said.\n\nWhere these come from: a question to consider.\n\n- How much say would I have over how I do my work day to day? (You ticked "Being micromanaged" as something that drained you.)\n');
+    expect(text.match(/Where these come from: /g)).toHaveLength(reflection.sections.length);
+    // the same facts as the Markdown file
+    const markdown = readableExportMarkdown(state, NOW);
+    for (const fact of ['Quality engineer (Manufacturing team): I liked the detective part.', 'Your answer: Loose caps on line B', '- Kind: In-app exercise', '100% of workers surveyed reported telephone conversations every day.', content.onet.source.attribution, 'Content version 2026-11-27.1; data format version 1.']) {
+      expect(text, fact).toContain(fact);
+      expect(markdown, fact).toContain(fact);
+    }
+    expect(text).not.toMatch(/\bundefined\b|\bnull\b|\[object|\bNaN\b|\{share\}|\{respondents\}|compatib|signal:|schemaVersion/);
+  });
+
+  it('one chosen direction is worded in the singular', () => {
+    const one = build([step(a.addDirection, { roleId: 'bookkeeping' })]);
+    expect(planMarkdown(one, NOW)).toContain('Direction you chose: Bookkeeping and accounting clerk.');
   });
 });
 
