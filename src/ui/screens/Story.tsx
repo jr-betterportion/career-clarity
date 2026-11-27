@@ -23,7 +23,7 @@ export function StoryPage() {
   const story = catalog.story(id);
   if (!story) {
     return (
-      <NotFound title="That example is not available.">
+      <NotFound title="That example is not available">
         <p className="lead">It may have been retired or the address may be mistyped. Anything you said about it is still saved.</p>
       </NotFound>
     );

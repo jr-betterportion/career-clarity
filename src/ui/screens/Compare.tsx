@@ -97,7 +97,7 @@ export function Compare() {
     <Page title="Compare two examples" width="wide" lead={<p className="lead">Choose two examples you have met. They are set out on the same headings so the differences are easy to see.</p>}>
       <div className="sections">
         <section className="stack" aria-label="Examples to compare">
-          <div className="stack-sm">
+          <div className="compare-pair">
             <SelectField label="First example" placeholder="Choose an example" hint={settingOf(slots[0])} options={options(slots[1])} value={catalog.story(slots[0]) ? slots[0] : ''} onChange={(event) => choose(0, event.target.value)} />
             <SelectField label="Second example" placeholder="Choose an example" hint={settingOf(slots[1])} options={options(slots[0])} value={catalog.story(slots[1]) ? slots[1] : ''} onChange={(event) => choose(1, event.target.value)} />
           </div>

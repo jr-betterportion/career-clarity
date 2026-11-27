@@ -4,7 +4,7 @@ interface PageProps {
   /** The browser tab title, without the app name. Also the `h1` unless `heading` is given. */
   title: string;
   heading?: ReactNode;
-  /** `read` 38rem (story, questions, scenarios, reflection, taster, next, settings, about), `wide` 44rem (Explore, My clues, Compare), `library` 72rem. */
+  /** `read` 38rem (Explore, story, questions, scenarios, reflection, taster, next, settings, about), `wide` 44rem (My clues, Compare), `library` 72rem. */
   width?: 'read' | 'wide' | 'library';
   /** Sits above the `h1` (batch progress, step line). */
   above?: ReactNode;

@@ -89,6 +89,12 @@ main { flex: 1; padding: var(--s-5) var(--gutter) var(--s-7); }
 .stack > * + * { margin-top: var(--s-5); }
 .stack-sm > * + * { margin-top: var(--s-3); }
 .stack-xs > * + * { margin-top: var(--s-2); }
+/* One rule for what follows a heading (unslop pass, 2026-11-27): text that introduces the section sits 8px under it,
+   a ruled quote 16px, a list of links 12px, whatever gap the container gives its other blocks. */
+:is(.stack, .stack-sm) > :is(h2, h3) + :is(p, .prose), .reflection .stack > h2 + .stack-sm { margin-top: var(--s-2); }
+:is(.stack, .stack-sm) > :is(h2, h3) + .moment { margin-top: var(--s-4); }
+.stack > :is(h2, h3) + .link-list { margin-top: var(--s-3); }
+:is(.stack, .stack-sm) > legend + * { margin-top: 0; } /* the legend's own 12px is the gap, as for every other label */
 .rule { border: 0; border-top: 1px solid var(--border); }
 
 /* A row of actions: full width and stacked on phones, in a row from 600px. */

@@ -39,7 +39,7 @@ function Frame({ id, label, hint, error, optional, wrapClassName, before, childr
       )}
       {error && (
         <p id={`${id}-error`} className="field__error" role="alert">
-          <Icon name="alert" size={18} />
+          <Icon name="alert" size={16} />
           <span>{error}</span>
         </p>
       )}

@@ -372,7 +372,7 @@ export function Reflection() {
           <p className="print-only">Printed {today}.</p>
           {!saidUnsure && (
             <p className="icon-line meta no-print">
-              <Icon name="info" size={18} />
+              <Icon name="info" size={16} />
               <span>Finishing unsure is a real result. You can come back and change anything.</span>
             </p>
           )}

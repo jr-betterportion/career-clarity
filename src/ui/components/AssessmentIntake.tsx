@@ -66,7 +66,7 @@ const OWNERS: Record<FrameworkId, string> = {
 function FieldError({ children }: { children: ReactNode }) {
   return (
     <p className="field__error" role="alert">
-      <Icon name="alert" size={18} />
+      <Icon name="alert" size={16} />
       <span>{children}</span>
     </p>
   );

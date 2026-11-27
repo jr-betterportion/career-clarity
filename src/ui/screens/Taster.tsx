@@ -99,7 +99,7 @@ interface Work {
 }
 
 function Question({ experiment, index, work, label }: { experiment: Experiment; index: number; work: Work; label?: string }) {
-  return <SavedTextArea label={label ?? experiment.questions[index]} hint="Saved as you type. There is no right answer to match." saved={work.responses[String(index)]} onSave={(text) => work.answer(String(index), text)} />;
+  return <SavedTextArea label={label ?? experiment.questions[index]} hint={index === experiment.questions.length - 1 ? 'Saved as you type. There is no right answer to match.' : undefined} saved={work.responses[String(index)]} onSave={(text) => work.answer(String(index), text)} />;
 }
 
 /** Defect log: look through the rows, add up the counts different ways, then name a pattern and a question. */
@@ -167,7 +167,7 @@ function DependencyPlan({ experiment, work }: { experiment: Experiment; work: Wo
     <>
       <section className="stack" aria-labelledby="work">
         <div className="stack-xs">
-          <h2 id="work">{experiment.questions[0]}</h2>
+          <h2 id="work">{experiment.questions[0]?.replace(/\.$/, '')}</h2>
           <p className="meta">Use Up and Down. Two tasks that could run side by side can go in either order.</p>
         </div>
         <ReorderList
@@ -229,7 +229,7 @@ export function Taster() {
   // Never another role's exercise: the activity must have been written for this role.
   if (!experiment || !role || !experiment.roleIds.includes(role.id)) {
     return (
-      <NotFound title="That activity is not available.">
+      <NotFound title="That activity is not available">
         <p className="lead">It may have been retired, the address may be mistyped, or it was not written for that role. Anything you saved is still there.</p>
         <p>
           <Link to="/next">See your saved steps and other small steps</Link>

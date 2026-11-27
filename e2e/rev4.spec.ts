@@ -300,7 +300,7 @@ test('R08 P13: all 18 roles open in two distinct settings with their own taster,
 
   // A taster asked for under the wrong role is refused, not substituted.
   await go(page, '/taster/taster_quality_engineer/bookkeeping');
-  await expect(page.getByRole('heading', { name: 'That activity is not available.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'That activity is not available' })).toBeVisible();
   await go(page, '/taster/nope/nope');
   await expect(page.getByRole('link', { name: 'Go to Explore' })).toBeVisible();
 });

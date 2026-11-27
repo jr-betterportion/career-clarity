@@ -159,7 +159,7 @@ test('P01 P02 P03 P09 P18 D01 R10: first visit, guided set of three, stable sess
   await go(page, '/story/registered_nurse_b');
   await expect(page.locator('h1')).toHaveText('Registered nurse');
   await go(page, '/story/not_a_story');
-  await expect(page.getByRole('heading', { name: 'That example is not available.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'That example is not available' })).toBeVisible();
   await page.getByRole('link', { name: 'Go to Explore' }).click();
   await expect(page.getByRole('link', { name: 'Pick up where you left off' })).toBeVisible();
   await go(page, '/nowhere/at/all');

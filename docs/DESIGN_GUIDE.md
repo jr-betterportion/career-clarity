@@ -14,6 +14,8 @@ Do not build any of these:
 
 - Purple or any gradient fills, glassmorphism, background blur, glow.
 - Emoji as icons or bullets. Use one inline SVG stroke icon set (1.5px stroke, 20px, `currentColor`), always beside a text label.
+
+  > Note, 2026-11-27 (unslop pass): icons come in two sizes only, 20px beside 16px text and 16px beside 14px text (plus the 12px check inside a selected option), and the stroke is scaled so it is 1.5px on screen at every size. The 18px size is gone.
 - Centered-everything. Text is left aligned. Only the empty-state block and dialog buttons on mobile may be centered or full width.
 - Cards inside cards. One level of surface only; inside a card, separate with spacing or a hairline.
 - Heavy or always-on shadows. Cards have a border and no shadow.
@@ -108,6 +110,8 @@ Type rules:
 - No italics except the story hook. No uppercase labels. No letter-spacing changes. Figures use `font-variant-numeric: tabular-nums`.
 - Inputs are 16px or larger so iOS does not zoom on focus.
 
+> Note, 2026-11-27 (unslop pass): names that label a row (a clue's activity, a comparison column, a taster material) are labels, so they are weight 500 like every other label, not 600. With 600 on every row nothing on the page led. 600 stays for selected options, the job figure, note leads and a saved step's status.
+
 Motion rules: animate only `opacity`, `transform`, `background-color`, `border-color`, and list the properties (never `transition: all`). Hover and press use `--dur-fast`; disclosure, dialog and toast entry use `--dur`; nothing exceeds `--dur-slow`. Dialogs and toasts fade and move 8px; nothing else moves. Under `prefers-reduced-motion: reduce`, all durations are `0.01ms` and nothing translates.
 
 ### Contrast (computed, WCAG 2 formula)
@@ -162,6 +166,8 @@ Mobile first, designed at 360px, must also work at 320px.
 
 Containers: reading pages (story, reflection, questions, scenarios, taster, next, settings, about) use `max-width: var(--measure)`; Explore, My clues and Compare use `max-width: 44rem`; the library uses `max-width: 72rem`. Containers are centered in the viewport; text inside is left aligned. Vertical rhythm: `--s-7` between page sections, `--s-5` between blocks, `--s-3` between a label and its control.
 
+> Note, 2026-11-27 (unslop pass): Explore now uses the reading width (`--measure`) too. At 44rem its story text stopped at 38rem while the lines and links around it ran on to 44rem, so the right edge was ragged. The gap under a heading is also one rule now (`layout.css`): 8px to the text that introduces its section, 16px to a ruled quote, 12px to a list of links. It used to be 8, 12 or 24px depending on which wrapper a screen happened to use.
+
 Page shell, in DOM order:
 
 1. Skip link "Skip to content" as the first focusable element, visible on focus, targets `<main id="main" tabindex="-1">`.
@@ -185,6 +191,8 @@ Grids:
 
 - Library: `grid-template-columns: 1fr` at base, `repeat(2, 1fr)` from 600px, `repeat(3, 1fr)` from 1024px; gap 16px at base, 24px from 600px. Cards in a row share height. Search and filters sit above the grid in one column and wrap; they never scroll sideways.
 - Comparison: not an HTML table. One `<section>` per heading (Activities, Setting, Possible attraction, Possible tension, Important unknown, Entry questions, Next experiment), each with an `h3` and two blocks, each block starting with the role name in weight 600. Blocks stack at base and sit side by side (`1fr 1fr`, 24px gap) from 600px. The two role names are shown once at the top as `h2`s as well.
+
+  > Note, 2026-11-27 (unslop pass): from 600px the two pickers sit side by side on the same two columns and gutter as the comparison under them, instead of stacked full width.
 
 ## 4. Component rules
 
@@ -249,6 +257,8 @@ One primary button per view. A dialog counts as its own view. On mobile, the mai
 **Toasts and save status.** Routine saving is silent: the selected state is the feedback, and the header `role="status"` line updates ("Saved on this browser"). Toasts are only for discrete events: "Removed. Undo", "Backup downloaded", "Import complete", "You can choose up to three directions." One at a time, `--text-heading` fill with `--on-primary` text (14.51:1), radius `--radius-md`, `--shadow-raised`, `max-width: 24rem`, inside one `aria-live="polite"` region, never taking focus. Plain toasts close after 5 seconds; toasts with Undo stay 8 seconds, pause while hovered or focused, and have a close button. If storage is unavailable, show a persistent caution note at the top of `<main>` instead ("Your answers are not being saved on this browser. Download a backup to keep them."), with the download button in it.
 
 **Empty states.** Left aligned inside the normal container: an `h2` that says what is true ("Nothing here yet"), one sentence on why and what would fill it, and one action. No illustration, no mascot, no apology.
+
+> Note, 2026-11-27 (unslop pass): a page heading never ends in a full stop, so the two "not available" headings read "That example is not available" and "That activity is not available". The sentence under them keeps its punctuation. The same goes for a taster instruction when it is shown as a heading.
 
 **Batch progress.** Above the story title: the text "Story 2 of 3" in 14px muted, then three 6px segments (filled `--bar-fill` for read and current; hollow with a 1px `--border-control` outline for not yet), `aria-hidden` because the text says it. No percentage, no check-mark celebration, no "almost there". "Stop here" is always available as a secondary button next to "Read the next story".
 
@@ -384,6 +394,7 @@ All read on 2026-11-27. Everything was treated as reference material; no scripts
 |---|---|---|
 | `github.com/Leonxlnx/taste-skill` (the "taste skill"; read `skills/taste-skill/SKILL.md` and `references/system.md`, `copy-tells.md`, `motion.md`) | One system per page (one button shape, one radius family, one card recipe); the 4-to-128 spacing scale; 16px minimum reading text and a line cap near 62 characters; sentence case and no tracked capitals; one accent used sparingly; one filled button per view; short ease-out motion with faster exits; the list of copy tells. Its marketing-page rules (hero entrances, photographs, "moments", hover lifts, a fixed top nav) were not adopted: this is an app for reading, not a company site. | MIT |
 | `github.com/nextlevelbuilder/ui-ux-pro-max-skill` ("UI UX Pro Max"; read `.claude/skills/ui-ux-pro-max/SKILL.md` and `references/quick-reference.md`, skimmed `references/pro-rules.md`) | The priority order (accessibility and touch first); 44px targets with 8px gaps; no emoji icons; one primary action per screen; semantic color tokens; line-length ranges; validate on blur and clear errors on fix; undo for destructive actions; toasts that do not take focus; fixed bars reserving space. Its style, palette and font pickers were not used because the brand is fixed. | MIT |
+| `github.com/heydamir/unslop` ("unslop" by Damir Sokolovsky, @heydamir; read `SKILL.md` and `references/signs.md`, `tokens.md`, `visuals.md`, `effects.md`, `refs.md` on 2026-11-27 for a second pass over the built app) | The audit method (go through each group of signs on the running screens and write down where each one lives; if a screen is already designed, fix only what the audit found). From its passes: space shows grouping, so one gap under a heading; labels and edges line up in one column; one icon stroke and fewer icon sizes; two label weights with 600 kept rare; headings and labels end without a full stop; say a reassurance once. Not adopted: its direction and "moments" steps, generated or rendered visuals, glyph effects, neutral grey surfaces, font swaps, entrance motion, the story video, and its rule against all italics (the story hook stays italic). Brand, accessibility and truthfulness rules here win. | CC BY 4.0 |
 | `github.com/anthropics/skills`, `skills/frontend-design/SKILL.md` | Spend boldness in one place; structure must carry information; the list of generated-page tells (cream, serif and terracotta as a default; uppercase eyebrows; numbered markers; middle-dot meta strings; arrows on links); interface copy rules (name actions by what they do, same word through a flow, errors give direction, empty states invite action). | Apache 2.0 |
 | `github.com/vercel-labs/web-interface-guidelines`, `README.md` | `:focus-visible` rings never covered by sticky elements; 16px inputs on mobile; `touch-action: manipulation`; never `transition: all`; links are links; do not pre-disable submit; errors beside fields and focus the first; trim input; polite live regions; nested radii; hover and focus increase contrast; tabular figures; all states designed, no dead ends. Its Title Case and "&" preferences are Vercel-specific and not used. | MIT |
 | Laws of UX, `lawsofux.com` (index page: the 30 laws and their summaries) | The laws applied in section 5. | No license notice seen on the page; summarized in our own words |

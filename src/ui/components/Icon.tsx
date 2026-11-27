@@ -1,4 +1,4 @@
-// One stroke icon set, drawn for this app on a 20px grid (1.5px stroke, currentColor). Always beside a text label.
+// One stroke icon set, drawn for this app on a 20px grid (currentColor; the stroke is 1.5px on screen at every size). Always beside a text label.
 const PATHS = {
   explore: (
     <>
@@ -44,7 +44,7 @@ export type IconName = keyof typeof PATHS;
 /** Decorative by design: every icon sits beside its text label, so it is hidden from assistive technology. */
 export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   return (
-    <svg className="icon" width={size} height={size} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={size < 16 ? 2.5 : 1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    <svg className="icon" width={size} height={size} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={30 / size} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
       {PATHS[name]}
     </svg>
   );

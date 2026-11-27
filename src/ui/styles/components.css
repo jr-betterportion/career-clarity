@@ -287,10 +287,14 @@ input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; a
 /* My clues: one row per activity or condition, its answers underneath. */
 .clue-list > li { padding-block: var(--s-3); border-top: 1px solid var(--border); }
 .clue-list > li:first-child { border-top: 0; padding-top: 0; }
-.clue-list__name { font-weight: 600; color: var(--text-heading); }
+.clue-list__name { font-weight: 500; color: var(--text-heading); }
 .row-list--plain > li, .row-list--plain > li:last-child { border: 0; padding-block: 0; }
 .row-list--plain .row-list__text { color: var(--text-body); padding-block: var(--s-1); }
-.clue-empty { padding-block: var(--s-4); }
+.clue-empty { padding-block: var(--s-4); padding-left: calc(20px + var(--s-2)); } /* in line with the folded headings beside it */
+/* An answer sits 4px under its name however short it is: the 44px Change target overhangs by 6px instead of padding the row. */
+.row-list--plain > li:first-child { align-items: flex-start; }
+.row-list--plain > li:first-child > .btn { margin-top: -6px; }
+.row-list--plain > li:only-child > .btn { margin-bottom: -6px; }
 .sections > .page-links { margin-top: 0; }
 .row-list__edit { flex: 1 1 100%; padding-block: var(--s-3); }
 .row-list--open > li:last-child { border-bottom: 0; } /* a rule follows it already */
@@ -318,7 +322,7 @@ input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; a
 .field-pair, .compare-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
 .compare-pair { gap: var(--s-5); }
 @media (min-width: 600px) { .field-pair, .compare-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.compare-name { font-weight: 600; color: var(--text-heading); }
+.compare-name { font-weight: 500; color: var(--text-heading); }
 /* The file picker: the browser's own control (keyboard and screen-reader behavior kept), dressed as a secondary button. */
 .field input[type='file'] { padding: 0; border: 0; background: none; border-radius: var(--radius-md); color: var(--text-body); cursor: pointer; }
 .field input[type='file']::file-selector-button {
@@ -355,7 +359,7 @@ input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; a
 /* Saved steps and taster materials */
 .step-status strong { font-weight: 600; }
 .materials > div + div { margin-top: var(--s-4); }
-.materials dt { font-weight: 600; color: var(--text-heading); margin-bottom: var(--s-1); }
+.materials dt { font-weight: 500; color: var(--text-heading); margin-bottom: var(--s-1); }
 .materials__list { list-style: disc; padding-left: 1.25rem; }
 .materials__list > li + li { margin-top: var(--s-1); }
 .table-wrap { overflow-x: auto; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--surface); }
