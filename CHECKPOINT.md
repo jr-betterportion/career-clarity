@@ -29,3 +29,9 @@
 ## Not decided / later
 - Hosting: local only by founder decision. `DEPLOYMENT.md` says what it would take.
 - Match scores: not for now; revisit if real usage data supports it.
+
+## Second-opinion review: NOT finished (2026-11-27)
+
+Two independent reviewers were started on commit edcfc6a. The behavior and data reviewer stopped early because usage credits ran out (HTTP 429) and returned no findings. Until a review completes, treat the build as unreviewed.
+
+To resume: rerun both reviews (behavior/data against the rules documents and `VERIFY.md`; UI/UX against `docs/DESIGN_GUIDE.md` in the running app), check each finding against the code, fix, rerun every check, then open `docs/screenshots/` for JR's approval.
