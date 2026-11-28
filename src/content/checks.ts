@@ -16,12 +16,20 @@ const isHttpUrl = (value: string) => {
     return false;
   }
 };
+const isBlsUrl = (value: string) => {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && (url.hostname === 'bls.gov' || url.hostname.endsWith('.bls.gov'));
+  } catch {
+    return false;
+  }
+};
 const isDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
 
-export function checkContent(seedRaw: unknown, rev4Raw: unknown, onetRaw: unknown): ContentReport {
+export function checkContent(seedRaw: unknown, rev4Raw: unknown, onetRaw: unknown, outlookRaw: unknown): ContentReport {
   let content: Content;
   try {
-    content = mergeContent(seedRaw, rev4Raw, onetRaw);
+    content = mergeContent(seedRaw, rev4Raw, onetRaw, outlookRaw);
   } catch (error) {
     if (!(error instanceof ZodError)) throw error;
     return {
@@ -48,6 +56,7 @@ export function countContent(content: Content): Record<string, number> {
     dislikesWithOnet: content.dislikes.filter((d) => d.onet).length,
     onetOccupations: Object.keys(content.onet.occupations).length,
     onetElements: Object.keys(content.onet.elements).length,
+    outlookOccupations: Object.keys(content.outlook.occupations).length,
   };
 }
 
@@ -219,6 +228,26 @@ function checkMerged(c: Content, seedRaw: unknown): string[] {
     }
   }
   if (!isHttpUrl(c.onet.source.licenseUrl)) fail('onet source: licenseUrl is not a URL');
+
+  // BLS outlook: every role resolves to one occupation whose code matches its O*NET-SOC code; sources are bls.gov
+  const { outlook } = c;
+  if (!isBlsUrl(outlook.source.url)) fail('outlook source: url is not a bls.gov URL');
+  for (const key of ['releasedAt', 'accessedAt'] as const) {
+    if (!isDate(outlook.source[key])) fail(`outlook source: ${key} is not a YYYY-MM-DD date`);
+  }
+  for (const role of c.roles) {
+    const soc = outlook.roleToSoc[role.id];
+    if (!soc) fail(`outlook: role ${role.id} has no roleToSoc entry`);
+    else if (!outlook.occupations[soc]) fail(`outlook: role ${role.id} points at ${soc}, which is not in occupations`);
+    else if (`${soc}.00` !== role.occupationCode) fail(`outlook: role ${role.id} points at ${soc}, which is not its O*NET-SOC code ${role.occupationCode}`);
+  }
+  for (const id of Object.keys(outlook.roleToSoc)) if (!roleIds.has(id)) fail(`outlook: roleToSoc names unknown role "${id}"`);
+  const usedSocs = new Set(Object.values(outlook.roleToSoc));
+  for (const [soc, occupation] of Object.entries(outlook.occupations)) {
+    if (!/^\d{2}-\d{4}$/.test(soc)) fail(`outlook ${soc}: not a 6-digit SOC code`);
+    if (!usedSocs.has(soc)) fail(`outlook ${soc}: not used by any role`);
+    if (!isBlsUrl(occupation.sourceUrl)) fail(`outlook ${soc}: sourceUrl is not a bls.gov URL`);
+  }
 
   // Revision 4: dislikes
   for (const id of c.noTaskMixMatching) if (!roleIds.has(id)) fail(`noTaskMixMatching: unknown role "${id}"`);

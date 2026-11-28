@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "2026-11-27.1",
+  "contentVersion": "2026-11-27.2",
   "audience": "Young adults who have done some work: first, departing SPO missionaries and campus-ministry students; later, any 18-26 year old exploring a career direction",
   "broadeningRoleOrder": [
     "quality_engineer",
@@ -11,15 +11,21 @@
     "community_health_worker",
     "electrical_apprentice",
     "marketing_coordinator",
+    "paramedic",
     "k12_teacher",
     "shipping_inventory_clerk",
+    "dental_hygienist",
     "fundraiser",
     "chemical_technician",
+    "firefighter",
     "social_worker",
     "it_support",
+    "plumber",
     "sales_representative",
     "physical_therapist_assistant",
+    "industrial_machinery_mechanic",
     "project_coordinator",
+    "physician_assistant",
     "customer_support"
   ],
   "sources": [
@@ -83,6 +89,72 @@
       "title": "Market Research Analysts and Marketing Specialists",
       "publisher": "National Center for O*NET Development / USDOL/ETA",
       "url": "https://www.onetonline.org/link/summary/13-1161.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-27",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-27.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_47_2152_00",
+      "title": "Plumbers, Pipefitters, and Steamfitters",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/47-2152.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-27",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-27.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_49_9041_00",
+      "title": "Industrial Machinery Mechanics",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/49-9041.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-27",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-27.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_29_1292_00",
+      "title": "Dental Hygienists",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/29-1292.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-27",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-27.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_29_2043_00",
+      "title": "Paramedics",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/29-2043.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-27",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-27.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_33_2011_00",
+      "title": "Firefighters",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/33-2011.00",
+      "kind": "official_occupational_profile",
+      "checkedAt": "2026-11-27",
+      "licenseUrl": "https://www.onetonline.org/help/license",
+      "dataVersionNote": "O*NET OnLine license page identifies the 31.0 database as its primary occupational-data source; page checked 2026-11-27.",
+      "supports": "General occupational tasks and occupational-family mapping; not the fictional speaker, schedule, workplace, feelings or task frequencies."
+    },
+    {
+      "id": "onet_29_1071_00",
+      "title": "Physician Assistants",
+      "publisher": "National Center for O*NET Development / USDOL/ETA",
+      "url": "https://www.onetonline.org/link/summary/29-1071.00",
       "kind": "official_occupational_profile",
       "checkedAt": "2026-11-27",
       "licenseUrl": "https://www.onetonline.org/help/license",
@@ -221,6 +293,138 @@
       "storyIds": [
         "marketing_coordinator_a",
         "marketing_coordinator_b"
+      ]
+    },
+    {
+      "id": "plumber",
+      "title": "Plumber",
+      "occupationCode": "47-2152.00",
+      "occupationTitle": "Plumbers, Pipefitters, and Steamfitters",
+      "mappingKind": "occupation",
+      "mappingNote": "Occupational-family information. The figures cover pipefitters and steamfitters as well as plumbers; individual employers and roles vary.",
+      "entryQuestion": "An apprenticeship of four or five years is the usual route: which apprenticeship programs take applicants here, what do they ask for, and which license does this state or locality require?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_47_2152_00"
+      ],
+      "experimentIds": [
+        "taster_plumber",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "plumber_a",
+        "plumber_b"
+      ]
+    },
+    {
+      "id": "industrial_machinery_mechanic",
+      "title": "Industrial machinery mechanic",
+      "occupationCode": "49-9041.00",
+      "occupationTitle": "Industrial Machinery Mechanics",
+      "mappingKind": "occupation",
+      "mappingNote": "Occupational-family information; individual employers and roles vary.",
+      "entryQuestion": "What training does this employer give on the job, what does it expect before hiring, and which shifts, overtime and on-call duties come with the role?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_49_9041_00"
+      ],
+      "experimentIds": [
+        "taster_industrial_machinery_mechanic",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "industrial_machinery_mechanic_a",
+        "industrial_machinery_mechanic_b"
+      ]
+    },
+    {
+      "id": "dental_hygienist",
+      "title": "Dental hygienist",
+      "occupationCode": "29-1292.00",
+      "occupationTitle": "Dental Hygienists",
+      "mappingKind": "occupation",
+      "mappingNote": "Occupational-family information; individual employers and roles vary.",
+      "entryQuestion": "Which accredited dental hygiene program, exams and state license are required, and is this position full time or part time?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_29_1292_00"
+      ],
+      "experimentIds": [
+        "taster_dental_hygienist",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "dental_hygienist_a",
+        "dental_hygienist_b"
+      ]
+    },
+    {
+      "id": "paramedic",
+      "title": "Paramedic (EMT as a first step)",
+      "occupationCode": "29-2043.00",
+      "occupationTitle": "Paramedics",
+      "mappingKind": "occupation",
+      "mappingNote": "The figures describe paramedics. O*NET 31.0 has no work-context survey data for emergency medical technicians (29-2042.00), the usual first step, so nothing here describes EMT work on its own. Occupational experts, not workers, answered the paramedic survey. Individual employers and roles vary.",
+      "entryQuestion": "Which EMT course and certification come first, what does a paramedic program ask for after that, and which license, shift lengths and physical requirements apply in this state and service?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_29_2043_00"
+      ],
+      "experimentIds": [
+        "taster_paramedic",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "paramedic_a",
+        "paramedic_b"
+      ]
+    },
+    {
+      "id": "firefighter",
+      "title": "Firefighter",
+      "occupationCode": "33-2011.00",
+      "occupationTitle": "Firefighters",
+      "mappingKind": "occupation",
+      "mappingNote": "Occupational-family information. The profile covers firefighters in general, in fire departments and on wildland crews alike; individual departments, agencies and roles vary.",
+      "entryQuestion": "Which written and physical tests, fire academy training and EMT certification does this department require, how often does it hire, and what shift pattern does it work?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_33_2011_00"
+      ],
+      "experimentIds": [
+        "taster_firefighter",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "firefighter_a",
+        "firefighter_b"
+      ]
+    },
+    {
+      "id": "physician_assistant",
+      "title": "Physician assistant",
+      "occupationCode": "29-1071.00",
+      "occupationTitle": "Physician Assistants",
+      "mappingKind": "occupation",
+      "mappingNote": "Occupational-family information. Occupational experts, not workers, answered this survey; individual employers and roles vary.",
+      "entryQuestion": "This route needs a master's degree after a bachelor's degree, so it is longer than most: which accredited physician assistant programs could I apply to, what patient-care experience and courses do they ask for first, and which exam and state license follow?",
+      "entryStatus": "requires_local_and_employer_check",
+      "pay": null,
+      "sourceIds": [
+        "onet_29_1071_00"
+      ],
+      "experimentIds": [
+        "taster_physician_assistant",
+        "worker_conversation"
+      ],
+      "storyIds": [
+        "physician_assistant_a",
+        "physician_assistant_b"
       ]
     }
   ],
@@ -812,6 +1016,594 @@
         "investigate",
         "explain"
       ]
+    },
+    {
+      "id": "plumber_a",
+      "roleId": "plumber",
+      "setting": "Residential service and repair calls",
+      "hook": "The leak does not care that it is two in the morning.",
+      "narrative": "In this fictional example I am a service plumber for a small company, and this week I carry the on-call phone. It rings at two in the morning: water is coming through a kitchen ceiling. I shut off the supply, find the fitting that failed and work out what has to be opened to reach it.\n\nThe daytime calls are less dramatic. A water heater that has stopped heating. A drain line under a house, which means an hour on my back in a crawl space with a headlamp, mud and spiders. I talk with each homeowner for a few minutes at the start and the end. In between it is me, the pipe and the van.\n\nI enjoy tracing a problem to its cause and leaving with the water running properly. The hard parts are broken sleep, sore knees and telling someone what the repair will cost.\n\nThis is a career illustration, not plumbing guidance. Service work, on-call rules, licensing and apprenticeship routes differ by state and employer.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_47_2152_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "plumber_a_task_1",
+          "featureId": "investigate",
+          "label": "Trace a leak back to the fitting that failed"
+        },
+        {
+          "id": "plumber_a_task_2",
+          "featureId": "build_repair",
+          "label": "Replace a failed fitting in a tight space"
+        },
+        {
+          "id": "plumber_a_task_3",
+          "featureId": "explain",
+          "label": "Tell a homeowner what was found and what the repair involves"
+        }
+      ],
+      "contextFeatureIds": [
+        "reactive_pace",
+        "active_setting",
+        "changing_tasks"
+      ],
+      "purpose": "Find and fix plumbing problems in people's homes.",
+      "satisfyingPart": "The cause is found and the water runs properly.",
+      "hardPart": "On-call nights, crawl spaces and sore knees.",
+      "variesByWorkplace": "On-call rules, service area, licensing and the mix of repair and installation differ.",
+      "experimentIds": [
+        "taster_plumber",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "investigate",
+        "build_repair"
+      ]
+    },
+    {
+      "id": "plumber_b",
+      "roleId": "plumber",
+      "setting": "New commercial building site",
+      "hook": "The same bathroom, floor after floor.",
+      "narrative": "I am a second-year plumbing apprentice on a new office building in this imagined example. Work starts at six. The experienced plumber I work under reads the drawings with me, and then I spend the morning carrying pipe up the stairs, because the elevator is not running yet, and fixing hangers to the ceiling at the marked heights.\n\nEvery floor has the same bathrooms, so I cut and fit the same lengths again and again. My measurements are checked before anything is joined. When a duct turns out to be where our pipe should go, we stop while he works it out with the other trade's lead. Two evenings a week I have apprenticeship classes after work.\n\nI enjoy seeing a floor finished and knowing which parts I put in. The hard parts are the cold, the lifting, the repetition, and four or five years before I can work on my own.\n\nThis fictional example is not trade instruction. Sites, supervision, class schedules and apprenticeship rules differ by state and employer.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_47_2152_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "plumber_b_task_1",
+          "featureId": "build_repair",
+          "label": "Fix pipe hangers and fit pipe at the marked heights"
+        },
+        {
+          "id": "plumber_b_task_2",
+          "featureId": "reconcile",
+          "label": "Check measurements against the drawings before anything is joined"
+        },
+        {
+          "id": "plumber_b_task_3",
+          "featureId": "organize",
+          "label": "Lay out pipe and fittings ready for each floor"
+        }
+      ],
+      "contextFeatureIds": [
+        "clear_procedures",
+        "repeated_tasks",
+        "active_setting"
+      ],
+      "purpose": "Learn the trade while helping install the plumbing in a new building.",
+      "satisfyingPart": "A finished floor, with parts I put in myself.",
+      "hardPart": "Cold, lifting, repetition and years before working alone.",
+      "variesByWorkplace": "Sites, supervision, class schedules and apprenticeship rules differ.",
+      "experimentIds": [
+        "taster_plumber",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "build_repair",
+        "reconcile"
+      ]
+    },
+    {
+      "id": "industrial_machinery_mechanic_a",
+      "roleId": "industrial_machinery_mechanic",
+      "setting": "Night shift at a food-processing plant",
+      "hook": "The line is down, and everyone wants a time.",
+      "narrative": "In this fictional example I am the maintenance mechanic on the night shift at a food-processing plant. At one in the morning the packaging line stops. The operators stand waiting, and the supervisor asks how long before it runs again. I do not know yet.\n\nI read the fault history on the control panel. Then, with the line shut down, I take the covers off and look. A bearing on the conveyor drive has failed and damaged the shaft beside it. We have the bearing in the parts room but not the shaft, so I make a repair that should hold until one arrives, run the line slowly to test it, and write up what I did for the day shift.\n\nI enjoy the puzzle, and the moment the line starts again. The hard parts are the noise, the grease, working nights while my family sleeps, and being the person everyone is waiting on.\n\nThis is a career illustration, not repair guidance. Plants, shift patterns, machines and on-call expectations differ by employer.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_49_9041_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "industrial_machinery_mechanic_a_task_1",
+          "featureId": "investigate",
+          "label": "Work out why a stopped line will not restart"
+        },
+        {
+          "id": "industrial_machinery_mechanic_a_task_2",
+          "featureId": "build_repair",
+          "label": "Replace a failed part and test the repair"
+        },
+        {
+          "id": "industrial_machinery_mechanic_a_task_3",
+          "featureId": "explain",
+          "label": "Write up the repair for the next shift"
+        }
+      ],
+      "contextFeatureIds": [
+        "reactive_pace",
+        "active_setting",
+        "open_ended_work"
+      ],
+      "purpose": "Keep production machinery running and get a stopped line going again.",
+      "satisfyingPart": "The puzzle is solved and the line starts.",
+      "hardPart": "Noise, grease, night shifts and everyone waiting on you.",
+      "variesByWorkplace": "Plants, shift patterns, machines and on-call expectations differ.",
+      "experimentIds": [
+        "taster_industrial_machinery_mechanic",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "investigate",
+        "build_repair"
+      ]
+    },
+    {
+      "id": "industrial_machinery_mechanic_b",
+      "roleId": "industrial_machinery_mechanic",
+      "setting": "Planned maintenance week at a distribution warehouse",
+      "hook": "A good week is one where nothing breaks later.",
+      "narrative": "This imagined week, the automated warehouse where I work as a mechanic is shut down for planned maintenance. There is no emergency. There is a list: more than two hundred checks on conveyors, sorters and lifts, each with a box to sign.\n\nI work through my section with a senior mechanic. We inspect belts and rollers for wear, grease what the schedule says to grease, replace the parts that are due, and record every measurement on a tablet. Most of what we find is normal. Late in the week I notice one motor running warmer than its neighbors, and we add it to the list.\n\nI enjoy the steady rhythm and catching a problem before it stops anything. The hard parts are the repetition, hours on ladders and kneeling on concrete, and a record to fill in for every single task.\n\nThis fictional example is not maintenance guidance. Equipment, schedules, record systems and how much overtime a shutdown brings differ by employer.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_49_9041_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "industrial_machinery_mechanic_b_task_1",
+          "featureId": "reconcile",
+          "label": "Record wear measurements and compare them with the checklist"
+        },
+        {
+          "id": "industrial_machinery_mechanic_b_task_2",
+          "featureId": "organize",
+          "label": "Work through a long maintenance list in order"
+        },
+        {
+          "id": "industrial_machinery_mechanic_b_task_3",
+          "featureId": "build_repair",
+          "label": "Replace worn belts and rollers that are due"
+        }
+      ],
+      "contextFeatureIds": [
+        "planned_pace",
+        "clear_procedures",
+        "repeated_tasks"
+      ],
+      "purpose": "Prevent breakdowns by inspecting and servicing machines on a schedule.",
+      "satisfyingPart": "A problem is caught before it stops anything.",
+      "hardPart": "Repetition, ladders, kneeling and a record for every task.",
+      "variesByWorkplace": "Equipment, schedules, record systems and overtime differ.",
+      "experimentIds": [
+        "taster_industrial_machinery_mechanic",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "reconcile",
+        "organize"
+      ]
+    },
+    {
+      "id": "dental_hygienist_a",
+      "roleId": "dental_hygienist",
+      "setting": "Private family dental practice",
+      "hook": "Eight patients, one chair, the same motions.",
+      "narrative": "I am a dental hygienist at a family practice in this fictional example. My day is eight appointments, back to back. For each patient I review the health history, take X-rays when they are due, clean and polish the teeth, measure and chart the gums, and talk through care at home. Then I wipe down the room and start again.\n\nThe work is close and exact: small instruments, a small space, a person who may be nervous. I sit in nearly the same position all day, and my hands repeat the same motions hundreds of times. When the dentist runs late for the exam, my next patient waits and my lunch gets shorter.\n\nI enjoy patients I have seen for years and gums that look better than last time. The tiring parts are the pace, the sameness, and patients who dread being there.\n\nThis is a career illustration, not dental advice. Hours, schedules and what hygienists may do differ by office and state, and the work requires a license.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_29_1292_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "dental_hygienist_a_task_1",
+          "featureId": "support",
+          "label": "Put a nervous patient at ease in the chair"
+        },
+        {
+          "id": "dental_hygienist_a_task_2",
+          "featureId": "reconcile",
+          "label": "Measure and chart each patient's gums"
+        },
+        {
+          "id": "dental_hygienist_a_task_3",
+          "featureId": "explain",
+          "label": "Talk through care at home in plain words"
+        }
+      ],
+      "contextFeatureIds": [
+        "frequent_interaction",
+        "planned_pace",
+        "repeated_tasks"
+      ],
+      "purpose": "Clean and check patients' teeth and gums and teach care at home.",
+      "satisfyingPart": "Gums that look better than last time.",
+      "hardPart": "The pace, the sameness and one position all day.",
+      "variesByWorkplace": "Hours, schedules and what hygienists may do differ by office and state.",
+      "experimentIds": [
+        "taster_dental_hygienist",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "support",
+        "reconcile"
+      ]
+    },
+    {
+      "id": "dental_hygienist_b",
+      "roleId": "dental_hygienist",
+      "setting": "School-based community dental program",
+      "hook": "The clinic arrives in the back of a van.",
+      "narrative": "In this imagined example I work as a dental hygienist for a community program that visits elementary schools. We unload a folding chair, a light and cases of supplies from a van and set up in a corner of the library. Then children come in one class at a time. Some have never had their teeth cleaned.\n\nI check each child's consent form before anything else. I show them the mirror and the polisher first so nothing is a surprise, do what the program allows, and write a note for home. When I see something a dentist needs to look at, I fill in a referral, knowing some families will not be able to follow it up.\n\nI enjoy watching a frightened child leave proud. The hard parts are hauling equipment, a form for every child, working part time across several schools, and problems I can only pass on.\n\nThis fictional example gives no dental advice. Programs, funding, and what hygienists may do without a dentist present differ by state.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_29_1292_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "dental_hygienist_b_task_1",
+          "featureId": "support",
+          "label": "Help a frightened child through a first cleaning"
+        },
+        {
+          "id": "dental_hygienist_b_task_2",
+          "featureId": "organize",
+          "label": "Set up and pack away a mobile clinic"
+        },
+        {
+          "id": "dental_hygienist_b_task_3",
+          "featureId": "reconcile",
+          "label": "Check consent forms and fill in referral notes"
+        }
+      ],
+      "contextFeatureIds": [
+        "frequent_interaction",
+        "active_setting",
+        "clear_procedures"
+      ],
+      "purpose": "Bring basic dental care to children at school.",
+      "satisfyingPart": "A frightened child leaves proud.",
+      "hardPart": "Hauling equipment, forms and problems you can only pass on.",
+      "variesByWorkplace": "Programs, funding and what hygienists may do without a dentist present differ.",
+      "experimentIds": [
+        "taster_dental_hygienist",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "support",
+        "organize"
+      ]
+    },
+    {
+      "id": "paramedic_a",
+      "roleId": "paramedic",
+      "setting": "Private ambulance crew in a city",
+      "hook": "A few minutes to hand over what took an hour.",
+      "narrative": "In this fictional example I am a paramedic on a private ambulance in a city, twelve hours at a time. Between calls my partner and I wait in the ambulance in a parking lot, engine running. Then the radio sends us to a fourth-floor apartment with no elevator, and we carry our bags up and later the patient down.\n\nMany calls are not what people picture. A fall. Someone who is frightened and alone. A transfer between hospitals. On each one I assess, decide, reassure and keep talking with my partner. At the hospital I have a few minutes to hand over to a nurse who is busy and half listening. Then I write the report, restock and clean the stretcher.\n\nI enjoy being useful in someone's worst hour. The hard parts are the lifting, nights and holidays, calls that stay with me, and charting when I am worn out.\n\nThis is a career illustration, not medical guidance. Services, shifts and what paramedics may do differ by state and employer.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_29_2043_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "paramedic_a_task_1",
+          "featureId": "support",
+          "label": "Reassure a frightened patient on the way to the hospital"
+        },
+        {
+          "id": "paramedic_a_task_2",
+          "featureId": "explain",
+          "label": "Hand over to hospital staff in a few clear minutes"
+        },
+        {
+          "id": "paramedic_a_task_3",
+          "featureId": "investigate",
+          "label": "Piece together what happened from the patient and the people nearby"
+        }
+      ],
+      "contextFeatureIds": [
+        "reactive_pace",
+        "active_setting",
+        "changing_tasks"
+      ],
+      "purpose": "Give emergency care and bring patients to the hospital.",
+      "satisfyingPart": "Being useful in someone's worst hour.",
+      "hardPart": "Lifting, nights and holidays, and calls that stay with you.",
+      "variesByWorkplace": "Services, shifts and what paramedics may do differ by state and employer.",
+      "experimentIds": [
+        "taster_paramedic",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "support",
+        "explain"
+      ]
+    },
+    {
+      "id": "paramedic_b",
+      "roleId": "paramedic",
+      "setting": "Rural county ambulance service",
+      "hook": "A long road to the hospital, and one partner.",
+      "narrative": "I am a paramedic for a rural county service in this imagined example. My shift is twenty-four hours at a small station with one partner. Some shifts bring two calls. We check the ambulance and the supplies, cook, train and wait, never sure whether to sleep.\n\nWhen a call comes it can be a long drive down gravel roads, and the nearest hospital is farther still. In the back of the ambulance I am the one deciding for most of an hour, with a doctor on the radio when the signal holds. Sometimes I know the patient, because everyone here knows everyone. Afterward I write the report and we drive back in the dark.\n\nI enjoy the trust, and having time to do things properly. The hard parts are the waiting, broken sleep, being far from help, and calls involving people I know.\n\nThis fictional example gives no medical guidance. Staffing, distances, shift lengths and what paramedics may do differ by state and service.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_29_2043_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "paramedic_b_task_1",
+          "featureId": "support",
+          "label": "Care for and reassure a patient through a long transport"
+        },
+        {
+          "id": "paramedic_b_task_2",
+          "featureId": "organize",
+          "label": "Check the ambulance and supplies at the start of a shift"
+        },
+        {
+          "id": "paramedic_b_task_3",
+          "featureId": "explain",
+          "label": "Describe a patient clearly to a doctor by radio"
+        }
+      ],
+      "contextFeatureIds": [
+        "reactive_pace",
+        "active_setting",
+        "clear_procedures"
+      ],
+      "purpose": "Give emergency care across a large rural area, far from a hospital.",
+      "satisfyingPart": "Trust, and time to do things properly.",
+      "hardPart": "Waiting, broken sleep and being far from help.",
+      "variesByWorkplace": "Staffing, distances, shift lengths and what paramedics may do differ.",
+      "experimentIds": [
+        "taster_paramedic",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "support",
+        "organize"
+      ]
+    },
+    {
+      "id": "firefighter_a",
+      "roleId": "firefighter",
+      "setting": "Suburban fire station, first year",
+      "hook": "Most of the alarms are not fires.",
+      "narrative": "In this fictional example I am in my first year at a suburban fire station, on a twenty-four-hour shift. The morning is checks: every tool on the engine, my breathing gear, the hoses. Then cleaning the station, then a drill where I carry and raise ladders until my arms shake.\n\nWe go out three times before midnight, and none of the calls is a fire. An older man has fallen. A car has gone off the road. A kitchen alarm turns out to be burnt toast. I carry the medical bag, do what the captain tells me and write the report afterward. I sleep in a shared bunk room and wake at four for another call.\n\nI enjoy the crew and being trusted with a little more each month. The hard parts are a day and a night away from home, being the newest person, and some of the things I see.\n\nThis is a career illustration, not emergency guidance. Departments, shift patterns, medical duties and hiring tests differ by city.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_33_2011_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "firefighter_a_task_1",
+          "featureId": "build_repair",
+          "label": "Check and care for the tools and gear on the engine"
+        },
+        {
+          "id": "firefighter_a_task_2",
+          "featureId": "support",
+          "label": "Help someone who is hurt or frightened on a medical call"
+        },
+        {
+          "id": "firefighter_a_task_3",
+          "featureId": "explain",
+          "label": "Write a short report after each call"
+        }
+      ],
+      "contextFeatureIds": [
+        "clear_procedures",
+        "active_setting",
+        "reactive_pace"
+      ],
+      "purpose": "Respond to fires, medical calls and accidents as part of a crew.",
+      "satisfyingPart": "The crew, and being trusted with a little more each month.",
+      "hardPart": "A day and a night away from home, and some of what you see.",
+      "variesByWorkplace": "Departments, shift patterns, medical duties and hiring tests differ.",
+      "experimentIds": [
+        "taster_firefighter",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "support",
+        "build_repair"
+      ]
+    },
+    {
+      "id": "firefighter_b",
+      "roleId": "firefighter",
+      "setting": "Seasonal wildland fire crew",
+      "hook": "Mostly, it is digging.",
+      "narrative": "In this imagined example I spend the summer on a wildland fire crew. We are sent wherever the fires are, often for weeks at a time, and we sleep in tents at a camp beside the road.\n\nThe work is mostly digging. We hike in before sunrise carrying tools, water and food, then spend a long day cutting a strip of bare ground through brush so the fire has nothing to burn. I swing the same tool in the same line as everyone else. There is smoke, heat and dust, and days between showers. Some days we just wait for the wind to change.\n\nI enjoy the crew, the fitness, and looking back along a finished line. The hard parts are the weeks away, the sameness, sore hands, and a season that ends in the fall with no promise of work until spring.\n\nThis fictional example is not fire guidance. Crews, seasons, assignments and hiring differ by agency and region.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_33_2011_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "firefighter_b_task_1",
+          "featureId": "build_repair",
+          "label": "Cut a line of bare ground through brush with hand tools"
+        },
+        {
+          "id": "firefighter_b_task_2",
+          "featureId": "organize",
+          "label": "Pack and carry a day's tools, water and food"
+        },
+        {
+          "id": "firefighter_b_task_3",
+          "featureId": "reconcile",
+          "label": "Check your gear against the list before hiking in"
+        }
+      ],
+      "contextFeatureIds": [
+        "frequent_interaction",
+        "active_setting",
+        "repeated_tasks"
+      ],
+      "purpose": "Stop wildfires from spreading by clearing lines by hand as a crew.",
+      "satisfyingPart": "Looking back along a finished line with the crew.",
+      "hardPart": "Weeks away, the sameness and a season that ends.",
+      "variesByWorkplace": "Crews, seasons, assignments and hiring differ by agency and region.",
+      "experimentIds": [
+        "taster_firefighter",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "build_repair",
+        "organize"
+      ]
+    },
+    {
+      "id": "physician_assistant_a",
+      "roleId": "physician_assistant",
+      "setting": "Rural family medicine clinic",
+      "hook": "Two days a week, the only clinician in the building.",
+      "narrative": "I am a physician assistant at a rural family medicine clinic in this fictional example. Getting here took a bachelor's degree, patient-care work to qualify, a master's program I was not sure I would get into, and a licensing exam.\n\nToday I see twenty patients, about fifteen minutes each. A child with a fever. A farmer whose shoulder has hurt since spring. An older woman with a long list of medicines. I ask, examine, decide what I can manage and what the supervising physician needs to hear about, and explain the plan. Two days a week she is at another clinic, and I reach her by phone.\n\nAfter the last patient I still have charts, test results and messages, often an hour or more. I enjoy knowing families over years and working things out. The hard parts are the clock, the paperwork and deciding alone.\n\nThis is a career illustration, not medical guidance. Supervision rules, schedules and duties differ by state and clinic.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_29_1071_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "physician_assistant_a_task_1",
+          "featureId": "investigate",
+          "label": "Ask and examine to work out what a patient needs"
+        },
+        {
+          "id": "physician_assistant_a_task_2",
+          "featureId": "explain",
+          "label": "Explain a care plan in plain words"
+        },
+        {
+          "id": "physician_assistant_a_task_3",
+          "featureId": "reconcile",
+          "label": "Review test results and finish each patient's chart"
+        }
+      ],
+      "contextFeatureIds": [
+        "frequent_interaction",
+        "planned_pace",
+        "changing_tasks"
+      ],
+      "purpose": "Examine, treat and advise patients under the supervision of a physician.",
+      "satisfyingPart": "Knowing families over years and working things out.",
+      "hardPart": "The clock, the paperwork and deciding alone.",
+      "variesByWorkplace": "Supervision rules, schedules and duties differ by state and clinic.",
+      "experimentIds": [
+        "taster_physician_assistant",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "investigate",
+        "explain"
+      ]
+    },
+    {
+      "id": "physician_assistant_b",
+      "roleId": "physician_assistant",
+      "setting": "Orthopedic surgery team at a hospital",
+      "hook": "Clinic in the morning, the operating room after lunch.",
+      "narrative": "In this imagined example I am a physician assistant on an orthopedic surgery team. Mornings are clinic: people before and after joint operations, one every fifteen minutes. I check how wounds are healing, look over the images, adjust the plan within what the surgeon has set, and answer the question everyone asks, which is when they can go back to work.\n\nAfter lunch I am in the operating room, assisting. I stand for three or four hours, holding, cutting where I am told and closing at the end. The surgeon decides; I make it go smoothly. Then I see patients on the ward, write orders and notes, and take my turn on call for the weekend.\n\nI enjoy the hand skills and seeing someone walk who could not. The hard parts are long days on my feet, being on call, and skilled work that stays in someone else's shadow.\n\nThis fictional example gives no medical guidance. Specialties, hours and call duties differ widely, and the work needs a master's degree and a license.",
+      "kind": "illustrative_composite",
+      "provenanceLabel": "Illustrative example - not an employee interview",
+      "careerStage": "Fictional example; responsibility and training vary by employer",
+      "sourceIds": [
+        "onet_29_1071_00"
+      ],
+      "workerApproval": null,
+      "humanReviewStatus": "not_reviewed",
+      "activities": [
+        {
+          "id": "physician_assistant_b_task_1",
+          "featureId": "build_repair",
+          "label": "Assist with hands-on work in the operating room"
+        },
+        {
+          "id": "physician_assistant_b_task_2",
+          "featureId": "explain",
+          "label": "Answer a patient's questions about recovery"
+        },
+        {
+          "id": "physician_assistant_b_task_3",
+          "featureId": "reconcile",
+          "label": "Check healing and images against the surgeon's plan"
+        }
+      ],
+      "contextFeatureIds": [
+        "frequent_interaction",
+        "active_setting",
+        "clear_procedures"
+      ],
+      "purpose": "Care for surgical patients before, during and after operations.",
+      "satisfyingPart": "Hand skills, and seeing someone walk who could not.",
+      "hardPart": "Long days standing, on call, in someone else's shadow.",
+      "variesByWorkplace": "Specialties, hours, call duties and independence differ widely.",
+      "experimentIds": [
+        "taster_physician_assistant",
+        "worker_conversation"
+      ],
+      "discoveryActivityFeatureIds": [
+        "build_repair",
+        "reconcile"
+      ]
     }
   ],
   "experiments": [
@@ -984,6 +1776,162 @@
         "Write a third subject line you would test next, and say what you changed."
       ],
       "exampleApproach": "Version B was opened more often and led to more sign-ups in this small invented test. That suggests a specific offer helps; it does not show why, and 500 sends is a small sample. A next test could change one thing only. Several answers are reasonable."
+    },
+    {
+      "id": "taster_plumber",
+      "roleIds": [
+        "plumber"
+      ],
+      "kind": "guided_taster",
+      "minutes": 10,
+      "title": "Work out where to look first in a fictional drain problem",
+      "brief": "This is an invented, simplified description of one house's drains. Reason from it and notice your reaction; it does not test hand skill and is not plumbing guidance.",
+      "materials": {
+        "layout": [
+          "The kitchen sink and the laundry sink join one branch pipe.",
+          "The upstairs bathroom sink joins a second branch pipe.",
+          "Both branches join the main drain, which leaves the house at the front."
+        ],
+        "report": [
+          "Kitchen sink: drains slowly.",
+          "Laundry sink: drains slowly.",
+          "Upstairs bathroom sink: drains normally.",
+          "The homeowner says it started about a week ago."
+        ]
+      },
+      "questions": [
+        "From the layout and the report, which part of the drains would you look at first, and why?",
+        "Write three plain lines to the homeowner saying what you think is going on and what you would check next."
+      ],
+      "exampleApproach": "Both slow sinks share one branch, and the sink on the other branch is fine, so the shared branch is a reasonable first place to look. That is a lead, not a diagnosis. A short message says what was noticed, what will be checked and that the cause is not confirmed yet. This is a reasoning and explaining exercise only; it involves no tools or trade work and gives no plumbing guidance."
+    },
+    {
+      "id": "taster_industrial_machinery_mechanic",
+      "roleIds": [
+        "industrial_machinery_mechanic"
+      ],
+      "kind": "guided_taster",
+      "minutes": 10,
+      "title": "Read a fictional maintenance log and write a handover",
+      "brief": "These are invented records for one conveyor. Look for a pattern and notice your reaction; this involves no machinery and is not repair guidance or a test of mechanical ability.",
+      "materials": {
+        "log": [
+          "Monday day: Conveyor 3 stopped twice. Code E12 both times. Restarted by the operator.",
+          "Monday night: Conveyor 3 stopped twice. Code E12. The belt looked normal.",
+          "Tuesday day: Conveyor 3 stopped three times. Code E12 twice, code E30 once. Each stop came just after a heavy pallet.",
+          "Tuesday night: No stops. Light loads all shift."
+        ],
+        "codes": [
+          "E12: The belt is running slower than its set speed",
+          "E30: A door sensor reports an open door"
+        ]
+      },
+      "questions": [
+        "What pattern do you see in the log, and which two things would you want looked at first?",
+        "Write a handover note of three or four lines for the next shift: what is known, what is not, and what you would ask them to watch."
+      ],
+      "exampleApproach": "The stops come with code E12 and seem to follow heavy loads; the single E30 may be a separate matter. A reasonable handover says that plainly, names what has not been checked and asks the next shift to note the load at each stop. A pattern in four entries is a lead, not a cause. This is a reading and writing exercise only; it involves no machinery and gives no repair guidance."
+    },
+    {
+      "id": "taster_dental_hygienist",
+      "roleIds": [
+        "dental_hygienist"
+      ],
+      "kind": "guided_taster",
+      "minutes": 10,
+      "title": "Plan a fictional morning of appointments",
+      "brief": "This is an invented appointment list with no health information. Plan around it and notice your reaction; it involves no patient care and is not dental advice.",
+      "materials": {
+        "schedule": [
+          "8:00 Returning adult, routine visit, 50 minutes",
+          "9:00 New patient, first visit, forms not yet filled in, 50 minutes",
+          "10:00 Child aged 6, first visit, 30 minutes",
+          "10:30 Returning adult who wrote on the form that dental visits make them very nervous, 50 minutes",
+          "11:30 Returning adult, routine visit, 50 minutes"
+        ],
+        "note": "The dentist sees each patient near the end of the visit and is running about 10 minutes behind today."
+      },
+      "questions": [
+        "Where is this morning most likely to run late, and what one thing would you raise with the front desk or the dentist before it starts?",
+        "Write two or three plain sentences you might say to welcome the nervous patient and tell them what to expect."
+      ],
+      "exampleApproach": "The new patient with forms still to fill in and the delay at the end of each visit are both likely to push later appointments back; asking for the forms to be done on arrival is one reasonable request. For the nervous patient, saying what will happen, in order, and that they can ask to pause is one approach. Several answers are reasonable. This is a planning and communication exercise; it involves no patient care and gives no dental advice."
+    },
+    {
+      "id": "taster_paramedic",
+      "roleIds": [
+        "paramedic"
+      ],
+      "kind": "guided_taster",
+      "minutes": 10,
+      "title": "Turn scattered notes into a clear spoken handover",
+      "brief": "These are invented notes about a fictional call. Put them in order and notice your reaction; this is not emergency response or clinical practice, and no medical decision is asked for.",
+      "materials": {
+        "notes": [
+          "A neighbor called for help at 2:10 pm.",
+          "Lives alone on the third floor; the building has no elevator.",
+          "Speaks Spanish; the neighbor translated.",
+          "Was sitting on the kitchen floor, awake and talking.",
+          "Says this is the second time this week.",
+          "A daughter's phone number is on the fridge; she has not been reached.",
+          "Keys and phone came along; the apartment door is locked."
+        ],
+        "note": "These details are invented. The task is about order and clarity only."
+      },
+      "questions": [
+        "Put the notes in the order you would say them to the person taking over, in under 30 seconds.",
+        "Which one detail would be easiest to forget and matter most later, and why?"
+      ],
+      "exampleApproach": "One order is who and when, how the person was found and what they said, then the practical details: language, the daughter, the keys. The need for a translator and the daughter who has not been reached are easy to drop and matter to whoever takes over. Several orders are reasonable. This is a communication exercise only; it involves no patient care or emergency response and gives no medical guidance."
+    },
+    {
+      "id": "taster_firefighter",
+      "roleIds": [
+        "firefighter"
+      ],
+      "kind": "guided_taster",
+      "minutes": 10,
+      "title": "Plan a fictional station morning",
+      "brief": "A fictional fire station has a morning of routine jobs. Plan it and notice your reaction; this is an organizing exercise, not firefighting or emergency training.",
+      "materials": {
+        "situation": "You are the newest of four on the crew. The shift starts at 7 am, and a school group visits the station at 10 am for one hour. A call could interrupt at any time.",
+        "jobs": [
+          "Check the tools and equipment on the engine (about 45 minutes, two people)",
+          "Clean the kitchen and bunk room (about 30 minutes)",
+          "Crew drill in the yard (about 60 minutes, everyone)",
+          "Restock supplies used on yesterday's calls (about 20 minutes)",
+          "Set out chairs and a table for the school visit (about 15 minutes)"
+        ],
+        "concern": "Yesterday you noticed that a senior crew member skipped one line of the equipment checklist."
+      },
+      "questions": [
+        "Put the jobs in an order for the morning and say which one you would not let slip if a call interrupted.",
+        "How would you raise what you noticed about the checklist with the senior crew member? Write the first two sentences you would say."
+      ],
+      "exampleApproach": "Many orders work. One is the equipment check first, because the crew could be called out at any time, then restocking, the drill, and the chairs just before ten, with cleaning fitted around them. Raising what you noticed as a question, privately and soon, is one approach. This is a planning and communication exercise; it does not simulate firefighting and gives no emergency guidance."
+    },
+    {
+      "id": "taster_physician_assistant",
+      "roleIds": [
+        "physician_assistant"
+      ],
+      "kind": "guided_taster",
+      "minutes": 10,
+      "title": "Plan your questions from three fictional intake notes",
+      "brief": "These are invented, non-medical intake notes. Decide what you would ask and notice your reaction; no diagnosis is asked for, and this is not clinical practice or medical guidance.",
+      "materials": {
+        "notes": [
+          "A: Wants a form signed for a new job that starts Monday. Has not been to this clinic before.",
+          "B: Booked a 15-minute visit and has brought a written list of six things to talk about.",
+          "C: Comes with an adult daughter who answers every question for her. Has said very little so far."
+        ],
+        "note": "These details are invented and contain no medical information."
+      },
+      "questions": [
+        "Choose one of the three and write the first three questions you would ask.",
+        "Which of the three would you most want to talk over with a supervising physician afterward, and why?"
+      ],
+      "exampleApproach": "For B, asking which of the six matters most today is one honest way to use a short visit. For C, finding a way to hear from the patient herself is a reasonable aim. Any of the three could be worth talking over, and saying why is the point. This is a listening and planning exercise only; it involves no examination or diagnosis and gives no clinical guidance."
     }
   ],
   "conversationRoleIds": [
@@ -992,7 +1940,13 @@
     "campus_minister",
     "registered_nurse",
     "social_worker",
-    "marketing_coordinator"
+    "marketing_coordinator",
+    "plumber",
+    "industrial_machinery_mechanic",
+    "dental_hygienist",
+    "paramedic",
+    "firefighter",
+    "physician_assistant"
   ],
   "workplaceThemes": [
     {
@@ -1303,6 +2257,90 @@
       "themeId": "last_minute_changes",
       "tone": "hard",
       "text": "The day before I present, the marketing director decides the report should answer a different question. The charts I built all week no longer fit. I rebuild what I can that night and present something I am not sure of."
+    },
+    {
+      "id": "pm_plumber_a",
+      "storyId": "plumber_a",
+      "themeId": "overload",
+      "tone": "hard",
+      "text": "The office adds two more calls to my day after lunch because another plumber is out. Nobody asks how far behind I already am. I finish the last job after dark, and the on-call phone is still mine tonight."
+    },
+    {
+      "id": "pm_plumber_b",
+      "storyId": "plumber_b",
+      "themeId": "supportive_mentor",
+      "tone": "supportive",
+      "text": "The plumber I work under has me lay out a bathroom from the drawing by myself, then walks through it with me before anything is cut. He points to the one mark that is wrong and asks me why. He never makes me feel slow for asking twice."
+    },
+    {
+      "id": "pm_industrial_machinery_mechanic_a",
+      "storyId": "industrial_machinery_mechanic_a",
+      "themeId": "no_say",
+      "tone": "hard",
+      "text": "I recommend keeping the line down until the right shaft arrives. The plant manager decides by phone to run on my temporary repair, and I am not part of that call. Two nights later it fails again, on my shift."
+    },
+    {
+      "id": "pm_industrial_machinery_mechanic_b",
+      "storyId": "industrial_machinery_mechanic_b",
+      "themeId": "clear_expectations",
+      "tone": "supportive",
+      "text": "On Monday the maintenance lead gives each of us a marked-up list: which checks are mine, which need two people, and what has to be signed off by Thursday noon. When I am unsure whether a worn part can wait, I know exactly who decides."
+    },
+    {
+      "id": "pm_dental_hygienist_a",
+      "storyId": "dental_hygienist_a",
+      "themeId": "last_minute_changes",
+      "tone": "hard",
+      "text": "The front desk adds an emergency patient to my schedule at ten without telling me. I find out when the chart appears on my screen. Every patient after that starts late, and I am the one who apologizes to each of them."
+    },
+    {
+      "id": "pm_dental_hygienist_b",
+      "storyId": "dental_hygienist_b",
+      "themeId": "unclear_direction",
+      "tone": "hard",
+      "text": "The program coordinator emails new instructions most weeks: which grades to see, which form to use, whether notes go home on paper. Two of the emails disagree. I ask which one stands and get no answer before Monday's visit."
+    },
+    {
+      "id": "pm_paramedic_a",
+      "storyId": "paramedic_a",
+      "themeId": "hard_customer",
+      "tone": "hard",
+      "text": "A patient's son meets us at the door shouting that we took too long. He films us on his phone and questions everything I do. I keep my voice level and keep working, and nobody at the company asks about it afterward."
+    },
+    {
+      "id": "pm_paramedic_b",
+      "storyId": "paramedic_b",
+      "themeId": "team_conflict",
+      "tone": "hard",
+      "text": "My partner and I disagreed about a call last month, and he has barely spoken to me since. We still share a kitchen, an ambulance and twenty-four hours. On calls we work well together. Back at the station the quiet goes on all night."
+    },
+    {
+      "id": "pm_firefighter_a",
+      "storyId": "firefighter_a",
+      "themeId": "micromanagement",
+      "tone": "hard",
+      "text": "The captain watches every step of my morning check and corrects me in front of the crew, down to how I coil a strap. I am told every first-year gets this. By lunch I am second-guessing things I know how to do."
+    },
+    {
+      "id": "pm_firefighter_b",
+      "storyId": "firefighter_b",
+      "themeId": "no_feedback",
+      "tone": "supportive",
+      "text": "Each evening the crew boss spends two minutes with each of us. Tonight she tells me my pace held up and that I stand too close to the next person when I swing. It is short and specific, and I know what to change tomorrow."
+    },
+    {
+      "id": "pm_physician_assistant_a",
+      "storyId": "physician_assistant_a",
+      "themeId": "supportive_mentor",
+      "tone": "supportive",
+      "text": "My supervising physician answers when I call, even from the other clinic. Once a week she goes through a few of my charts with me and asks how I reached each decision. She tells me when she would have done the same, and when she would not."
+    },
+    {
+      "id": "pm_physician_assistant_b",
+      "storyId": "physician_assistant_b",
+      "themeId": "no_feedback",
+      "tone": "hard",
+      "text": "The surgeon I assist says almost nothing about my work. After a long operation he nods and leaves. In two years I have had one written review, and it was a form with boxes ticked. I do not know what he would want me to do differently."
     }
   ],
   "scenarios": [
@@ -1596,6 +2634,7 @@
   ],
   "faithPrompt": "Optional: when you picture work that would be good for you and good for other people, what comes to mind? If faith or a sense of calling shapes how you think about work, you are welcome to write about that here too.",
   "noTaskMixMatching": [
-    "campus_minister"
+    "campus_minister",
+    "firefighter"
   ]
 }

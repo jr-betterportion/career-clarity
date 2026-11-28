@@ -1,16 +1,17 @@
-// The app's content: three data files, merged and validated once at module load. No React.
+// The app's content: four data files, merged and validated once at module load. No React.
+import outlookRaw from '../../data/bls_outlook.json';
 import onetRaw from '../../data/onet_task_mix.json';
 import rev4Raw from '../../data/rev4_content.json';
 import seedRaw from '../../data/seed_content.json';
 import { allFeatures, CONVERSATION_EXPERIMENT_ID, mergeContent, type Content, type Feature } from './merge';
-import type { Dislike, Experiment, OnetOccupation, PeopleMoment, Role, Scenario, Source, Story, WorkplaceTheme } from './schema';
+import type { Dislike, Experiment, OnetOccupation, OutlookOccupation, PeopleMoment, Role, Scenario, Source, Story, WorkplaceTheme } from './schema';
 
 export type { Content, Feature } from './merge';
 export { candidateFeatureIds, CONVERSATION_EXPERIMENT_ID, wordCount } from './merge';
 export type * from './schema';
 
 /** Throws at import time if a data file has the wrong shape (the Explore screen's "could not be loaded" state). */
-export const content: Content = mergeContent(seedRaw as unknown, rev4Raw as unknown, onetRaw as unknown);
+export const content: Content = mergeContent(seedRaw as unknown, rev4Raw as unknown, onetRaw as unknown, outlookRaw as unknown);
 
 const byId = <T extends { id: string }>(items: T[]) => new Map(items.map((item) => [item.id, item]));
 
@@ -62,6 +63,12 @@ export function indexContent(c: Content) {
     onetForRole: (roleId: string): OnetOccupation | undefined => {
       const role = roles.get(roleId);
       return role ? c.onet.occupations[role.occupationCode] : undefined;
+    },
+    /** The BLS occupation a role's outlook figures describe, with its SOC code. */
+    outlookForRole: (roleId: string): (OutlookOccupation & { soc: string }) | undefined => {
+      const soc = c.outlook.roleToSoc[roleId];
+      const occupation = soc ? c.outlook.occupations[soc] : undefined;
+      return occupation && soc ? { ...occupation, soc } : undefined;
     },
     roleRank,
   };

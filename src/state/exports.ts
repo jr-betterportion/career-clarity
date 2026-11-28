@@ -3,6 +3,7 @@
 import { catalog, type ContentIndex, type Experiment } from '../content';
 import { explainStory, rankStories, bestVariantPerRole } from '../rules/engine';
 import { composeReflection, EXPERIMENT_MODE_LABELS, EXPERIMENT_STATUS_LABELS, PROVENANCE_LABELS, type AdviceSection, type ProvenanceKind } from '../rules/reflection';
+import { OUTLOOK_LIMIT, outlookSourceLine, roleOutlook } from '../rules/outlook';
 import { jobFacts, roleTaskMixNotes } from '../rules/taskmix';
 import type { AppState, ExperimentRecord } from './schema';
 
@@ -97,6 +98,8 @@ function roleLines(roleId: string, state: AppState, index: ContentIndex, f: Form
     lines.push(`- ${facts.sourceLine}${facts.broaderMappingLine ? ` ${facts.broaderMappingLine}` : ''}`);
   }
   for (const source of index.sourcesFor(role)) lines.push(`- Occupation profile: ${source.title}, ${source.url}`);
+  const outlook = roleOutlook(roleId, index);
+  if (outlook) lines.push(`- Job outlook: ${outlook.sentences.join(' ')}`);
   return [...lines, ''];
 }
 
@@ -113,7 +116,8 @@ function header(title: string, state: AppState, index: ContentIndex, now: string
 
 function sourcesFooter(index: ContentIndex, f: Format): string[] {
   const { source } = index.content.onet;
-  return [f.h2('Sources'), '', source.attribution, '', `License: ${source.licenseUrl}`, '', index.content.attribution.changeDisclosure, ''];
+  const bls = index.content.outlook.source;
+  return [f.h2('Sources'), '', source.attribution, '', `License: ${source.licenseUrl}`, '', `Job outlook. ${outlookSourceLine(bls)} ${OUTLOOK_LIMIT} ${bls.url}`, '', index.content.attribution.changeDisclosure, ''];
 }
 
 function planLines(state: AppState, now: string, index: ContentIndex, f: Format): string[] {

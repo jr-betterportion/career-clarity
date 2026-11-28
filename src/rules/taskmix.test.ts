@@ -164,11 +164,12 @@ describe('worth a look (R03)', () => {
   });
 
   it('a role with no liked activity qualifies through an eases reason, after the liked ones', () => {
-    const result = worthALook({ signals: [sig('s1', 'build_repair', 'yes')], priorities: [], dislikes: { ticked: ['sitting', 'phone_time'] } });
+    // A Yes about one example only, so that one role is liked and the rest of the list has to come from eases reasons.
+    const result = worthALook({ signals: [{ ...sig('s1', 'build_repair', 'yes'), scope: 'electrical_apprentice_a' }], priorities: [], dislikes: { ticked: ['sitting', 'phone_time'] } });
     expect(result.items[0]).toMatchObject({ roleId: 'electrical_apprentice' });
     expect(result.items[0]!.reasons.map((r) => r.kind)).toEqual(['reaction', 'eases']);
     // then eases minus heads-ups (2, 2, 2), then broadening role order
-    expect(result.items.slice(1, 4).map((i) => i.roleId)).toEqual(['k12_teacher', 'chemical_technician', 'physical_therapist_assistant']);
+    expect(result.items.slice(1, 4).map((i) => i.roleId)).toEqual(['k12_teacher', 'chemical_technician', 'plumber']);
     expect(result.items.slice(1).every((i) => i.reasons.every((r) => r.kind === 'eases'))).toBe(true);
   });
 
@@ -206,8 +207,8 @@ describe('worth a look (R03)', () => {
     const without = worthALook({ signals: liked, priorities: [] });
     const withDislikes = worthALook({ signals: liked, priorities: [], dislikes: { ticked: ['phone_time', 'people_nonstop'] } });
     expect(withDislikes.items.map((i) => i.roleId)).toEqual(without.items.map((i) => i.roleId));
-    const customerSupport = withDislikes.items.find((i) => i.roleId === 'customer_support')!;
-    expect(customerSupport.headsUps.map((h) => h.dislikeId)).toEqual(['phone_time']);
+    const nurseItem = withDislikes.items.find((i) => i.roleId === 'registered_nurse')!;
+    expect(nurseItem.headsUps.map((h) => h.dislikeId)).toEqual(['phone_time', 'people_nonstop']);
   });
 
   it('a dislike never changes compatibility, ranking, a batch, or which roles exist', () => {

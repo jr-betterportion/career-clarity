@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "name": "U.S. Bureau of Labor Statistics, Employment Projections",
+    "period": "2025-35",
+    "releasedAt": "2026-08-27",
+    "url": "https://www.bls.gov/emp/publications/ai-exposure-categories.htm",
+    "accessedAt": "2026-11-27",
+    "note": "Every occupation figure is copied from the BLS table \"AI exposure categories and 2025-35 employment projections\" (sourceUrl on each occupation): percent change in employment 2025-35, average annual openings (published in thousands, stored here as whole jobs), typical education needed for entry and the relative AI exposure category. The all-occupations figure is from the BLS news release \"Employment Projections: 2025-2035 Summary\" (https://www.bls.gov/news.release/ecopro.nr0.htm). BLS codes are 6-digit SOC codes; each matches its role's O*NET-SOC code without the \".00\". No wage figures are kept.",
+    "aiExposureNote": "BLS sorts occupations into four relative AI exposure categories (Low, Moderate, High, Very high) by combining five outside data sources. Exposure means AI could be, or has been, used to assist with or complete some of the work in an occupation. BLS states that exposure does not imply job loss, productivity gains, automation probability or wage effects; that a category is relative to other occupations and is not a forecast of employment growth or decline; that Low does not necessarily mean an occupation will be unaffected by AI; and that most of the sources cover language models as they stood in mid-2023 or earlier."
+  },
+  "allOccupationsChangePercent": 3.5,
+  "occupations": {
+    "17-2112": {
+      "title": "Industrial engineers",
+      "changePercent": 12.4,
+      "openingsPerYear": 23100,
+      "entryEducation": "Bachelor's degree",
+      "aiExposure": "Very high",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx",
+      "combinedNote": "This figure is for industrial engineers, the occupation this role is mapped to. BLS does not project quality engineers separately."
+    },
+    "43-3031": {
+      "title": "Bookkeeping, accounting, and auditing clerks",
+      "changePercent": -5.6,
+      "openingsPerYear": 144100,
+      "entryEducation": "Some college, no degree",
+      "aiExposure": "Very high",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx"
+    },
+    "43-4051": {
+      "title": "Customer service representatives",
+      "changePercent": -5.3,
+      "openingsPerYear": 289500,
+      "entryEducation": "High school diploma or equivalent",
+      "aiExposure": "Very high",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx"
+    },
+    "47-2111": {
+      "title": "Electricians",
+      "changePercent": 9.2,
+      "openingsPerYear": 72700,
+      "entryEducation": "High school diploma or equivalent",
+      "aiExposure": "Moderate",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx",
+      "combinedNote": "This figure is for electricians as a whole. Apprentices are not projected separately."
+    },
+    "13-1082": {
+      "title": "Project management specialists",
+      "changePercent": 6.7,
+      "openingsPerYear": 76500,
+      "entryEducation": "Bachelor's degree",
+      "aiExposure": "Very high",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx",
+      "combinedNote": "This figure is for project management specialists, a broader occupation than this role."
+    },
+    "27-1024": {
+      "title": "Graphic designers",
+      "changePercent": -1.7,
+      "openingsPerYear": 16000,
+      "entryEducation": "Bachelor's degree",
+      "aiExposure": "Very high",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx"
+    },
+    "19-4031": {
+      "title": "Chemical technicians",
+      "changePercent": 4.9,
+      "openingsPerYear": 7600,
+      "entryEducation": "Associate's degree",
+      "aiExposure": "High",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx"
+    },
+    "21-1094": {
+      "title": "Community health workers",
+      "changePercent": 12.7,
+      "openingsPerYear": 7000,
+      "entryEducation": "High school diploma or equivalent",
+      "aiExposure": "High",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx"
+    },
+    "31-2021": {
+      "title": "Physical therapist assistants",
+      "changePercent": 23,
+      "openingsPerYear": 18500,
+      "entryEducation": "Associate's degree",
+      "aiExposure": "Low",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx"
+    },
+    "15-1232": {
+      "title": "Computer user support specialists",
+      "changePercent": -3.5,
+      "openingsPerYear": 39700,
+      "entryEducation": "Some college, no degree",
+      "aiExposure": "Very high",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx"
+    },
+    "41-4012": {
+      "title": "Sales representatives, wholesale and manufacturing, except technical and scientific products",
+      "changePercent": -0.9,
+      "openingsPerYear": 99800,
+      "entryEducation": "High school diploma or equivalent",
+      "aiExposure": "Very high",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx"
+    },
+    "43-5071": {
+      "title": "Shipping, receiving, and inventory clerks",
+      "changePercent": -7.6,
+      "openingsPerYear": 61300,
+      "entryEducation": "High school diploma or equivalent",
+      "aiExposure": "High",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx"
+    },
+    "25-2031": {
+      "title": "Secondary school teachers, except special and career/technical education",
+      "changePercent": -0.2,
+      "openingsPerYear": 63500,
+      "entryEducation": "Bachelor's degree",
+      "aiExposure": "High",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx",
+      "combinedNote": "This figure is for secondary school teachers. BLS projects elementary and middle school teachers separately."
+    },
+    "13-1131": {
+      "title": "Fundraisers",
+      "changePercent": 5.5,
+      "openingsPerYear": 10000,
+      "entryEducation": "Bachelor's degree",
+      "aiExposure": "High",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx"
+    },
+    "21-2021": {
+      "title": "Directors, religious activities and education",
+      "changePercent": 3.3,
+      "openingsPerYear": 13000,
+      "entryEducation": "Bachelor's degree",
+      "aiExposure": "Very high",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx",
+      "combinedNote": "This figure is for directors of religious activities and education, a broader occupation than youth or campus ministry."
+    },
+    "29-1141": {
+      "title": "Registered nurses",
+      "changePercent": 5.6,
+      "openingsPerYear": 180800,
+      "entryEducation": "Bachelor's degree",
+      "aiExposure": "High",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx"
+    },
+    "21-1021": {
+      "title": "Child, family, and school social workers",
+      "changePercent": 4.4,
+      "openingsPerYear": 33900,
+      "entryEducation": "Bachelor's degree",
+      "aiExposure": "High",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx",
+      "combinedNote": "This figure is for child, family, and school social workers. BLS projects counselors and other social workers separately."
+    },
+    "13-1161": {
+      "title": "Market research analysts and marketing specialists",
+      "changePercent": 7,
+      "openingsPerYear": 82000,
+      "entryEducation": "Bachelor's degree",
+      "aiExposure": "Very high",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx",
+      "combinedNote": "This figure is for market research analysts and marketing specialists, a broader occupation than this role."
+    },
+    "47-2152": {
+      "title": "Plumbers, pipefitters, and steamfitters",
+      "changePercent": 6.8,
+      "openingsPerYear": 42000,
+      "entryEducation": "High school diploma or equivalent",
+      "aiExposure": "Moderate",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx",
+      "combinedNote": "This figure covers pipefitters and steamfitters as well as plumbers."
+    },
+    "49-9041": {
+      "title": "Industrial machinery mechanics",
+      "changePercent": 17.8,
+      "openingsPerYear": 44400,
+      "entryEducation": "High school diploma or equivalent",
+      "aiExposure": "Moderate",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx"
+    },
+    "29-1292": {
+      "title": "Dental hygienists",
+      "changePercent": 8,
+      "openingsPerYear": 15000,
+      "entryEducation": "Associate's degree",
+      "aiExposure": "Low",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx"
+    },
+    "29-2043": {
+      "title": "Paramedics",
+      "changePercent": 5.7,
+      "openingsPerYear": 4300,
+      "entryEducation": "Postsecondary nondegree award",
+      "aiExposure": "Low",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx",
+      "combinedNote": "This figure is for paramedics. BLS projects emergency medical technicians, the usual first step, separately."
+    },
+    "33-2011": {
+      "title": "Firefighters",
+      "changePercent": 3.7,
+      "openingsPerYear": 26800,
+      "entryEducation": "Postsecondary nondegree award",
+      "aiExposure": "Low",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx"
+    },
+    "29-1071": {
+      "title": "Physician assistants",
+      "changePercent": 21.1,
+      "openingsPerYear": 11500,
+      "entryEducation": "Master's degree",
+      "aiExposure": "Low",
+      "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx"
+    }
+  },
+  "roleToSoc": {
+    "quality_engineer": "17-2112",
+    "bookkeeping": "43-3031",
+    "customer_support": "43-4051",
+    "electrical_apprentice": "47-2111",
+    "project_coordinator": "13-1082",
+    "graphic_designer": "27-1024",
+    "chemical_technician": "19-4031",
+    "community_health_worker": "21-1094",
+    "physical_therapist_assistant": "31-2021",
+    "it_support": "15-1232",
+    "sales_representative": "41-4012",
+    "shipping_inventory_clerk": "43-5071",
+    "k12_teacher": "25-2031",
+    "fundraiser": "13-1131",
+    "campus_minister": "21-2021",
+    "registered_nurse": "29-1141",
+    "social_worker": "21-1021",
+    "marketing_coordinator": "13-1161",
+    "plumber": "47-2152",
+    "industrial_machinery_mechanic": "49-9041",
+    "dental_hygienist": "29-1292",
+    "paramedic": "29-2043",
+    "firefighter": "33-2011",
+    "physician_assistant": "29-1071"
+  }
+}

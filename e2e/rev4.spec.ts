@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { choose, download, expect, expectNoFigureAboutThePerson, go, longDate, mainText, NEW_ROLE_IDS, onet, publishedShare, rev4, roles, readOnFromFirstStory, saved, seed, startFirstSet, stories, test, worthALookTitles } from './support';
+import { choose, download, expect, expectNoFigureAboutThePerson, go, longDate, mainText, NEW_ROLE_IDS, onet, OUTLOOK_ROLE_IDS, publishedShare, rev4, roles, readOnFromFirstStory, saved, seed, startFirstSet, stories, test, worthALookTitles } from './support';
 
 interface Dislike {
   id: string;
@@ -98,7 +98,7 @@ test('R01 R02 R03: dislikes from past work are noted, matched to real job figure
 
   // R02: no role is hidden. Every example is still listed, the heads-up shown on the card.
   await go(page, '/library');
-  await expect(page.locator('article')).toHaveCount(36);
+  await expect(page.locator('article')).toHaveCount(stories.length);
   await expect(page.locator('article', { hasText: 'Customer support representative' }).first()).toContainText('Heads-up: daily phone time');
 
   // R03: suggestions carry plain reasons, the list is not numbered, and no figure is about the person.
@@ -138,10 +138,11 @@ test('R01 R02 R03: dislikes from past work are noted, matched to real job figure
   }
   expect(notesChecked).toBeGreaterThan(60);
   // The campus minister profile is too far from its stories to match against: it never gets either kind of note.
-  expect(rev4.noTaskMixMatching).toEqual(['campus_minister']);
-  expect(expectedNotes('campus_minister', all)).toEqual({ headsUps: [], eases: [] });
+  // The firefighter profile reports little constant contact, against two stories about living with a crew: same treatment.
+  expect(rev4.noTaskMixMatching).toEqual(['campus_minister', 'firefighter']);
+  for (const roleId of rev4.noTaskMixMatching) expect(expectedNotes(roleId, all)).toEqual({ headsUps: [], eases: [] });
   await go(page, '/library');
-  await expect(page.locator('article')).toHaveCount(36);
+  await expect(page.locator('article')).toHaveCount(stories.length);
   await expect(page.locator('article', { hasText: 'Youth or campus minister' })).toHaveCount(2);
   await expect(page.locator('article', { hasText: 'Youth or campus minister' }).locator('.chip')).toHaveCount(0);
 
@@ -256,9 +257,9 @@ test('R05 R06: scenarios can be reacted to, skipped and revisited; reactions bec
   expect(state.signals).toEqual([]);
 });
 
-test('R08 P13: all 18 roles open in two distinct settings with their own taster, the conversation option, sources and pending review', async ({ page }) => {
-  expect(roles).toHaveLength(18);
-  expect(NEW_ROLE_IDS).toEqual(['k12_teacher', 'fundraiser', 'campus_minister', 'registered_nurse', 'social_worker', 'marketing_coordinator']);
+test('R08 P13: all 24 roles open in two distinct settings with their own taster, the conversation option, sources and pending review', async ({ page }) => {
+  expect(roles).toHaveLength(24);
+  expect(NEW_ROLE_IDS).toEqual(['k12_teacher', 'fundraiser', 'campus_minister', 'registered_nurse', 'social_worker', 'marketing_coordinator', ...OUTLOOK_ROLE_IDS]);
   const usedTasters = new Set<string>();
   for (const role of roles) {
     const [a, b] = stories.filter((story) => story.roleId === role.id);
@@ -295,7 +296,7 @@ test('R08 P13: all 18 roles open in two distinct settings with their own taster,
     await expect(page.getByRole('heading', { name: 'Your plan' })).toBeVisible();
     await expect(page.locator('main')).toContainText(role.title);
   }
-  expect(usedTasters.size).toBe(18); // no role borrows another role's exercise
+  expect(usedTasters.size).toBe(24); // no role borrows another role's exercise
   expect((await saved(page))?.experiments ?? []).toEqual([]); // opening a taster saves nothing
 
   // A taster asked for under the wrong role is refused, not substituted.

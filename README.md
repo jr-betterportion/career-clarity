@@ -7,7 +7,7 @@ Status: built and checked locally only. Nothing is hosted. See `VERIFY.md` for e
 ## What it does
 
 - **Explore**: a complete story before any question, then an optional guided set of three stories from different roles. The set stays fixed while it is being read.
-- **Library**: all 36 examples (18 roles, two settings each), with search and filters.
+- **Library**: all 48 examples (24 roles, two settings each), with search and filters.
 - **Optional questions**: eight activity prompts, work conditions, and things that drained the person in past work.
 - **Team and leadership scenarios**: ten short made-up situations; reactions become questions to ask in an interview and never rank a role.
 - **My clues**: everything the person said, editable, with up to three priorities and "worth a look" suggestions with plain reasons. No scores, percentages or fit ratings about the person.
@@ -15,7 +15,7 @@ Status: built and checked locally only. Nothing is hosted. See `VERIFY.md` for e
 - **Comparison, personal reflection, next step**: two examples on the same headings; a reflection that can be printed or downloaded; one short exercise per role, a conversation planner, and check-ins.
 - **Settings**: download a backup, import one, download the plan as text, delete everything.
 
-Job facts come from the O*NET 31.0 Database (CC BY 4.0) and are worded as facts about the job. Every story is a fictional illustrative example that no one who does the work has reviewed (see `CONTENT_REVIEW.md`).
+Job facts come from the O*NET 31.0 Database (CC BY 4.0) and are worded as facts about the job. Under them each role shows the BLS employment projection for 2025 to 2035 and BLS's relative AI exposure group, as a published fact with its limit; it never affects which roles are suggested. Every story is a fictional illustrative example that no one who does the work has reviewed (see `CONTENT_REVIEW.md`).
 
 ## Privacy
 
@@ -37,10 +37,10 @@ npm run preview    # serve dist/ at http://localhost:4173
 ```
 npm run lint
 npm run typecheck
-npm run test:unit          # vitest, 242 tests
+npm run test:unit          # vitest, 257 tests
 npm run validate:content   # checks data/ and prints counts
 npm run build
-npm run test:e2e           # Playwright: builds, serves dist/ on 4173, 31 tests at 360x740 and 1280x800
+npm run test:e2e           # Playwright: builds, serves dist/ on 4173, 34 tests at 360x740 and 1280x800
 node scripts/fetch-onet.mjs --check   # compares data/onet_task_mix.json with a fresh O*NET 31.0 download (needs internet)
 node scripts/screenshots.mjs          # after a build: rewrites docs/screenshots/
 ```
@@ -51,9 +51,9 @@ The first browser run on a new machine needs `npx playwright install chromium`.
 
 | Path | What |
 | --- | --- |
-| `data/` | The catalog: `seed_content.json` (12 roles), `rev4_content.json` (6 roles, people moments, scenarios, dislikes), `onet_task_mix.json` (O*NET extract), `assessment_context.json`, behavior cases. Not edited by the app. |
+| `data/` | The catalog: `seed_content.json` (12 roles), `rev4_content.json` (12 roles, people moments, scenarios, dislikes), `onet_task_mix.json` (O*NET extract for 24 occupations), `bls_outlook.json` (BLS Employment Projections 2025-35 per role: percent change, openings, entry education, relative AI exposure; copied by hand from the BLS table, no fetch script), `assessment_context.json`, behavior cases. Not edited by the app. |
 | `src/content/` | Loads, merges and validates the data. |
-| `src/rules/` | Deterministic rules: ranking, reasons, task-mix matching, interview questions, reflection. No UI, no storage. |
+| `src/rules/` | Deterministic rules: ranking, reasons, task-mix matching, job outlook wording, interview questions, reflection. No UI, no storage. |
 | `src/state/` | Saved document schema, actions, the store (saving, recovery, other tabs), import and export. |
 | `src/ui/` | Screens, components and styles. |
 | `e2e/` | Browser tests; each title names the acceptance IDs it covers. |

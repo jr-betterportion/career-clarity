@@ -19,7 +19,7 @@ test('P05 P06 P07: a No, an unfamiliar No, an edited Yes and a story-specific an
   await expect(saidSoFar(page)).toContainText('You said No to "Checking details" in general. Here that is: "Check measurements against a specification".');
   expect(await mainText(page)).not.toMatch(/not able|unable|cannot do|not good at|lack the|not suited|ruled out/i);
   await go(page, '/library');
-  await expect(page.locator('article')).toHaveCount(36); // no career silently excluded
+  await expect(page.locator('article')).toHaveCount(stories.length); // no career silently excluded
 
   // P05: the same No explained as unfamiliarity stops counting against the example and becomes a question.
   await go(page, '/questions?step=activities&n=7');
@@ -103,35 +103,39 @@ test('P08 D01: a liked supporting task suggests nothing; priority order changes 
   await expect(page.getByText('There is not enough to go on yet.')).toBeVisible();
 
   // A mixed example: Yes to one distinctive activity, No to the other. Unranked they cancel out (weights 1 and 1).
-  await answerPrompt(page, 'investigate', 'Yes');
-  await answerPrompt(page, 'reconcile', 'No');
+  // The graphic designer example is used because, with 24 roles, more than five roles have investigating without
+  // checking details, so the quality engineer example can turn positive and still sit below the five that are listed.
+  const designer = stories.find((story) => story.id === 'graphic_designer_a')!;
+  expect(designer.discoveryActivityFeatureIds).toEqual(['create', 'explain']);
+  await answerPrompt(page, 'create', 'Yes');
+  await answerPrompt(page, 'explain', 'No');
   await go(page, '/clues');
   const unranked = await worthALookTitles(page);
   expect(unranked.length).toBeGreaterThan(0);
-  expect(unranked).not.toContain('Quality engineer');
+  expect(unranked).not.toContain('Graphic designer');
 
   // Ranked Yes first (weights 4 and 3): the mixed example turns positive and is suggested.
   const priorities = page.getByRole('region', { name: 'What matters most' });
-  for (const featureId of ['investigate', 'reconcile']) {
+  for (const featureId of ['create', 'explain']) {
     await page.getByLabel('Add a priority').selectOption(featureId);
     await priorities.getByRole('button', { name: 'Add' }).click();
   }
-  expect((await saved(page)).priorities).toEqual(['investigate', 'reconcile']);
-  expect(await worthALookTitles(page)).toContain('Quality engineer');
+  expect((await saved(page)).priorities).toEqual(['create', 'explain']);
+  expect(await worthALookTitles(page)).toContain('Graphic designer');
   const signalsBefore = (await saved(page)).signals;
 
   // Ranked No first (weights 3 and 4 the other way): the same example turns negative and drops out.
-  await page.getByRole('button', { name: 'Move Checking details up' }).click();
-  await expect(page.getByText('Checking details is now priority 1 of 2.')).toBeVisible();
-  expect((await saved(page)).priorities).toEqual(['reconcile', 'investigate']);
+  await page.getByRole('button', { name: 'Move Explaining ideas up' }).click();
+  await expect(page.getByText('Explaining ideas is now priority 1 of 2.')).toBeVisible();
+  expect((await saved(page)).priorities).toEqual(['explain', 'create']);
   expect(await worthALookTitles(page)).toEqual(unranked);
   expect((await saved(page)).signals).toEqual(signalsBefore); // reordering changes weighting, never an answer
 
   // D01: the order survives a reload, and putting it back restores the suggestion.
   await page.reload();
-  await expect(page.getByRole('list', { name: 'Your priorities' }).locator('li').first()).toContainText('Checking details');
-  await page.getByRole('button', { name: 'Move Investigating problems up' }).click();
-  expect(await worthALookTitles(page)).toContain('Quality engineer');
+  await expect(page.getByRole('list', { name: 'Your priorities' }).locator('li').first()).toContainText('Explaining ideas');
+  await page.getByRole('button', { name: 'Move Creating and revising up' }).click();
+  expect(await worthALookTitles(page)).toContain('Graphic designer');
   expect(await mainText(page)).not.toMatch(/\d\s?%/);
 });
 
@@ -141,15 +145,15 @@ test('P10: library search, filters, reset, empty result, both settings of a role
   const withFeature = (featureId: string) => stories.filter((story) => story.activities.some((a) => a.featureId === featureId)).length;
 
   await go(page, '/library');
-  await expect(page.locator('article')).toHaveCount(36);
-  await expect(page.getByText('Showing all 36 examples')).toBeVisible();
-  await expect(page.locator('article').filter({ hasText: 'Illustrative example' })).toHaveCount(36);
+  await expect(page.locator('article')).toHaveCount(stories.length);
+  await expect(page.getByText(`Showing all ${stories.length} examples`)).toBeVisible();
+  await expect(page.locator('article').filter({ hasText: 'Illustrative example' })).toHaveCount(stories.length);
 
   const search = page.getByLabel('Search roles, opening lines and tasks');
   await search.fill('clinic');
   expect(matching('clinic')).toBeGreaterThan(0);
   await expect(page.locator('article')).toHaveCount(matching('clinic'));
-  await expect(page.getByText(`${matching('clinic')} of 36 examples match`)).toBeVisible();
+  await expect(page.getByText(`${matching('clinic')} of ${stories.length} examples match`)).toBeVisible();
   expect(page.url()).not.toContain('clinic');
 
   await search.fill('');
@@ -163,13 +167,13 @@ test('P10: library search, filters, reset, empty result, both settings of a role
   await expect(page.locator('article')).toHaveCount(withFeature('build_repair'));
   await page.getByRole('button', { name: 'Clear search and filters' }).click();
   await expect(filter).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.locator('article')).toHaveCount(36);
+  await expect(page.locator('article')).toHaveCount(stories.length);
 
   await search.fill('zzzz');
   await expect(page.getByRole('heading', { name: 'No examples match "zzzz".' })).toBeVisible();
   await expect(page.locator('article')).toHaveCount(0);
   await page.getByRole('button', { name: 'Clear search and filters' }).click();
-  await expect(page.locator('article')).toHaveCount(36);
+  await expect(page.locator('article')).toHaveCount(stories.length);
   await expect(search).toHaveValue('');
 
   // Both settings of one role are listed, and each links to the other.

@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
-import { buildRichProfile, choose, download, expect, go, KEY, mainText, rawSaved, RECOVERY_KEY, saved, test } from './support';
+import { buildRichProfile, choose, download, expect, go, KEY, mainText, rawSaved, RECOVERY_KEY, rev4, saved, test } from './support';
 
 const ownedKeys = (page: Page) => page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith('careerClarity')));
 /** Everything in a saved document except the two fields every write advances. */
@@ -17,7 +17,7 @@ test('D02 D04 D07: a real backup file restores every field after a delete; the r
   expect(backupFile.name).toMatch(/^career-clarity-backup-\d{4}-\d\d-\d\d\.json$/);
   const backup = JSON.parse(backupFile.text);
   expect(backup).toEqual(before);
-  expect(backup).toMatchObject({ app: 'career-clarity', schemaVersion: 1, contentVersion: '2026-11-27.1' });
+  expect(backup).toMatchObject({ app: 'career-clarity', schemaVersion: 1, contentVersion: rev4.contentVersion });
   // Every part of the profile is really in it.
   expect(backup.signals.length).toBeGreaterThanOrEqual(8);
   expect(backup.priorities).toEqual(['investigate', 'create']);

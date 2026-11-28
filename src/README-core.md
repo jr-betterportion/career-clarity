@@ -37,7 +37,7 @@ Owned storage keys: `careerClarity:state:v1` and `careerClarity:recovery:v1` (`S
 
 ## Content (`src/content`)
 
-`content` is the merged, validated catalog (18 roles, 36 stories, 18 tasters and the conversation planner). `catalog` has the lookups:
+`content` is the merged, validated catalog (24 roles, 48 stories, 24 tasters and the conversation planner). `catalog` has the lookups:
 
 | Call | Returns |
 |---|---|
@@ -50,6 +50,7 @@ Owned storage keys: `careerClarity:state:v1` and `careerClarity:recovery:v1` (`S
 | `catalog.peopleMomentForStory(storyId)` | The story's people moment (`id`, `themeId`, `tone`, `text`) |
 | `catalog.reactionTarget(id)` | A people moment or scenario by id |
 | `catalog.onetForRole(roleId)` | The raw O*NET occupation (prefer `jobFacts`) |
+| `catalog.outlookForRole(roleId)` | The BLS occupation record and its `soc` (prefer `roleOutlook` from `../rules/outlook`: display sentences, the fixed limit, the source line and link). Display only: never use it to suggest, sort or filter |
 | `catalog.features` | All 8 activity and 10 context features (`type`, `prompt?`, `dimensionId?`) |
 | `content.activityFeatures`, `content.contextDimensions`, `content.scenarios`, `content.dislikes`, `content.workplaceThemes`, `content.faithPrompt`, `content.attribution`, `content.claims`, `content.limits`, `content.onet.source` | Lists and texts as supplied |
 

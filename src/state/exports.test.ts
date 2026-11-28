@@ -4,6 +4,7 @@ import { compareStories, comparisonCandidates, nextStepOptions } from '../rules/
 import { explainStory } from '../rules/engine';
 import { build, fresh, richState, step } from '../testing/helpers';
 import * as a from './actions';
+import { OUTLOOK_LIMIT, roleOutlook } from '../rules/outlook';
 import { composeReflection } from '../rules/reflection';
 import { materialsToMarkdown, planMarkdown, readableExportMarkdown, readableExportText, reflectionMarkdown } from './exports';
 
@@ -70,13 +71,21 @@ describe('readable plan export (D04, P16)', () => {
     expect(plan).toContain('- Pay: I need to cover rent by June.');
   });
 
+  it('lists the BLS job outlook per role as a published projection, with its source and limit once', () => {
+    const outlook = roleOutlook('customer_support')!;
+    expect(outlook.sentences[0]).toContain('to fall');
+    expect(plan).toContain(`- Job outlook: ${outlook.sentences.join(' ')}`);
+    expect(plan).toContain(`Job outlook. ${outlook.sourceLine} ${OUTLOOK_LIMIT} ${content.outlook.source.url}`);
+    expect(plan.split(OUTLOOK_LIMIT)).toHaveLength(2);
+  });
+
   it('has no placeholders or leaked internals', () => {
     const everything = readableExportMarkdown(state, NOW);
     expect(everything).not.toMatch(/\bundefined\b|\bnull\b|\[object|\bNaN\b|TODO|lorem ipsum|\{share\}|\{respondents\}|compatib|signal:|schemaVersion/);
     expect(everything).toContain('# Your personal reflection');
     expect(everything).toContain('# Your Career Clarity plan');
     expect(everything.match(/## Sources/g)).toHaveLength(1);
-    expect(everything).toContain('Content version 2026-11-27.1; data format version 1.');
+    expect(everything).toContain(`Content version ${content.contentVersion}; data format version 1.`);
   });
 
   it('an empty profile exports honestly', () => {
@@ -199,7 +208,7 @@ describe('the overview and the plain-text file (OPTIONAL_ASSESSMENTS section 5, 
     expect(text.match(/Where these come from: /g)).toHaveLength(reflection.sections.length);
     // the same facts as the Markdown file
     const markdown = readableExportMarkdown(state, NOW);
-    for (const fact of ['Quality engineer (Manufacturing team): I liked the detective part.', 'Your answer: Loose caps on line B', '- Kind: In-app exercise', '100% of workers surveyed reported telephone conversations every day.', content.onet.source.attribution, 'Content version 2026-11-27.1; data format version 1.']) {
+    for (const fact of ['Quality engineer (Manufacturing team): I liked the detective part.', 'Your answer: Loose caps on line B', '- Kind: In-app exercise', '100% of workers surveyed reported telephone conversations every day.', content.onet.source.attribution, `Content version ${content.contentVersion}; data format version 1.`]) {
       expect(text, fact).toContain(fact);
       expect(markdown, fact).toContain(fact);
     }

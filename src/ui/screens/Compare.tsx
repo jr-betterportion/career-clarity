@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { catalog } from '../../content';
 import { compareStories, comparisonCandidates, type ComparisonColumn } from '../../rules/compare';
+import { OUTLOOK_LIMIT, roleOutlook } from '../../rules/outlook';
 import { jobFacts, roleTaskMixNotes } from '../../rules/taskmix';
 import * as actions from '../../state/actions';
 import { useAppState } from '../../state/useAppState';
@@ -145,12 +146,19 @@ export function Compare() {
               {row('About the job', (column) => {
                 const facts = jobFacts(column.roleId, ticked);
                 if (!facts) return NOTHING;
+                const outlook = roleOutlook(column.roleId);
                 return (
                   <>
                     {facts.facts.length ? lines(facts.facts.slice(0, 3).map((fact) => `${fact.text}${/[.!?]$/.test(fact.text) ? '' : '.'}`)) : <p>O*NET has no figures precise enough to show for this occupation.</p>}
                     <p className="meta">
                       {facts.sourceLine} {facts.broaderMappingLine}
                     </p>
+                    {outlook && (
+                      <>
+                        {lines(outlook.sentences)}
+                        <p className="meta">{outlook.sourceLine}</p>
+                      </>
+                    )}
                   </>
                 );
               })}
@@ -161,7 +169,7 @@ export function Compare() {
                   return all.length ? all.map((match) => <ReasonNote key={match.dislikeId} kind={match.kind} said={match.said} fact={match.fact} />) : <p className="meta">Nothing you ticked stands out in the published figures.</p>;
                 })}
               <p className="meta">
-                Job figures describe the workers or occupational experts O*NET surveyed, not you. <Link to="/about">About this data</Link>
+                Job figures describe the workers or occupational experts O*NET surveyed, not you. {OUTLOOK_LIMIT} <Link to="/about">About this data</Link>
               </p>
             </section>
             <div className="stack-sm">

@@ -108,6 +108,9 @@ describe('ranking', () => {
       'social_worker_b',
       'it_support_a',
       'it_support_b',
+      'plumber_a',
+      'industrial_machinery_mechanic_a',
+      'physician_assistant_a',
     ]);
     expect(ranked).toHaveLength(content.stories.length); // nothing is removed
   });
@@ -272,7 +275,8 @@ describe('batches', () => {
   });
 
   it('one supported story: the other supported slot is an honest fallback', () => {
-    const batch = selectBatch({ signals: [sig('1', 'build_repair', 'yes')], priorities: [] });
+    // A Yes about one example only: several roles now share practical building and repair, so a general Yes supports more than one.
+    const batch = selectBatch({ signals: [sig('1', 'build_repair', 'yes', { scope: 'electrical_apprentice_a' })], priorities: [] });
     expect(batch.slots).toEqual(['supported', 'fallback', 'broadening']);
     expect(batch.sparseEvidence).toBe(true);
     expect(roles(batch.storyIds)[0]).toBe('electrical_apprentice');

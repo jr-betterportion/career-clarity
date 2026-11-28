@@ -28,7 +28,7 @@ test('P01 P02 P03 P09 P18 D01 R10: first visit, guided set of three, stable sess
 
   await page.getByRole('link', { name: 'Browse all examples' }).first().click();
   await page.waitForURL('**/library');
-  await expect(page.locator('article')).toHaveCount(36);
+  await expect(page.locator('article')).toHaveCount(stories.length);
   await page.goBack();
   await page.waitForURL(/\/$/);
 
@@ -179,7 +179,7 @@ test('P01 P02 P03 P09 P18 D01 R10: first visit, guided set of three, stable sess
 test('R04 R07 C03: every story has a people moment with a reaction, labelled provenance and O*NET facts that match the extract', async ({ page }) => {
   const elements = new Map<string, string>(); // one fact per O*NET element, as the app shows it
   for (const dislike of rev4.dislikes) if (dislike.onet && !elements.has(dislike.onet.elementId)) elements.set(dislike.onet.elementId, dislike.id);
-  expect(stories).toHaveLength(36);
+  expect(stories).toHaveLength(48);
   let figuresChecked = 0;
 
   for (const story of stories) {

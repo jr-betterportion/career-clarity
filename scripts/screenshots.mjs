@@ -14,7 +14,7 @@ const VIEWPORTS = [
   {
     name: 'desktop',
     viewport: { width: 1280, height: 800 },
-    only: new Set(['explore-first-visit', 'story-top', 'library', 'clues', 'compare', 'reflection-with-results', 'next-step', 'settings', 'taster-defect-log']),
+    only: new Set(['explore-first-visit', 'story-top', 'library', 'clues', 'compare', 'reflection-with-results', 'next-step', 'settings', 'taster-defect-log', 'story-new-role-outlook', 'story-outlook-decline', 'compare-job-facts']),
   },
 ];
 
@@ -76,6 +76,12 @@ try {
     await shot(page, 'end-of-set-worth-a-look', { at: page.locator('section[aria-labelledby=worth]') });
     await go(page, '/story/customer_support_a');
     await shot(page, 'story-job-facts-heads-up', { at: page.locator('section.facts') });
+    // The BLS job outlook at the foot of the job facts: a new role that is projected to grow, then one projected to shrink.
+    await go(page, '/story/plumber_a');
+    await shot(page, 'story-new-role', { full: true });
+    await shot(page, 'story-new-role-outlook', { at: page.getByRole('group', { name: 'Job outlook' }) });
+    await go(page, '/story/bookkeeping_a');
+    await shot(page, 'story-outlook-decline', { at: page.getByRole('group', { name: 'Job outlook' }) });
 
     await go(page, '/scenarios');
     await shot(page, 'scenarios');
@@ -129,6 +135,7 @@ try {
     await page.getByLabel('First example').selectOption('quality_engineer_a');
     await page.getByLabel('Second example').selectOption('customer_support_a');
     await shot(page, 'compare', { full: true });
+    await shot(page, 'compare-job-facts', { at: page.getByRole('heading', { name: 'About the job' }) });
 
     await go(page, '/taster/taster_bookkeeping/bookkeeping');
     await page.getByLabel('Which record needs checking?').fill('Record B, the payment is lower.');

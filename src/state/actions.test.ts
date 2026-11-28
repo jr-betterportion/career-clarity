@@ -294,7 +294,7 @@ describe('dislikes from past work (R01)', () => {
     expect(after.signals).toEqual(before.signals);
     expect(after.batches).toEqual(before.batches);
     expect(rankStories(after)).toEqual(rankStories(before));
-    expect(rankStories(after)).toHaveLength(36);
+    expect(rankStories(after)).toHaveLength(content.stories.length);
     expect(worthALook(after).items.some((i) => i.headsUps.length > 0)).toBe(true);
   });
 });

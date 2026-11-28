@@ -1,6 +1,6 @@
 # Verification
 
-- **Revision tested:** uncommitted working tree on top of `8de6fc7` (branch `master`): the screen fixes, browser tests and documents are not committed yet, so no commit reproduces these results exactly.
+- **Revision tested:** uncommitted working tree on top of `3c4e27a` (branch `master`): the revision 5 work (six roles, job outlook) is not committed, so no commit reproduces these results exactly.
 - **Date:** 2026-11-27
 - **Machine:** macOS (Darwin 23.6.0), Node v24.12.0, npm 11.6.2. The lockfile check used npm 10.9.11.
 - **Browser:** Playwright 1.64.1 with its bundled Chromium (build 1248), headless. No other browser and no real phone.
@@ -9,24 +9,36 @@
 
 ## Commands run
 
-All run on 2026-11-27 against the tree above, after the last code change.
+All run on 2026-11-27 against the working tree (revision 5 work, uncommitted, on top of `3c4e27a`), after the last code and content change. The laptop was on battery at 85% and the browser runs were wrapped in `caffeinate -is`.
 
 | Command | Exit | Result |
 | --- | --- | --- |
 | `npm run lint` | 0 | `eslint .` printed nothing |
 | `npm run typecheck` | 0 | `tsc --noEmit` printed nothing |
-| `npm run test:unit` | 0 | `Tests 242 passed (242)` |
-| `npm run validate:content` | 0 | `Content validation passed.` 22 dislikes (11 with an O*NET figure), 18 O*NET occupations, 57 elements |
+| `npm run test:unit` | 0 | `Tests 257 passed (257)` in 12 files |
+| `npm run validate:content` | 0 | `Content validation passed.` 24 roles, 48 stories, 24 role tasters, 48 people moments, 24 O*NET occupations, 24 outlook occupations |
 | `npm run build` | 0 | built. One warning: a script chunk is larger than 500 kB |
-| `npm run test:e2e` (first run, 08:04) | 0 | `62 passed (56.1s)` |
-| `npm run test:e2e` (second run, straight after) | 0 | `62 passed (1.2m)` |
-| `node scripts/screenshots.mjs` | 0 | `44 screenshots written to docs/screenshots/` |
+| `npm run test:e2e` | 0 | `68 passed (1.4m)` (a full run earlier the same afternoon, before the last content edit: `68 passed (1.2m)`) |
+| `node scripts/fetch-onet.mjs --check` | 0 | `OK: data/onet_task_mix.json matches a fresh O*NET 31.0 extract` (24 occupations; the earlier 18 occupations' values were compared with the previous file and are identical) |
+| `node scripts/screenshots.mjs` | 0 | `51 screenshots written to docs/screenshots/` |
 
-Not rerun in this phase: `npx npm@10 ci --dry-run` and `node scripts/fetch-onet.mjs --check` (no dependency or data file changed).
+Not rerun: `npx npm@10 ci --dry-run` (no dependency changed).
 
-The browser suite is 31 tests, each run at 360x740 (touch) and 1280x800, so 62 results: `journey` 3, `answers` 3, `rev4` 5, `next-steps` 4, `assessments` 4, `data` 6, `quality` 6. Retries are off, and there is no `test.skip`, `test.fixme` or fixed-time wait in `e2e/`. Every test also fails on any console error or warning, uncaught exception, failed request, HTTP error, or request to anything but localhost (`e2e/support.ts`).
+The browser suite is 34 tests, each run at 360x740 (touch) and 1280x800, so 68 results: `journey` 3, `answers` 3, `rev4` 5, `rev5` 3, `next-steps` 4, `assessments` 4, `data` 6, `quality` 6. Retries are off, and there is no `test.skip`, `test.fixme` or fixed-time wait in `e2e/`. Every test also fails on any console error or warning, uncaught exception, failed request, HTTP error, or request to anything but localhost (`e2e/support.ts`).
 
-**Earlier runs the same day did not pass, and why.** Before the two runs above, eight full runs of the finished tests failed with between one and four tests timing out at the 90-second limit (a different set each time, never a failed assertion), and one never started. The power log (`pmset -g log`) shows the cause: the laptop was on battery at 1% charge and then, with its lid closed, went to sleep every few minutes; each failure lines up with a sleep. The two runs above each fell inside a period when it was awake (the second includes a 17-second sleep). A run on a machine that stays awake has not been done.
+**One run during this work did not pass.** The first full run after the six roles were added had three real failures (assertions that named the old catalog: fixed and listed below) and four tests that timed out at the 90-second limit on the desktop pass while passing in seconds on their own. That run had been moved to the background part way through; the two full runs after it passed with no timeout.
+
+**Assertions changed because the catalog grew to 24 roles** (none removed, skipped or loosened):
+
+- Counts: `content.test` (18/36 to 24/48, tasters and people moments, content version), `actions.test` (36 to the story count), `exports.test` and e2e `data` (content version read from the data), e2e `answers`, `journey`, `next-steps`, `rev4` (36 examples to the story count; 18 roles and tasters to 24; 16 guided tasters to 22; the list of added role ids).
+- `engine.test` "orders supported stories": three new stories with investigating as a distinctive activity added to the expected order.
+- `engine.test` "one supported story: the other supported slot is an honest fallback" and `taskmix.test` "a role with no liked activity qualifies through an eases reason": the Yes is now about one example (`electrical_apprentice_a`) instead of general, because five roles now share practical building and repair, so a general Yes no longer leaves one supported role. The second test's expected third role changed from physical therapist assistant to plumber (broadening order).
+- `taskmix.test` "a heads-up stays visible on a suggested role": checks registered nurse instead of customer support, which is no longer among the five listed for that input.
+- e2e `answers` "P08": the mixed example is graphic designer (create Yes, explain No) instead of quality engineer, because more than five roles now have investigating without checking details, so the quality engineer example can turn positive and still sit below the five listed.
+- e2e `rev4` "R01 R02 R03": `noTaskMixMatching` is now campus minister and firefighter, and both are checked for no notes.
+- e2e `support.ts` `expectNoFigureAboutThePerson`: BLS projection sentences are removed before the "no percent about the person" check, the same way O*NET job-fact sentences already were.
+
+**Earlier runs the same day (revision 4) did not pass, and why.** Before the revision 4 runs, eight full runs of the finished tests failed with between one and four tests timing out at the 90-second limit (a different set each time, never a failed assertion), and one never started. The power log (`pmset -g log`) shows the cause: the laptop was on battery at 1% charge and then, with its lid closed, went to sleep every few minutes; each failure lines up with a sleep. The two runs above each fell inside a period when it was awake (the second includes a 17-second sleep). A run on a machine that stays awake has not been done.
 
 **CI has not run.** `.github/workflows/ci.yml` (Node 22: `npm ci`, lint, typecheck, unit tests, content validation, build, install Chromium, browser tests) is written but there is no GitHub repository yet, so it has never executed. Node 22 itself was not used locally.
 
@@ -50,7 +62,7 @@ The browser suite is 31 tests, each run at 360x740 (touch) and 1280x800, so 62 r
 | P10 | e2e `answers` "P10: library search, filters, reset, empty result..." | Pass | |
 | P11 | e2e `next-steps` "P11 D01: comparison uses identical headings..."; unit `exports` "comparison and next-step options (P11, P13)" | Pass | See open observations 2 to 4 |
 | P12 | e2e `journey` "P04 P12 A01" | Pass | |
-| P13 | e2e `rev4` "R08 P13: all 18 roles open in two distinct settings with their own taster..." | Pass | |
+| P13 | e2e `rev4` "R08 P13: all 24 roles open in two distinct settings with their own taster..." | Pass | |
 | P14 | e2e `next-steps` "P14: the defect-log and dependency tasters..." | Pass | |
 | P15 | e2e `next-steps` "P15: every guided taster renders its supplied materials..."; unit `exports` "materials rendering (P15)" | Pass | |
 | P16 | e2e `next-steps` "P16 P17 D01: a conversation plan, a try and a self-reported completion..."; unit `exports` "readable plan export (D04, P16)" | Pass | |
@@ -116,17 +128,27 @@ The browser suite is 31 tests, each run at 360x740 (touch) and 1280x800, so 62 r
 | R01 | e2e `rev4` "R01 R02 R03: dislikes from past work are noted, matched to real job figures..."; unit `actions` "dislikes from past work (R01)" | Pass | |
 | R02 | Same e2e test; unit `taskmix` "dislike matching (R02)" | Pass | The browser check recomputes each figure from the same data file the app reads, so it proves the app shows what the file says, not that the file is right. Whether each dislike is matched to the right O*NET element rests on the content review (`CONTENT_REVIEW.md`) |
 | R03 | Same e2e test (now also: a role answered No throughout, in both of its examples, is absent from "Worth a look"); unit `taskmix` "worth a look (R03)" | Pass | |
-| R04 | e2e `journey` "R04 R07 C03" (all 36 stories); unit `content` | Pass | |
+| R04 | e2e `journey` "R04 R07 C03" (all 48 stories); unit `content` | Pass | |
 | R05 | e2e `rev4` "R05 R06: scenarios can be reacted to, skipped and revisited..." | Pass | |
 | R06 | Same; unit `workplace` "interview questions (R06)" | Pass | |
 | R07 | e2e `journey` "R04 R07 C03" (every shown figure against the extract); unit `taskmix` "job facts (R07)"; `fetch-onet.mjs --check` | Pass | |
-| R08 | e2e `rev4` "R08 P13" | Pass | Realism of the six new roles is unreviewed (`CONTENT_REVIEW.md`) |
+| R08 | e2e `rev4` "R08 P13" (all 24 roles) | Pass | Realism of the twelve added roles is unreviewed (`CONTENT_REVIEW.md`) |
 | R09 | e2e `rev4` "R09: up to three chosen directions ... clean print layout" (print rules, PDF page count); the PDF and a print-layout screenshot were looked at | Pass | Printed from headless Chromium only; no paper print |
 | R10 | e2e `journey` "P01 ... R10" (footer text, porcelain background, Lora and Work Sans loaded); e2e `quality` (fonts served from this site) | Partly | Colors beyond the background and whether the copy suits the audience were judged from screenshots by Claude; the founder's approval is the real check and is still to come |
 
+### Revision 5 (six more roles and the job outlook)
+
+| ID | Evidence | Result | Gaps |
+| --- | --- | --- | --- |
+| V01 | e2e `rev5` "V01: each new role shows its BLS outlook, computed here from data/bls_outlook.json..." (12 story pages: sentence, wider-occupation note, exposure group, the limit once, source line and link, no chip or bar, no overflow, axe scan) | Pass | The test recomputes the sentence from the same file the app reads: it proves the app shows what the file says. Whether the file matches BLS rests on the check described in `CONTENT_REVIEW.md` |
+| V02 | e2e `rev5` "V02: a shrinking occupation shows its decline as plainly as growth, and every role has an outlook" (all 24 roles; same text styling for a falling and a rising role); unit `outlook` "words a decline as plainly as growth" | Pass | |
+| V03 | e2e `rev5` "V03: Compare lists the outlook..., About names the BLS source, and no page promises anything" (Compare and About axe scans; the library carries no outlook wording; no page contains "AI proof", "AI-proof", "future proof" or "guaranteed") | Pass | |
+| V04 | unit `outlook` "outlook is a displayed job fact only" (every projection inverted and every exposure label swapped, then the data removed: worth a look, ranking, batches and the reflection are identical) | Pass | |
+| V05 | unit `content` (six broken outlook files are refused: missing role, unresolved code, wrong occupation, a figure that is not a number, a source that is not bls.gov, an exposure label BLS does not use); `npm run validate:content` prints 24 / 48 / 24 | Pass | |
+
 ## What was looked at by eye
 
-`docs/screenshots/` holds 44 PNGs written by `node scripts/screenshots.mjs` from the built app: 35 at 360x740 and 9 at 1280x800. Every phone image was opened and read (the long full-page ones in slices). The desktop images were read through separate captures of the same screens at 1280x800 (Explore, a story, the library, My clues, the reflection, Compare, Settings and the end of a set), not all nine files themselves.
+`docs/screenshots/` holds 51 PNGs written by `node scripts/screenshots.mjs` from the built app: 39 at 360x740 and 12 at 1280x800. In revision 5 only the new and changed views were opened and read (the outlook block for plumber and for bookkeeping at both sizes, Compare's job facts, the library at both sizes, a full paramedic story page and one taster), together with before/after images of the job-facts block; the rest were regenerated and not reread. In revision 4 every phone image was opened and read (the long full-page ones in slices). The desktop images were read through separate captures of the same screens at 1280x800 (Explore, a story, the library, My clues, the reflection, Compare, Settings and the end of a set), not all nine files themselves.
 
 Also looked at, from throwaway scripts outside the repository:
 

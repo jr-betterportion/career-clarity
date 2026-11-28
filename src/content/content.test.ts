@@ -4,24 +4,25 @@ import { checkContent } from './checks';
 import { catalog, content, candidateFeatureIds } from './index';
 
 const load = (name: string) => JSON.parse(readFileSync(new URL(`../../data/${name}`, import.meta.url), 'utf8'));
-const files = () => ({ seed: load('seed_content.json'), rev4: load('rev4_content.json'), onet: load('onet_task_mix.json') });
+const files = () => ({ seed: load('seed_content.json'), rev4: load('rev4_content.json'), onet: load('onet_task_mix.json'), outlook: load('bls_outlook.json') });
 const errorsAfter = (mutate: (f: ReturnType<typeof files>) => void) => {
   const f = files();
   mutate(f);
-  return checkContent(f.seed, f.rev4, f.onet).errors;
+  return checkContent(f.seed, f.rev4, f.onet, f.outlook).errors;
 };
 
 describe('content validation (C01, C02, C04, C05, R04, R08)', () => {
   it('passes on the real data files and reports counts from the data', () => {
     const f = files();
-    const report = checkContent(f.seed, f.rev4, f.onet);
+    const report = checkContent(f.seed, f.rev4, f.onet, f.outlook);
     expect(report.errors).toEqual([]);
     expect(report.counts).toMatchObject({
       roles: f.seed.roles.length + f.rev4.roles.length,
       stories: f.seed.stories.length + f.rev4.stories.length,
-      roleTasters: 18,
+      roleTasters: 24,
       conversationPlanners: 1,
-      peopleMoments: 36,
+      peopleMoments: 48,
+      outlookOccupations: 24,
     });
   });
 
@@ -50,6 +51,12 @@ describe('content validation (C01, C02, C04, C05, R04, R08)', () => {
     ['a dislike that can never ease', (f) => (f.rev4.dislikes[0].onet.lowShare = 0), /no role gets an eases reason|no role gets a heads-up/],
     ['a people dislike without a theme', (f) => delete f.rev4.dislikes.find((d: { group: string }) => d.group === 'people').themeId, /a people dislike needs a themeId/],
     ['an unknown role in noTaskMixMatching', (f) => f.rev4.noTaskMixMatching.push('wizard'), /noTaskMixMatching: unknown role "wizard"/],
+    ['a role with no outlook entry', (f) => delete f.outlook.roleToSoc.plumber, /outlook: role plumber has no roleToSoc entry/],
+    ['an outlook entry that does not resolve', (f) => (f.outlook.roleToSoc.plumber = '99-9999'), /outlook: role plumber points at 99-9999, which is not in occupations/],
+    ['an outlook entry for a different occupation', (f) => (f.outlook.roleToSoc.plumber = '33-2011'), /which is not its O\*NET-SOC code 47-2152\.00/],
+    ['an outlook figure that is not a number', (f) => (f.outlook.occupations['47-2152'].changePercent = '6.8'), /shape: occupations\.47-2152\.changePercent/],
+    ['an outlook source that is not bls.gov', (f) => (f.outlook.occupations['47-2152'].sourceUrl = 'https://example.com/bls.gov'), /outlook 47-2152: sourceUrl is not a bls\.gov URL/],
+    ['an outlook exposure label BLS does not use', (f) => (f.outlook.occupations['47-2152'].aiExposure = 'Safe'), /shape: occupations\.47-2152\.aiExposure/],
     ['a broadening order that drops a role', (f) => f.rev4.broadeningRoleOrder.pop(), /broadeningRoleOrder: role ".*" is missing/],
     ['a broadening order with a different first role', (f) => f.rev4.broadeningRoleOrder.reverse(), /first role must stay "quality_engineer"/],
   ];
@@ -62,11 +69,11 @@ describe('content validation (C01, C02, C04, C05, R04, R08)', () => {
 
 describe('merged content and accessors', () => {
   it('merges revision 4 over the seed', () => {
-    expect(content.roles).toHaveLength(18);
-    expect(content.stories).toHaveLength(36);
-    expect(content.contentVersion).toBe('2026-11-27.1');
-    expect(content.broadeningRoleOrder).toHaveLength(18);
-    expect(catalog.conversationPlanner().roleIds).toHaveLength(18);
+    expect(content.roles).toHaveLength(24);
+    expect(content.stories).toHaveLength(48);
+    expect(content.contentVersion).toBe('2026-11-27.2');
+    expect(content.broadeningRoleOrder).toHaveLength(24);
+    expect(catalog.conversationPlanner().roleIds).toHaveLength(24);
     expect(new Set(catalog.conversationPlanner().roleIds)).toEqual(new Set(content.roles.map((r) => r.id)));
   });
 
@@ -76,6 +83,7 @@ describe('merged content and accessors', () => {
       expect(experiments.map((e) => e.kind === 'conversation_plan')).toEqual([false, true]);
       expect(catalog.tasterForRole(role.id)!.roleIds).toEqual([role.id]);
       expect(catalog.onetForRole(role.id)?.title).toBe(role.occupationTitle);
+      expect(`${catalog.outlookForRole(role.id)?.soc}.00`).toBe(role.occupationCode);
       expect(catalog.storiesForRole(role.id)).toHaveLength(2);
     }
   });

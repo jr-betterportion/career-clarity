@@ -54,7 +54,7 @@ export function Clues() {
 | `StoryCard` | `story`, `level?: 'h2' \| 'h3'`, `reacted?`, `headsUps?`, `status?` | Whole card is one link. |
 | `StoryBody` | `story` | Hook and narrative in reading type. |
 | `IllustrativeLabel` | `story`, `short?` | The provenance line with reading time. `readingMinutes(story)` exported. |
-| `JobFacts` | `roleId`, `tickedDislikeIds?` | The whole "About this job" block, source lines included. |
+| `JobFacts` | `roleId`, `tickedDislikeIds?` | The whole "About this job" block, source lines included, with the BLS "Job outlook" sub-block at its foot (sentences only; no color, badge or bar). |
 | `ReasonChip` | `kind: 'heads_up' \| 'eases'`, children (`match.chip`) | 32px, not interactive. |
 | `ReasonNote` | `kind`, `said`, `fact` | Two separate sentences, always. |
 | `Note` | `tone?: 'info' \| 'caution' \| 'danger'`, `icon?`, `lead?`, `role?`, children | Tinted block with left edge. Put `<div className="actions">` inside for buttons. |

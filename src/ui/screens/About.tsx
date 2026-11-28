@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { catalog, content } from '../../content';
+import { OUTLOOK_LIMIT, periodYears } from '../../rules/outlook';
 import { assessmentConfig, FRAMEWORK_IDS, INTEREST_PROFILER_URL } from '../../rules/assessments';
 import { Disclosure } from '../components/Disclosure';
 import { longDate } from '../dates';
@@ -8,7 +9,8 @@ import { MAPPING } from '../components/SourceDrawer';
 
 export function About() {
   const { source } = content.onet;
-  const { attribution } = content;
+  const { attribution, outlook } = content;
+  const [outlookFrom, outlookTo] = periodYears(outlook.source.period);
   const reviewed = content.stories.filter((story) => story.humanReviewStatus !== 'not_reviewed').length;
   return (
     <Page title="About and sources" lead={<p className="lead">What Career Clarity is built from, what it does not claim, and where every job figure comes from.</p>}>
@@ -55,6 +57,28 @@ export function About() {
           </ul>
         </section>
 
+        <section className="stack-sm" aria-labelledby="outlook">
+          <h2 id="outlook">Job outlook and BLS</h2>
+          <p>
+            The sentences under "Job outlook" come from the {outlook.source.name} for {outlookFrom} to {outlookTo}, released {longDate(outlook.source.releasedAt)} and read for this app on {longDate(outlook.source.accessedAt)}. Each figure is copied from the BLS table for one occupation. For all occupations together BLS projects {outlook.allOccupationsChangePercent.toFixed(1)}% growth over the same years.
+          </p>
+          <p>{OUTLOOK_LIMIT} BLS says its projections are not intended to be a forecast of what the future will be. It assumes technology will keep advancing at about its past pace, and it says the uncertainty about the effects of AI remains very high. A projection for a whole occupation says nothing about one person, one employer or one town.</p>
+          <p>{outlook.source.aiExposureNote}</p>
+          <p>The outlook is shown as a fact about the job, the same way for growing and shrinking occupations. It is never used to suggest, sort or hide a role.</p>
+          <ul className="plain-list">
+            <li>
+              <a href={outlook.source.url} rel="noreferrer">
+                BLS: AI exposure categories and the {outlook.source.period} projections
+              </a>
+            </li>
+            <li>
+              <a href={Object.values(outlook.occupations)[0]?.sourceUrl} rel="noreferrer">
+                The BLS table the figures are copied from (spreadsheet)
+              </a>
+            </li>
+          </ul>
+        </section>
+
         <section className="stack-sm" aria-labelledby="roles">
           <h2 id="roles">Each role's source</h2>
           <p>Each role leans on one O*NET occupation for its general tasks and its figures. Where that occupation is broader than the role, it says so.</p>
@@ -66,6 +90,11 @@ export function About() {
                   O*NET {role.occupationCode} {role.occupationTitle}. {MAPPING[role.mappingKind]}
                 </p>
                 <p className="meta">{role.mappingNote}</p>
+                {catalog.outlookForRole(role.id) && (
+                  <p className="meta">
+                    Job outlook: BLS {catalog.outlookForRole(role.id)!.soc} {catalog.outlookForRole(role.id)!.title}.
+                  </p>
+                )}
                 {catalog.sourcesFor(role).map((item) => (
                   <p key={item.id} className="meta">
                     <a href={item.url} rel="noreferrer">

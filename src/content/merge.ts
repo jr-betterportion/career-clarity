@@ -1,12 +1,14 @@
-// Parses the three raw data files and merges revision 4 over the seed. Pure: no file or JSON imports here,
+// Parses the four raw data files and merges revision 4 over the seed. Pure: no file or JSON imports here,
 // so the app, the tests and scripts/validate-content.ts all share it.
 import {
   onetSchema,
+  outlookSchema,
   rev4Schema,
   seedSchema,
   type Dislike,
   type Experiment,
   type OnetExtract,
+  type Outlook,
   type PeopleMoment,
   type Role,
   type Scenario,
@@ -49,15 +51,18 @@ export interface Content {
   faithPrompt: string;
   noTaskMixMatching: string[];
   onet: OnetExtract;
+  /** BLS projections: a displayed job fact only. */
+  outlook: Outlook;
 }
 
 export const CONVERSATION_EXPERIMENT_ID = 'worker_conversation';
 
 /** Throws a ZodError when a file has the wrong shape. */
-export function mergeContent(seedRaw: unknown, rev4Raw: unknown, onetRaw: unknown): Content {
+export function mergeContent(seedRaw: unknown, rev4Raw: unknown, onetRaw: unknown, outlookRaw: unknown): Content {
   const seed = seedSchema.parse(seedRaw);
   const rev4 = rev4Schema.parse(rev4Raw);
   const onet = onetSchema.parse(onetRaw);
+  const outlook = outlookSchema.parse(outlookRaw);
   return {
     contentVersion: rev4.contentVersion,
     seedContentVersion: seed.contentVersion,
@@ -86,6 +91,7 @@ export function mergeContent(seedRaw: unknown, rev4Raw: unknown, onetRaw: unknow
     faithPrompt: rev4.faithPrompt,
     noTaskMixMatching: rev4.noTaskMixMatching,
     onet,
+    outlook,
   };
 }
 

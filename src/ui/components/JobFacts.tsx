@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { roleOutlook } from '../../rules/outlook';
 import { jobFacts, type JobFact } from '../../rules/taskmix';
 import { Disclosure } from './Disclosure';
 
@@ -21,6 +22,7 @@ function Fact({ fact }: { fact: JobFact }) {
 /**
  * "About this job": O*NET figures worded as facts about the occupation, with the O*NET-SOC code, who answered,
  * the data date, the small-sample note and the broader-mapping line. Facts tied to a ticked dislike come first.
+ * Below them, the BLS job outlook in plain sentences with its own source line: same weight for growth and decline.
  * Renders nothing for an unknown role.
  */
 export function JobFacts({ roleId, tickedDislikeIds = [] }: { roleId: string; tickedDislikeIds?: readonly string[] }) {
@@ -28,6 +30,7 @@ export function JobFacts({ roleId, tickedDislikeIds = [] }: { roleId: string; ti
   if (!data) return null;
   const first = data.facts.slice(0, SHOWN);
   const more = data.facts.slice(SHOWN);
+  const outlook = roleOutlook(roleId);
   return (
     <section className="facts" aria-labelledby={`facts-${roleId}`}>
       <h2 id={`facts-${roleId}`}>About this job</h2>
@@ -60,6 +63,21 @@ export function JobFacts({ roleId, tickedDislikeIds = [] }: { roleId: string; ti
         {data.broaderMappingLine && <p>{data.broaderMappingLine}</p>}
         {data.sampleNote && <p>{data.sampleNote}</p>}
       </div>
+      {outlook && (
+        <div className="facts__source stack-sm" role="group" aria-labelledby={`outlook-${roleId}`}>
+          <h3 id={`outlook-${roleId}`}>Job outlook</h3>
+          {outlook.sentences.map((sentence) => (
+            <p key={sentence}>{sentence}</p>
+          ))}
+          <p>{outlook.limit}</p>
+          <p className="meta">
+            {outlook.sourceLine}{' '}
+            <a href={outlook.sourceUrl} rel="noreferrer">
+              BLS on these figures
+            </a>
+          </p>
+        </div>
+      )}
     </section>
   );
 }

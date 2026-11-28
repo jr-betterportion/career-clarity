@@ -1,4 +1,4 @@
-// Zod schemas for the three data files. Shapes only; cross-file relationships live in checks.ts.
+// Zod schemas for the four data files. Shapes only; cross-file relationships live in checks.ts.
 import { z } from 'zod';
 
 const id = z.string().min(1);
@@ -168,6 +168,34 @@ export const onetSchema = z.object({
   ),
 });
 
+/** BLS Employment Projections figures per 6-digit SOC occupation. Displayed job facts only; never used to suggest or rank. */
+export const outlookSchema = z.object({
+  schemaVersion: z.literal(1),
+  source: z.object({
+    name: text,
+    period: z.string().regex(/^\d{4}-\d{2}$/), // "2025-35"
+    releasedAt: text,
+    url: text,
+    accessedAt: text,
+    note: text,
+    aiExposureNote: text,
+  }),
+  allOccupationsChangePercent: z.number(),
+  occupations: z.record(
+    z.string(),
+    z.object({
+      title: text,
+      changePercent: z.number(),
+      openingsPerYear: z.number().int().nonnegative(),
+      entryEducation: text,
+      aiExposure: z.enum(['Low', 'Moderate', 'High', 'Very high']).optional(),
+      sourceUrl: text,
+      combinedNote: text.optional(),
+    }),
+  ),
+  roleToSoc: z.record(z.string(), text),
+});
+
 export type Source = z.infer<typeof sourceSchema>;
 export type Role = z.infer<typeof roleSchema>;
 export type Story = z.infer<typeof storySchema>;
@@ -178,6 +206,8 @@ export type Seed = z.infer<typeof seedSchema>;
 export type Rev4 = z.infer<typeof rev4Schema>;
 export type OnetExtract = z.infer<typeof onetSchema>;
 export type OnetOccupation = OnetExtract['occupations'][string];
+export type Outlook = z.infer<typeof outlookSchema>;
+export type OutlookOccupation = Outlook['occupations'][string];
 export type WorkplaceTheme = Rev4['workplaceThemes'][number];
 export type PeopleMoment = Rev4['peopleMoments'][number];
 export type Scenario = Rev4['scenarios'][number];

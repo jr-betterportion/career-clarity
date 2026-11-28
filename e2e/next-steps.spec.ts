@@ -150,7 +150,7 @@ test('P14: the defect-log and dependency tasters take real input, reveal an exam
 
 test('P15: every guided taster renders its supplied materials and questions safely; answers, the opened example and the takeaway survive navigation and reload', async ({ page }) => {
   const guided = experiments.filter((e) => e.kind === 'guided_taster');
-  expect(guided).toHaveLength(16);
+  expect(guided).toHaveLength(22);
   for (const taster of guided) {
     await go(page, `/taster/${taster.id}/${taster.roleIds[0]}`);
     await expect(page.locator('h1')).toHaveText(taster.title);
@@ -290,7 +290,7 @@ test('P16 P17 D01: a conversation plan, a try and a self-reported completion dif
   await things.getByLabel(/Training you could take on/).fill('One year at most');
   expect(await worthALookTitles(page)).toEqual(worthBefore);
   await go(page, '/library');
-  await expect(page.locator('article')).toHaveCount(36);
+  await expect(page.locator('article')).toHaveCount(stories.length);
   await go(page, '/reflection');
   await expect(page.locator('main')).toContainText('A thing to check about pay, in your words: "At least 45,000 a year" This app has not checked it.');
   await expect(page.locator('main')).toContainText('A thing to check about location, in your words: "Within an hour of Lincoln" This app has not checked it.');

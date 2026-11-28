@@ -17,6 +17,7 @@ const CODES = [
   '13-1082.00', '13-1131.00', '13-1161.00', '15-1232.00', '17-2112.00', '19-4031.00',
   '21-1021.00', '21-1094.00', '21-2021.00', '25-2031.00', '27-1024.00', '29-1141.00',
   '31-2021.00', '41-4012.00', '43-3031.00', '43-4051.00', '43-5071.00', '47-2111.00',
+  '29-1071.00', '29-1292.00', '29-2043.00', '33-2011.00', '47-2152.00', '49-9041.00',
 ];
 
 const FILES = {
@@ -181,7 +182,7 @@ function build({ occupation_data, work_context_categories, work_context, work_ac
       licenseTermsUrl: 'https://www.onetcenter.org/license_db.html',
       retrievedAt: new Date().toISOString().slice(0, 10),
       attribution: `This page includes information from the O*NET ${VERSION} Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET® is a trademark of USDOL/ETA. Career Clarity has modified all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.`,
-      modifications: 'Filtered to 18 occupations. Work Context mean and category-share rows are combined per element; Work Activities importance and level rows are combined per activity. Values are unchanged.',
+      modifications: `Filtered to ${CODES.length} occupations. Work Context mean and category-share rows are combined per element; Work Activities importance and level rows are combined per activity. Values are unchanged.`,
     },
     elements: sortedObject(new Map([...elements].map(([id, e]) => [id, { name: e.name, categories: e.categories }]))),
     occupations,
