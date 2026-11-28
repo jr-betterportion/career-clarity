@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option A, cut paper</title>
+<style>
+@font-face { font-family: 'Lora Variable'; font-style: normal; font-display: block; font-weight: 400 700; src: url(fonts/lora-latin-wght-normal.woff2) format('woff2-variations'); }
+@font-face { font-family: 'Lora Variable'; font-style: italic; font-display: block; font-weight: 400 700; src: url(fonts/lora-latin-wght-italic.woff2) format('woff2-variations'); }
+@font-face { font-family: 'Work Sans Variable'; font-style: normal; font-display: block; font-weight: 100 900; src: url(fonts/work-sans-latin-wght-normal.woff2) format('woff2-variations'); }
+:root {
+  color-scheme: light;
+  --porcelain: #f7f1e7; --sand-clay: #e8d8be; --soft-taupe: #b7a087;
+  --ocean-deep: #123b5d; --ocean-navy: #0d2340; --action-blue: #1f5f8b;
+  --support-blue: #4a7ea1; --terracotta: #e4b39a; --body-blue: #2c4a66;
+  --bg: #f7f1e7; --surface: #fdf9f1; --surface-sunken: #efe6d6;
+  --text-heading: #0d2340; --text-body: #2c4a66; --text-muted: #526a81; --text-accent: #8f5538; --link: #1f5f8b;
+  --primary: #1f5f8b; --primary-hover: #17496c; --primary-pressed: #123b5d; --on-primary: #f9f5ee; --focus-ring: #1f5f8b;
+  --border: #dacdbc; --border-strong: #c7b49f; --border-control: #857059; --accent-line: #b4785a;
+  --selected-bg: #dde9f1; --selected-border: #123b5d; --hover-bg: #efe6d6;
+  --font-display: 'Lora Variable', ui-serif, Georgia, serif;
+  --font-text: 'Work Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --text-sm: 0.875rem; --text-base: 1rem; --text-read: 1.125rem; --text-h3: 1.25rem; --text-h2: 1.5rem; --text-h1: 1.875rem;
+  --lh-tight: 1.2; --lh-heading: 1.3; --lh-ui: 1.5; --lh-read: 1.7; --measure: 38rem;
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4rem;
+  --radius-md: 0.5rem; --radius-lg: 0.75rem; --radius-full: 999px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-art: cubic-bezier(0.22, 0.75, 0.25, 1); /* slower settle for artwork, still no overshoot */
+  --tabbar-h: 3.5rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text-body); font-family: var(--font-text); font-size: var(--text-base); line-height: var(--lh-ui); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+h1, h2, h3, p, ul, ol, fieldset, legend { margin: 0; padding: 0; }
+ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+h1, h2, h3, .hook { font-family: var(--font-display); font-weight: 500; line-height: var(--lh-heading); color: var(--text-heading); text-wrap: balance; }
+h1 { font-size: var(--text-h1); line-height: var(--lh-tight); }
+h2 { font-size: var(--text-h2); } h3 { font-size: var(--text-h3); }
+.hook { font-style: italic; font-size: var(--text-read); line-height: var(--lh-ui); }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+.meta { font-size: var(--text-sm); color: var(--text-muted); }
+.lead { font-size: var(--text-read); }
+.prose { font-size: var(--text-read); line-height: var(--lh-read); }
+.prose > * + * { margin-top: var(--s-4); }
+.icon-line { display: flex; gap: var(--s-2); align-items: flex-start; } .icon-line .icon { margin-top: 2px; flex: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 44px; padding: var(--s-2) 1.25rem; border: 1px solid transparent; border-radius: var(--radius-md); font-weight: 500; line-height: var(--lh-tight); cursor: pointer; text-decoration: none; transition: background-color 120ms var(--ease); }
+.btn--primary { background: var(--primary); color: var(--on-primary); } .btn--primary:hover { background: var(--primary-hover); }
+.btn--secondary { background: var(--surface); border-color: var(--border-control); color: var(--text-heading); } .btn--secondary:hover { background: var(--hover-bg); }
+.btn--main { min-height: 48px; width: 100%; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* ---------- The mockup page around the frames ---------- */
+.doc { max-width: 78rem; margin: 0 auto; padding: var(--s-6) var(--s-5) var(--s-8); }
+.doc-head { max-width: 46rem; display: grid; gap: var(--s-4); margin-bottom: var(--s-7); }
+.doc-head .back { font-size: var(--text-sm); }
+.doc-head h1 { font-size: 2.25rem; }
+.doc-head .controls { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+.doc-section { margin-top: var(--s-7); }
+.doc-section > h2 { font-size: var(--text-h3); margin-bottom: var(--s-2); }
+.doc-section > p { max-width: 46rem; margin-bottom: var(--s-5); }
+.frames { display: flex; flex-wrap: wrap; gap: var(--s-6); align-items: flex-start; }
+.frame-cap { font-size: var(--text-sm); color: var(--text-muted); margin-top: var(--s-2); max-width: 376px; }
+
+.phone { position: relative; width: 376px; height: 756px; border: 8px solid var(--ocean-navy); border-radius: 36px; overflow: hidden; background: var(--bg); }
+.screen { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding-bottom: calc(var(--tabbar-h) + var(--s-4)); scrollbar-width: none; }
+.screen::-webkit-scrollbar { display: none; }
+@media (max-width: 420px) {
+  .doc { padding-inline: 0; } .doc-head, .doc-section > h2, .doc-section > p, .frame-cap { padding-inline: var(--s-4); }
+  .phone { width: 100%; border: 0; border-radius: 0; border-block: 1px solid var(--border-strong); }
+  .frames > figure { width: 100%; }
+}
+
+/* ---------- App chrome inside a frame ---------- */
+.app-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-2) var(--s-4); border-bottom: 1px solid var(--border); }
+.wordmark { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; font-family: var(--font-display); font-weight: 500; font-size: var(--text-h3); line-height: var(--lh-tight); color: var(--text-heading); text-decoration: none; }
+.wordmark::before { content: ''; width: 3px; height: 1.25rem; border-radius: var(--radius-full); background: var(--accent-line); }
+.save-line { font-size: var(--text-sm); color: var(--text-muted); padding-left: calc(3px + var(--s-2)); margin-top: -10px; padding-bottom: var(--s-1); }
+.header-link { font-weight: 500; color: var(--text-body); }
+.app-main { padding: var(--s-5) var(--s-4) var(--s-7); }
+.app-main > * + * { margin-top: var(--s-2); }
+.app-main .gap { margin-top: var(--s-7); }
+.app-main .gap-sm { margin-top: var(--s-5); }
+.tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: var(--tabbar-h); display: flex; background: var(--surface); border-top: 1px solid var(--border-strong); z-index: 2; }
+.tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: var(--text-sm); line-height: var(--lh-tight); color: var(--text-body); text-decoration: none; font-weight: 500; border-top: 3px solid transparent; margin-top: -1px; }
+.tabbar a[aria-current] { color: var(--text-heading); font-weight: 600; border-top-color: var(--primary); }
+.progress { display: flex; gap: 4px; margin-top: var(--s-1); } .progress span { width: 32px; height: 6px; border-radius: var(--radius-full); border: 1px solid var(--border-control); } .progress span.on { background: var(--primary); border-color: var(--primary); }
+
+.option-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); }
+.option { position: relative; display: flex; align-items: center; gap: 0.375rem; min-height: 48px; padding: var(--s-2) 0.25rem; background: var(--surface); border: 1px solid var(--border-control); border-radius: var(--radius-md); color: var(--text-heading); line-height: var(--lh-tight); cursor: pointer; overflow: hidden; transition: background-color 120ms var(--ease); }
+.option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.option__ring { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--border-control); background: var(--surface); color: transparent; display: grid; place-items: center; }
+.option:has(:checked) { background: var(--selected-bg); border-color: var(--selected-border); box-shadow: inset 0 0 0 1px var(--selected-border); font-weight: 600; }
+.option:has(:checked) .option__ring { background: var(--selected-border); border-color: var(--selected-border); color: var(--on-primary); }
+.option:has(:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.reaction legend { font-weight: 500; color: var(--text-heading); margin-bottom: var(--s-3); }
+
+.card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
+.card-body { padding: 20px; display: grid; gap: var(--s-2); }
+.card-art { background: var(--surface-sunken); border-bottom: 1px solid var(--border); }
+.card-art svg { width: 100%; height: auto; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--s-5); }
+@media (max-width: 420px) { .cards { padding-inline: var(--s-4); } }
+
+.desk-wrap { overflow-x: auto; padding-bottom: var(--s-2); }
+.desk { width: 1100px; height: 680px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg); position: relative; }
+.desk .bar { height: 28px; background: var(--surface-sunken); border-bottom: 1px solid var(--border); }
+.desk .app-head { padding: var(--s-2) var(--s-6); justify-content: flex-start; gap: var(--s-6); }
+.desk nav { display: flex; gap: var(--s-5); margin-right: auto; }
+.desk nav a { color: var(--text-body); text-decoration: none; font-weight: 500; padding-block: 10px; border-bottom: 2px solid transparent; }
+.desk nav a[aria-current] { color: var(--text-heading); border-bottom-color: var(--accent-line); }
+.desk h1 { font-size: 2.5rem; }
+.desk .h2 { font-size: 1.75rem; }
+
+.art { pointer-events: none; }
+.art svg { width: 100%; height: auto; overflow: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Option A artwork ---------- */
+
+.opt-a .e, .opt-a .mover, .opt-a .raise { transform-box: fill-box; transform-origin: center; }
+.play .opt-a .e, .opt-a.play .e { animation: a-settle var(--t, 1.6s) var(--ease-art) both; animation-delay: var(--d, 0s); }
+@keyframes a-settle { from { opacity: 0; transform: translate(var(--x, 0px), var(--y, 26px)) rotate(var(--r, 0deg)); } }
+/* The ladder is raised from flat, pivoting on its foot. */
+.opt-a .raise { transform-origin: left bottom; }
+.opt-a.play .raise { animation: a-raise 1.8s var(--ease-art) .3s both; }
+@keyframes a-raise { from { opacity: 0; transform: rotate(18deg) translateX(-20px); } 30% { opacity: 1; } }
+/* The designer's circle tries one place, then moves to where it sits better. */
+.opt-a.play .mover { animation: a-try 2.6s var(--ease-art) .5s both; }
+@keyframes a-try { 0% { opacity: 0; transform: translate(-90px, 22px); } 30% { opacity: 1; transform: translate(-90px, 22px); } 55% { transform: translate(-90px, 22px); } 100% { transform: none; } }
+.opt-a .ghost { opacity: 1; }
+.opt-a.play .ghost { animation: a-fade .8s var(--ease) 2.6s both; }
+@keyframes a-fade { from { opacity: 0; } }
+/* At rest: only the two paper clouds, 6px over 40 seconds. Hard to notice on purpose. */
+.opt-a.play .drift { animation: a-drift 40s ease-in-out 4s infinite alternate; }
+@keyframes a-drift { to { transform: translateX(6px); } }
+/* Moving on: the pieces lift off before the next composition settles. */
+.opt-a.play .motif.leave .e, .opt-a.play .motif.leave .mover, .opt-a.play .motif.leave .raise { animation: a-lift .5s var(--ease) both; }
+@keyframes a-lift { to { opacity: 0; transform: translateY(-14px); } }
+
+.art-hero, .art-end { margin-top: var(--s-2); }
+.art-story { margin: var(--s-4) calc(-1 * var(--s-4)) var(--s-4); background: var(--surface-sunken); border-block: 1px solid var(--border); }
+.motif { display: none; } .motif.on { display: block; }
+.desk-main { display: grid; grid-template-columns: minmax(0, 38rem) minmax(0, 1fr); gap: var(--s-8); padding: var(--s-7) var(--s-6); max-width: 72rem; margin: 0 auto; align-items: start; }
+.desk-main .art { margin-top: -8px; }
+
+/* Reaction: the answer you pick gets a folded corner, like marking a page. */
+.fold { position: absolute; top: -1px; right: -1px; width: 16px; height: 16px; transform: scale(0); transform-origin: top right; }
+.option:has(:checked) .fold { transform: scale(1); transition: transform 420ms var(--ease-art); }
+
+</style>
+</head>
+<body class="play opt-a">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <filter id="paper" x="-8%" y="-10%" width="116%" height="135%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="11" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="torn"/>
+    <feOffset in="torn" dy="2.5" result="off"/>
+    <feFlood flood-color="#6b4e33" flood-opacity="0.2"/>
+    <feComposite in2="off" operator="in" result="shadow"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="grain"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 0.22 -0.07" result="tint"/>
+    <feComposite in="tint" in2="torn" operator="in" result="fibre"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="torn"/><feMergeNode in="fibre"/></feMerge>
+  </filter>
+</defs></svg>
+<div class="doc">
+  <header class="doc-head">
+    <a class="back" href="index.html">All three options</a>
+    <h1>Option A. Cut paper</h1>
+    <p>Soft torn paper shapes in porcelain, sand, sky, terracotta and navy, layered with a thin paper shadow. A day is a small paper landscape: hills, a path and a rising sun. Each role gets its own little paper composition. Art sits in its own band above the headline, at the top of each story and on library cards, and never behind story text, job facts or forms. Pieces drift up and settle into place once when a screen opens (about two seconds); when you answer, the chosen answer gets a folded corner; when you move on, the pieces lift away and the next role's pieces settle. At rest only two small paper clouds move, 6 pixels over 40 seconds. No extra hue: the sky blue is a tint of the brand support blue. Effort to build: medium. Each motif is a hand-made SVG, the paper look is one shared SVG filter, and the motion is plain CSS; the work is drawing about 24 role compositions and checking the filter on older phones.</p>
+    <div class="controls">
+      <button class="btn btn--secondary" id="replay" type="button">Replay animation</button>
+      <span class="meta">Inside the story phone, answer the question or press Read the next story to see the change between stories.</span>
+    </div>
+  </header>
+
+  <section class="doc-section">
+    <h2>On a phone</h2>
+    <p>Explore on a first visit, a story page inside a set of three, and the top of the personal reflection.</p>
+    <div class="frames">
+      <figure style="margin:0">
+        <div class="phone" id="f-explore"><div class="screen"><header class="app-head"><div><a class="wordmark" href="#">Career Clarity</a><p class="save-line">Saved on this browser</p></div><a class="header-link" href="#">Settings</a></header>
+          <div class="art art-hero" aria-hidden="true"><svg viewBox="0 18 360 152" preserveAspectRatio="xMidYMax slice">
+  <g filter="url(#paper)">
+    <circle class="e" cx="262" cy="64" r="30" fill="#e4b39a" style="--y:52px;--d:.95s;--t:2s"/>
+    <path class="e" fill="#cddbe5" d="M-10 110 C 40 92, 92 84, 150 96 C 200 106, 248 80, 300 82 C 330 83, 350 90, 370 94 V170 H-10Z" style="--d:.1s"/>
+    <path class="e" fill="#e8d8be" d="M-10 127 C 50 110, 110 106, 172 118 C 232 130, 300 114, 370 108 V170 H-10Z" style="--d:.3s"/>
+    <path class="e" fill="#123b5d" d="M196 170 C 236 146, 290 132, 370 130 V170Z" style="--d:.5s;--x:30px;--y:0px"/>
+    <path class="e" fill="#d9c3a1" d="M-10 152 C 30 144, 70 146, 104 158 L 110 170 H-10Z" style="--d:.6s;--x:-24px;--y:0px"/>
+    <path class="e" fill="#fdf9f1" d="M120 170 C 150 150, 196 132, 240 113 L 247 115 C 214 136, 186 152, 170 170Z" style="--d:.75s;--y:14px"/>
+    <g class="drift"><rect class="e" x="36" y="34" width="76" height="11" rx="5.5" fill="#fdf9f1" style="--x:-28px;--y:0px;--d:1.25s"/>
+    <rect class="e" x="62" y="52" width="44" height="11" rx="5.5" fill="#fdf9f1" style="--x:-20px;--y:0px;--d:1.4s"/></g>
+  </g>
+</svg></div>
+          <main class="app-main">
+            <h1>Would this kind of day suit you?</h1>
+            <p class="lead">Read one working day. Notice what pulls you in and what would wear you down.</p>
+            <h2 class="gap">Quality engineer</h2>
+            <p>Manufacturing team</p>
+            <p class="meta icon-line"><svg class="icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9.25v4.25M10 6.5v.25"/></svg><span>Illustrative example - not an employee interview. About 1 minute to read.</span></p>
+            <p class="hook gap-sm">A small pattern can explain a stubborn problem.</p>
+            <div class="prose gap-sm"><p>I am a quality engineer at a manufacturer. My morning starts with reports of products that did not meet a specification. I look for patterns: is the same fault appearing on one production line or with one supplier? I check the measurements, talk with the people making the product, and help work out what to change.</p><p>Later, I write up what we found and how we will check whether the fix worked.</p></div>
+          </main></div><nav class="tabbar" aria-label="Primary"><a href="#" aria-current="page"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M12.9 7.1 11.4 11.4 7.1 12.9 8.6 8.6Z"/></svg>Explore</a><a href="#"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5h8.5M8 10h8.5M8 14.5h8.5M3.75 5.5h.5M3.75 10h.5M3.75 14.5h.5"/></svg>My clues</a><a href="#"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17.25V3.5M5 4h9.5l-2 3.25 2 3.25H5"/></svg>Next step</a></nav></div>
+        <figcaption class="frame-cap">Explore, first visit</figcaption>
+      </figure>
+
+      <figure style="margin:0">
+        <div class="phone" id="f-story"><div class="screen" id="story-screen"><header class="app-head"><div><a class="wordmark" href="#">Career Clarity</a><p class="save-line">Saved on this browser</p></div><a class="header-link" href="#">Settings</a></header>
+          <main class="app-main">
+            <p class="meta" id="st-count">Story 1 of 3</p>
+            <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+            <div class="art art-story" aria-hidden="true" id="story-art"><div class="motif on" data-k="nurse"><svg viewBox="0 0 320 120"><g filter="url(#paper)">
+  <circle class="e" cx="246" cy="62" r="42" fill="#cddbe5" style="--d:0s;--y:16px"/>
+  <rect class="e" x="58" y="26" width="190" height="12" rx="6" fill="#fdf9f1" style="--x:-34px;--y:0px;--d:0.2s"/><rect class="e" x="58" y="45" width="150" height="12" rx="6" fill="#d9c3a1" style="--x:-34px;--y:0px;--d:0.33s"/><rect class="e" x="58" y="64" width="176" height="12" rx="6" fill="#fdf9f1" style="--x:-34px;--y:0px;--d:0.46s"/><rect class="e" x="58" y="83" width="118" height="12" rx="6" fill="#e8d8be" style="--x:-34px;--y:0px;--d:0.5900000000000001s"/>
+  <circle class="e" cx="40" cy="32" r="5.5" fill="#0d2340" style="--d:.85s;--y:-8px"/>
+  <circle class="e" cx="40" cy="70" r="5.5" fill="#0d2340" style="--d:.95s;--y:-8px"/>
+  <circle class="e" cx="222" cy="51" r="6.5" fill="#e4b39a" style="--d:1.05s;--y:-10px"/>
+  <circle class="e" cx="238" cy="51" r="6.5" fill="#e4b39a" style="--d:1.15s;--y:-10px"/>
+</g></svg></div><div class="motif" data-k="plumber"><svg viewBox="0 0 320 120"><g filter="url(#paper)">
+  <circle class="e" cx="238" cy="60" r="40" fill="#cddbe5" style="--d:0s;--y:16px"/>
+  <path class="e" d="M-10 40 H104 Q136 40 136 70 V72 Q136 96 162 96 H330" fill="none" stroke="#123b5d" stroke-width="16" style="--x:-40px;--y:0px;--d:.2s"/>
+  <rect class="e" x="92" y="28" width="12" height="24" rx="3" fill="#d9c3a1" style="--y:-10px;--d:.7s"/>
+  <rect class="e" x="186" y="84" width="12" height="24" rx="3" fill="#d9c3a1" style="--y:-10px;--d:.8s"/>
+  <path class="e loose" fill="#e4b39a" d="M238 30 C 238 30 225 47 225 56 A13 13 0 0 0 251 56 C 251 47 238 30 238 30Z" style="--y:-26px;--d:1.05s"/>
+</g></svg></div><div class="motif" data-k="minister"><svg viewBox="0 0 320 120"><g filter="url(#paper)">
+  <circle class="e" cx="150" cy="62" r="20" fill="#e4b39a" style="--d:0s;--y:0px"/>
+  <circle class="e" cx="150.0" cy="24.0" r="10" fill="#fdf9f1" style="--x:0px;--y:-18px;--d:0.25s"/><circle class="e" cx="196.9" cy="38.3" r="9" fill="#d9c3a1" style="--x:20px;--y:-11px;--d:0.35s"/><circle class="e" cx="208.5" cy="70.5" r="11" fill="#fdf9f1" style="--x:25px;--y:4px;--d:0.45s"/><circle class="e" cx="176.0" cy="96.2" r="8" fill="#123b5d" style="--x:11px;--y:16px;--d:0.55s"/><circle class="e" cx="124.0" cy="96.2" r="10" fill="#e8d8be" style="--x:-11px;--y:16px;--d:0.65s"/><circle class="e" cx="91.5" cy="70.5" r="9" fill="#fdf9f1" style="--x:-25px;--y:4px;--d:0.75s"/><circle class="e" cx="103.1" cy="38.3" r="11" fill="#d9c3a1" style="--x:-20px;--y:-11px;--d:0.8500000000000001s"/>
+  <path class="e" fill="#0d2340" d="M268 20 A24 24 0 1 0 292 50 A18 18 0 0 1 268 20Z" style="--x:12px;--y:-6px;--d:1.1s"/>
+</g></svg></div></div>
+            <h1 id="st-role">Registered nurse</h1>
+            <p id="st-setting">Hospital inpatient unit</p>
+            <p class="meta icon-line"><svg class="icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9.25v4.25M10 6.5v.25"/></svg><span>Illustrative example - not an employee interview. About 1 minute to read.</span></p>
+            <p class="hook gap-sm" id="st-hook">A moving list, checked twice.</p>
+            <div class="prose gap-sm" id="st-prose"><p>I am a registered nurse on a hospital unit in this fictional example. My twelve-hour shift starts with a handoff from the night nurse about each of my patients. Then the day is a moving list: checking on people, giving what has been ordered, recording what I see, and answering call lights. I check each record twice before I act, because mistakes matter here.</p><p>A discharge, a new admission and a worried family member arrive in the same hour. I eat lunch late and chart at a computer in the hallway.</p></div>
+            <h2 class="gap" id="want">Would you want this in your day?</h2>
+            <p>About this example only. Every answer is optional and saves as you choose it.</p>
+            <fieldset class="reaction gap-sm"><legend id="st-act">Check each record twice before acting</legend>
+              <div class="option-row"><label class="option"><input type="radio" name="r" value="yes"><span class="option__ring" aria-hidden="true"><svg class="icon" width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg></span><span>Yes</span><svg class="fold" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 0H16V16Z" fill="#f7f1e7"/><path d="M0 0L16 16H0Z" fill="#d9c3a1"/></svg></label><label class="option"><input type="radio" name="r" value="no"><span class="option__ring" aria-hidden="true"><svg class="icon" width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg></span><span>No</span><svg class="fold" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 0H16V16Z" fill="#f7f1e7"/><path d="M0 0L16 16H0Z" fill="#d9c3a1"/></svg></label><label class="option"><input type="radio" name="r" value="not_sure"><span class="option__ring" aria-hidden="true"><svg class="icon" width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg></span><span>Not sure</span><svg class="fold" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 0H16V16Z" fill="#f7f1e7"/><path d="M0 0L16 16H0Z" fill="#d9c3a1"/></svg></label></div>
+            </fieldset>
+            <div class="gap"><button class="btn btn--primary btn--main" id="next" type="button">Read the next story</button></div>
+          </main></div><nav class="tabbar" aria-label="Primary"><a href="#" aria-current="page"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M12.9 7.1 11.4 11.4 7.1 12.9 8.6 8.6Z"/></svg>Explore</a><a href="#"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5h8.5M8 10h8.5M8 14.5h8.5M3.75 5.5h.5M3.75 10h.5M3.75 14.5h.5"/></svg>My clues</a><a href="#"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17.25V3.5M5 4h9.5l-2 3.25 2 3.25H5"/></svg>Next step</a></nav></div>
+        <figcaption class="frame-cap">A story page. Scroll inside it to answer, then read the next story.</figcaption>
+      </figure>
+
+      <figure style="margin:0">
+        <div class="phone" id="f-reflection"><div class="screen"><header class="app-head"><div><a class="wordmark" href="#">Career Clarity</a><p class="save-line">Saved on this browser</p></div><a class="header-link" href="#">Settings</a></header>
+          <div class="art art-end" aria-hidden="true"><svg viewBox="0 0 360 170" preserveAspectRatio="xMidYMax slice">
+  <g filter="url(#paper)">
+    <path class="e" fill="#cddbe5" d="M-10 138 C 60 116, 130 112, 190 124 C 250 136, 310 112, 370 110 V170 H-10Z" style="--d:0s"/>
+    <circle class="e" cx="292" cy="62" r="22" fill="#e4b39a" style="--d:2.6s;--y:30px;--t:2.2s"/>
+    <path class="e" fill="#e8d8be" d="M-10 152 C 80 140, 200 146, 370 138 V180 H-10Z" style="--d:.15s"/>
+    <path class="e" fill="#0d2340" d="M156 140 C 158 126, 194 121, 214 122 C 240 123, 264 128, 262 140 C 260 152, 232 156, 208 155 C 180 154, 154 152, 156 140Z" style="--y:-34px;--d:.5s;--t:1.5s"/>
+    <path class="e" fill="#d9c3a1" d="M171 116 C 171 105, 197 101, 213 101 C 233 101, 249 107, 248 116 C 247 126, 227 129, 209 128 C 189 127, 171 126, 171 116Z" style="--y:-34px;--d:1.05s;--t:1.5s"/>
+    <path class="e" fill="#e4b39a" d="M181 93 C 181 85, 199 81, 211 81 C 225 81, 239 85, 238 93 C 237 101, 223 103, 210 103 C 195 103, 181 101, 181 93Z" style="--y:-34px;--d:1.6s;--t:1.5s"/>
+    <path class="e" fill="#fdf9f1" d="M194 72 C 194 66, 206 62, 213 62 C 222 62, 230 66, 229 72 C 228 79, 220 81, 212 81 C 202 81, 194 78, 194 72Z" style="--y:-34px;--d:2.15s;--t:1.6s"/>
+    <g class="drift"><rect class="e" x="34" y="44" width="70" height="11" rx="5.5" fill="#fdf9f1" style="--x:-24px;--y:0px;--d:.3s"/>
+    <rect class="e" x="56" y="62" width="40" height="11" rx="5.5" fill="#fdf9f1" style="--x:-18px;--y:0px;--d:.4s"/></g>
+  </g>
+</svg></div>
+          <main class="app-main">
+            <h1>Your personal reflection</h1>
+            <p class="meta">As of November 28, 2026</p>
+            <p class="lead gap-sm">These are possibilities to think about, drawn from what you said and entered. They are not a verdict on you or on any career.</p>
+            <h2 class="gap">In short</h2>
+            <div class="prose"><p>You said Yes to "Investigating problems" in general. You put it first among what matters to you. You said Yes to "Creating and revising" in general.</p></div>
+          </main></div><nav class="tabbar" aria-label="Primary"><a href="#"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M12.9 7.1 11.4 11.4 7.1 12.9 8.6 8.6Z"/></svg>Explore</a><a href="#"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5h8.5M8 10h8.5M8 14.5h8.5M3.75 5.5h.5M3.75 10h.5M3.75 14.5h.5"/></svg>My clues</a><a href="#" aria-current="page"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17.25V3.5M5 4h9.5l-2 3.25 2 3.25H5"/></svg>Next step</a></nav></div>
+        <figcaption class="frame-cap">The reflection, where the journey arrives</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="doc-section">
+    <h2>One motif per role, on library cards</h2>
+    <p>Quality engineer: a row of tabs with one out of line. Registered nurse: a list, checked twice. Plumber: a pipe run and a drop. Graphic designer: a circle that tries one place first. Campus minister: a circle gathering round a warm centre, with an evening moon. Firefighter: a ladder raised from flat.</p>
+    <div class="cards" id="motifs">
+      <article class="card"><div class="card-art art" aria-hidden="true"><svg viewBox="0 0 320 120"><g filter="url(#paper)">
+  <rect class="e" x="38" y="92" width="244" height="7" rx="3.5" fill="#123b5d" style="--x:-24px;--y:0px;--d:0s"/>
+  <rect class="e" x="60" y="28" width="30" height="56" rx="10" fill="#fdf9f1" style="--y:-30px;--d:0.2s"/><rect class="e" x="106" y="28" width="30" height="56" rx="10" fill="#fdf9f1" style="--y:-30px;--d:0.32s"/><rect class="e" x="152" y="28" width="30" height="56" rx="10" fill="#fdf9f1" style="--y:-30px;--d:0.44s"/><g transform="rotate(10 213 50) translate(2 -5)"><rect class="e loose" x="198" y="28" width="30" height="56" rx="10" fill="#e4b39a" style="--y:-30px;--d:0.9s;--r:-14deg"/></g><rect class="e" x="244" y="28" width="30" height="56" rx="10" fill="#fdf9f1" style="--y:-30px;--d:0.6799999999999999s"/>
+</g></svg></div><div class="card-body"><h3><a href="#">Quality engineer</a></h3><p>Manufacturing team</p><p class="hook">A small pattern can explain a stubborn problem.</p><p class="meta icon-line"><svg class="icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9.25v4.25M10 6.5v.25"/></svg><span>Illustrative example. About 1 minute to read.</span></p></div></article>
+      <article class="card"><div class="card-art art" aria-hidden="true"><svg viewBox="0 0 320 120"><g filter="url(#paper)">
+  <circle class="e" cx="246" cy="62" r="42" fill="#cddbe5" style="--d:0s;--y:16px"/>
+  <rect class="e" x="58" y="26" width="190" height="12" rx="6" fill="#fdf9f1" style="--x:-34px;--y:0px;--d:0.2s"/><rect class="e" x="58" y="45" width="150" height="12" rx="6" fill="#d9c3a1" style="--x:-34px;--y:0px;--d:0.33s"/><rect class="e" x="58" y="64" width="176" height="12" rx="6" fill="#fdf9f1" style="--x:-34px;--y:0px;--d:0.46s"/><rect class="e" x="58" y="83" width="118" height="12" rx="6" fill="#e8d8be" style="--x:-34px;--y:0px;--d:0.5900000000000001s"/>
+  <circle class="e" cx="40" cy="32" r="5.5" fill="#0d2340" style="--d:.85s;--y:-8px"/>
+  <circle class="e" cx="40" cy="70" r="5.5" fill="#0d2340" style="--d:.95s;--y:-8px"/>
+  <circle class="e" cx="222" cy="51" r="6.5" fill="#e4b39a" style="--d:1.05s;--y:-10px"/>
+  <circle class="e" cx="238" cy="51" r="6.5" fill="#e4b39a" style="--d:1.15s;--y:-10px"/>
+</g></svg></div><div class="card-body"><h3><a href="#">Registered nurse</a></h3><p>Hospital inpatient unit</p><p class="hook">A moving list, checked twice.</p><p class="meta icon-line"><svg class="icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9.25v4.25M10 6.5v.25"/></svg><span>Illustrative example. About 1 minute to read.</span></p></div></article>
+      <article class="card"><div class="card-art art" aria-hidden="true"><svg viewBox="0 0 320 120"><g filter="url(#paper)">
+  <circle class="e" cx="238" cy="60" r="40" fill="#cddbe5" style="--d:0s;--y:16px"/>
+  <path class="e" d="M-10 40 H104 Q136 40 136 70 V72 Q136 96 162 96 H330" fill="none" stroke="#123b5d" stroke-width="16" style="--x:-40px;--y:0px;--d:.2s"/>
+  <rect class="e" x="92" y="28" width="12" height="24" rx="3" fill="#d9c3a1" style="--y:-10px;--d:.7s"/>
+  <rect class="e" x="186" y="84" width="12" height="24" rx="3" fill="#d9c3a1" style="--y:-10px;--d:.8s"/>
+  <path class="e loose" fill="#e4b39a" d="M238 30 C 238 30 225 47 225 56 A13 13 0 0 0 251 56 C 251 47 238 30 238 30Z" style="--y:-26px;--d:1.05s"/>
+</g></svg></div><div class="card-body"><h3><a href="#">Plumber</a></h3><p>Residential service and repair calls</p><p class="hook">The leak does not care that it is two in the morning.</p><p class="meta icon-line"><svg class="icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9.25v4.25M10 6.5v.25"/></svg><span>Illustrative example. About 1 minute to read.</span></p></div></article>
+      <article class="card"><div class="card-art art" aria-hidden="true"><svg viewBox="0 0 320 120">
+  <circle cx="160" cy="62" r="23" fill="none" stroke="#b7a087" stroke-width="1.5" stroke-dasharray="3 5" class="ghost"/>
+  <g filter="url(#paper)">
+  <g transform="rotate(-5 116 62)"><rect class="e" x="50" y="24" width="132" height="76" rx="6" fill="#e8d8be" style="--x:-30px;--y:0px;--d:0s"/></g>
+  <rect class="e" x="150" y="44" width="104" height="14" rx="7" fill="#fdf9f1" style="--x:30px;--y:0px;--d:.25s"/>
+  <rect class="e" x="150" y="66" width="68" height="14" rx="7" fill="#fdf9f1" style="--x:30px;--y:0px;--d:.35s"/>
+  <rect class="e" x="68" y="76" width="28" height="28" rx="4" fill="#0d2340" style="--y:20px;--d:.45s"/>
+  <circle class="mover loose" cx="250" cy="40" r="23" fill="#e4b39a"/>
+</g></svg></div><div class="card-body"><h3><a href="#">Graphic designer</a></h3><p>In-house design team</p><p class="hook">The first version is a way to begin a conversation.</p><p class="meta icon-line"><svg class="icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9.25v4.25M10 6.5v.25"/></svg><span>Illustrative example. About 1 minute to read.</span></p></div></article>
+      <article class="card"><div class="card-art art" aria-hidden="true"><svg viewBox="0 0 320 120"><g filter="url(#paper)">
+  <circle class="e" cx="150" cy="62" r="20" fill="#e4b39a" style="--d:0s;--y:0px"/>
+  <circle class="e" cx="150.0" cy="24.0" r="10" fill="#fdf9f1" style="--x:0px;--y:-18px;--d:0.25s"/><circle class="e" cx="196.9" cy="38.3" r="9" fill="#d9c3a1" style="--x:20px;--y:-11px;--d:0.35s"/><circle class="e" cx="208.5" cy="70.5" r="11" fill="#fdf9f1" style="--x:25px;--y:4px;--d:0.45s"/><circle class="e" cx="176.0" cy="96.2" r="8" fill="#123b5d" style="--x:11px;--y:16px;--d:0.55s"/><circle class="e" cx="124.0" cy="96.2" r="10" fill="#e8d8be" style="--x:-11px;--y:16px;--d:0.65s"/><circle class="e" cx="91.5" cy="70.5" r="9" fill="#fdf9f1" style="--x:-25px;--y:4px;--d:0.75s"/><circle class="e" cx="103.1" cy="38.3" r="11" fill="#d9c3a1" style="--x:-20px;--y:-11px;--d:0.8500000000000001s"/>
+  <path class="e" fill="#0d2340" d="M268 20 A24 24 0 1 0 292 50 A18 18 0 0 1 268 20Z" style="--x:12px;--y:-6px;--d:1.1s"/>
+</g></svg></div><div class="card-body"><h3><a href="#">Youth or campus minister</a></h3><p>University campus ministry</p><p class="hook">The day starts late and has no clear end.</p><p class="meta icon-line"><svg class="icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9.25v4.25M10 6.5v.25"/></svg><span>Illustrative example. About 1 minute to read.</span></p></div></article>
+      <article class="card"><div class="card-art art" aria-hidden="true"><svg viewBox="0 0 320 120"><g filter="url(#paper)">
+  <circle class="e" cx="236" cy="50" r="36" fill="#cddbe5" style="--d:0s;--y:14px"/>
+  <g transform="translate(36 106) rotate(-18)"><g class="e raise">
+    <rect x="0" y="-22" width="206" height="22" rx="4" fill="#0d2340"/><rect x="14" y="-16" width="12" height="10" rx="2" fill="#fdf9f1"/><rect x="42" y="-16" width="12" height="10" rx="2" fill="#fdf9f1"/><rect x="70" y="-16" width="12" height="10" rx="2" fill="#fdf9f1"/><rect x="98" y="-16" width="12" height="10" rx="2" fill="#fdf9f1"/><rect x="126" y="-16" width="12" height="10" rx="2" fill="#fdf9f1"/><rect x="154" y="-16" width="12" height="10" rx="2" fill="#fdf9f1"/><rect x="182" y="-16" width="12" height="10" rx="2" fill="#fdf9f1"/>
+  </g></g>
+  <rect class="e" x="214" y="96" width="24" height="10" rx="5" fill="#e4b39a" style="--y:-12px;--d:1.1s"/><rect class="e" x="244" y="96" width="24" height="10" rx="5" fill="#e8d8be" style="--y:-12px;--d:1.2000000000000002s"/><rect class="e" x="274" y="96" width="24" height="10" rx="5" fill="#fdf9f1" style="--y:-12px;--d:1.3s"/>
+</g></svg></div><div class="card-body"><h3><a href="#">Firefighter</a></h3><p>Suburban fire station, first year</p><p class="hook">Most of the alarms are not fires.</p><p class="meta icon-line"><svg class="icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9.25v4.25M10 6.5v.25"/></svg><span>Illustrative example. About 1 minute to read.</span></p></div></article>
+    </div>
+  </section>
+
+  <section class="doc-section">
+    <h2>On a laptop</h2>
+    <p>On a wide screen the art becomes a paper arch beside the reading column, so the text keeps its full width and never sits on the art.</p>
+    <div class="desk-wrap"><div class="desk" id="f-desk"><div class="bar"></div>
+      <header class="app-head"><div><a class="wordmark" href="#">Career Clarity</a><p class="save-line">Saved on this browser</p></div>
+        <nav aria-label="Primary"><a href="#" aria-current="page">Explore</a><a href="#">My clues</a><a href="#">Next step</a></nav><a class="header-link" href="#">Settings</a></header>
+      <div class="desk-main"><div>
+  <h1>Would this kind of day suit you?</h1>
+  <p class="lead" style="margin-top:var(--s-2)">Read one working day. Notice what pulls you in and what would wear you down.</p>
+  <h2 class="h2" style="margin-top:var(--s-7)">Quality engineer</h2>
+  <p style="margin-top:var(--s-2)">Manufacturing team</p>
+  <div style="margin-top:var(--s-2)"><p class="meta icon-line"><svg class="icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9.25v4.25M10 6.5v.25"/></svg><span>Illustrative example - not an employee interview. About 1 minute to read.</span></p></div>
+  <p class="hook" style="margin-top:var(--s-5)">A small pattern can explain a stubborn problem.</p>
+  <div class="prose" style="margin-top:var(--s-5)"><p>I am a quality engineer at a manufacturer. My morning starts with reports of products that did not meet a specification. I look for patterns: is the same fault appearing on one production line or with one supplier? I check the measurements, talk with the people making the product, and help work out what to change.</p></div></div><div class="art" aria-hidden="true"><svg viewBox="0 0 420 470">
+  <defs><clipPath id="arch-in"><path d="M66 452 V214 A144 144 0 0 1 354 214 V452Z"/></clipPath></defs>
+  <g filter="url(#paper)">
+    <path class="e" fill="#e8d8be" d="M54 460 V212 A156 156 0 0 1 366 212 V460Z" style="--y:30px;--d:0s"/>
+  </g>
+  <g clip-path="url(#arch-in)"><g filter="url(#paper)">
+    <rect x="60" y="60" width="300" height="400" fill="#cddbe5"/>
+    <circle class="e" cx="250" cy="236" r="46" fill="#e4b39a" style="--y:80px;--d:1.1s;--t:2.2s"/>
+    <path class="e" fill="#b9cedd" d="M40 300 C 110 262, 170 258, 230 280 C 280 298, 330 270, 380 268 V470 H40Z" style="--d:.25s;--y:40px"/>
+    <path class="e" fill="#e8d8be" d="M40 338 C 120 306, 190 306, 250 326 C 300 342, 340 326, 380 318 V470 H40Z" style="--d:.45s;--y:40px"/>
+    <path class="e" fill="#123b5d" d="M40 400 C 120 372, 200 382, 260 396 C 310 408, 350 392, 380 386 V470 H40Z" style="--d:.65s;--y:40px"/>
+    <path class="e" fill="#fdf9f1" d="M150 470 C 178 420, 210 380, 236 290 L 246 292 C 232 372, 222 420, 216 470Z" style="--d:.9s;--y:24px"/>
+  </g></g>
+  <g filter="url(#paper)">
+    <g class="drift"><rect class="e" x="14" y="118" width="108" height="14" rx="7" fill="#fdf9f1" style="--x:-30px;--y:0px;--d:1.5s"/>
+    <rect class="e" x="44" y="142" width="62" height="14" rx="7" fill="#fdf9f1" style="--x:-24px;--y:0px;--d:1.65s"/></g>
+    <path class="e" fill="#e4b39a" d="M352 64 C 372 50, 398 56, 404 76 C 384 90, 360 86, 352 64Z" style="--x:16px;--y:-10px;--d:1.8s"/>
+    <circle class="e" cx="372" cy="118" r="9" fill="#0d2340" style="--y:-14px;--d:1.95s"/>
+  </g>
+</svg></div></div>
+    </div></div>
+  </section>
+</div>
+<script>
+
+const STORIES = [{"k":"nurse","role":"Registered nurse","setting":"Hospital inpatient unit","hook":"A moving list, checked twice.","paras":["I am a registered nurse on a hospital unit in this fictional example. My twelve-hour shift starts with a handoff from the night nurse about each of my patients. Then the day is a moving list: checking on people, giving what has been ordered, recording what I see, and answering call lights. I check each record twice before I act, because mistakes matter here.","A discharge, a new admission and a worried family member arrive in the same hour. I eat lunch late and chart at a computer in the hallway."],"act":"Check each record twice before acting"},{"k":"plumber","role":"Plumber","setting":"Residential service and repair calls","hook":"The leak does not care that it is two in the morning.","paras":["In this fictional example I am a service plumber for a small company, and this week I carry the on-call phone. It rings at two in the morning: water is coming through a kitchen ceiling. I shut off the supply, find the fitting that failed and work out what has to be opened to reach it.","The daytime calls are less dramatic. A water heater that has stopped heating. A drain line under a house, which means an hour on my back in a crawl space with a headlamp, mud and spiders."],"act":"Trace a leak back to the fitting that failed"},{"k":"minister","role":"Youth or campus minister","setting":"University campus ministry","hook":"The day starts late and has no clear end.","paras":["I serve with a campus ministry at a university in this fictional example. My day does not start early, but it runs late. I meet one student for coffee, listen to how his semester is going, and resist the urge to fix it for him. At lunch I set up a table outside the student center and start conversations with people who mostly keep walking.","In the evening I lead a small group discussion, after rearranging chairs and reheating donated pizza. Between those I answer messages and plan Thursday's large gathering."],"act":"Meet a student one to one and listen"}];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let at = 0;
+const $ = (id) => document.getElementById(id);
+function show(i) {
+  at = i; const s = STORIES[i];
+  $('st-count').textContent = 'Story ' + (i + 1) + ' of 3';
+  document.querySelectorAll('#f-story .progress span').forEach((el, j) => el.classList.toggle('on', j <= i));
+  $('st-role').textContent = s.role; $('st-setting').textContent = s.setting; $('st-hook').textContent = s.hook; $('st-act').textContent = s.act;
+  $('st-prose').innerHTML = s.paras.map((p) => '<p>' + p + '</p>').join('');
+  $('next').textContent = i < 2 ? 'Read the next story' : 'See what you noticed';
+  document.querySelectorAll('#f-story input').forEach((el) => (el.checked = false));
+  document.querySelectorAll('#story-art .motif').forEach((m) => m.classList.toggle('on', m.dataset.k === s.k));
+}
+$('next').addEventListener('click', () => {
+  $('story-screen').scrollTop = 0;
+  const cur = document.querySelector('#story-art .motif.on');
+  cur.classList.add('leave');
+  setTimeout(() => { cur.classList.remove('leave'); show((at + 1) % 3); }, reduce ? 0 : 520);
+});
+$('replay').addEventListener('click', () => {
+  document.body.classList.remove('play'); void document.body.offsetWidth; document.body.classList.add('play');
+  document.querySelectorAll('.screen').forEach((s) => (s.scrollTop = 0)); show(0);
+});
+
+</script>
+</body>
+</html>

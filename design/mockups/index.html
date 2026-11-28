@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Clarity, three visual styles</title>
+<style>
+@font-face { font-family: 'Lora Variable'; font-style: normal; font-display: block; font-weight: 400 700; src: url(fonts/lora-latin-wght-normal.woff2) format('woff2-variations'); }
+@font-face { font-family: 'Work Sans Variable'; font-style: normal; font-display: block; font-weight: 100 900; src: url(fonts/work-sans-latin-wght-normal.woff2) format('woff2-variations'); }
+:root {
+  --bg: #f7f1e7; --surface: #fdf9f1; --surface-sunken: #efe6d6;
+  --text-heading: #0d2340; --text-body: #2c4a66; --text-muted: #526a81; --link: #1f5f8b;
+  --border: #dacdbc; --border-strong: #c7b49f; --accent-line: #b4785a;
+  --font-display: 'Lora Variable', ui-serif, Georgia, serif;
+  --font-text: 'Work Sans Variable', ui-sans-serif, system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text-body); font-family: var(--font-text); font-size: 1rem; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; color: var(--text-heading); line-height: 1.25; margin: 0; text-wrap: balance; }
+h1 { font-size: 2.25rem; } h2 { font-size: 1.75rem; } h3 { font-size: 1.25rem; }
+p { margin: 0; }
+a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+img { display: block; max-width: 100%; height: auto; }
+.doc { max-width: 76rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.measure { max-width: 44rem; }
+.stack > * + * { margin-top: 1rem; }
+section { margin-top: 4rem; }
+.sheet { margin-top: 2rem; border: 1px solid var(--border-strong); border-radius: 0.75rem; overflow: hidden; background: var(--bg); }
+.option { border-top: 1px solid var(--border); padding-top: 2rem; margin-top: 2rem; display: grid; gap: 1.5rem; }
+.option .shots { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: start; }
+@media (min-width: 480px) { .option .shots { grid-template-columns: 1fr 1fr; } .option .shots .wide { grid-column: 1 / -1; } }
+@media (min-width: 900px) { .option .shots { grid-template-columns: 1fr 1fr 2.4fr; } .option .shots .wide { grid-column: auto; } }
+.option .shots figure { margin: 0; }
+.option .shots figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem; }
+.option .shots img { border-radius: 0.75rem; }
+.open { font-weight: 500; }
+.table-wrap { overflow-x: auto; margin-top: 1.5rem; }
+table { border-collapse: collapse; width: 100%; min-width: 46rem; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 0.75rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.875rem 1rem; border-bottom: 1px solid var(--border); }
+thead th { font-weight: 600; color: var(--text-heading); background: var(--surface-sunken); }
+tbody th { font-family: var(--font-display); font-weight: 500; font-size: 1.125rem; color: var(--text-heading); white-space: nowrap; }
+tbody tr:last-child > * { border-bottom: 0; }
+.rec { border-left: 3px solid var(--accent-line); padding-left: 1.25rem; }
+.meta { font-size: 0.875rem; color: var(--text-muted); }
+@media (max-width: 420px) { .doc { padding-inline: 1rem; } h1 { font-size: 1.875rem; } }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header class="measure stack">
+    <h1>Career Clarity, three visual styles</h1>
+    <p>Three directions for adding artwork and motion to Career Clarity, so you can pick one to hone. Each is a different idea, not a different colouring of the same idea. All three keep the app's real type, colours, layout and copy, keep art out from behind story text, job facts and forms, and keep still once a screen has settled. Each option page shows Explore, a story page you can answer and move on from, the reflection, six role motifs on library cards and a laptop view, with a Replay animation button.</p>
+    <p class="meta">Open these files straight from the folder; they need no internet connection. If your phone or computer is set to reduce motion, the art simply appears in its final state.</p>
+  </header>
+
+  <div class="sheet"><img src="previews/all-three.png" alt="Explore on a phone in each style. A shows a paper landscape with a path and a rising sun. B shows a single thin terracotta line with a loop and a small sun dot. C shows a grid of bold flat tiles with a big yellow sun." width="2576" height="1758"></div>
+
+  <section aria-labelledby="options">
+    <h2 id="options">The three options</h2>
+
+    <article class="option">
+      <div class="measure stack">
+        <h3>A. Cut paper</h3>
+        <p>Soft torn paper shapes in porcelain, sand, sky, terracotta and navy, with a thin paper shadow. A day is a small paper landscape; each role gets its own little paper composition; the reflection ends with a small stack of stones, a waymark rather than a trophy. Pieces drift up and settle once when a screen opens.</p>
+        <p><a class="open" href="option-a-cut-paper.html">Open option A</a></p>
+      </div>
+      <div class="shots">
+        <figure><img src="previews/a-story-phone.png" alt="Option A story page for a registered nurse, with a paper list motif." loading="lazy"><figcaption>Story page</figcaption></figure>
+        <figure><img src="previews/a-reflection-phone.png" alt="Option A reflection with a small stack of paper stones on a horizon." loading="lazy"><figcaption>Reflection</figcaption></figure>
+        <figure class="wide"><img src="previews/a-motifs.png" alt="Six option A role motifs on library cards." loading="lazy"><figcaption>Role motifs</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="option">
+      <div class="measure stack">
+        <h3>B. One line</h3>
+        <p>One pen line in terracotta ink and one terracotta dot per picture, with lots of open space. The line draws a hint of each job, underlines the answer you pick, pulls through to the next story like a thread, and on the reflection carries a small mark from each story you read before it comes to rest.</p>
+        <p><a class="open" href="option-b-one-line.html">Open option B</a></p>
+      </div>
+      <div class="shots">
+        <figure><img src="previews/b-story-phone.png" alt="Option B story page for a registered nurse, with a line of loops." loading="lazy"><figcaption>Story page</figcaption></figure>
+        <figure><img src="previews/b-reflection-phone.png" alt="Option B reflection with a line carrying three small marks and ending at a dot." loading="lazy"><figcaption>Reflection</figcaption></figure>
+        <figure class="wide"><img src="previews/b-motifs.png" alt="Six option B role motifs on library cards." loading="lazy"><figcaption>Role motifs</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="option">
+      <div class="measure stack">
+        <h3>C. Bold shapes</h3>
+        <p>Flat geometric tiles, circles, quarter and half circles, stripes, dots and arcs, on a loose grid with a printed grain, like a risograph poster. Each role is an arrangement of the same tiles; the reflection is a calmer grid that keeps a piece of each story and leaves one tile open, because finishing unsure is a real result. Adds one hue, marigold, for the sun and a few tiles.</p>
+        <p><a class="open" href="option-c-bold-shapes.html">Open option C</a></p>
+      </div>
+      <div class="shots">
+        <figure><img src="previews/c-story-phone.png" alt="Option C story page for a registered nurse, with a row of ring tiles." loading="lazy"><figcaption>Story page</figcaption></figure>
+        <figure><img src="previews/c-reflection-phone.png" alt="Option C reflection with a sparse tile grid, a yellow sun and one open dashed tile." loading="lazy"><figcaption>Reflection</figcaption></figure>
+        <figure class="wide"><img src="previews/c-motifs.png" alt="Six option C role motifs on library cards." loading="lazy"><figcaption>Role motifs</figcaption></figure>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="compare">
+    <h2 id="compare">Side by side</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Option</th><th scope="col">Feel</th><th scope="col">How young it reads</th><th scope="col">How calm it stays for reading</th><th scope="col">Effort to build</th><th scope="col">Risk</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A. Cut paper</th><td>Warm, handmade, tactile</td><td>Medium. Friendly, but can tip toward a children's book or a meditation app</td><td>High. Soft colours, art stays in its band, two paper clouds move 6 pixels over 40 seconds</td><td>Medium. A shared paper filter plus about 24 hand-drawn compositions</td><td>The paper filter costs more on older phones; each new role needs real illustration time</td></tr>
+          <tr><th scope="row">B. One line</th><td>Quiet, editorial, personal, like a journal</td><td>Medium to low on its own. Reads grown-up more than youthful</td><td>Highest. Mostly empty space, nothing moves at rest</td><td>Small. One path and one dot per role, one CSS rule for the motion</td><td>May feel too plain to count as the "cool artwork" you asked for; it only works if every line is drawn well</td></tr>
+          <tr><th scope="row">C. Bold shapes</th><td>Bold, printed, playful, a poster</td><td>Highest. Feels current and made for students</td><td>Medium. Still at rest, but the tiles are busy and colourful right above the headline</td><td>Medium. Roles are quick to make from a tile list; the grain and tile motion need tuning on slow phones</td><td>Adds marigold to the brand; can drift toward a generic geometric trend look; the strongest pull away from the text</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="rec" class="measure">
+    <h2 id="rec">My recommendation</h2>
+    <div class="rec stack" style="margin-top:1.5rem">
+      <p>Go with B, one line. Career Clarity is a reading product, and B is the only option where the art does a job in the journey rather than decorating it: the same pen underlines your answers, the thread runs from story to story, and the reflection shows the marks your stories left before the line comes to rest. It stays the calmest beside long text, it fits the design guide's "good long read with a pencil beside it" idea, and it is the smallest and lowest-risk build.</p>
+      <p>The honest catch: B on its own reads less young than C. If, looking at the three side by side, C is the one that makes you think "students would like this", pick C instead and we thin out its Explore hero so it sits further from the headline. A is the warmest of the three, but it costs the most illustration time for each new role.</p>
+    </div>
+  </section>
+</div>
+</body>
+</html>

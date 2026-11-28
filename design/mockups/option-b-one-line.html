@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option B, one line</title>
+<style>
+@font-face { font-family: 'Lora Variable'; font-style: normal; font-display: block; font-weight: 400 700; src: url(fonts/lora-latin-wght-normal.woff2) format('woff2-variations'); }
+@font-face { font-family: 'Lora Variable'; font-style: italic; font-display: block; font-weight: 400 700; src: url(fonts/lora-latin-wght-italic.woff2) format('woff2-variations'); }
+@font-face { font-family: 'Work Sans Variable'; font-style: normal; font-display: block; font-weight: 100 900; src: url(fonts/work-sans-latin-wght-normal.woff2) format('woff2-variations'); }
+:root {
+  color-scheme: light;
+  --porcelain: #f7f1e7; --sand-clay: #e8d8be; --soft-taupe: #b7a087;
+  --ocean-deep: #123b5d; --ocean-navy: #0d2340; --action-blue: #1f5f8b;
+  --support-blue: #4a7ea1; --terracotta: #e4b39a; --body-blue: #2c4a66;
+  --bg: #f7f1e7; --surface: #fdf9f1; --surface-sunken: #efe6d6;
+  --text-heading: #0d2340; --text-body: #2c4a66; --text-muted: #526a81; --text-accent: #8f5538; --link: #1f5f8b;
+  --primary: #1f5f8b; --primary-hover: #17496c; --primary-pressed: #123b5d; --on-primary: #f9f5ee; --focus-ring: #1f5f8b;
+  --border: #dacdbc; --border-strong: #c7b49f; --border-control: #857059; --accent-line: #b4785a;
+  --selected-bg: #dde9f1; --selected-border: #123b5d; --hover-bg: #efe6d6;
+  --font-display: 'Lora Variable', ui-serif, Georgia, serif;
+  --font-text: 'Work Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --text-sm: 0.875rem; --text-base: 1rem; --text-read: 1.125rem; --text-h3: 1.25rem; --text-h2: 1.5rem; --text-h1: 1.875rem;
+  --lh-tight: 1.2; --lh-heading: 1.3; --lh-ui: 1.5; --lh-read: 1.7; --measure: 38rem;
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4rem;
+  --radius-md: 0.5rem; --radius-lg: 0.75rem; --radius-full: 999px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-art: cubic-bezier(0.22, 0.75, 0.25, 1); /* slower settle for artwork, still no overshoot */
+  --tabbar-h: 3.5rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text-body); font-family: var(--font-text); font-size: var(--text-base); line-height: var(--lh-ui); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+h1, h2, h3, p, ul, ol, fieldset, legend { margin: 0; padding: 0; }
+ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+h1, h2, h3, .hook { font-family: var(--font-display); font-weight: 500; line-height: var(--lh-heading); color: var(--text-heading); text-wrap: balance; }
+h1 { font-size: var(--text-h1); line-height: var(--lh-tight); }
+h2 { font-size: var(--text-h2); } h3 { font-size: var(--text-h3); }
+.hook { font-style: italic; font-size: var(--text-read); line-height: var(--lh-ui); }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+.meta { font-size: var(--text-sm); color: var(--text-muted); }
+.lead { font-size: var(--text-read); }
+.prose { font-size: var(--text-read); line-height: var(--lh-read); }
+.prose > * + * { margin-top: var(--s-4); }
+.icon-line { display: flex; gap: var(--s-2); align-items: flex-start; } .icon-line .icon { margin-top: 2px; flex: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 44px; padding: var(--s-2) 1.25rem; border: 1px solid transparent; border-radius: var(--radius-md); font-weight: 500; line-height: var(--lh-tight); cursor: pointer; text-decoration: none; transition: background-color 120ms var(--ease); }
+.btn--primary { background: var(--primary); color: var(--on-primary); } .btn--primary:hover { background: var(--primary-hover); }
+.btn--secondary { background: var(--surface); border-color: var(--border-control); color: var(--text-heading); } .btn--secondary:hover { background: var(--hover-bg); }
+.btn--main { min-height: 48px; width: 100%; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* ---------- The mockup page around the frames ---------- */
+.doc { max-width: 78rem; margin: 0 auto; padding: var(--s-6) var(--s-5) var(--s-8); }
+.doc-head { max-width: 46rem; display: grid; gap: var(--s-4); margin-bottom: var(--s-7); }
+.doc-head .back { font-size: var(--text-sm); }
+.doc-head h1 { font-size: 2.25rem; }
+.doc-head .controls { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+.doc-section { margin-top: var(--s-7); }
+.doc-section > h2 { font-size: var(--text-h3); margin-bottom: var(--s-2); }
+.doc-section > p { max-width: 46rem; margin-bottom: var(--s-5); }
+.frames { display: flex; flex-wrap: wrap; gap: var(--s-6); align-items: flex-start; }
+.frame-cap { font-size: var(--text-sm); color: var(--text-muted); margin-top: var(--s-2); max-width: 376px; }
+
+.phone { position: relative; width: 376px; height: 756px; border: 8px solid var(--ocean-navy); border-radius: 36px; overflow: hidden; background: var(--bg); }
+.screen { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding-bottom: calc(var(--tabbar-h) + var(--s-4)); scrollbar-width: none; }
+.screen::-webkit-scrollbar { display: none; }
+@media (max-width: 420px) {
+  .doc { padding-inline: 0; } .doc-head, .doc-section > h2, .doc-section > p, .frame-cap { padding-inline: var(--s-4); }
+  .phone { width: 100%; border: 0; border-radius: 0; border-block: 1px solid var(--border-strong); }
+  .frames > figure { width: 100%; }
+}
+
+/* ---------- App chrome inside a frame ---------- */
+.app-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-2) var(--s-4); border-bottom: 1px solid var(--border); }
+.wordmark { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; font-family: var(--font-display); font-weight: 500; font-size: var(--text-h3); line-height: var(--lh-tight); color: var(--text-heading); text-decoration: none; }
+.wordmark::before { content: ''; width: 3px; height: 1.25rem; border-radius: var(--radius-full); background: var(--accent-line); }
+.save-line { font-size: var(--text-sm); color: var(--text-muted); padding-left: calc(3px + var(--s-2)); margin-top: -10px; padding-bottom: var(--s-1); }
+.header-link { font-weight: 500; color: var(--text-body); }
+.app-main { padding: var(--s-5) var(--s-4) var(--s-7); }
+.app-main > * + * { margin-top: var(--s-2); }
+.app-main .gap { margin-top: var(--s-7); }
+.app-main .gap-sm { margin-top: var(--s-5); }
+.tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: var(--tabbar-h); display: flex; background: var(--surface); border-top: 1px solid var(--border-strong); z-index: 2; }
+.tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: var(--text-sm); line-height: var(--lh-tight); color: var(--text-body); text-decoration: none; font-weight: 500; border-top: 3px solid transparent; margin-top: -1px; }
+.tabbar a[aria-current] { color: var(--text-heading); font-weight: 600; border-top-color: var(--primary); }
+.progress { display: flex; gap: 4px; margin-top: var(--s-1); } .progress span { width: 32px; height: 6px; border-radius: var(--radius-full); border: 1px solid var(--border-control); } .progress span.on { background: var(--primary); border-color: var(--primary); }
+
+.option-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); }
+.option { position: relative; display: flex; align-items: center; gap: 0.375rem; min-height: 48px; padding: var(--s-2) 0.25rem; background: var(--surface); border: 1px solid var(--border-control); border-radius: var(--radius-md); color: var(--text-heading); line-height: var(--lh-tight); cursor: pointer; overflow: hidden; transition: background-color 120ms var(--ease); }
+.option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.option__ring { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--border-control); background: var(--surface); color: transparent; display: grid; place-items: center; }
+.option:has(:checked) { background: var(--selected-bg); border-color: var(--selected-border); box-shadow: inset 0 0 0 1px var(--selected-border); font-weight: 600; }
+.option:has(:checked) .option__ring { background: var(--selected-border); border-color: var(--selected-border); color: var(--on-primary); }
+.option:has(:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.reaction legend { font-weight: 500; color: var(--text-heading); margin-bottom: var(--s-3); }
+
+.card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
+.card-body { padding: 20px; display: grid; gap: var(--s-2); }
+.card-art { background: var(--surface-sunken); border-bottom: 1px solid var(--border); }
+.card-art svg { width: 100%; height: auto; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--s-5); }
+@media (max-width: 420px) { .cards { padding-inline: var(--s-4); } }
+
+.desk-wrap { overflow-x: auto; padding-bottom: var(--s-2); }
+.desk { width: 1100px; height: 680px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg); position: relative; }
+.desk .bar { height: 28px; background: var(--surface-sunken); border-bottom: 1px solid var(--border); }
+.desk .app-head { padding: var(--s-2) var(--s-6); justify-content: flex-start; gap: var(--s-6); }
+.desk nav { display: flex; gap: var(--s-5); margin-right: auto; }
+.desk nav a { color: var(--text-body); text-decoration: none; font-weight: 500; padding-block: 10px; border-bottom: 2px solid transparent; }
+.desk nav a[aria-current] { color: var(--text-heading); border-bottom-color: var(--accent-line); }
+.desk h1 { font-size: 2.5rem; }
+.desk .h2 { font-size: 1.75rem; }
+
+.art { pointer-events: none; }
+.art svg { width: 100%; height: auto; overflow: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Option B artwork ---------- */
+
+.opt-b .ln { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.opt-b.play .ln { animation: b-draw var(--t) cubic-bezier(0.45, 0.05, 0.3, 1) var(--d) both; }
+@keyframes b-draw { from { stroke-dashoffset: 1; } }
+.opt-b .dot { transform-box: fill-box; transform-origin: center; }
+.opt-b.play .dot { animation: b-dot 900ms var(--ease-art) var(--d) both; }
+@keyframes b-dot { from { opacity: 0; transform: scale(0.4); } }
+/* Moving on: the line pulls through to the right and the next one draws in from the left. */
+.opt-b.play .motif.leave .ln { animation: b-pull 500ms cubic-bezier(0.5, 0, 0.75, 0) both; }
+@keyframes b-pull { to { stroke-dashoffset: -1; } }
+.opt-b.play .motif.leave .dot { animation: b-out 300ms ease-in both; }
+@keyframes b-out { to { opacity: 0; } }
+
+.art-hero, .art-end { margin-top: var(--s-4); }
+.art-story { margin: var(--s-5) calc(-1 * var(--s-4)) var(--s-2); }
+.motif { display: none; } .motif.on { display: block; }
+.desk .art-band { margin-top: var(--s-5); }
+.desk-col { max-width: 38rem; margin: var(--s-2) auto 0; padding-bottom: var(--s-6); }
+.desk-col .h2 { margin-top: var(--s-6) !important; }
+
+/* Reaction: the answer you pick is underlined by the same pen. */
+.pen { position: absolute; left: 30px; right: 10px; bottom: 7px; height: 8px; width: auto; opacity: 0; }
+.pen path { fill: none; stroke: #8f5538; stroke-width: 1.75; stroke-linecap: round; stroke-dasharray: 1 1; vector-effect: non-scaling-stroke; }
+.option:has(:checked) .pen { opacity: 1; }
+.option:has(:checked) .pen path { animation: b-draw 600ms cubic-bezier(0.45, 0.05, 0.3, 1) both; }
+
+</style>
+</head>
+<body class="play opt-b">
+
+<div class="doc">
+  <header class="doc-head">
+    <a class="back" href="index.html">All three options</a>
+    <h1>Option B. One line</h1>
+    <p>One hand-drawn pen line in terracotta ink, with lots of open space and a single terracotta dot in each picture. On Explore the line is a horizon with a loop in it and the dot is the sun. On each story the same line draws a small hint of the work, and the dot marks the part that matters. On the reflection the line carries a mark from each story you read and comes to rest. Art sits in its own band above the headline and at the top of each story, and never behind story text, job facts or forms. The line draws itself once when a screen opens (two to three seconds), then stays still; there is no motion at rest. When you answer, the same pen underlines your answer. When you move on, the line pulls through to the right and the next one draws in from the left, so it reads as one thread through the journey. No extra hue. Effort to build: small. Each motif is one SVG path and a dot, and the motion is one CSS rule; drawing 24 good lines is the main work.</p>
+    <div class="controls">
+      <button class="btn btn--secondary" id="replay" type="button">Replay animation</button>
+      <span class="meta">Inside the story phone, answer the question or press Read the next story to see the change between stories.</span>
+    </div>
+  </header>
+
+  <section class="doc-section">
+    <h2>On a phone</h2>
+    <p>Explore on a first visit, a story page inside a set of three, and the top of the personal reflection.</p>
+    <div class="frames">
+      <figure style="margin:0">
+        <div class="phone" id="f-explore"><div class="screen"><header class="app-head"><div><a class="wordmark" href="#">Career Clarity</a><p class="save-line">Saved on this browser</p></div><a class="header-link" href="#">Settings</a></header>
+          <div class="art art-hero" aria-hidden="true"><svg viewBox="0 0 360 140"  fill="none" stroke="#8f5538" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+  <circle class="dot" cx="292" cy="44" r="13" fill="#e4b39a" stroke="none" style="--d:2.5s"/>
+  <path class="ln" pathLength="1" d="M-4 108 C 30 108, 52 100, 84 102 C 116 104, 132 112, 150 100 C 168 88, 170 64, 154 62 C 138 60, 136 84, 156 88 C 186 94, 204 54, 236 52 C 268 50, 280 104, 318 104 C 336 104, 350 104, 364 104" style="--t:2.8s;--d:0s"/></svg></div>
+          <main class="app-main">
+            <h1>Would this kind of day suit you?</h1>
+            <p class="lead">Read one working day. Notice what pulls you in and what would wear you down.</p>
+            <h2 class="gap">Quality engineer</h2>
+            <p>Manufacturing team</p>
+            <p class="meta icon-line"><svg class="icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9.25v4.25M10 6.5v.25"/></svg><span>Illustrative example - not an employee interview. About 1 minute to read.</span></p>
+            <p class="hook gap-sm">A small pattern can explain a stubborn problem.</p>
+            <div class="prose gap-sm"><p>I am a quality engineer at a manufacturer. My morning starts with reports of products that did not meet a specification. I look for patterns: is the same fault appearing on one production line or with one supplier? I check the measurements, talk with the people making the product, and help work out what to change.</p><p>Later, I write up what we found and how we will check whether the fix worked.</p></div>
+          </main></div><nav class="tabbar" aria-label="Primary"><a href="#" aria-current="page"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M12.9 7.1 11.4 11.4 7.1 12.9 8.6 8.6Z"/></svg>Explore</a><a href="#"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5h8.5M8 10h8.5M8 14.5h8.5M3.75 5.5h.5M3.75 10h.5M3.75 14.5h.5"/></svg>My clues</a><a href="#"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17.25V3.5M5 4h9.5l-2 3.25 2 3.25H5"/></svg>Next step</a></nav></div>
+        <figcaption class="frame-cap">Explore, first visit</figcaption>
+      </figure>
+
+      <figure style="margin:0">
+        <div class="phone" id="f-story"><div class="screen" id="story-screen"><header class="app-head"><div><a class="wordmark" href="#">Career Clarity</a><p class="save-line">Saved on this browser</p></div><a class="header-link" href="#">Settings</a></header>
+          <main class="app-main">
+            <p class="meta" id="st-count">Story 1 of 3</p>
+            <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+            <div class="art art-story" aria-hidden="true" id="story-art"><div class="motif on" data-k="nurse"><svg viewBox="0 0 320 120"  fill="none" stroke="#8f5538" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="ln" pathLength="1" d="M0 84 H52 c 10.8 0 24.3 -10.8 21.6 -24.3 c -1.4 -12.2 -17.6 -10.8 -16.2 5.4 c 1.4 13.5 13.5 18.9 27 18.9 c 10.8 0 24.3 -10.8 21.6 -24.3 c -1.4 -12.2 -17.6 -10.8 -16.2 5.4 c 1.4 13.5 13.5 18.9 27 18.9 c 10.8 0 24.3 -10.8 21.6 -24.3 c -1.4 -12.2 -17.6 -10.8 -16.2 5.4 c 1.4 13.5 13.5 18.9 27 18.9 c 10.8 0 24.3 -10.8 21.6 -24.3 c -1.4 -12.2 -17.6 -10.8 -16.2 5.4 c 1.4 13.5 13.5 18.9 27 18.9 h22 c 10.8 0 24.3 -10.8 21.6 -24.3 c -1.4 -12.2 -17.6 -10.8 -16.2 5.4 c 1.4 13.5 13.5 18.9 27 18.9 c 10.8 0 24.3 -10.8 21.6 -24.3 c -1.4 -12.2 -17.6 -10.8 -16.2 5.4 c 1.4 13.5 13.5 18.9 27 18.9 H320" style="--t:2.2s;--d:0s"/>
+  <circle class="dot" cx="242" cy="40" r="5" fill="#e4b39a" stroke="none" style="--d:2s"/></svg></div><div class="motif" data-k="plumber"><svg viewBox="0 0 320 120"  fill="none" stroke="#8f5538" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="ln" pathLength="1" d="M0 30 H130 q16 0 16 16 v10 q0 16 16 16 H240 q14 0 14 14 v4" style="--t:2.2s;--d:0s"/>
+  <circle class="dot" cx="254" cy="102" r="5.5" fill="#e4b39a" stroke="none" style="--d:2.1s"/></svg></div><div class="motif" data-k="minister"><svg viewBox="0 0 320 120"  fill="none" stroke="#8f5538" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="ln" pathLength="1" d="M0 92 H44 c 7.2 0 16.2 -7.2 14.4 -16.2 c -0.9 -8.1 -11.7 -7.2 -10.8 3.6 c 0.9 9 9 12.6 18 12.6 H96 c 8.8 0 19.8 -8.8 17.6 -19.8 c -1.1 -9.9 -14.3 -8.8 -13.2 4.4 c 1.1 11 11 15.4 22 15.4 H140 c 17.6 0 39.6 -17.6 35.2 -39.6 c -2.2 -19.8 -28.6 -17.6 -26.4 8.8 c 2.2 22 22 30.8 44 30.8 H236 c 7.2 0 16.2 -7.2 14.4 -16.2 c -0.9 -8.1 -11.7 -7.2 -10.8 3.6 c 0.9 9 9 12.6 18 12.6 H320" style="--t:2.6s;--d:0s"/>
+  <circle class="dot" cx="161" cy="58" r="6" fill="#e4b39a" stroke="none" style="--d:2.4s"/></svg></div></div>
+            <h1 id="st-role">Registered nurse</h1>
+            <p id="st-setting">Hospital inpatient unit</p>
+            <p class="meta icon-line"><svg class="icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9.25v4.25M10 6.5v.25"/></svg><span>Illustrative example - not an employee interview. About 1 minute to read.</span></p>
+            <p class="hook gap-sm" id="st-hook">A moving list, checked twice.</p>
+            <div class="prose gap-sm" id="st-prose"><p>I am a registered nurse on a hospital unit in this fictional example. My twelve-hour shift starts with a handoff from the night nurse about each of my patients. Then the day is a moving list: checking on people, giving what has been ordered, recording what I see, and answering call lights. I check each record twice before I act, because mistakes matter here.</p><p>A discharge, a new admission and a worried family member arrive in the same hour. I eat lunch late and chart at a computer in the hallway.</p></div>
+            <h2 class="gap" id="want">Would you want this in your day?</h2>
+            <p>About this example only. Every answer is optional and saves as you choose it.</p>
+            <fieldset class="reaction gap-sm"><legend id="st-act">Check each record twice before acting</legend>
+              <div class="option-row"><label class="option"><input type="radio" name="r" value="yes"><span class="option__ring" aria-hidden="true"><svg class="icon" width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg></span><span>Yes</span><svg class="pen" viewBox="0 0 60 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 5 C 14 2, 30 7, 58 3"/></svg></label><label class="option"><input type="radio" name="r" value="no"><span class="option__ring" aria-hidden="true"><svg class="icon" width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg></span><span>No</span><svg class="pen" viewBox="0 0 60 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 5 C 14 2, 30 7, 58 3"/></svg></label><label class="option"><input type="radio" name="r" value="not_sure"><span class="option__ring" aria-hidden="true"><svg class="icon" width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg></span><span>Not sure</span><svg class="pen" viewBox="0 0 60 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 5 C 14 2, 30 7, 58 3"/></svg></label></div>
+            </fieldset>
+            <div class="gap"><button class="btn btn--primary btn--main" id="next" type="button">Read the next story</button></div>
+          </main></div><nav class="tabbar" aria-label="Primary"><a href="#" aria-current="page"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M12.9 7.1 11.4 11.4 7.1 12.9 8.6 8.6Z"/></svg>Explore</a><a href="#"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5h8.5M8 10h8.5M8 14.5h8.5M3.75 5.5h.5M3.75 10h.5M3.75 14.5h.5"/></svg>My clues</a><a href="#"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17.25V3.5M5 4h9.5l-2 3.25 2 3.25H5"/></svg>Next step</a></nav></div>
+        <figcaption class="frame-cap">A story page. Scroll inside it to answer, then read the next story.</figcaption>
+      </figure>
+
+      <figure style="margin:0">
+        <div class="phone" id="f-reflection"><div class="screen"><header class="app-head"><div><a class="wordmark" href="#">Career Clarity</a><p class="save-line">Saved on this browser</p></div><a class="header-link" href="#">Settings</a></header>
+          <div class="art art-end" aria-hidden="true"><svg viewBox="0 44 360 92"  fill="none" stroke="#8f5538" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="ln" pathLength="1" d="M-4 104 H40 c 7.2 0 16.2 -7.2 14.4 -16.2 c -0.9 -8.1 -11.7 -7.2 -10.8 3.6 c 0.9 9 9 12.6 18 12.6 c 7.2 0 16.2 -7.2 14.4 -16.2 c -0.9 -8.1 -11.7 -7.2 -10.8 3.6 c 0.9 9 9 12.6 18 12.6 H104 q10 0 10 -10 v-6 q0 -10 10 -10 H140 q10 0 10 10 v6 q0 10 10 10 H184 c 12.8 0 28.8 -12.8 25.6 -28.8 c -1.6 -14.4 -20.8 -12.8 -19.2 6.4 c 1.6 16 16 22.4 32 22.4 H262" style="--t:3.2s;--d:0s"/>
+  <circle class="dot" cx="278" cy="104" r="6" fill="#e4b39a" stroke="none" style="--d:3.2s"/></svg></div>
+          <main class="app-main">
+            <h1>Your personal reflection</h1>
+            <p class="meta">As of November 28, 2026</p>
+            <p class="lead gap-sm">These are possibilities to think about, drawn from what you said and entered. They are not a verdict on you or on any career.</p>
+            <h2 class="gap">In short</h2>
+            <div class="prose"><p>You said Yes to "Investigating problems" in general. You put it first among what matters to you. You said Yes to "Creating and revising" in general.</p></div>
+          </main></div><nav class="tabbar" aria-label="Primary"><a href="#"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M12.9 7.1 11.4 11.4 7.1 12.9 8.6 8.6Z"/></svg>Explore</a><a href="#"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5h8.5M8 10h8.5M8 14.5h8.5M3.75 5.5h.5M3.75 10h.5M3.75 14.5h.5"/></svg>My clues</a><a href="#" aria-current="page"><svg class="icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17.25V3.5M5 4h9.5l-2 3.25 2 3.25H5"/></svg>Next step</a></nav></div>
+        <figcaption class="frame-cap">The reflection, where the journey arrives</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="doc-section">
+    <h2>One motif per role, on library cards</h2>
+    <p>Quality engineer: a steady rhythm with one bump out of line. Registered nurse: rounds of loops, the last two close together, checked twice. Plumber: a pipe run that ends in a drop. Graphic designer: a frame, a circle and a second draft. Campus minister: small loops, then a wide one round a warm centre. Firefighter: a climb, then a long walk back down.</p>
+    <div class="cards" id="motifs">
+      <article class="card"><div class="card-art art" aria-hidden="true"><svg viewBox="0 0 320 120"  fill="none" stroke="#8f5538" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="ln" pathLength="1" d="M0 84 H70 q11 -18 22 0 q11 -18 22 0 q11 -18 22 0 q11 -44 22 0 q11 -18 22 0 q11 -18 22 0 q11 -18 22 0 H320" style="--t:2.2s;--d:0s"/>
+  <circle class="dot" cx="147" cy="30" r="5" fill="#e4b39a" stroke="none" style="--d:2s"/></svg></div><div class="card-body"><h3><a href="#">Quality engineer</a></h3><p>Manufacturing team</p><p class="hook">A small pattern can explain a stubborn problem.</p><p class="meta icon-line"><svg class="icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9.25v4.25M10 6.5v.25"/></svg><span>Illustrative example. About 1 minute to read.</span></p></div></article>
+      <article class="card"><div class="card-art art" aria-hidden="true"><svg viewBox="0 0 320 120"  fill="none" stroke="#8f5538" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="ln" pathLength="1" d="M0 84 H52 c 10.8 0 24.3 -10.8 21.6 -24.3 c -1.4 -12.2 -17.6 -10.8 -16.2 5.4 c 1.4 13.5 13.5 18.9 27 18.9 c 10.8 0 24.3 -10.8 21.6 -24.3 c -1.4 -12.2 -17.6 -10.8 -16.2 5.4 c 1.4 13.5 13.5 18.9 27 18.9 c 10.8 0 24.3 -10.8 21.6 -24.3 c -1.4 -12.2 -17.6 -10.8 -16.2 5.4 c 1.4 13.5 13.5 18.9 27 18.9 c 10.8 0 24.3 -10.8 21.6 -24.3 c -1.4 -12.2 -17.6 -10.8 -16.2 5.4 c 1.4 13.5 13.5 18.9 27 18.9 h22 c 10.8 0 24.3 -10.8 21.6 -24.3 c -1.4 -12.2 -17.6 -10.8 -16.2 5.4 c 1.4 13.5 13.5 18.9 27 18.9 c 10.8 0 24.3 -10.8 21.6 -24.3 c -1.4 -12.2 -17.6 -10.8 -16.2 5.4 c 1.4 13.5 13.5 18.9 27 18.9 H320" style="--t:2.2s;--d:0s"/>
+  <circle class="dot" cx="242" cy="40" r="5" fill="#e4b39a" stroke="none" style="--d:2s"/></svg></div><div class="card-body"><h3><a href="#">Registered nurse</a></h3><p>Hospital inpatient unit</p><p class="hook">A moving list, checked twice.</p><p class="meta icon-line"><svg class="icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9.25v4.25M10 6.5v.25"/></svg><span>Illustrative example. About 1 minute to read.</span></p></div></article>
+      <article class="card"><div class="card-art art" aria-hidden="true"><svg viewBox="0 0 320 120"  fill="none" stroke="#8f5538" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="ln" pathLength="1" d="M0 30 H130 q16 0 16 16 v10 q0 16 16 16 H240 q14 0 14 14 v4" style="--t:2.2s;--d:0s"/>
+  <circle class="dot" cx="254" cy="102" r="5.5" fill="#e4b39a" stroke="none" style="--d:2.1s"/></svg></div><div class="card-body"><h3><a href="#">Plumber</a></h3><p>Residential service and repair calls</p><p class="hook">The leak does not care that it is two in the morning.</p><p class="meta icon-line"><svg class="icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9.25v4.25M10 6.5v.25"/></svg><span>Illustrative example. About 1 minute to read.</span></p></div></article>
+      <article class="card"><div class="card-art art" aria-hidden="true"><svg viewBox="0 0 320 120"  fill="none" stroke="#8f5538" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="ln" pathLength="1" d="M0 92 H38 L36 32 L132 28 L136 92 L46 94 C 30 96, 28 110, 58 108 C 110 104, 160 96, 190 88 A28 28 0 0 1 190 32 A28 28 0 0 1 190 88 C 206 88, 226 96, 240 94 L 242 44 L 292 42 L 290 92 L 248 94 C 268 106, 300 102, 320 102" style="--t:2.6s;--d:0s"/>
+  <circle class="dot" cx="190" cy="60" r="5" fill="#e4b39a" stroke="none" style="--d:2.4s"/></svg></div><div class="card-body"><h3><a href="#">Graphic designer</a></h3><p>In-house design team</p><p class="hook">The first version is a way to begin a conversation.</p><p class="meta icon-line"><svg class="icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9.25v4.25M10 6.5v.25"/></svg><span>Illustrative example. About 1 minute to read.</span></p></div></article>
+      <article class="card"><div class="card-art art" aria-hidden="true"><svg viewBox="0 0 320 120"  fill="none" stroke="#8f5538" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="ln" pathLength="1" d="M0 92 H44 c 7.2 0 16.2 -7.2 14.4 -16.2 c -0.9 -8.1 -11.7 -7.2 -10.8 3.6 c 0.9 9 9 12.6 18 12.6 H96 c 8.8 0 19.8 -8.8 17.6 -19.8 c -1.1 -9.9 -14.3 -8.8 -13.2 4.4 c 1.1 11 11 15.4 22 15.4 H140 c 17.6 0 39.6 -17.6 35.2 -39.6 c -2.2 -19.8 -28.6 -17.6 -26.4 8.8 c 2.2 22 22 30.8 44 30.8 H236 c 7.2 0 16.2 -7.2 14.4 -16.2 c -0.9 -8.1 -11.7 -7.2 -10.8 3.6 c 0.9 9 9 12.6 18 12.6 H320" style="--t:2.6s;--d:0s"/>
+  <circle class="dot" cx="161" cy="58" r="6" fill="#e4b39a" stroke="none" style="--d:2.4s"/></svg></div><div class="card-body"><h3><a href="#">Youth or campus minister</a></h3><p>University campus ministry</p><p class="hook">The day starts late and has no clear end.</p><p class="meta icon-line"><svg class="icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9.25v4.25M10 6.5v.25"/></svg><span>Illustrative example. About 1 minute to read.</span></p></div></article>
+      <article class="card"><div class="card-art art" aria-hidden="true"><svg viewBox="0 0 320 120"  fill="none" stroke="#8f5538" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+  <path class="ln" pathLength="1" d="M0 100 H48 v-12 h14 v-12 h14 v-12 h14 v-12 h14 v-12 h14 H138 C 186 40, 206 100, 262 100 H320" style="--t:2.2s;--d:0s"/>
+  <circle class="dot" cx="126" cy="24" r="5" fill="#e4b39a" stroke="none" style="--d:2s"/></svg></div><div class="card-body"><h3><a href="#">Firefighter</a></h3><p>Suburban fire station, first year</p><p class="hook">Most of the alarms are not fires.</p><p class="meta icon-line"><svg class="icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9.25v4.25M10 6.5v.25"/></svg><span>Illustrative example. About 1 minute to read.</span></p></div></article>
+    </div>
+  </section>
+
+  <section class="doc-section">
+    <h2>On a laptop</h2>
+    <p>On a wide screen the line runs the full width above the reading column, like a rule in a magazine, and the text column sits below it untouched.</p>
+    <div class="desk-wrap"><div class="desk" id="f-desk"><div class="bar"></div>
+      <header class="app-head"><div><a class="wordmark" href="#">Career Clarity</a><p class="save-line">Saved on this browser</p></div>
+        <nav aria-label="Primary"><a href="#" aria-current="page">Explore</a><a href="#">My clues</a><a href="#">Next step</a></nav><a class="header-link" href="#">Settings</a></header>
+      <div class="art art-band" aria-hidden="true"><svg viewBox="0 0 1100 150"  fill="none" stroke="#8f5538" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+  <circle class="dot" cx="752" cy="40" r="16" fill="#e4b39a" stroke="none" style="--d:3s"/>
+  <path class="ln" pathLength="1" d="M-4 118 C 120 118, 200 108, 300 110 C 400 112, 430 122, 470 108 C 500 96, 504 70, 486 68 C 468 66, 466 92, 490 96 C 540 104, 600 52, 660 50 C 720 48, 760 112, 840 114 C 920 116, 1000 112, 1104 114" style="--t:3.4s;--d:0s"/></svg></div><div class="desk-col">
+  <h1>Would this kind of day suit you?</h1>
+  <p class="lead" style="margin-top:var(--s-2)">Read one working day. Notice what pulls you in and what would wear you down.</p>
+  <h2 class="h2" style="margin-top:var(--s-7)">Quality engineer</h2>
+  <p style="margin-top:var(--s-2)">Manufacturing team</p>
+  <div style="margin-top:var(--s-2)"><p class="meta icon-line"><svg class="icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.875" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="M10 9.25v4.25M10 6.5v.25"/></svg><span>Illustrative example - not an employee interview. About 1 minute to read.</span></p></div>
+  <p class="hook" style="margin-top:var(--s-5)">A small pattern can explain a stubborn problem.</p>
+  <div class="prose" style="margin-top:var(--s-5)"><p>I am a quality engineer at a manufacturer. My morning starts with reports of products that did not meet a specification. I look for patterns: is the same fault appearing on one production line or with one supplier? I check the measurements, talk with the people making the product, and help work out what to change.</p></div></div>
+    </div></div>
+  </section>
+</div>
+<script>
+
+const STORIES = [{"k":"nurse","role":"Registered nurse","setting":"Hospital inpatient unit","hook":"A moving list, checked twice.","paras":["I am a registered nurse on a hospital unit in this fictional example. My twelve-hour shift starts with a handoff from the night nurse about each of my patients. Then the day is a moving list: checking on people, giving what has been ordered, recording what I see, and answering call lights. I check each record twice before I act, because mistakes matter here.","A discharge, a new admission and a worried family member arrive in the same hour. I eat lunch late and chart at a computer in the hallway."],"act":"Check each record twice before acting"},{"k":"plumber","role":"Plumber","setting":"Residential service and repair calls","hook":"The leak does not care that it is two in the morning.","paras":["In this fictional example I am a service plumber for a small company, and this week I carry the on-call phone. It rings at two in the morning: water is coming through a kitchen ceiling. I shut off the supply, find the fitting that failed and work out what has to be opened to reach it.","The daytime calls are less dramatic. A water heater that has stopped heating. A drain line under a house, which means an hour on my back in a crawl space with a headlamp, mud and spiders."],"act":"Trace a leak back to the fitting that failed"},{"k":"minister","role":"Youth or campus minister","setting":"University campus ministry","hook":"The day starts late and has no clear end.","paras":["I serve with a campus ministry at a university in this fictional example. My day does not start early, but it runs late. I meet one student for coffee, listen to how his semester is going, and resist the urge to fix it for him. At lunch I set up a table outside the student center and start conversations with people who mostly keep walking.","In the evening I lead a small group discussion, after rearranging chairs and reheating donated pizza. Between those I answer messages and plan Thursday's large gathering."],"act":"Meet a student one to one and listen"}];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let at = 0;
+const $ = (id) => document.getElementById(id);
+function show(i) {
+  at = i; const s = STORIES[i];
+  $('st-count').textContent = 'Story ' + (i + 1) + ' of 3';
+  document.querySelectorAll('#f-story .progress span').forEach((el, j) => el.classList.toggle('on', j <= i));
+  $('st-role').textContent = s.role; $('st-setting').textContent = s.setting; $('st-hook').textContent = s.hook; $('st-act').textContent = s.act;
+  $('st-prose').innerHTML = s.paras.map((p) => '<p>' + p + '</p>').join('');
+  $('next').textContent = i < 2 ? 'Read the next story' : 'See what you noticed';
+  document.querySelectorAll('#f-story input').forEach((el) => (el.checked = false));
+  document.querySelectorAll('#story-art .motif').forEach((m) => m.classList.toggle('on', m.dataset.k === s.k));
+}
+$('next').addEventListener('click', () => {
+  $('story-screen').scrollTop = 0;
+  const cur = document.querySelector('#story-art .motif.on');
+  cur.classList.add('leave');
+  setTimeout(() => { cur.classList.remove('leave'); show((at + 1) % 3); }, reduce ? 0 : 520);
+});
+$('replay').addEventListener('click', () => {
+  document.body.classList.remove('play'); void document.body.offsetWidth; document.body.classList.add('play');
+  document.querySelectorAll('.screen').forEach((s) => (s.scrollTop = 0)); show(0);
+});
+
+</script>
+</body>
+</html>
