@@ -1,6 +1,6 @@
 # Checkpoint
 
-**Status: VERIFIED_LOCAL / HOSTING_BLOCKED.** Updated 2026-11-28 (wording pass in the working tree on `d82ae4b`, uncommitted, awaiting JR's screenshot approval). Built and checked on this machine only; nothing is pushed or hosted. Evidence is in `VERIFY.md`.
+**Status: VERIFIED_LOCAL / HOSTING_BLOCKED.** Updated 2026-11-28 (story endings in the working tree on `a4e8cbe`, uncommitted). Built and checked on this machine only; nothing is pushed or hosted. Evidence is in `VERIFY.md`.
 
 ## Done
 - Revision 3 build pack (2a41d97) and JR's revision 4 decisions (`docs/FOUNDER_DECISIONS_REV4.md`); plan in `docs/BUILD_PLAN.md`.
@@ -26,10 +26,11 @@
   - Art is data (`src/ui/art/roleArt.ts`) drawn by `src/ui/art/Art.tsx`, styled in `src/ui/styles/art.css`; rules in `docs/DESIGN_GUIDE.md` section 11. No wording, rule or data changed.
   - 262 unit tests, 39 browser tests (78 results), 51 screenshots regenerated. Before/after images for JR were made outside the repo.
 
-- Wording, cohesion and accuracy pass (2026-11-28, working tree on `d82ae4b`, not committed): verified findings from four reviews, seed corrections layered as `seedOverrides`, "Social worker" rename, support raising in one campus ministry story. 275 unit tests, 78 browser results, screenshots regenerated. Details in `CONTENT_REVIEW.md`.
+- Wording, cohesion and accuracy pass (2026-11-28, approved by JR, committed in `a4e8cbe`): verified findings from four reviews, seed corrections layered as `seedOverrides`, "Social worker" rename, support raising in one campus ministry story. 275 unit tests, 78 browser results, screenshots regenerated. Details in `CONTENT_REVIEW.md`.
+- Story endings (2026-11-28, working tree on `a4e8cbe`, not committed): **direction approved by JR and applied** to all 48 stories, with "not guidance" lines under 22 of them. 277 unit tests, 78 browser results, screenshots regenerated. `docs/review/endings.md`.
 
 ## Remaining
-0. **The wording pass awaits JR's screenshot approval** (uncommitted; before and after images were made outside the repo). Story endings: proposals are with JR and nothing is applied. Revision 5 is approved; its BLS figures still want a human check against the live table (`CONTENT_REVIEW.md`).
+0. **Story endings are uncommitted**; one before and after image was made outside the repo. Revision 5 is approved; its BLS figures still want a human check against the live table (`CONTENT_REVIEW.md`).
 1. **Founder screenshot approval.** JR has not seen the screens. Open `docs/screenshots/` for him before calling any visible work done.
 2. **Human content review.** No one who does this work has read any story, people moment, scenario or taster. The list to start from is in `CONTENT_REVIEW.md`.
 3. **GitHub repository:** none yet. Create a private `jr-betterportion` repository when JR asks; the first push will be the first CI run.
@@ -39,7 +40,7 @@
 
 ## To resume
 - `npm ci`, then the commands in `README.md` ("Check it"). The browser tests need port 4173 free.
-- The wording pass is uncommitted on top of `d82ae4b`. Do not discard the working tree.
+- The story endings are uncommitted on top of `a4e8cbe`. Do not discard the working tree.
 
 ## Not decided / later
 - Hosting: local only by founder decision. `DEPLOYMENT.md` says what it would take.

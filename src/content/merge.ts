@@ -109,7 +109,7 @@ export function mergeContent(seedRaw: unknown, rev4Raw: unknown, onetRaw: unknow
     broadeningRoleOrder: rev4.broadeningRoleOrder,
     sources: [...seed.sources, ...rev4.sources],
     roles: [...fixed.roles, ...rev4.roles],
-    stories: [...fixed.stories, ...rev4.stories],
+    stories: [...fixed.stories, ...rev4.stories].map((s) => ({ ...s, notice: rev4.storyNotices[s.id] })),
     experiments: [
       ...fixed.experiments.map((e) =>
         e.id === CONVERSATION_EXPERIMENT_ID
@@ -126,7 +126,10 @@ export function mergeContent(seedRaw: unknown, rev4Raw: unknown, onetRaw: unknow
     noTaskMixMatching: rev4.noTaskMixMatching,
     onet,
     outlook,
-    overrideProblems: fixed.problems,
+    overrideProblems: [
+      ...fixed.problems,
+      ...Object.keys(rev4.storyNotices).filter((storyId) => ![...seed.stories, ...rev4.stories].some((s) => s.id === storyId)).map((storyId) => `storyNotices: unknown story "${storyId}"`),
+    ],
   };
 }
 

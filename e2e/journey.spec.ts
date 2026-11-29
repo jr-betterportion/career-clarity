@@ -12,7 +12,7 @@ test('P01 P02 P03 P09 P18 D01 R10: first visit, guided set of three, stable sess
   await go(page, '/');
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.getByText('I am a quality engineer at a manufacturer')).toBeVisible();
-  await expect(page.getByText('In this example, the work combines careful analysis')).toBeVisible(); // the last paragraph: the story is complete
+  await expect(page.getByText('On Thursday nothing failed inspection on that line')).toBeVisible(); // the last paragraph: the story is complete
   await expect(page.getByText('Illustrative example - not an employee interview')).toBeVisible();
   await expect(page.locator('main input, main select, main textarea')).toHaveCount(0);
   expect(await mainText(page)).not.toMatch(/sign in|log in|create an account|password/i);
@@ -187,6 +187,8 @@ test('R04 R07 C03: every story has a people moment with a reaction, labelled pro
     await go(page, `/story/${story.id}`);
     await expect(page.locator('h1')).toHaveText(role.title);
     await expect(page.getByText('Illustrative example - not an employee interview')).toBeVisible();
+    const notice = rev4.storyNotices[story.id];
+    if (notice) await expect(page.locator('.story-points')).toContainText(notice);
 
     // R04: exactly the story's own moment, with the four-way reaction.
     const moment = rev4.peopleMoments.find((m: { storyId: string }) => m.storyId === story.id);

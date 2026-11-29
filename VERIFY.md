@@ -1,8 +1,24 @@
 # Verification
 
-## Wording pass, 2026-11-28 (latest run)
+## Story endings, 2026-11-28 (latest run)
 
-Uncommitted working tree on `d82ae4b`. AC power, 13 GiB free, browser runs under `caffeinate -is`, same browser and Node as below.
+Uncommitted working tree on `a4e8cbe`. Laptop on battery (86% near the end), 14 GiB free, browser runs under `caffeinate -is`.
+
+| Command | Exit | Result |
+| --- | --- | --- |
+| `npm run lint` | 0 | no findings |
+| `npm run typecheck` | 0 | no findings |
+| `npm run test:unit` | 0 | 277 passed in 15 files |
+| `npm run validate:content` | 0 | `Content validation passed.` |
+| `npm run build` | 0 | built |
+| `npm run test:e2e` | 0 | 78 passed (2.0m) |
+| `node scripts/screenshots.mjs` | 0 | 51 screenshots written |
+
+The first browser run had 2 failures: `journey` still expected the old last paragraph of the first story. That expected string was updated and the story page test now also checks each story's "not guidance" line.
+
+## Wording pass, 2026-11-28
+
+Committed in `a4e8cbe`. AC power, 13 GiB free, browser runs under `caffeinate -is`, same browser and Node as below.
 
 | Command | Exit | Result |
 | --- | --- | --- |

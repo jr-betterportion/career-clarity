@@ -26,6 +26,32 @@ const isBlsUrl = (value: string) => {
 };
 const isDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
 
+/** Stories about medical, trade, repair, safety, emergency, crisis or money work. Each must keep its "not guidance" line. */
+const NEEDS_NOTICE = [
+  'bookkeeping_a',
+  'electrical_apprentice_a',
+  'electrical_apprentice_b',
+  'chemical_technician_a',
+  'physical_therapist_assistant_a',
+  'physical_therapist_assistant_b',
+  'shipping_inventory_clerk_a',
+  'registered_nurse_a',
+  'registered_nurse_b',
+  'social_worker_a',
+  'plumber_a',
+  'plumber_b',
+  'industrial_machinery_mechanic_a',
+  'industrial_machinery_mechanic_b',
+  'dental_hygienist_a',
+  'dental_hygienist_b',
+  'paramedic_a',
+  'paramedic_b',
+  'firefighter_a',
+  'firefighter_b',
+  'physician_assistant_a',
+  'physician_assistant_b',
+];
+
 export function checkContent(seedRaw: unknown, rev4Raw: unknown, onetRaw: unknown, outlookRaw: unknown): ContentReport {
   let content: Content;
   try {
@@ -172,6 +198,7 @@ function checkMerged(c: Content, seedRaw: unknown): string[] {
     if (words < c.limits.minStoryWords || words > c.limits.maxStoryWords) {
       fail(`${where}: narrative has ${words} words; limits are ${c.limits.minStoryWords}-${c.limits.maxStoryWords}`);
     }
+    if (NEEDS_NOTICE.includes(story.id) && !story.notice) fail(`${where}: needs its "not guidance" line in storyNotices`);
     if (story.humanReviewStatus !== 'not_reviewed') fail(`${where}: humanReviewStatus must stay "not_reviewed" until a person reviews it`);
     if (!/illustrative/i.test(story.provenanceLabel)) fail(`${where}: provenanceLabel does not say the story is illustrative`);
     const storyActivityFeatures = new Set(story.activities.map((a) => a.featureId));

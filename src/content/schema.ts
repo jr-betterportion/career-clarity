@@ -53,6 +53,8 @@ export const storySchema = z.object({
   variesByWorkplace: text,
   experimentIds: z.array(id).min(1),
   discoveryActivityFeatureIds: z.array(id).min(1),
+  /** Filled from rev4 `storyNotices`. */
+  notice: text.optional(),
 });
 
 export const experimentSchema = z.object({
@@ -128,6 +130,8 @@ export const rev4Schema = z.object({
   experiments: z.array(experimentSchema),
   conversationRoleIds: z.array(id),
   tasterPractice: z.record(z.string(), text),
+  /** One line per story that must say it is not guidance. Shown outside the narrator's voice. */
+  storyNotices: z.record(z.string(), text),
   /** Wording corrections laid over seed_content.json: in the role, story or task `id`, the text `from` reads `to`. */
   seedOverrides: z.array(z.strictObject({ id, from: text, to: text })),
   workplaceThemes: z.array(z.object({ id, label: text, interviewQuestion: text })).min(1),

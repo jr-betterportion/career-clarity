@@ -12,7 +12,7 @@ export function StoryBody({ story }: { story: Story }) {
   );
 }
 
-/** The four short closing points of a story. `level` keeps the page outline stepping by one. */
+/** The four short closing points of a story, then its "not guidance" line if it has one. `level` keeps the page outline stepping by one. */
 export function StoryPoints({ story, level: Heading = 'h2' }: { story: Story; level?: 'h2' | 'h3' }) {
   return (
     <div className="story-points">
@@ -27,6 +27,7 @@ export function StoryPoints({ story, level: Heading = 'h2' }: { story: Story; le
           <p>{text}</p>
         </section>
       ))}
+      {story.notice && <p className="meta">{story.notice}</p>}
     </div>
   );
 }

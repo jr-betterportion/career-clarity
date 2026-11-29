@@ -61,6 +61,8 @@ describe('content validation (C01, C02, C04, C05, R04, R08)', () => {
     ['a broadening order with a different first role', (f) => f.rev4.broadeningRoleOrder.reverse(), /first role must stay "quality_engineer"/],
     ['an override for an unknown id', (f) => f.rev4.seedOverrides.push({ id: 'nobody', from: 'a', to: 'b' }), /seedOverrides: unknown id "nobody"/],
     ['an override whose text is no longer there', (f) => f.rev4.seedOverrides.push({ id: 'bookkeeping_a', from: 'no such words', to: 'b' }), /seedOverrides bookkeeping_a: text not found/],
+    ['a medical story that lost its not-guidance line', (f) => delete f.rev4.storyNotices.registered_nurse_a, /story registered_nurse_a: needs its "not guidance" line/],
+    ['a not-guidance line for an unknown story', (f) => (f.rev4.storyNotices.nobody = 'Not advice.'), /storyNotices: unknown story "nobody"/],
   ];
   it.each(broken)('fails on %s', (_name, mutate, expected) => {
     const errors = errorsAfter(mutate);
@@ -82,7 +84,7 @@ describe('merged content and accessors', () => {
   it('merges revision 4 over the seed', () => {
     expect(content.roles).toHaveLength(24);
     expect(content.stories).toHaveLength(48);
-    expect(content.contentVersion).toBe('2026-11-28');
+    expect(content.contentVersion).toBe('2026-11-28.2');
     expect(content.broadeningRoleOrder).toHaveLength(24);
     expect(catalog.conversationPlanner().roleIds).toHaveLength(24);
     expect(new Set(catalog.conversationPlanner().roleIds)).toEqual(new Set(content.roles.map((r) => r.id)));

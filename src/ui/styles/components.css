@@ -305,6 +305,7 @@ input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; a
 .story-points { max-width: var(--measure); border-top: 1px solid var(--border); padding-top: var(--s-5); }
 .story-points > section + section { margin-top: var(--s-4); }
 .story-points p { margin-top: var(--s-1); }
+.story-points > .meta { margin-top: var(--s-4); }
 /* The way on, straight after the last thing the person does on a story. */
 .set-nav { border-top: 1px solid var(--border); padding-top: var(--s-5); }
 [aria-current='step'].btn--quiet { color: var(--text-heading); font-weight: 600; text-decoration: none; }

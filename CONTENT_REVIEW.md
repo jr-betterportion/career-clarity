@@ -1,6 +1,6 @@
 # Content review
 
-Written 2026-11-27, updated 2026-11-28 (wording pass). **No person who does any of this work has reviewed any of the content.** Every story is fictional and carries review status `not_reviewed`; the content check refuses a story marked otherwise. What follows says what the content is, what was checked and how, and what a human reviewer should look at first.
+Written 2026-11-27, updated 2026-11-28 (wording pass and story endings). **No person who does any of this work has reviewed any of the content.** Every story is fictional and carries review status `not_reviewed`; the content check refuses a story marked otherwise. What follows says what the content is, what was checked and how, and what a human reviewer should look at first.
 
 ## What is in the app
 
@@ -68,7 +68,8 @@ Four AI read-only reviews (seed text, revision 4, revision 5, interface) were ch
 
 - **Seed text is corrected without editing `data/seed_content.json`.** The corrections are the `seedOverrides` list in `data/rev4_content.json` (role, story or task id, old words, new words). The content check fails on an unknown id or on old words that are no longer there. Ids, kinds and feature tags cannot be changed this way. To undo one correction, delete its line. The source register and the seed file still show the old words.
 - **Renamed for readers, ids unchanged:** Social worker (was "Counselor or social worker", founder's decision), Customer service representative (was "support"), IT support specialist (was "IT user support specialist").
-- **Still open:** the last paragraph of all 48 stories still steps out of the narrator's voice (proposals are waiting for the founder); `shipping_inventory_clerk_b` still says "collection schedules" inside that paragraph; the label "Illustrative example - not an employee interview" keeps its hyphen because the design guide prescribes it.
+- **Story endings (applied 2026-11-28):** all 48 closing disclaimer paragraphs are replaced by endings in the narrator's voice; 16 end on the hard part alone (`docs/review/endings.md`). 22 stories keep a "not guidance" line under the story (`storyNotices`), and the content check fails if one of them loses it. The readable export carries no story text, so it carries no line. No one who does these jobs has read the new endings.
+- **Still open:** the label "Illustrative example - not an employee interview" keeps its hyphen because the design guide prescribes it.
 
 Sources opened on 2026-11-28 (through a summarising fetch tool unless noted, so check quoted words on the live page):
 
