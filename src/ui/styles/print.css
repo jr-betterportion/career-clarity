@@ -31,5 +31,9 @@
   .sections > * + * { margin-top: 18pt; }
   summary { text-decoration: none !important; font-weight: 600; }
   .disclosure__body { padding-left: 0; }
+  .print-sources { break-inside: avoid; break-before: avoid; }
+  .print-sources :is(p, a, summary, .disclosure__body, a[href^='http']::after) { font-size: 7.5pt; line-height: 1.3; }
+  .print-sources .disclosure__body > * + * { margin-top: 2pt; }
+  .print-sources summary { min-height: 0; padding: 0; }
   a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 9pt; word-break: break-all; }
 }

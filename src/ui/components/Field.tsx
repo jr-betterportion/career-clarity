@@ -68,7 +68,8 @@ export function TextArea({ label, hint, error, optional, wrapClassName, before, 
 }
 
 interface SelectProps extends FieldProps {
-  options: readonly { value: string; label: string }[];
+  /** Options sharing a `group` sit together under that name. */
+  options: readonly { value: string; label: string; group?: string }[];
   /** The first, empty choice ("Choose a role"). Omit when one option is always selected. */
   placeholder?: string;
 }
@@ -80,11 +81,16 @@ export function SelectField({ label, hint, error, optional, wrapClassName, befor
     <Frame {...{ id, label, hint, error, optional, wrapClassName, before }}>
       <select id={id} aria-describedby={describedBy} aria-invalid={error ? true : undefined} {...select}>
         {placeholder !== undefined && <option value="">{placeholder}</option>}
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
+        {[...new Set(options.map((option) => option.group))].map((group) => {
+          const items = options
+            .filter((option) => option.group === group)
+            .map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ));
+          return group === undefined ? items : <optgroup key={group} label={group}>{items}</optgroup>;
+        })}
       </select>
     </Frame>
   );

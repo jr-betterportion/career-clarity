@@ -1,6 +1,38 @@
 # Verification
 
-## Story endings, 2026-11-28 (latest run)
+## Research testing preparation, 2026-11-29 (latest run)
+
+Uncommitted working tree on `6c45f45` (branch `testing-ready`). Rerun after the risk-review fixes; laptop on battery (about 55% to 48%), about 13 GiB free, browser runs under `caffeinate -is`. Node 24.12.
+
+| Command | Exit | Result |
+| --- | --- | --- |
+| `npm run lint` | 0 | no findings |
+| `npm run typecheck` | 0 | no findings |
+| `npm run test:unit` | 0 | 300 passed in 16 files |
+| `npm run validate:content` | 0 | `Content validation passed.` |
+| `npm run build` | 0 | built (the script size warning remains) |
+| `npm run test:e2e` | 0 | 100 passed (50 tests at phone and desktop size) |
+| `node scripts/screenshots.mjs` | 0 | 51 screenshots written |
+| `E2E_WEBKIT=1 npx playwright test --project=webkit-iphone --project=webkit-mac` | 1 | 91 passed, 9 failed (below), with a temporary change to the test runner |
+
+**Research mode** is covered by `src/research/session.test.ts` (storage, idle time, event log, file opt-outs, the summary script and formula guarding) and `e2e/research.spec.ts` (off records and shows nothing; decline; a full session saved and cleared; stop and erase; delete everything). The fixed flaws are covered by `e2e/flaws.spec.ts`, `src/rules/wording.test.ts` and `src/state/actions.test.ts`.
+
+**Risk-review fixes** add tests for: the open-session question (by address and after 30 idle minutes), erasing reaching other tabs and a page restored from memory, numbered file names and the confirm before clearing, typed-word traces in advice ids and result dates, unchanged hidden-advice ids, the overview line break, and the summary script (newest save per code, damaged files, default folder, git refusal). With the open-session question and the other-tab listener switched off, the three new browser tests for them fail. In this research code's own new tests, the expected file name and the "Download started" wording were updated.
+
+**Assertions changed** in tests that existed before (none removed, skipped or loosened): `src/privacy.test.ts` still expects exactly two storage keys everywhere outside `src/research/`, and now also expects exactly one inside it. `src/state/store.test.ts` lists the new saved field `comparisonSecondOnly` among the fields that count as stored data.
+
+### WebKit
+
+Playwright 1.64.1 could not drive its WebKit build for macOS 14 (build 2251, frozen) as installed: opening a page hangs. For these runs only, two calls in the test runner inside `node_modules` were changed (an unknown `PushAPIEnabled` setting ignored; the older `Target.close` used to close a page) and the original files were restored afterwards (checksums matched). So `E2E_WEBKIT=1` will hang on this Mac with an unmodified install. This is an older WebKit than a current iPhone runs.
+
+- Found and fixed: Safari drew every dropdown 24px tall. Dropdowns are now drawn by the app in WebKit only; Chromium is unchanged.
+- No text field or dropdown is under 16px, so iPhone should not zoom on focus. Downloads (the session file, the text export, backups) started in WebKit.
+- Remaining failures on both profiles: two keyboard tests (Safari moves between links with Option+Tab, not Tab); `D06 D07` (Safari does not focus a button that is clicked, so focus does not return to it; checked by hand that it does when opened from the keyboard); `R09` (`page.pdf` exists only in Chromium, so printing from Safari is unchecked).
+- A WebKit run also reported a cancelled font request in `D02 D04 D07`; it passed three times when repeated (both times this was seen).
+
+---
+
+## Story endings, 2026-11-28
 
 Uncommitted working tree on `a4e8cbe`. Laptop on battery (86% near the end), 14 GiB free, browser runs under `caffeinate -is`.
 
@@ -76,7 +108,7 @@ The browser suite is 34 tests, each run at 360x740 (touch) and 1280x800, so 68 r
 
 **Earlier runs the same day (revision 4) did not pass, and why.** Before the revision 4 runs, eight full runs of the finished tests failed with between one and four tests timing out at the 90-second limit (a different set each time, never a failed assertion), and one never started. The power log (`pmset -g log`) shows the cause: the laptop was on battery at 1% charge and then, with its lid closed, went to sleep every few minutes; each failure lines up with a sleep. The two runs above each fell inside a period when it was awake (the second includes a 17-second sleep). A run on a machine that stays awake has not been done.
 
-**CI has not run.** `.github/workflows/ci.yml` (Node 22: `npm ci`, lint, typecheck, unit tests, content validation, build, install Chromium, browser tests) is written but there is no GitHub repository yet, so it has never executed. Node 22 itself was not used locally.
+**CI.** `.github/workflows/ci.yml` (Node 22: `npm ci`, lint, typecheck, unit tests, content validation, build, install Chromium, browser tests) passed on `main` of the public repository `jr-betterportion/career-clarity` on 2026-11-29 (commit `6c45f45`). It has not run on the uncommitted research work, or with `actions/checkout@v7` and `actions/setup-node@v7`. Node 22 was not used locally.
 
 ## Acceptance scenarios
 
@@ -137,7 +169,7 @@ The browser suite is 34 tests, each run at 360x740 (touch) and 1280x800, so 68 r
 | Q01 | e2e `quality` "Q01: the replace dialog opens at its top on a small phone, and large text or a narrow screen never spills an option or a tab label" (360x640; root font doubled at 360px; 320px); e2e `quality` "Q01 Q03 Q05: every route..." (25 routes with a full profile, 8 with nothing saved, opened panels and a dialog, at both sizes: one h1, no sideways overflow, no clipped control, targets at least 44px, text at least 14px) and "Q02 Q01: ...never sits under the tab bar". Screenshots looked at: see below | Pass | Looked at by Claude, not yet by the founder. Automated Chromium only |
 | Q02 | e2e `quality` "Q02: a reflection item is hidden and shown again from the keyboard..." (where focus lands after each Hide, Show again and Undo) and "Q02: on a phone the tab order follows the screen..."; e2e `quality` "Q02: automated accessibility scan (WCAG 2.0 to 2.2, A and AA)..." (axe-core, zero violations on every route, four intake panels and forms, a form error, open disclosures, the Undo toast, both dialogs) and "Q02 Q01: the core path works with the keyboard alone..." (skip link, story, reactions with Space and arrow keys, next story, My clues, add and reorder priorities, download a backup, open and leave the delete dialog) | Partly | No screen reader was used. Library filters and the taster's task ordering are real buttons and passed the scan, but were clicked, not driven from the keyboard, in tests. An automated scan finds only part of what WCAG covers |
 | Q03 | The fixture in `e2e/support.ts` on all 54 results; e2e `quality` "Q01 Q03 Q05" | Pass | |
-| Q04 | The command table above | Pass locally | CI never ran |
+| Q04 | The command table above | Pass locally | CI passed on `main`, not yet on this work |
 | Q05 | e2e `quality` "Q01 Q03 Q05" (asset paths absolute and served with the right type, deep link returns the app, every route reloaded in place); all browser tests run against `dist/` | Pass | The preview server's fallback, not a real host's |
 | Q06 | Not applicable: the founder decided this release is local only, and no authorized hosting target exists | Not run | No hosted preview exists |
 | Q07 | `README.md`, `VERIFY.md`, `CONTENT_REVIEW.md`, `DEPLOYMENT.md`, `CHECKPOINT.md` written 2026-11-27 | Done | Not read by a second reviewer |
@@ -221,22 +253,27 @@ Neither review, and none of the tests, covered: real phones or tablets; Safari, 
 
 ## Open observations
 
-1. **Wording.** A scenario whose title is itself in quotation marks is quoted twice in the reflection (`""Make it better""`). The sentence is built in the rules layer from the content file; it was left for a decision.
-2. **A saved comparison from an old backup is not shown until both stories are opened.** An existing unit test requires that Compare offers only stories the person has met, so this was left.
-3. **Compare, one example chosen.** A full pair is kept across a reload. When only the second example has been chosen, it comes back in the first position after a reload, because the saved list has no empty slot.
-4. **Compare on a phone.** The closed select shows the role title in full. When both settings of one role can be chosen, the setting is added in brackets and can be cut short; the line under the select gives it in full.
-5. **The reflection's detail repeats its overview.** The overview is built from the same statements as the sections below it, so a sentence such as "finishing unsure is a real result" can be read once in each.
+Fixed on 2026-11-29: words typed with their own quotation marks are no longer quoted twice (scenario titles were already fixed); Compare keeps a single choice in its own picker across a reload; Compare's pickers are stacked and show names in full on desktop; the printed sources are small and kept with what precedes them. O*NET dates already showed as month and year; a test now covers the exports too.
+
+Left:
+
+1. **A saved comparison from an old backup is not shown until both stories are opened.** An existing unit test requires that Compare offers only stories the person has met.
+2. **Compare on a phone.** A long setting name can be cut short in the closed picker; the line under it gives role and setting in full.
+3. **The reflection's detail repeats its overview.**
+4. **A dislike in the person's own words gets no full stop**: the next sentence of the overview now starts on a new line instead. Two existing tests fix the item's wording and say the overview adds nothing to it, so adding the period needs one of them changed.
+5. **Safari** (see WebKit above): clicked buttons do not take focus, and links need Option+Tab.
 
 ## Not tested
 
-- Any browser other than headless Chromium (no Safari, Firefox, or mobile browsers), and no real phone or tablet.
-- Screen readers, voice control, zoom to 400%, forced-colors mode. Dark mode is not offered. Doubled text size was tested by doubling the root font size, not with a browser or system setting.
-- A skip-everything person and a keyboard-only person were not walked by hand a second time: they are covered by the browser tests "P04 P12 A01" and the three keyboard tests in `e2e/quality.spec.ts`, and by the `reflection-uncertain` screenshot.
-- A real private window, a really full disk, or two tabs handled by a person.
+- A physical iPhone: safe areas and the home indicator, the toolbar collapsing, the on-screen keyboard covering fields, whether focusing a field zooms, how a download is offered and where the file goes, printing, and touch feel. Testing is planned on the Mac.
+- Real Safari, Firefox and Edge. WebKit was Playwright's older frozen build.
+- Screen readers, voice control, zoom to 400%, forced-colors mode. Doubled text size was tested by doubling the root font size.
+- A real private window, a really full disk, or two tabs handled by a person. The back/forward cache was simulated with a `pageshow` event.
+- A research session run by a real tester, its timing over a long sitting, or a computer sleeping mid-session.
 - Paper printing.
-- Performance and load time; the script size warning was not acted on.
-- CI on GitHub, Node 22, and any hosted environment.
+- Performance and load time.
+- CI on GitHub for this work, Node 22 locally, and any hosted environment.
 - Whether the stories, people moments, scenarios and tasters are true to the work (`CONTENT_REVIEW.md`).
-- The founder has not yet seen or approved the screenshots.
+- The founder has not yet seen or approved the new screens.
 
 **Status: VERIFIED_LOCAL / HOSTING_BLOCKED**

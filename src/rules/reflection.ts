@@ -134,7 +134,8 @@ interface FrameworkCandidate extends Draft {
 export function composeReflection(state: AppState, index: ContentIndex = catalog): Reflection {
   const drafts: Draft[] = [];
   const push = (draft: Draft) => drafts.push(draft);
-  const pushKeyed = (slot: string, draft: Omit<Draft, 'id'>) => push({ id: `${slot}:${hash(draft.text)}`, ...draft });
+  // `idText` keeps an id, and so a hidden item, the same when only the item's punctuation changes.
+  const pushKeyed = (slot: string, draft: Omit<Draft, 'id'>, idText = draft.text) => push({ id: `${slot}:${hash(idText)}`, ...draft });
   const insights = summarizeInsights(state, index);
   const priorities = activePriorities(state.signals, state.priorities);
   const ticked = (state.dislikes?.ticked ?? []).flatMap((id) => index.dislike(id) ?? []);
@@ -302,7 +303,7 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
         section: 'optional_framework_context',
         kind: endorsed ? 'user_endorsed_interpretation' : 'user_reported_framework',
         sourceIds: [`assessment:${framework}`],
-        text: `${endorsed ? `You said this result ${record.resonance === 'partly' ? 'partly resonates' : 'resonates'}. In your words` : 'Your note'}: "${record.note}"`,
+        text: `${endorsed ? `You said this result ${record.resonance === 'partly' ? 'partly resonates' : 'resonates'}. In your words` : 'Your note'}: ${quoted(record.note)}`,
       });
     }
     return rejected ? null : record;
@@ -387,7 +388,10 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
   const practical = { location: 'location', pay: 'pay', training: 'training', schedule: 'schedule' } as const;
   for (const field of Object.keys(practical) as (keyof typeof practical)[]) {
     const note = state.practicalNotes[field]?.trim();
-    if (note) pushKeyed(`condition:practical:${field}`, { section: 'work_conditions_to_test', kind: 'direct_reaction', sourceIds: [`note:practical:${field}`], text: `About ${practical[field]}, you wrote: "${note}". This app has not checked it, so check it yourself.` });
+    if (note) {
+      const wrote = (words: string) => `About ${practical[field]}, you wrote: ${words}. This app has not checked it, so check it yourself.`;
+      pushKeyed(`condition:practical:${field}`, { section: 'work_conditions_to_test', kind: 'direct_reaction', sourceIds: [`note:practical:${field}`], text: wrote(quoted(note)) }, wrote(`"${note}"`));
+    }
   }
 
   // 6. Questions to ask in an interview
@@ -472,7 +476,7 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
       sourceIds: [`experiment:${active.id}`],
       experimentId: active.experimentId,
       ...(role ? { roleId: role.id } : {}),
-      text: `Your saved next step: "${title}"${role ? ` for ${roleInSentence(role.title)}` : ''}. Status: ${EXPERIMENT_STATUS_LABELS[active.status].toLowerCase()}.${active.date ? ` You set the date ${longDate(active.date)}.` : ''} Afterwards, note one thing you would want more of and one thing you would want less of.`,
+      text: `Your saved next step: ${quoted(title)}${role ? ` for ${roleInSentence(role.title)}` : ''}. Status: ${EXPERIMENT_STATUS_LABELS[active.status].toLowerCase()}.${active.date ? ` You set the date ${longDate(active.date)}.` : ''} Afterwards, note one thing you would want more of and one thing you would want less of.`,
     });
   } else if (taster && targetRoleId) {
     const role = index.role(targetRoleId)!;
@@ -498,12 +502,13 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
   }
   const finished = records.find((r) => r.takeaway && r.status !== 'planned');
   if (finished) {
-    pushKeyed(`next:takeaway:${finished.id}`, { section: 'one_next_step', kind: 'direct_reaction', sourceIds: [`experiment:${finished.id}`], experimentId: finished.experimentId, text: `After "${index.experiment(finished.experimentId)?.title ?? finished.description ?? 'your step'}" you wrote: "${finished.takeaway}"` });
+    const step = index.experiment(finished.experimentId)?.title ?? finished.description ?? 'your step';
+    pushKeyed(`next:takeaway:${finished.id}`, { section: 'one_next_step', kind: 'direct_reaction', sourceIds: [`experiment:${finished.id}`], experimentId: finished.experimentId, text: `After ${quoted(step)} you wrote: ${quoted(finished.takeaway!)}` }, `After "${step}" you wrote: "${finished.takeaway}"`);
   }
 
   // 9. The one optional faith prompt
   push({ id: 'faith:prompt', section: 'faith_prompt', kind: 'editorial_reflection_prompt', sourceIds: [], optional: true, text: index.content.faithPrompt });
-  if (state.faithNote?.trim()) push({ id: 'faith:note', section: 'faith_prompt', kind: 'direct_reaction', sourceIds: ['note:faith'], optional: true, text: `You wrote: "${state.faithNote.trim()}"` });
+  if (state.faithNote?.trim()) push({ id: 'faith:note', section: 'faith_prompt', kind: 'direct_reaction', sourceIds: ['note:faith'], optional: true, text: `You wrote: ${quoted(state.faithNote.trim())}` });
 
   const hiddenIds = new Set(state.hiddenAdviceIds);
   const items: AdviceItem[] = withinDetailBudget(drafts).map((d) => ({ ...d, hidden: hiddenIds.has(d.id) }));
@@ -565,6 +570,9 @@ const OVERVIEW_PARAGRAPHS: AdviceSection[][] = [
   ['directions_to_explore', 'one_next_step'],
 ];
 
+/** A line break inside an overview paragraph. Not a newline, which typed notes can carry. */
+export const LINE_BREAK = '\u2028';
+
 /**
  * The short read-through shown above the itemised detail. It is drawn only from the visible items, so it follows
  * the same quoting rules, never says anything the detail does not, and drops a statement the moment it is hidden.
@@ -574,6 +582,9 @@ const OVERVIEW_PARAGRAPHS: AdviceSection[][] = [
 function buildOverview(items: AdviceItem[]): string {
   const [, maxWords] = assessmentConfig.adviceContract.defaultOverviewWords;
   const sentence = (item: AdviceItem) => (item.section === 'interview_questions' ? `A question to ask in an interview: ${item.text}` : item.text);
+  // A dislike in the person's own words often ends with no full stop, and the overview adds nothing to an item, so
+  // the next sentence starts on a new line instead of running on. Only this function puts that mark in.
+  const followed = (item: AdviceItem) => `${sentence(item).replaceAll(LINE_BREAK, ' ')}${item.id.startsWith('drained:own:') && !/[.?!]['"]*$/.test(item.text) ? LINE_BREAK : ' '}`;
   const bySection = ADVICE_SECTIONS.filter((s) => s !== 'faith_prompt').map((s) => items.filter((i) => i.section === s && !i.hidden));
   const chosen = new Set<string>();
   let total = 0;
@@ -587,7 +598,7 @@ function buildOverview(items: AdviceItem[]): string {
       total += count;
     }
   }
-  return OVERVIEW_PARAGRAPHS.map((sections) => items.filter((i) => sections.includes(i.section) && chosen.has(i.id)).map(sentence).join(' '))
+  return OVERVIEW_PARAGRAPHS.map((sections) => items.filter((i) => sections.includes(i.section) && chosen.has(i.id)).map(followed).join('').trim())
     .filter(Boolean)
     .join('\n\n');
 }

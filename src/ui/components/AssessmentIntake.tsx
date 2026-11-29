@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { quoted } from '../../rules/text';
 import { assessmentConfig, describeAssessment, FRAMEWORK_IDS, INTEREST_PROFILER_URL, validateAssessment, WG_GROUPS, type AssessmentInputs, type IntakeError } from '../../rules/assessments';
 import * as actions from '../../state/actions';
 import { LIMITS, type FrameworkId } from '../../state/schema';
@@ -287,7 +288,7 @@ function Panel({ framework, open, onToggle }: { framework: FrameworkId; open: bo
             <p>{describeAssessment(framework, record as never)}</p>
             {(record.sourceDescription || record.resultDate) && <p className="meta">{[record.sourceDescription && `Source, in your words: ${record.sourceDescription}`, record.resultDate && `Taken: ${record.resultDate}`].filter(Boolean).join('. ')}</p>}
             {record.resonance && <p>You said {RESONANCE_SAID[record.resonance]}.</p>}
-            {record.note && <p>Your note: "{record.note}"</p>}
+            {record.note && <p>Your note: {quoted(record.note)}</p>}
             <div className="cluster cluster--loose">
               <Button
                 variant="quiet"

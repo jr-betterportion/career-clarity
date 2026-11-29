@@ -45,7 +45,7 @@ function SavedStep({ record, level: Heading = 'h3', justSaved }: { record: Exper
       </p>
       {record.description && <p>Your plan, in your words: {quoted(record.description)}</p>}
       {record.mode === 'conversation' && <p className="meta">A conversation you arrange yourself. This app did not book or send anything, and what you record is self-reported.</p>}
-      {learned && <p>You wrote: "{learned}"</p>}
+      {learned && <p>You wrote: {quoted(learned)}</p>}
       <Disclosure summary="Check in on this step" flush>
         <StepCheckIn
           record={record}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, useLocation, useNavigationType } from 'react-router';
+import { useResearch } from '../../research/session';
 import { useAppState } from '../../state/useAppState';
 import { Icon, type IconName } from '../components/Icon';
 import { useMedia, WIDE } from '../useMedia';
@@ -27,6 +28,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const navigationType = useNavigationType();
   const firstRender = useRef(true);
   const wide = useMedia(WIDE);
+  const research = useResearch();
 
   // After a navigation: new pages start at the top (Back and Forward keep the browser's restored position),
   // and focus moves to the page's h1 so keyboard and screen-reader users land on the new content.
@@ -77,6 +79,12 @@ export function Shell({ children }: { children: ReactNode }) {
           </Link>
         </div>
       </header>
+      {research && (
+        <div className="research-bar no-print">
+          <p>Research session on. What you do here is recorded on this computer.</p>
+          {location.pathname !== '/feedback' && <Link to="/feedback">Give feedback and finish</Link>}
+        </div>
+      )}
       <main id="main" tabIndex={-1}>
         {status.mode === 'recovery' ? (
           <RecoveryScreen />
@@ -91,6 +99,11 @@ export function Shell({ children }: { children: ReactNode }) {
         <div className="site-footer__inner">
           <p>Career Clarity by Better Portion</p>
           <ul>
+            {research && (
+              <li className="no-print">
+                <Link to="/feedback">Give feedback and finish</Link>
+              </li>
+            )}
             <li>
               <Link to="/about">About and sources</Link>
             </li>

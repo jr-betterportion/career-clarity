@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { downloadsNote, endSession, useResearch } from '../../research/session';
 import { Button } from './Button';
 import { useToast } from './Toast';
 
@@ -58,6 +59,7 @@ interface DeleteProps {
 /** The delete-everything confirm, shared by Settings and the recovery screen. Cancel is focused on open. */
 export function DeleteEverythingDialog({ open, onClose, onDelete, backupLabel, onBackup }: DeleteProps) {
   const toast = useToast();
+  const research = useResearch();
   return (
     <Dialog
       open={open}
@@ -72,6 +74,7 @@ export function DeleteEverythingDialog({ open, onClose, onDelete, backupLabel, o
             variant="danger"
             onClick={() => {
               onDelete();
+              if (research) endSession(); // "everything" includes what research mode recorded; after the answers, so other tabs reload empty
               toast.clear(); // an Undo left on screen must not bring anything back
               onClose();
             }}
@@ -82,6 +85,7 @@ export function DeleteEverythingDialog({ open, onClose, onDelete, backupLabel, o
       }
     >
       <p>This removes your reactions, notes, results and plans from this browser. It cannot be undone.</p>
+      {research && <p>It also ends the research session and erases what it recorded. {downloadsNote(research.files)}</p>}
       <Button variant="quiet" icon="download" onClick={onBackup}>
         {backupLabel}
       </Button>

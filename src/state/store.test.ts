@@ -394,6 +394,7 @@ describe('"is there anything to delete?" (D05)', () => {
     const withOne: Partial<AppState>[] = [
       { seenStoryIds: ['quality_engineer_a'] },
       { comparison: ['quality_engineer_a'] },
+      { comparisonSecondOnly: true },
       { hiddenAdviceIds: ['faith:prompt'] },
       { priorities: ['investigate'] },
       { currentBatchId: 'b1' },

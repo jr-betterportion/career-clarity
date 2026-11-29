@@ -21,8 +21,16 @@ describe('no network, analytics or logging of private data in the core (D09, F12
     }
   });
 
+  const keysIn = (files: string[]) => {
+    const literals = files.flatMap((file) => readFileSync(file, 'utf8').match(/['"`]careerClarity:[^'"`]*['"`]/g) ?? []);
+    return [...new Set(literals.map((literal) => literal.slice(1, -1)))].sort();
+  };
+
   it('touches only the two owned storage keys', () => {
-    const literals = sources(root).flatMap((file) => readFileSync(file, 'utf8').match(/['"`]careerClarity:[^'"`]*['"`]/g) ?? []);
-    expect([...new Set(literals.map((literal) => literal.slice(1, -1)))].sort()).toEqual(['careerClarity:recovery:v1', 'careerClarity:state:v1']);
+    expect(keysIn(sources(root).filter((file) => !file.startsWith(join(root, 'research'))))).toEqual(['careerClarity:recovery:v1', 'careerClarity:state:v1']);
+  });
+
+  it('research mode adds exactly one key of its own, and only in its own folder (founder decision 2026-11-29)', () => {
+    expect(keysIn(sources(join(root, 'research')))).toEqual(['careerClarity:research:v1']);
   });
 });

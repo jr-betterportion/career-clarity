@@ -164,7 +164,7 @@ function reflectionLines(state: AppState, now: string, index: ContentIndex, f: F
   lines.push(reflection.purposeNote, '');
   if (reflection.overview) {
     lines.push(f.h2('In short'), '');
-    for (const paragraph of reflection.overview.split('\n\n')) lines.push(f.text(paragraph), '');
+    for (const paragraph of reflection.overview.split(/\n\n|\u2028/)) lines.push(f.text(paragraph), '');
   }
   for (const section of reflection.sections) {
     const visible = section.items.filter((item) => !item.hidden);

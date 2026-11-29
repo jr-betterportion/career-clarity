@@ -359,11 +359,14 @@ export const clearWorkplaceReaction: Action<{ id: string }, { id: string; answer
 // Comparison and directions
 
 /** Zero, one or two distinct story ids. The compare screen never fills a pair on the person's behalf. */
-export const setComparison: Action<{ storyIds: string[] }> = (state, p, ctx) => {
+export const setComparison: Action<{ storyIds: string[]; secondOnly?: boolean }> = (state, p, ctx) => {
   const ids = [...new Set(p.storyIds)];
   if (ids.length > 2) return refuse(state, 'max_comparison', 'Compare two at a time.');
   if (ids.some((id) => !(ctx.index ?? catalog).story(id))) return refuse(state, 'unknown_story', 'That example is not available.');
-  return ok({ ...state, comparison: ids });
+  const next = { ...state, comparison: ids };
+  delete next.comparisonSecondOnly;
+  if (p.secondOnly && ids.length === 1) next.comparisonSecondOnly = true;
+  return ok(next);
 };
 
 /** Adds a direction the person chose. A fourth is refused with the message to show; nothing is ever auto-filled. */

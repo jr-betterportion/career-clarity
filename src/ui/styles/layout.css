@@ -33,6 +33,13 @@
   font-weight: 500; color: var(--text-body);
 }
 
+/* Only during a research session. */
+.research-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 var(--s-5);
+  padding: var(--s-1) var(--gutter); background: var(--info-bg); color: var(--info-ink); font-size: var(--text-sm);
+}
+.research-bar a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+
 /* Primary nav: bottom tab bar below 768px, inline in the header from 768px. */
 .primary-nav ul { display: flex; }
 .primary-nav a {

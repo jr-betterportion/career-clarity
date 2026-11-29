@@ -32,3 +32,28 @@ So the app has two jobs, equally important:
 
 - Add acceptance scenarios for: the dislikes step (tick, own words, skip, edit, delete), dislike-to-task-mix matching with reasons, people/leadership moments in every story, the standalone scenarios, interview questions in the reflection, the O*NET task-mix display with attribution, the 6 new roles, and the up-to-three directions list.
 - Hosting is out of scope: report `VERIFIED_LOCAL`.
+
+## Research testing (JR, 29 November 2026)
+
+JR's decisions:
+
+- Testers, in order: the founder, then job holders and career counselors, then a few missionaries.
+- The app stays local. Testing happens on the founder's Mac, in person. No hosting, no accounts, no online services, nothing sent over a network.
+- "we would like to gather all sorts of relevant data from this app as possible. it is purely s research project. so however is simplest to get feedback and store it maybe a few minutes max per person to spend giving feedback after using the app. we can obviously change things on the spot too as they test it locally and give me verbal feedback"
+
+This replaces the earlier "no analytics" rule **only** inside an explicit, consented research mode that keeps everything on the machine. Outside research mode the app records and shows nothing new.
+
+How it was built (choices made while building; change any of them on request):
+
+| Choice | Detail |
+|---|---|
+| Turning it on | `/?research=1` shows a consent screen. Nothing is stored before agreeing; declining stores nothing. |
+| Where it lives | One browser key, `careerClarity:research:v1`, never part of the saved state or a backup. |
+| Ending | "Clear and start the next person" (offered after saving and confirming the file is there), "Stop and erase without saving", or "Delete everything". All three erase the app answers and the record, and reload every other open tab empty. None erases downloaded files. |
+| An open session | `?research=1`, or 30 minutes without a recorded action, asks: continue as the same person, save it first, or erase it. Nothing is recorded until answered. |
+| The file | Typed words, assessment results and the faith reflection are included unless left out. Feedback answers are always included; with typed words left out, next step dates and entered results (without notes and result date) still are. A conversation plan's contact name is never included. Each save has its own number in the name. |
+| Not recorded | Library search text, and the wording of typed fields in the event log. |
+| Where tester files go | `~/career-clarity-research/`, outside the project, because the repository is public. |
+
+To remove research mode: delete `src/research/`, `ResearchConsent.tsx`, `ResearchResume.tsx`, `Feedback.tsx`, `scripts/research-summary.mjs`, `e2e/research.spec.ts`, and the lines in `App.tsx`, `Shell.tsx`, `Dialog.tsx` and `About.tsx` that import from `research/`.
+
