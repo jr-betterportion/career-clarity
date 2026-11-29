@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { catalog, type Story } from '../../content';
 import type { DislikeMatch } from '../../rules/taskmix';
+import { RoleTiles } from '../art/Art';
 import { Icon } from './Icon';
 import { IllustrativeLabel } from './IllustrativeLabel';
 import { ReasonChip } from './Reason';
@@ -21,6 +22,7 @@ interface StoryCardProps {
 export function StoryCard({ story, level: Heading = 'h3', reacted, headsUps = [], status }: StoryCardProps) {
   return (
     <article className="card story-card">
+      <RoleTiles roleId={story.roleId} />
       <Heading className="story-card__title">
         <Link to={`/story/${story.id}`}>{catalog.role(story.roleId)?.title ?? 'Example'}</Link>
       </Heading>

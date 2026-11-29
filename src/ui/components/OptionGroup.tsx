@@ -1,4 +1,5 @@
 import { useId, type ReactNode, type Ref } from 'react';
+import { AnswerPen } from '../art/Art';
 import { Icon } from './Icon';
 
 export interface Option<T extends string> {
@@ -22,11 +23,13 @@ interface Props<T extends string> {
   replaceOptions?: ReactNode;
   /** Quiet buttons and disclosures under the options. */
   children?: ReactNode;
+  /** The story's pen underlines the chosen answer (story reactions only; never on forms). */
+  pen?: boolean;
   ref?: Ref<HTMLFieldSetElement>;
 }
 
 /** Native radios in a fieldset, styled as 48px options. Selected shows a fill, a heavier border, heavier text and a check. */
-export function OptionGroup<T extends string>({ legend, hint, options, value, onChange, layout = 'row', tone = 'ui', replaceOptions, children, ref }: Props<T>) {
+export function OptionGroup<T extends string>({ legend, hint, options, value, onChange, layout = 'row', tone = 'ui', replaceOptions, children, pen, ref }: Props<T>) {
   const name = useId();
   const hintId = useId();
   return (
@@ -45,7 +48,14 @@ export function OptionGroup<T extends string>({ legend, hint, options, value, on
               <span className="option__ring">
                 <Icon name="check" size={12} />
               </span>
-              <span>{option.label}</span>
+              {pen ? (
+                <span className="option__text">
+                  {option.label}
+                  <AnswerPen />
+                </span>
+              ) : (
+                <span>{option.label}</span>
+              )}
             </label>
           ))}
         </div>

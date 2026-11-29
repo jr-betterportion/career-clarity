@@ -64,6 +64,10 @@
   /* Motion */
   --dur-fast: 120ms; --dur: 180ms; --dur-slow: 240ms;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);  /* ease-out, no overshoot */
+  --ease-art: cubic-bezier(0.22, 0.75, 0.25, 1);  /* artwork settling, slower, still no overshoot */
+
+  /* Artwork only (DESIGN_GUIDE "Artwork"): never text, a state colour or a control. */
+  --marigold: #f0b44c;
 
   --tabbar-h: 3.5rem;    /* 56px mobile tab bar */
   --z-tabbar: 10; --z-toast: 20;

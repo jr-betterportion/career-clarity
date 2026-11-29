@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate, useNavigationType, useParams } from 'react-router';
 import { catalog, type Story } from '../../content';
+import { StoryLine } from '../art/Art';
 import { storyRecap } from '../../rules/recap';
 import { roleTaskMixNotes } from '../../rules/taskmix';
 import * as actions from '../../state/actions';
@@ -149,7 +150,12 @@ function StoryView({ story }: { story: Story }) {
     <Page
       title={`${title}, ${story.setting.charAt(0).toLowerCase()}${story.setting.slice(1)}`}
       heading={title}
-      above={inBatch ? <BatchProgress current={position + 1} total={total} /> : undefined}
+      above={
+        <>
+          {inBatch && <BatchProgress current={position + 1} total={total} />}
+          <StoryLine roleId={story.roleId} storyId={story.id} />
+        </>
+      }
       lead={
         <>
           <p>{story.setting}</p>

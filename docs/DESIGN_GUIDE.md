@@ -10,6 +10,8 @@ It is never an assessment form, a dashboard or a gamified feed. The stories surf
 
 Spend the boldness in one place: the story typography (Lora headings, generous 18px text). Everything else stays quiet.
 
+> Note, 2026-11-28 (artwork): JR approved decorative artwork in two registers. It is the one other bold thing, and it lives only in its own bands; see section 11. The ban on decorative imagery that this guide had before is replaced by that section.
+
 Do not build any of these:
 
 - Purple or any gradient fills, glassmorphism, background blur, glow.
@@ -113,6 +115,8 @@ Type rules:
 > Note, 2026-11-27 (unslop pass): names that label a row (a clue's activity, a comparison column, a taster material) are labels, so they are weight 500 like every other label, not 600. With 600 on every row nothing on the page led. 600 stays for selected options, the job figure, note leads and a saved step's status.
 
 Motion rules: animate only `opacity`, `transform`, `background-color`, `border-color`, and list the properties (never `transition: all`). Hover and press use `--dur-fast`; disclosure, dialog and toast entry use `--dur`; nothing exceeds `--dur-slow`. Dialogs and toasts fade and move 8px; nothing else moves. Under `prefers-reduced-motion: reduce`, all durations are `0.01ms` and nothing translates.
+
+> Note, 2026-11-28 (artwork): the artwork has its own slower, one-time motion and two tokens, `--ease-art` and `--marigold`. Its rules are in section 11; the rules above still hold for every control.
 
 ### Contrast (computed, WCAG 2 formula)
 
@@ -256,7 +260,9 @@ One primary button per view. A dialog counts as its own view. On mobile, the mai
 
 **Toasts and save status.** Routine saving is silent: the selected state is the feedback, and the header `role="status"` line updates ("Saved on this browser"). Toasts are only for discrete events: "Removed. Undo", "Backup downloaded", "Import complete", "You can choose up to three directions." One at a time, `--text-heading` fill with `--on-primary` text (14.51:1), radius `--radius-md`, `--shadow-raised`, `max-width: 24rem`, inside one `aria-live="polite"` region, never taking focus. Plain toasts close after 5 seconds; toasts with Undo stay 8 seconds, pause while hovered or focused, and have a close button. If storage is unavailable, show a persistent caution note at the top of `<main>` instead ("Your answers are not being saved on this browser. Download a backup to keep them."), with the download button in it.
 
-**Empty states.** Left aligned inside the normal container: an `h2` that says what is true ("Nothing here yet"), one sentence on why and what would fill it, and one action. No illustration, no mascot, no apology.
+**Empty states.** Left aligned inside the normal container: an `h2` that says what is true ("Nothing here yet"), one sentence on why and what would fill it, and one action. No mascot, no apology.
+
+> Note, 2026-11-28 (artwork): a first-visit empty state may carry a small bold-shapes poster above its heading (`EmptyState`'s `art` prop; used on My clues and Compare). A "no results" or "not available" state stays plain. See section 11.
 
 > Note, 2026-11-27 (unslop pass): a page heading never ends in a full stop, so the two "not available" headings read "That example is not available" and "That activity is not available". The sentence under them keeps its punctuation. The same goes for a taster instruction when it is shown as a heading.
 
@@ -403,3 +409,26 @@ All read on 2026-11-27. Everything was treated as reference material; no scripts
 | Refactoring UI | Not read: it is a paid book with no public text to cite. Nothing here is attributed to it. | n/a |
 
 Contrast figures were computed with a short script (WCAG 2 relative-luminance formula, checked against black on white = 21:1), not estimated.
+
+## 11. Artwork
+
+Written 2026-11-28, from JR's choice between the three mockups in `design/mockups/`: "b is like the path forward in your career and c is abstract visuals that draw you in ... b is more as you use the app but front facing is more c". Option A is not used.
+
+**Two registers, one system.**
+
+- **Bold shapes (from option C), where a person arrives.** Flat tiles on a loose grid (quarter, half and whole discs, rings, dots, stripes, bars, squares), in the brand inks plus marigold, with a printed grain. Used on: the Explore first-visit poster, one tile per role on every library card, and the first-visit empty states of My clues and Compare (each leaves one dashed tile open).
+- **One pen line (from option B), while a person reads and answers.** A single terracotta-ink line (`--text-accent`, 2.25 units) with one terracotta dot. Used on: the top of every story (one line per role, hinting at the work), the chosen answer of a story reaction (underlined by the same pen), the move to the next story (the last line pulls through to the right as the next draws in from the left), and the reflection and the end of a set (the line comes in and comes to rest at its dot).
+- **The bridge.** The pen line already runs through the Explore poster, entering from the left, looping once beside the sun and leaving on the right. Every story's line enters from the left at the same edge, so the thread a person follows through the stories starts on the front page.
+
+**Where art may appear.** Only in its own band: above a page heading (Explore, a story, the reflection, the end of a set), above a card's text, above an empty state's heading, and the underline inside a chosen story answer. **Never** behind or beside story text, job facts, the reflection text, forms, dialogs, the tab bar or the header; never on the Questions, Scenarios, Next step, Settings, taster or About pages; never in print (it is hidden there). Library "no results" and "not available" pages stay plain.
+
+**What art may never say.** It is `aria-hidden="true"`, holds no text and nothing focusable. No people, faces, hands or bodies (avoid a disc sitting on a dome or a square: it reads as a head and shoulders), no logos, no clip-art objects. Nothing that reads as a score, progress, reward, badge or game: the art never changes with what a person answered, and the answer underline is identical for Yes, No and Not sure. Batch progress stays the plain text and segments of section 4.
+
+**Colour.** Inks are the brand tokens (`--ocean-navy`, `--action-blue`, `--support-blue`, `--terracotta`, `--sand-clay`, `--surface`, `--info-bg`) plus **marigold `--marigold` #f0b44c, which is decoration only**: never text, never a state or meaning, never on or near a control. Text contrast is unchanged because art never sits behind text.
+
+**Motion.** CSS only: `transform`, `opacity` and `stroke-dashoffset`, with `--ease-art` (no overshoot, no bounce) and no loops. Tiles turn in once (about 0.7 to 1.7 seconds), lines draw once (about 2 to 3 seconds), the answer underline in 0.6 seconds, then nothing moves. Library cards do not animate (forty-eight at once would be busy). Content and controls never wait for art: nothing is delayed, hidden or disabled while it draws. Under `prefers-reduced-motion: reduce` every art animation is removed, so the final picture shows at once, and the leaving line is not drawn.
+
+**Performance.** All art is inline SVG; no images, fonts or requests. The grain is one static 48px speckle tile (an inline data URI in `art.css`) laid over the shapes, because the mockup's animated turbulence filter repaints slowly on old phones. No SVG filter is used. Bands have fixed heights, so text below never moves while art draws.
+
+**Adding art for a new role.** Add one entry to `ROLE_ART` in `src/ui/art/roleArt.ts`, keyed by the role id: `tiles` (eight columns by three rows of 40-unit tiles; each `[column, row, kind, ink, rotation, background, motion]`) and `line` (a path in a 320 by 120 box that starts at `M0 y` and ends near x 320, plus one `dot`). `src/ui/art/roleArt.test.ts` fails until every role in the catalog has both, and `e2e/art.spec.ts` checks each role's story shows its own line. Check the new role on the contact sheet and at 360px before showing JR.
+

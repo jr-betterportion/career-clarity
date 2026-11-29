@@ -46,7 +46,7 @@ export function Clues() {
 | `Page` | `title`, `heading?`, `width?: 'read' \| 'wide' \| 'library'`, `above?`, `lead?` | 38rem / 44rem / 72rem. `above` sits over the `h1` (progress). |
 | `Button`, `LinkButton` | `variant?: 'primary' \| 'secondary' \| 'quiet' \| 'danger'` (default secondary), `main?` (48px), `icon?`, plus all `<button>` / router `Link` props | One primary per view. Quiet is the underlined text button. |
 | `Icon` | `name` (`explore clues next check info alert ease chevron close search download plus`), `size?` | Drawn for this app (no third-party set, nothing to attribute). Always decorative, beside text. |
-| `OptionGroup` | `legend`, `hint?`, `options: {value,label}[]`, `value`, `onChange`, `layout?: 'row' \| 'four' \| 'stack'`, `tone?: 'ui' \| 'read'`, `children?` | The one radio style. Use it for any single choice (resonance, source choice). |
+| `OptionGroup` | `legend`, `hint?`, `options: {value,label}[]`, `value`, `onChange`, `layout?: 'row' \| 'four' \| 'stack'`, `tone?: 'ui' \| 'read'`, `children?`, `pen?` | The one radio style. Use it for any single choice (resonance, source choice). |
 | `ReactionGroup` | `legend`, `value`, `onAnswer`, `onClear?`, `reason?`, `onReason?`, `onApplyGenerally?`, `hint?`, `tone?` | Yes / No / Not sure, quiet Skip, Clear answer, optional why after No. Presentational. `REASON_OPTIONS` exported. |
 | `SignalReaction` | `featureId`, `scope` (`GLOBAL_SCOPE` or story id), `legend`, `origin`, `tone?` | `ReactionGroup` bound to the store, with Undo on clear. Use this unless you need something unusual. |
 | `WorkplaceReactionGroup` / `WorkplaceReaction` | group: `legend`, `value`, `onAnswer`, `onClear?`, `note?`, `onNote?`; bound: `id`, `legend`, `tone?` | Draining / Fine / Energizing / Not sure plus optional note. `WORKPLACE_OPTIONS` exported for labels. |
@@ -67,7 +67,7 @@ export function Clues() {
 | `Dialog` | `open`, `onClose`, `title`, `children`, `actions` | Native modal. Put `data-autofocus` on Cancel. Only for delete-everything and import-and-replace. |
 | `DeleteEverythingDialog` | `open`, `onClose`, `onDelete`, `backupLabel`, `onBackup` | Ready for Settings: `onDelete={() => store.deleteEverything()}`. |
 | `useToast().show` | `{ message, undo?, at? }` | 5s, or 8s with Undo. Cleared when the route changes (pass `at: '/path'` when the action itself navigates there) and by `useToast().clear()`. Every single removal: `toast.show({ message: 'Removed.', undo: () => dispatch(restoreAction, removed) })`. |
-| `EmptyState` | `title`, `children?`, `action?` | `h2`, one sentence, one action. |
+| `EmptyState` | `title`, `children?`, `action?`, `art?` | `h2`, one sentence, one action; `art` is an optional `EmptyArt` band above (first-visit states only). |
 | `BatchProgress` | `current`, `total`, `noun?` | "Story 2 of 3" plus segments. |
 | `WorthALook` | none | The "Worth a look" section (reasons and chips, no score). Used by Explore and My clues. |
 | `SelectField` | `label`, `options: {value,label}[]`, `placeholder?`, `hint?`, `error?`, plus `<select>` props | Labelled native select (in `Field.tsx`). |
@@ -75,6 +75,8 @@ export function Clues() {
 | `ReorderList` | `label`, `noun`, `items: {id,name,detail?}[]`, `onMove?`, `onRemove?`, `ordered?`, `from?`, `empty?` | Up / Down / Remove buttons, focus kept on the pressed button, results announced. Priorities, entered themes, the dependency taster, chosen directions (`ordered={false}`). |
 | `StepCheckIn` | `record`, `write(patch)`, `setStatus(status)`, `noteLabel`, `noteField?`, `saveLabel?`, `primary?`, `withStop?`, `defaultStatus?` | What was learned, date-only date and self-reported status for one saved step. Next step and the taster page. |
 | `AssessmentIntake` | none | The four "results you already have" panels (one open at a time). My clues only; link to it with `/clues?open=results`. |
+
+Artwork (`src/ui/art/`, rules in `docs/DESIGN_GUIDE.md` section 11): `HeroArt` (Explore poster), `RoleTiles` (library card, inside `StoryCard`), `EmptyArt kind` (first-visit empty states, via `EmptyState`'s `art` prop), `StoryLine` (top of a story), `RestLine` (reflection, end of a set), `AnswerPen` (inside a story answer: pass `pen` to `OptionGroup` / `ReactionGroup`; `SignalReaction` does it inside a story). Per-role art is data in `roleArt.ts`; styles in `styles/art.css`. Never put art behind text or on a form.
 
 Also: `downloadText(filename, text, type?)` and `backupFilename(kind?, extension?)` in `src/ui/download.ts`; `NotFound` in `screens/NotFound.tsx` takes `title` and children for "not available" states (use it for unknown taster ids).
 

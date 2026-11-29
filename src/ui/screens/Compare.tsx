@@ -6,6 +6,7 @@ import { jobFacts, roleTaskMixNotes } from '../../rules/taskmix';
 import * as actions from '../../state/actions';
 import { useAppState } from '../../state/useAppState';
 import { LinkButton } from '../components/Button';
+import { EmptyArt } from '../art/Art';
 import { EmptyState } from '../components/EmptyState';
 import { SelectField } from '../components/Field';
 import { Page } from '../components/Page';
@@ -45,6 +46,7 @@ export function Compare() {
     return (
       <Page title="Compare two examples" width="wide">
         <EmptyState
+          art={<EmptyArt kind="compare" />}
           title="There are not two examples to compare yet"
           action={
             <>

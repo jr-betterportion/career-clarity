@@ -1,0 +1,90 @@
+/* Artwork: docs/DESIGN_GUIDE.md "Artwork". Decoration only, in its own band, never behind text or controls.
+   Bold tiles (.art--c) where a person arrives; one pen line (.art--b) while they read and answer. */
+
+/* Inks. Marigold is decoration only: never text, a state or a control. */
+.k-n { fill: var(--ocean-navy); }   .ks-n { stroke: var(--ocean-navy); }
+.k-b { fill: var(--action-blue); }  .ks-b { stroke: var(--action-blue); }
+.k-s { fill: var(--support-blue); } .ks-s { stroke: var(--support-blue); }
+.k-t { fill: var(--terracotta); }   .ks-t { stroke: var(--terracotta); }
+.k-y { fill: var(--marigold); }     .ks-y { stroke: var(--marigold); }
+.k-c { fill: var(--sand-clay); }    .ks-c { stroke: var(--sand-clay); }
+.k-p { fill: var(--surface); }      .ks-p { stroke: var(--surface); }
+.k-l { fill: var(--info-bg); }      .ks-l { stroke: var(--info-bg); }
+[class^='ks-'] { fill: none; }
+.tile-open { stroke-width: 1.5; stroke-dasharray: 4 4; stroke: var(--border-control); }
+
+.art { pointer-events: none; user-select: none; }
+.art svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* A band runs out to the page gutters and clips the line that runs on past its edges. */
+.art-band { margin-inline: calc(-1 * var(--gutter)); overflow: hidden; }
+
+/* Printed grain: one static 48px speckle tile laid over the shapes. Light flecks show on ink and vanish on the page,
+   so no SVG filter runs (the mockup's turbulence filter is too slow to repaint on old phones). */
+.art--c { position: relative; }
+.art--c::after {
+  content: ''; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2748%27 height=%2748%27%3E%3Cpath d=%27M0 44h0M14 10h0M35 26h0M16 36h0M36 26h0M33 31h0M39 12h0M18 34h0M34 3h0M33 22h0M44 39h0M6 25h0M44 33h0M31 28h0M44 44h0M18 16h0M40 16h0M7 14h0M21 14h0M45 27h0M35 42h0M3 13h0M27 24h0M20 9h0M44 3h0M18 17h0M32 44h0M25 8h0M19 14h0M17 20h0M16 26h0M29 11h0M44 22h0M41 30h0M30 25h0M24 33h0M45 19h0M34 12h0M28 17h0M16 19h0M38 42h0M5 39h0M4 20h0M7 4h0M48 11h0M30 7h0M22 28h0M7 44h0M42 43h0M42 44h0M37 13h0M1 12h0M4 0h0M30 11h0M36 23h0M33 11h0M42 11h0M18 43h0M6 23h0M0 44h0M31 44h0M1 43h0M9 46h0M27 33h0M13 11h0M10 27h0M3 37h0M34 34h0M24 2h0M5 44h0M6 33h0M43 2h0M42 41h0M48 46h0M37 20h0M12 35h0M42 19h0M11 19h0M43 27h0M17 30h0%27 stroke=%27%23fdf9f1%27 stroke-opacity=%27.6%27 stroke-width=%271%27 stroke-linecap=%27round%27/%3E%3C/svg%3E");
+}
+
+/* Bold tiles turn in once, sweeping from the top-left corner, then stay still. */
+.art--c .tl { transform-box: fill-box; transform-origin: center; }
+.art--c .tl--tilt { transform: rotate(12deg); }
+.art--play .tl { animation: art-tile 700ms var(--ease-art) var(--d) both; }
+.art--play .tl--sun { animation: art-sun 1100ms var(--ease-art) calc(var(--d) + 0.6s) both; }
+.art--play .tl--odd { animation-delay: 1.1s; animation-duration: 900ms; }
+.art--play .tl--tilt { animation: art-tilt 1200ms var(--ease-art) 0.3s both; }
+.art--play .tl--drop { animation: art-drop 900ms var(--ease-art) 1.1s both; }
+@keyframes art-tile { from { opacity: 0; transform: rotate(-90deg) scale(0.4); } }
+@keyframes art-sun { from { opacity: 0; transform: rotate(-180deg); } 40% { opacity: 1; } }
+@keyframes art-tilt { from { opacity: 0; transform: rotate(-90deg) scale(0.4); } 60% { opacity: 1; transform: rotate(0deg); } }
+@keyframes art-drop { from { opacity: 0; transform: translateY(-12px); } }
+
+/* The pen: terracotta ink, drawn once with stroke-dashoffset, then still. */
+.ln { fill: none; stroke: var(--text-accent); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.ln--halo { stroke: var(--bg); stroke-width: 7; }
+.dot { fill: var(--terracotta); transform-box: fill-box; transform-origin: center; }
+.art--play .ln { animation: art-draw var(--t) cubic-bezier(0.45, 0.05, 0.3, 1) var(--d) both; }
+.art--play .dot { animation: art-dot 900ms var(--ease-art) var(--d) both; }
+/* Moving on: the last story's line pulls through to the right while the next draws in from the left. */
+.art--play .leave .ln { animation: art-pull 700ms cubic-bezier(0.45, 0, 0.55, 1) both; }
+.art--play .follow .ln { animation-timing-function: cubic-bezier(0.25, 0.45, 0.3, 1); }
+@keyframes art-draw { from { stroke-dashoffset: 1; } }
+@keyframes art-pull { to { stroke-dashoffset: -1; } }
+@keyframes art-dot { from { opacity: 0; transform: scale(0.4); } }
+
+/* Where each piece sits. Heights are fixed so the text below never moves while the art draws. */
+.art-hero svg { height: 135px; }
+.art-hero { margin-top: calc(var(--s-3) - var(--s-5)); }
+.art-story svg { height: 6.5rem; }
+.art-rest svg { height: 4rem; }
+.art-empty { max-width: 12.5rem; }
+@media (min-width: 768px) {
+  /* The poster is wider than the reading column, up to its full sixteen tiles. */
+  .art-hero { --hero-w: min(100vw - 2 * var(--gutter) - 1rem, 58.5rem); width: var(--hero-w); margin-inline: calc((100% - var(--hero-w)) / 2); margin-top: calc(var(--s-3) - var(--s-7)); margin-bottom: var(--s-6); }
+  .art-hero svg { height: 11rem; }
+  .art-story svg { height: 7.5rem; }
+  .art-rest svg { height: 5rem; }
+  /* On a wide screen the thread fades in from the margin instead of stopping at a hard edge. */
+  .art-story { mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent); }
+  .art-rest { mask-image: linear-gradient(to right, transparent, #000 15%); }
+}
+
+/* Library cards: the tile runs to the card's edges above its text. */
+.card-art { margin: -1.25rem -1.25rem var(--s-2); border-bottom: 1px solid var(--border); border-radius: var(--radius-lg) var(--radius-lg) 0 0; overflow: hidden; }
+
+/* The chosen answer is underlined by the same pen. The same line for every answer. */
+.option__text { position: relative; pointer-events: none; } /* positioned for the pen, so it must let taps through to the radio that covers the option */
+.answer-pen { position: absolute; left: 0; right: 0; bottom: -8px; width: 100%; height: 8px; opacity: 0; pointer-events: none; }
+.answer-pen path { fill: none; stroke: var(--text-accent); stroke-width: 1.75; stroke-linecap: round; stroke-dasharray: 1 1; vector-effect: non-scaling-stroke; }
+.option:has(:checked) .answer-pen { opacity: 1; }
+.option:has(:checked) .answer-pen path { animation: art-draw 600ms cubic-bezier(0.45, 0.05, 0.3, 1) both; }
+
+/* Reduced motion: the final state, at once. The leaving line is not drawn at all. */
+@media (prefers-reduced-motion: reduce) {
+  .art *, .answer-pen * { animation: none !important; }
+  .art .leave { display: none; }
+}
+
+@media print {
+  .art, .answer-pen { display: none !important; }
+}

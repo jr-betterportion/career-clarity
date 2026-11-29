@@ -7,6 +7,7 @@ import * as actions from '../../state/actions';
 import { LIMITS } from '../../state/schema';
 import { readableExportText } from '../../state/exports';
 import { useAppState } from '../../state/useAppState';
+import { RestLine } from '../art/Art';
 import { Button, LinkButton } from '../components/Button';
 import { Disclosure, Fold } from '../components/Disclosure';
 import { SavedTextArea, SelectField } from '../components/Field';
@@ -238,6 +239,7 @@ export function Reflection() {
   return (
     <Page
       title="Your personal reflection"
+      above={<RestLine />}
       lead={
         <>
           <p className="meta">As of {today}</p>

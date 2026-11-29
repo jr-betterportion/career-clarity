@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router';
 import { catalog, content, type Story } from '../../content';
 import * as actions from '../../state/actions';
 import type { Batch } from '../../state/schema';
+import { HeroArt, RestLine } from '../art/Art';
 import { summarizeState } from '../../state/serialize';
 import { useAppState } from '../../state/useAppState';
 import { BatchProgress } from '../components/BatchProgress';
@@ -134,7 +135,7 @@ export function Explore() {
     const stories = storiesOf(lastBatch);
     const readAll = !lastBatch.pending && stories.every((story) => lastBatch.completedStoryIds.includes(story.id));
     return (
-      <Page title="Explore" heading={readAll ? 'You have finished that set' : 'You stopped that set early'} lead={<p className="lead">That is a natural place to pause. Finishing unsure is a real result.</p>}>
+      <Page title="Explore" heading={readAll ? 'You have finished that set' : 'You stopped that set early'} above={<RestLine />} lead={<p className="lead">That is a natural place to pause. Finishing unsure is a real result.</p>}>
         <div className="sections">
           <section className="stack" aria-labelledby="choices">
             <h2 id="choices">What would you like to do now?</h2>
@@ -177,7 +178,7 @@ export function Explore() {
   // First visit: a whole story before anything is asked.
   const hasClues = !summarizeState(state).isEmpty;
   return (
-    <Page title="Explore" heading="Would this kind of day suit you?" lead={<p className="lead">Read one working day. Notice what pulls you in and what would wear you down.</p>}>
+    <Page title="Explore" heading="Would this kind of day suit you?" above={<HeroArt />} lead={<p className="lead">Read one working day. Notice what pulls you in and what would wear you down.</p>}>
       <div className="sections">
         <article className="stack" aria-labelledby="first-story">
           <div className="stack-xs">

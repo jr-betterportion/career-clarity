@@ -12,6 +12,7 @@ import { AssessmentIntake } from '../components/AssessmentIntake';
 import { Button, LinkButton } from '../components/Button';
 import { Disclosure, Fold } from '../components/Disclosure';
 import { DislikesEditor } from '../components/DislikesEditor';
+import { EmptyArt } from '../art/Art';
 import { EmptyState } from '../components/EmptyState';
 import { SavedTextArea, SelectField } from '../components/Field';
 import { Page } from '../components/Page';
@@ -221,6 +222,7 @@ export function Clues() {
         )}
         {empty ? (
           <EmptyState
+            art={<EmptyArt kind="clues" />}
             title="Nothing here yet"
             action={
               <LinkButton to="/" main>

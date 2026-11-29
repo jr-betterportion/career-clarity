@@ -146,6 +146,18 @@ The browser suite is 34 tests, each run at 360x740 (touch) and 1280x800, so 68 r
 | V04 | unit `outlook` "outlook is a displayed job fact only" (every projection inverted and every exposure label swapped, then the data removed: worth a look, ranking, batches and the reflection are identical) | Pass | |
 | V05 | unit `content` (six broken outlook files are refused: missing role, unresolved code, wrong occupation, a figure that is not a number, a source that is not bls.gov, an exposure label BLS does not use); `npm run validate:content` prints 24 / 48 / 24 | Pass | |
 
+### Artwork (2026-11-28, working tree on `1ce1b17`, uncommitted)
+
+Run on 2026-11-28 on AC power, browser runs under `caffeinate -is`: `npm run lint` (exit 0), `npm run typecheck` (exit 0), `npm run test:unit` (exit 0, 13 files, 262 tests), `npm run validate:content` (exit 0), `npm run build` (exit 0), `npm run test:e2e` (exit 0, 78 passed: the 68 earlier results plus 10 from `e2e/art.spec.ts`), `npm run build && node scripts/screenshots.mjs` (51 screenshots). No existing test was changed.
+
+| ID | Evidence | Result | Gaps |
+| --- | --- | --- | --- |
+| ART01 | unit `roleArt` (every catalog role has a tile composition and a pen line; no art for unknown roles; tiles stay on the grid; every piece renders `aria-hidden` with no text or focusable part) | Pass | |
+| ART02 | e2e `art` A01 (art present and hidden on Explore, every library card and a story; the story heading sits below the band; axe on all three), A02 (no sideways scroll at 360px on seven pages with art), A05 (each of the 24 roles shows its own line) | Pass | Chromium only |
+| ART03 | e2e `art` A03 (reduced motion: no art animation, tiles and lines in their final state, the answer underline drawn, no leaving line) and A04 (motion on: the next control is enabled while the underline draws; the next story shows while the thread pulls through; the underline is identical for No, Not sure and Yes; everything settles) | Pass | Low-end phone performance not measured |
+
+Build size against `1ce1b17`: JavaScript 1,042,630 to 1,056,748 bytes (+14,118; gzip +4,755), CSS 38,689 to 43,403 bytes (+4,714; gzip +1,378). No new dependency, image or request.
+
 ## What was looked at by eye
 
 `docs/screenshots/` holds 51 PNGs written by `node scripts/screenshots.mjs` from the built app: 39 at 360x740 and 12 at 1280x800. In revision 5 only the new and changed views were opened and read (the outlook block for plumber and for bookkeeping at both sizes, Compare's job facts, the library at both sizes, a full paramedic story page and one taster), together with before/after images of the job-facts block; the rest were regenerated and not reread. In revision 4 every phone image was opened and read (the long full-page ones in slices). The desktop images were read through separate captures of the same screens at 1280x800 (Explore, a story, the library, My clues, the reflection, Compare, Settings and the end of a set), not all nine files themselves.

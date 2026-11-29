@@ -40,13 +40,15 @@ export interface ReactionGroupProps {
   onReason?: (reason: Reason | null) => void;
   /** "Make this my answer everywhere". Omit to hide it. */
   onApplyGenerally?: () => void;
+  /** Underline the chosen answer with the story's pen. */
+  pen?: boolean;
 }
 
 /**
  * Yes / No / Not sure as native radios, with a quiet Skip, "Clear answer", the optional why after No and
  * "Make this my answer everywhere". Presentational: `SignalReaction` below wires it to the saved state.
  */
-export function ReactionGroup({ legend, tone, hint, value, onAnswer, onClear, reason, onReason, onApplyGenerally }: ReactionGroupProps) {
+export function ReactionGroup({ legend, tone, hint, value, onAnswer, onClear, reason, onReason, onApplyGenerally, pen }: ReactionGroupProps) {
   const group = useRef<HTMLFieldSetElement>(null);
   // Skip, Clear answer and "Make this my answer everywhere" remove the button that was pressed, so focus goes back to the group.
   const [refocus, setRefocus] = useState(0);
@@ -67,6 +69,7 @@ export function ReactionGroup({ legend, tone, hint, value, onAnswer, onClear, re
       tone={tone}
       hint={hint}
       options={ANSWER_OPTIONS}
+      pen={pen}
       value={skipped ? undefined : value}
       onChange={onAnswer}
       replaceOptions={
@@ -150,6 +153,7 @@ export function SignalReaction({ featureId, scope, legend, tone, origin }: Signa
     <ReactionGroup
       legend={legend}
       tone={tone}
+      pen={inStory}
       hint={shown && !own ? 'This is your general answer. Choosing here changes it for this example only.' : undefined}
       value={shown?.answer}
       reason={shown?.reason}
