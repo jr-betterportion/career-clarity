@@ -79,7 +79,7 @@ export interface AnswerPayload {
 /** Answers or edits a reaction. One current answer per `(scope, featureId)`: an edit replaces, it never adds a vote. */
 export const answerReaction: Action<AnswerPayload> = (state, p, ctx) => {
   const index = ctx.index ?? catalog;
-  if (!index.feature(p.featureId)) return refuse(state, 'unknown_feature', 'That question is not available any more.');
+  if (!index.feature(p.featureId)) return refuse(state, 'unknown_feature', 'That question is not available anymore.');
   if (p.scope !== GLOBAL_SCOPE && !index.story(p.scope)) return refuse(state, 'unknown_story', 'That example is not available.');
   const existing = currentSignals(state.signals.filter((s) => sameKey(s, p.featureId, p.scope)))[0];
   const signal: Signal = {
@@ -296,7 +296,7 @@ const dislikesOf = (state: AppState) => state.dislikes ?? { ticked: [], own: [] 
 
 /** Ticks or unticks a listed dislike. Pass `ticked` to set it explicitly; omit it to toggle. */
 export const toggleDislike: Action<{ dislikeId: string; ticked?: boolean }> = (state, p, ctx) => {
-  if (!(ctx.index ?? catalog).dislike(p.dislikeId)) return refuse(state, 'unknown_dislike', 'That item is not on the list any more.');
+  if (!(ctx.index ?? catalog).dislike(p.dislikeId)) return refuse(state, 'unknown_dislike', 'That item is not on the list anymore.');
   const current = dislikesOf(state);
   const has = current.ticked.includes(p.dislikeId);
   const want = p.ticked ?? !has;
@@ -342,7 +342,7 @@ export const removeOwnDislike: Action<{ id: string }, { id: string; text: string
 // People moments and scenarios
 
 export const setWorkplaceReaction: Action<{ id: string; answer: WorkplaceAnswer; note?: string }> = (state, p, ctx) => {
-  if (!(ctx.index ?? catalog).reactionTarget(p.id)) return refuse(state, 'unknown_target', 'That moment is not available any more.');
+  if (!(ctx.index ?? catalog).reactionTarget(p.id)) return refuse(state, 'unknown_target', 'That moment is not available anymore.');
   const note = (p.note ?? state.workplaceReactions?.[p.id]?.note)?.trim();
   if (note && note.length > LIMITS.noteText) return tooLong(state, LIMITS.noteText);
   return ok({ ...state, workplaceReactions: { ...state.workplaceReactions, [p.id]: { answer: p.answer, ...(note ? { note } : {}), updatedAt: ctx.now } } });

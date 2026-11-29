@@ -27,10 +27,10 @@ export interface StoryRecapInput {
 const WORD: Record<Exclude<Answer, 'skipped'>, string> = { yes: 'Yes', no: 'No', not_sure: 'Not sure' };
 const said = (answer: Answer, what: string) => (answer === 'skipped' ? `You skipped ${what}` : `You said ${WORD[answer]} to ${what}`);
 const MOMENT: Record<WorkplaceAnswer, string> = {
-  draining: 'You said the people moment here would be draining.',
-  fine: 'You said the people moment here would be fine.',
-  energizing: 'You said the people moment here would be energizing.',
-  not_sure: 'You said you were not sure about the people moment here.',
+  draining: 'You said the moment with people here would be draining.',
+  fine: 'You said the moment with people here would be fine.',
+  energizing: 'You said the moment with people here would be energizing.',
+  not_sure: 'You said you were not sure about the moment with people here.',
 };
 
 /**

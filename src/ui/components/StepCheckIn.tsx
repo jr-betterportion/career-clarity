@@ -61,7 +61,7 @@ export function StepCheckIn({ record, write, setStatus, noteField = 'takeaway', 
     }
     setErrors({});
     setLocalStatus(next);
-    setSaid(`Saved. Status: ${EXPERIMENT_STATUS_LABELS[next].toLowerCase()}${date ? `, dated ${longDate(date)}` : ''}.`);
+    setSaid(`Saved. Status: ${EXPERIMENT_STATUS_LABELS[next].toLowerCase()}${date ? `. Date: ${longDate(date)}` : ''}.`);
   };
 
   return (

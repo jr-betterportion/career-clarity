@@ -1,3 +1,4 @@
+import { quoted, roleInSentence } from '../../rules/text';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { catalog } from '../../content';
@@ -36,13 +37,13 @@ function SavedStep({ record, level: Heading = 'h3', justSaved }: { record: Exper
         <Heading className="h3" tabIndex={-1}>
           {openable ? <Link to={`/taster/${experiment.id}/${role.id}`}>{title}</Link> : title}
         </Heading>
-        {role && <p className="meta">For the {role.title} example</p>}
+        {role && <p className="meta">For the {roleInSentence(role.title)} example</p>}
       </div>
       <p className="step-status">
         <strong>{EXPERIMENT_STATUS_LABELS[record.status]}</strong>
         {record.date && <span>, dated {longDate(record.date)}</span>}
       </p>
-      {record.description && <p>Your plan, in your words: "{record.description}"</p>}
+      {record.description && <p>Your plan, in your words: {quoted(record.description)}</p>}
       {record.mode === 'conversation' && <p className="meta">A conversation you arrange yourself. This app did not book or send anything, and what you record is self-reported.</p>}
       {learned && <p>You wrote: "{learned}"</p>}
       <Disclosure summary="Check in on this step" flush>
@@ -156,6 +157,7 @@ export function NextStep() {
     const roleId = catalog.story(id)?.roleId;
     if (roleId && !why.has(roleId)) why.set(roleId, 'One of the examples you are comparing');
   }
+  for (const record of state.experiments) if (record.roleId && !why.has(record.roleId)) why.set(record.roleId, 'A role you saved a step for');
   // Suggestions only fill the gap when the person has not picked anything themselves, and only a few.
   if (why.size === 0) for (const item of worthALook(state).items.slice(0, 3)) why.set(item.roleId, 'Worth a look, from what you said');
   const roles = [...why.keys()].flatMap((id) => catalog.role(id) ?? []);
@@ -197,7 +199,7 @@ export function NextStep() {
           <section className="stack" aria-labelledby="options">
             <div className="stack-xs">
               <h2 id="options">Small steps for the roles you are looking at</h2>
-              <p>Each role has its own short task and a conversation you can plan. A written task is a small proxy, so a real conversation is worth planning too.</p>
+              <p>Each role has its own short task and a conversation you can plan. A written task only shows a small part of the work, so a real conversation is worth planning too.</p>
             </div>
             {roles.map((role) => (
               <section key={role.id} className="stack-sm">
@@ -228,7 +230,7 @@ export function NextStep() {
         ) : (
           <section className="stack-sm" aria-labelledby="options">
             <h2 id="options">No direction stands out yet</h2>
-            <p>That is a real result, not a gap to hide. A useful next step can be about the uncertainty itself: read an example from a kind of work you would normally pass over, or ask someone one question about their day.</p>
+            <p>A useful next step can be about the uncertainty itself: read an example from a kind of work you would normally pass over, or ask someone one question about their day.</p>
             <ul className="link-list">
               <li>
                 <Link to="/library">

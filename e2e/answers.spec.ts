@@ -13,8 +13,8 @@ test('P05 P06 P07: a No, an unfamiliar No, an edited Yes and a story-specific an
   await answerPrompt(page, 'reconcile', 'No');
   expect((await saved(page)).signals).toMatchObject([{ featureId: 'reconcile', scope: 'global', answer: 'no', reason: null }]);
   await go(page, '/clues');
-  await expect(bucket(page, 'Said no to')).toContainText('Checking details');
-  await expect(bucket(page, 'Said no to')).toContainText('You said No in general.');
+  await expect(bucket(page, 'Said No to')).toContainText('Checking details');
+  await expect(bucket(page, 'Said No to')).toContainText('You said No in general.');
   await go(page, '/story/quality_engineer_a');
   await expect(saidSoFar(page)).toContainText('You said No to "Checking details" in general. Here that is: "Check measurements against a specification".');
   expect(await mainText(page)).not.toMatch(/not able|unable|cannot do|not good at|lack the|not suited|ruled out/i);
@@ -30,7 +30,7 @@ test('P05 P06 P07: a No, an unfamiliar No, an edited Yes and a story-specific an
   await expect(saidSoFar(page)).toContainText('You said No to "Checking details" in general, because it is unfamiliar. Here that is: "Check measurements against a specification".');
   await expect(saidSoFar(page)).not.toContainText('You said No to "Checking details" in general. Here'); // the plain No is no longer what the page says
   await go(page, '/clues');
-  await expect(bucket(page, 'Said no to')).not.toContainText('Checking details');
+  await expect(bucket(page, 'Said No to')).not.toContainText('Checking details');
   await expect(bucket(page, 'Questions to test')).toContainText('Checking details');
   await expect(bucket(page, 'Questions to test')).toContainText(/unfamiliar/);
 
@@ -39,7 +39,7 @@ test('P05 P06 P07: a No, an unfamiliar No, an edited Yes and a story-specific an
   await page.locator('summary', { hasText: 'Why:' }).click();
   await page.getByRole('radio', { name: 'I have not learned how to do it yet' }).check();
   await go(page, '/clues');
-  await expect(bucket(page, 'Said no to')).not.toContainText('Checking details');
+  await expect(bucket(page, 'Said No to')).not.toContainText('Checking details');
   await expect(bucket(page, 'Questions to test')).toContainText('Checking details');
   expect(await mainText(page)).not.toMatch(/not able|unable|cannot do|not good at|weakness/i);
 
@@ -69,7 +69,7 @@ test('P05 P06 P07: a No, an unfamiliar No, an edited Yes and a story-specific an
   await expect(missing.getByRole('radio', { name: 'Yes', exact: true })).toBeChecked();
   await expect(saidSoFar(page)).toContainText('You said Yes to "Investigating problems" in general. Here that is: "Identify what evidence is still missing".');
   await go(page, '/clues');
-  await expect(bucket(page, 'Yes in one place, no in another')).toContainText('Investigating problems');
+  await expect(bucket(page, 'Yes in one place, No in another')).toContainText('Investigating problems');
 
   // P06: the edit. Clear the story answer first so only the general one is in play.
   await go(page, '/story/quality_engineer_a');
@@ -82,7 +82,7 @@ test('P05 P06 P07: a No, an unfamiliar No, an edited Yes and a story-specific an
   await go(page, '/story/quality_engineer_a');
   await expect(page.getByText('You said Yes to "Investigating problems"')).toHaveCount(0);
   await go(page, '/clues');
-  await expect(bucket(page, 'Said yes to')).not.toContainText('Investigating problems');
+  await expect(bucket(page, 'Said Yes to')).not.toContainText('Investigating problems');
   await expect(bucket(page, 'Not sure or skipped')).toContainText('Investigating problems');
   await expect(page.getByRole('region', { name: 'What matters most' })).toContainText('Nothing to rank yet.');
   expect(await worthALookTitles(page)).toEqual([]);
@@ -98,7 +98,7 @@ test('P08 D01: a liked supporting task suggests nothing; priority order changes 
   await expect(saidSoFar(page)).toContainText('You said Yes to "Discuss findings with the production team".');
   await expect(saidSoFar(page).locator('li')).toHaveCount(1); // only what was answered is listed; nothing is claimed about the other two
   await go(page, '/clues');
-  await expect(bucket(page, 'Said yes to')).toContainText('Explaining ideas'); // the reaction is kept and shown
+  await expect(bucket(page, 'Said Yes to')).toContainText('Explaining ideas'); // the reaction is kept and shown
   expect(await worthALookTitles(page)).toEqual([]);
   await expect(page.getByText('There is not enough to go on yet.')).toBeVisible();
 

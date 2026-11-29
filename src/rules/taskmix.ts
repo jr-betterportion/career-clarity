@@ -1,5 +1,6 @@
 // O*NET job facts, dislike-to-task-mix matching and "worth a look". Pure.
 // Every number produced here is a published figure about an occupation. Nothing here returns a number about the person.
+import { joinList } from './text';
 import { catalog, type ContentIndex, type Dislike, type DislikeOnet, type Role } from '../content';
 import { matchKind, shareSide, topShare } from '../content/onetMath';
 import { bestVariantPerRole, explainStory, rankStories, type EngineInput } from './engine';
@@ -44,8 +45,8 @@ export interface JobFacts {
 /** Work Context elements shown as job facts when no dislike in the content already words them. */
 const EXTRA_FACTS: Pick<DislikeOnet, 'elementId' | 'topCategories' | 'factPhrase'>[] = [
   { elementId: '4.C.1.b.1.e', topCategories: 2, factPhrase: '{share}% of {respondents} reported that working with a team is very or extremely important in the job' },
-  { elementId: '4.C.3.a.4', topCategories: 1, factPhrase: '{share}% of {respondents} reported a lot of freedom to make decisions' },
-  { elementId: '4.C.1.a.2.h', topCategories: 1, factPhrase: '{share}% of {respondents} reported using e-mail every day' },
+  { elementId: '4.C.3.a.4', topCategories: 1, factPhrase: '{share}% of {respondents} reported having a lot of freedom to make decisions' },
+  { elementId: '4.C.1.a.2.h', topCategories: 1, factPhrase: '{share}% of {respondents} reported using email every day' },
   { elementId: '4.C.2.a.1.c', topCategories: 2, factPhrase: '{share}% of {respondents} reported working outdoors in all weather at least once a week' },
 ];
 
@@ -58,6 +59,12 @@ function factSentence(phrase: string, share: number, respondents: string): strin
 }
 
 const TOP_ACTIVITY_COUNT = 5;
+
+/** O*NET dates its figures "08/2020"; shown as "August 2020". */
+const monthYear = (date: string) => {
+  const [month, year] = date.split('/').map(Number);
+  return month && year ? new Date(year, month - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : date;
+};
 
 /**
  * Facts about the occupation behind a role. Suppressed or missing figures are left out, never estimated.
@@ -112,7 +119,7 @@ export function jobFacts(roleId: string, tickedDislikeIds: readonly string[] = [
     sourceLine: `Source: O*NET ${source.databaseVersion}, ${role.occupationCode} ${occupation.title}.`,
     broaderMappingLine: role.mappingKind === 'occupation' ? null : `Figures are for ${occupation.title}, the closest O*NET occupation; this role can differ.`,
     mappingNote: role.mappingNote,
-    sampleNote: facts.length ? `These figures come from a small survey: ${range} ${respondents.replace(' surveyed', '')} per question, data from ${dates.join(' and ')}.` : null,
+    sampleNote: facts.length ? `These figures come from a small survey: ${range} ${respondents.replace(' surveyed', '')} per question, data from ${joinList(dates.map(monthYear))}.` : null,
     attribution: source.attribution,
     licenseUrl: source.licenseUrl,
   };

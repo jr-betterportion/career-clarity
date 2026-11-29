@@ -20,7 +20,7 @@ describe('job facts (R07)', () => {
     expect(facts.broaderMappingLine).toBeNull();
     expect(facts.attribution).toContain('CC BY 4.0');
     expect(facts.attribution).toContain('modified');
-    expect(facts.sampleNote).toMatch(/small survey: \d+ to \d+ workers per question, data from 08\/2021/);
+    expect(facts.sampleNote).toMatch(/small survey: \d+ to \d+ workers per question, data from August 2021/);
     for (const fact of facts.facts) expect(fact.text).not.toMatch(/\byou\b|\byour\b/i);
   });
 
@@ -64,10 +64,10 @@ describe('dislike matching (R02)', () => {
   it('heads-up at or over highShare, eases at or under lowShare, nothing in between', () => {
     const phone = dislike('phone_time');
     const headsUp = matchDislike(phone, role('customer_support'))!;
-    expect(headsUp).toMatchObject({ kind: 'heads_up', share: 100, chip: 'Heads-up: daily phone time' });
+    expect(headsUp).toMatchObject({ kind: 'heads_up', share: 100, chip: 'Heads-up: daily phone calls' });
     expect(headsUp.said).toBe('You ticked "Cold calling or lots of phone time" as something that drained you.');
-    expect(headsUp.fact).toBe('100% of workers surveyed reported telephone conversations every day.');
-    expect(matchDislike(phone, role('chemical_technician'))).toMatchObject({ kind: 'eases', chip: 'Less phone time' });
+    expect(headsUp.fact).toBe('100% of workers surveyed reported having telephone conversations every day.');
+    expect(matchDislike(phone, role('chemical_technician'))).toMatchObject({ kind: 'eases', chip: 'Fewer daily phone calls' });
     // every role in the middle band says nothing
     for (const r of content.roles) {
       const entry = catalog.onetForRole(r.id)!.workContext[phone.onet!.elementId];

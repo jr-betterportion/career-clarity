@@ -33,9 +33,9 @@ describe('readable plan export (D04, P16)', () => {
   it('contains the actual reasons, tensions and unknowns for the chosen directions', () => {
     const explanation = explainStory(catalog.story('quality_engineer_a')!, state);
     for (const reason of explanation.positives) expect(plan).toContain(reason.text);
-    expect(plan).toContain('Directions you chose: Quality engineer, Customer support representative.');
+    expect(plan).toContain('Directions you chose: Quality engineer, Customer service representative.');
     expect(plan).toContain('- Possible tension: You said No to "Explaining ideas". This example includes it.');
-    expect(plan).toContain('- Still unknown: "Moving around during work", "Working with clear procedures"');
+    expect(plan).toContain('- Still unknown: "Moving around during work" and "Working with clear procedures"');
     expect(plan).toContain('- Pay: not supplied in this app. Check it yourself.');
   });
 
@@ -52,7 +52,7 @@ describe('readable plan export (D04, P16)', () => {
   });
 
   it('labels each kind of step and its self-reported status accurately', () => {
-    expect(plan).toContain('- Kind: In-app exercise\n- Status: Tried (self-reported)\n- Date you set: 2026-12-05');
+    expect(plan).toContain('- Kind: In-app exercise\n- Status: Tried (self-reported)\n- Date you set: December 5, 2026');
     expect(plan).toContain('looking is not the same as completing');
     expect(plan).toContain('- Kind: Conversation (self-reported; this app did not book or send anything)\n- Status: Completed (self-reported)');
     expect(plan).toContain('- Who you plan to contact: My uncle Dan, who works at a plant');
@@ -64,7 +64,7 @@ describe('readable plan export (D04, P16)', () => {
   it('cites job-fact sources, the O*NET code, the attribution and the heads-up as two sentences', () => {
     expect(plan).toContain('- Source: O*NET 31.0, 43-4051.00 Customer Service Representatives.');
     expect(plan).toContain('https://www.onetonline.org/link/summary/17-2112.00');
-    expect(plan).toContain('- Heads-up. You ticked "Cold calling or lots of phone time" as something that drained you. 100% of workers surveyed reported telephone conversations every day.');
+    expect(plan).toContain('- Heads-up. You ticked "Cold calling or lots of phone time" as something that drained you. 100% of workers surveyed reported having telephone conversations every day.');
     expect(plan).toContain(content.onet.source.attribution);
     expect(plan).toContain('https://creativecommons.org/licenses/by/4.0/');
     expect(plan).toContain('## Things to check');
@@ -91,7 +91,7 @@ describe('readable plan export (D04, P16)', () => {
   it('an empty profile exports honestly', () => {
     const empty = readableExportMarkdown(fresh(), NOW);
     expect(empty).toContain('There is not enough to go on yet.');
-    expect(empty).toContain('You have not chosen a direction. That is a fine place to stop.');
+    expect(empty).toContain('You have not chosen a direction.');
     expect(empty).toContain('No next step is saved yet.');
     expect(empty).not.toMatch(/undefined|\[object/);
   });
@@ -102,7 +102,7 @@ describe('readable reflection export (A09, R06, R09)', () => {
     const text = reflectionMarkdown(richState(), NOW);
     expect(text).toContain('## Questions to ask in an interview');
     expect(text).toContain('- How much say would I have over how I do my work day to day? (You ticked "Being micromanaged" as something that drained you.) [A question to consider]');
-    expect(text).toContain('- You chose Quality engineer as a direction to explore.');
+    expect(text).toContain('- You chose quality engineer as a direction to explore.');
     expect(text).toContain('[About the job]');
     expect(text).toContain('[From a result you entered]');
     expect(text).toContain('They are your reported results, not verified records or measurements.');
@@ -148,7 +148,7 @@ describe('readable reflection export (A09, R06, R09)', () => {
       expect(text).toContain(`- You said this result partly resonates. In your words: "${escaped}" [In your words]`);
       expect(text).toContain(`- Your note: "${escaped}" [From a result you entered]`);
       expect(text).toContain('- In your own words: "\\#\\# Sources" [From what you said]');
-      expect(text).toContain(`- A thing to check about location, in your words: "${escaped}" This app has not checked it. [From what you said]`);
+      expect(text).toContain(`- About location, you wrote: "${escaped}". This app has not checked it, so check it yourself. [From what you said]`);
       expect(text).toContain(`- You wrote: "${escaped}" [From what you said]`);
       expect(text).toContain(`- General: ${escaped}`);
       // the only headings are the app's own, and the user's words never begin a line
@@ -203,12 +203,12 @@ describe('the overview and the plain-text file (OPTIONAL_ASSESSMENTS section 5, 
     for (const heading of ['WHAT DRAINED YOU', 'QUESTIONS TO ASK IN AN INTERVIEW', 'DIRECTIONS TO EXPLORE', 'ONE NEXT STEP', 'YOUR CAREER CLARITY PLAN', 'DIRECTIONS AND EXAMPLES', 'NEXT STEPS', 'THINGS TO CHECK', 'SOURCES']) {
       expect(lines.filter((line) => line === heading), heading).toHaveLength(1);
     }
-    expect(text).toContain('DIRECTIONS TO EXPLORE\n\nWhere these come from: from what you said; about the job.\n\n- You chose Quality engineer as a direction to explore.');
+    expect(text).toContain('DIRECTIONS TO EXPLORE\n\nWhere these come from: what you said; about the job.\n\n- You chose quality engineer as a direction to explore.');
     expect(text).toContain('QUESTIONS TO ASK IN AN INTERVIEW\n\nEach question comes from something you said.\n\nWhere these come from: a question to consider.\n\n- How much say would I have over how I do my work day to day? (You ticked "Being micromanaged" as something that drained you.)\n');
     expect(text.match(/Where these come from: /g)).toHaveLength(reflection.sections.length);
     // the same facts as the Markdown file
     const markdown = readableExportMarkdown(state, NOW);
-    for (const fact of ['Quality engineer (Manufacturing team): I liked the detective part.', 'Your answer: Loose caps on line B', '- Kind: In-app exercise', '100% of workers surveyed reported telephone conversations every day.', content.onet.source.attribution, `Content version ${content.contentVersion}; data format version 1.`]) {
+    for (const fact of ['Quality engineer (Manufacturing team): I liked the detective part.', 'Your answer: Loose caps on line B', '- Kind: In-app exercise', '100% of workers surveyed reported having telephone conversations every day.', content.onet.source.attribution, `Content version ${content.contentVersion}; data format version 1.`]) {
       expect(text, fact).toContain(fact);
       expect(markdown, fact).toContain(fact);
     }
@@ -256,6 +256,24 @@ describe('comparison and next-step options (P11, P13)', () => {
       const options = nextStepOptions(role.id);
       expect(options.map((e) => e.id)).toEqual([`taster_${role.id}`, 'worker_conversation']);
       expect(options[0]!.questions).toHaveLength(2);
+    }
+  });
+});
+
+describe('dates and examples in the readable export', () => {
+  it('dates the export by the local calendar, says the header once and keeps the compared example', () => {
+    const zone = process.env.TZ;
+    process.env.TZ = 'America/Chicago';
+    try {
+      // 8 pm on November 28 in Chicago is already the 29th in UTC.
+      const second = content.stories.filter((s) => s.roleId === 'quality_engineer')[1]!;
+      const state = { ...fresh(), comparison: [second.id, 'graphic_designer_a'] };
+      const text = readableExportText(state, '2026-11-29T02:00:00.000Z');
+      expect(text).toContain('Exported November 28, 2026 from Career Clarity');
+      expect(text.match(/Exported /g)).toHaveLength(1);
+      expect(text).toContain(`Example: ${second.setting}.`);
+    } finally {
+      process.env.TZ = zone;
     }
   });
 });

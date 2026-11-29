@@ -1,6 +1,6 @@
 # Checkpoint
 
-**Status: VERIFIED_LOCAL / HOSTING_BLOCKED.** Updated 2026-11-28 (hybrid artwork in the working tree on `1ce1b17`, uncommitted, awaiting JR's screenshot approval). Built and checked on this machine only; nothing is pushed or hosted. Evidence is in `VERIFY.md`.
+**Status: VERIFIED_LOCAL / HOSTING_BLOCKED.** Updated 2026-11-28 (wording pass in the working tree on `d82ae4b`, uncommitted, awaiting JR's screenshot approval). Built and checked on this machine only; nothing is pushed or hosted. Evidence is in `VERIFY.md`.
 
 ## Done
 - Revision 3 build pack (2a41d97) and JR's revision 4 decisions (`docs/FOUNDER_DECISIONS_REV4.md`); plan in `docs/BUILD_PLAN.md`.
@@ -21,13 +21,15 @@
   - Six more roles (plumber, industrial machinery mechanic, dental hygienist, paramedic, firefighter, physician assistant): 24 roles, 48 stories, 24 tasters. O*NET extract rebuilt for 24 occupations.
   - `data/bls_outlook.json`: BLS Employment Projections 2025-35 for all 24 roles, shown as a "Job outlook" sub-block under the job facts, on Compare, in the exports and on About. Display only: it never affects suggestions.
   - 257 unit tests, 34 browser tests (68 results), 51 screenshots. Evidence in `VERIFY.md`; what a human must check in `CONTENT_REVIEW.md` ("Revision 5").
-- Hybrid artwork (2026-11-28, working tree on `1ce1b17`, not committed). JR chose a mix of the mockups in `design/mockups/`: bold shapes (option C) where a person arrives, one pen line (option B) through the journey. Built, not yet approved:
+- Hybrid artwork (2026-11-28, committed in `d82ae4b`). **Approved by JR on 2026-11-28.** JR chose a mix of the mockups in `design/mockups/`: bold shapes (option C) where a person arrives, one pen line (option B) through the journey:
   - Bold tiles: the Explore first-visit poster, a tile on every library card (all 24 roles), and the empty My clues and Compare states. One pen line: the top of every story (all 24 roles, drawn once), the chosen answer underlined, the line pulling through to the next story, and the line coming to rest on the reflection and the end-of-set page. The pen line already runs through the Explore poster, so the thread starts on the front page.
   - Art is data (`src/ui/art/roleArt.ts`) drawn by `src/ui/art/Art.tsx`, styled in `src/ui/styles/art.css`; rules in `docs/DESIGN_GUIDE.md` section 11. No wording, rule or data changed.
   - 262 unit tests, 39 browser tests (78 results), 51 screenshots regenerated. Before/after images for JR were made outside the repo.
 
+- Wording, cohesion and accuracy pass (2026-11-28, working tree on `d82ae4b`, not committed): verified findings from four reviews, seed corrections layered as `seedOverrides`, "Social worker" rename, support raising in one campus ministry story. 275 unit tests, 78 browser results, screenshots regenerated. Details in `CONTENT_REVIEW.md`.
+
 ## Remaining
-0. **Hybrid artwork awaits JR's screenshot approval.** It is a visible change; nothing about it ships before he approves. Revision 5 is approved; its BLS figures still want a human check against the live table (`CONTENT_REVIEW.md`).
+0. **The wording pass awaits JR's screenshot approval** (uncommitted; before and after images were made outside the repo). Story endings: proposals are with JR and nothing is applied. Revision 5 is approved; its BLS figures still want a human check against the live table (`CONTENT_REVIEW.md`).
 1. **Founder screenshot approval.** JR has not seen the screens. Open `docs/screenshots/` for him before calling any visible work done.
 2. **Human content review.** No one who does this work has read any story, people moment, scenario or taster. The list to start from is in `CONTENT_REVIEW.md`.
 3. **GitHub repository:** none yet. Create a private `jr-betterportion` repository when JR asks; the first push will be the first CI run.
@@ -37,7 +39,7 @@
 
 ## To resume
 - `npm ci`, then the commands in `README.md` ("Check it"). The browser tests need port 4173 free.
-- The artwork work is uncommitted on top of `1ce1b17`. Do not discard the working tree.
+- The wording pass is uncommitted on top of `d82ae4b`. Do not discard the working tree.
 
 ## Not decided / later
 - Hosting: local only by founder decision. `DEPLOYMENT.md` says what it would take.

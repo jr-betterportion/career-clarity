@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "configVersion": "2026-11-13.1",
+  "configVersion": "2026-11-28",
   "purpose": "Optional existing results enrich attributed personal reflection. Reflection associations below are original editorial prompts; they are not validated crosswalks, objective traits or career-fit weights.",
   "intakeMode": "manual_existing_results_only",
   "useByDefault": false,
   "copy": {
     "entryLabel": "Bring results you already have (optional)",
-    "intro": "Use familiar assessment language as another way to reflect on your reactions. You can skip this, edit it, or leave any result out of your advice.",
+    "intro": "Use familiar assessment language as another way to reflect on your reactions. You can skip this, edit it, or leave any result out of your reflection.",
     "sourceLabel": "Results you entered",
     "interpretationLabel": "A reflection to consider",
-    "resonancePrompt": "How useful does this result feel to you now?"
+    "resonancePrompt": "Does this result resonate with you now?"
   },
   "resonanceValues": [
     "resonates",
@@ -114,14 +114,14 @@
       ],
       "preserveOriginalEntry": true,
       "letterQuestions": {
-        "E": "Would talking a problem through help you get started, or would a quieter beginning work better in this setting?",
-        "I": "Would a quiet block to think before a conversation help you get started in this setting?",
-        "S": "Would working through a concrete example make this task easier to engage with?",
-        "N": "Would seeing the broader possibility before the details make this task more appealing?",
+        "E": "Would talking a problem through help you get started at work, or would a quieter beginning work better?",
+        "I": "Would a quiet block to think before a conversation help you get started at work?",
+        "S": "Would working through a concrete example make a task at work easier to engage with?",
+        "N": "Would seeing the broader possibility before the details make a task at work more appealing?",
         "T": "What kinds of reasoning or evidence would you enjoy weighing while still considering the people affected?",
         "F": "How would understanding the effects on people help you engage with a decision while still checking the evidence?",
-        "J": "Would clear plans and defined finish points help this day work better for you?",
-        "P": "Would leaving room to adapt the plan help you engage with this kind of day?"
+        "J": "Would clear plans and defined finish points help a working day go better for you?",
+        "P": "Would leaving room to adapt the plan help you engage with a working day?"
       },
       "axes": [
         {
@@ -462,7 +462,7 @@
       ]
     },
     "onetInterests": {
-      "label": "Existing O*NET Interest Profiler / RIASEC results",
+      "label": "O*NET Interest Profiler / RIASEC results",
       "maximumAreas": 3,
       "allowPartial": true,
       "areas": [
@@ -472,7 +472,7 @@
           "reflectionFeatureIds": [
             "build_repair"
           ],
-          "question": "Which daily activities would help you test whether this reported interest feels right to you?"
+          "question": "What could you build, fix or handle with your hands to test whether this reported interest feels right to you?"
         },
         {
           "id": "I",
@@ -480,7 +480,7 @@
           "reflectionFeatureIds": [
             "investigate"
           ],
-          "question": "Which daily activities would help you test whether this reported interest feels right to you?"
+          "question": "Which open question could you spend an afternoon looking into to test whether this reported interest feels right to you?"
         },
         {
           "id": "A",
@@ -488,7 +488,7 @@
           "reflectionFeatureIds": [
             "create"
           ],
-          "question": "Which daily activities would help you test whether this reported interest feels right to you?"
+          "question": "What could you make or design, with room for your own choices, to test whether this reported interest feels right to you?"
         },
         {
           "id": "S",
@@ -497,7 +497,7 @@
             "support",
             "explain"
           ],
-          "question": "Which daily activities would help you test whether this reported interest feels right to you?"
+          "question": "Where could you help or teach someone face to face to test whether this reported interest feels right to you?"
         },
         {
           "id": "E",
@@ -505,7 +505,7 @@
           "reflectionFeatureIds": [
             "persuade"
           ],
-          "question": "Which daily activities would help you test whether this reported interest feels right to you?"
+          "question": "Where could you try persuading people or leading a small effort to test whether this reported interest feels right to you?"
         },
         {
           "id": "C",
@@ -514,7 +514,7 @@
             "organize",
             "reconcile"
           ],
-          "question": "Which daily activities would help you test whether this reported interest feels right to you?"
+          "question": "What could you organize or check for accuracy to test whether this reported interest feels right to you?"
         }
       ],
       "scoreInputRequired": false,

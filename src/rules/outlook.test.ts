@@ -13,7 +13,7 @@ describe('job outlook wording', () => {
   it('words growth as a published projection beside the figure for all jobs', () => {
     const plumbers = occupation('47-2152');
     expect(outlookSentences(plumbers, outlook)[0]).toBe(
-      `BLS projects employment of plumbers, pipefitters, and steamfitters to grow ${plumbers.changePercent.toFixed(1)}% from 2025 to 2035, compared with ${outlook.allOccupationsChangePercent.toFixed(1)}% growth for all jobs.`,
+      `The U.S. Bureau of Labor Statistics (BLS) projects employment of plumbers, pipefitters, and steamfitters to grow ${plumbers.changePercent.toFixed(1)}% from 2025 to 2035, compared with ${outlook.allOccupationsChangePercent.toFixed(1)}% growth for all jobs.`,
     );
   });
 
@@ -21,7 +21,7 @@ describe('job outlook wording', () => {
     const clerks = occupation('43-3031');
     expect(clerks.changePercent).toBeLessThan(0);
     expect(outlookSentences(clerks, outlook)[0]).toBe(
-      `BLS projects employment of bookkeeping, accounting, and auditing clerks to fall ${Math.abs(clerks.changePercent).toFixed(1)}% from 2025 to 2035, compared with ${outlook.allOccupationsChangePercent.toFixed(1)}% growth for all jobs.`,
+      `The U.S. Bureau of Labor Statistics (BLS) projects employment of bookkeeping, accounting, and auditing clerks to fall ${Math.abs(clerks.changePercent).toFixed(1)}% from 2025 to 2035, compared with ${outlook.allOccupationsChangePercent.toFixed(1)}% growth for all jobs.`,
     );
     expect(outlookSentences(clerks, outlook)[0]).not.toContain('-');
   });
@@ -36,7 +36,7 @@ describe('job outlook wording', () => {
     expect(outlookSentences(occupation('29-2043'), outlook)).toEqual([
       expect.stringContaining('employment of paramedics to grow'),
       'This figure is for paramedics. BLS projects emergency medical technicians, the usual first step, separately.',
-      'BLS rates this occupation\'s exposure to AI as "Low" relative to other occupations, which BLS says is not a forecast of job gains or losses.',
+      'BLS places this occupation in its "low" group for exposure to AI, compared with other occupations, which BLS says is not a forecast of job gains or losses.',
     ]);
     const { aiExposure: _omitted, combinedNote: _alsoOmitted, ...bare } = occupation('29-2043');
     expect(outlookSentences(bare, outlook)).toHaveLength(1);

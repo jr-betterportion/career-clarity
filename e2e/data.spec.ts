@@ -36,7 +36,7 @@ test('D02 D04 D07: a real backup file restores every field after a delete; the r
   expect(JSON.stringify(backup)).not.toMatch(/narrative|hook|"stories"/); // the catalog is not copied into the person's data
 
   // D04: the readable export says what was actually said, what is unknown, the real task materials and true statuses.
-  const planFile = await download(page, page.getByRole('button', { name: 'Download your plan as text' }));
+  const planFile = await download(page, page.getByRole('button', { name: 'Download as a text file' }));
   expect(planFile.name).toMatch(/^career-clarity-plan-\d{4}-\d\d-\d\d\.txt$/);
   const plan = planFile.text;
   // Plain text: headings are plain lines, and there is no Markdown syntax for a text editor to show as clutter.
@@ -82,7 +82,7 @@ test('D02 D04 D07: a real backup file restores every field after a delete; the r
   await go(page, '/reflection');
   const empty = await mainText(page);
   expect(empty).toContain('There is not enough to go on yet.');
-  expect(empty).not.toMatch(/You said Yes|Working Genius|Quality engineer as a direction|Meetings with no agenda|45,000/);
+  expect(empty).not.toMatch(/You said Yes|Working Genius|quality engineer as a direction|Meetings with no agenda|45,000/);
   await go(page, '/');
   await expect(page.getByRole('button', { name: 'Start a short set of three' })).toBeVisible(); // a first visit again
   await go(page, '/clues');
@@ -115,7 +115,7 @@ test('D02 D04 D07: a real backup file restores every field after a delete; the r
   await go(page, '/taster/taster_bookkeeping/bookkeeping');
   await expect(page.getByLabel('Which record needs checking?')).toHaveValue('Record B, the payment is lower.');
   await go(page, '/reflection');
-  await expect(page.locator('main')).toContainText('You chose Quality engineer as a direction to explore.');
+  await expect(page.locator('main')).toContainText('You chose quality engineer as a direction to explore.');
   await expect(page.getByLabel('A private note')).toHaveValue('Work that leaves room for people.');
   const again = (await download(page, page.getByRole('button', { name: 'Download as a text file' }).first())).text;
   const stamp = (text: string) => text.replace(/^.*(Written|Exported|As of|Downloaded|Generated).*$/gim, '');
@@ -136,8 +136,8 @@ test('D03: invalid JSON, a wrong shape, an unsupported version, an oversized fil
   const bad: Record<string, [string, string]> = {
     'invalid.json': ['{not json', 'That file is not a Career Clarity backup.'],
     'not-ours.json': [JSON.stringify({ hello: 'world' }), 'That file is not a Career Clarity backup.'],
-    'wrong-shape.json': [JSON.stringify({ ...document, signals: 'nope' }), 'That backup has a part this app cannot read (signals).'],
-    'bad-answer.json': [JSON.stringify({ ...document, signals: [{ ...document.signals[0], answer: 'definitely' }] }), 'That backup has a part this app cannot read'],
+    'wrong-shape.json': [JSON.stringify({ ...document, signals: 'nope' }), 'Part of that backup cannot be read by this version of Career Clarity.'],
+    'bad-answer.json': [JSON.stringify({ ...document, signals: [{ ...document.signals[0], answer: 'definitely' }] }), 'Part of that backup cannot be read'],
     'version.json': [JSON.stringify({ ...document, schemaVersion: 2 }), 'That backup uses format version 2'],
     'big.json': [JSON.stringify({ ...document, pad: 'a'.repeat(2_100_000) }), 'That file is too large to be a Career Clarity backup'],
     'empty.json': ['', 'That file is not a Career Clarity backup.'],
@@ -202,7 +202,7 @@ test('D05: with storage blocked or full the app works in memory, says plainly th
   const backup = JSON.parse((await download(page, page.locator('.status-notes').getByRole('button', { name: 'Download a backup' }))).text);
   expect(backup.signals).toMatchObject([{ featureId: 'investigate', scope: 'quality_engineer_a', answer: 'yes' }]);
   expect(backup.batches[0].storyIds).toHaveLength(3);
-  const plan = (await download(page, page.getByRole('button', { name: 'Download your plan as text' }))).text;
+  const plan = (await download(page, page.getByRole('button', { name: 'Download as a text file' }))).text;
   expect(plan).toContain('You said Yes to "Look for a pattern in a recurring defect"'); // quoted as the story worded it
 
   // Full: reads work, writes fail.

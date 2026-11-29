@@ -1,6 +1,7 @@
 // "Your personal reflection": the template composition layer of docs/OPTIONAL_ASSESSMENTS.md sections 4-6 plus the
 // revision 4 sections. Pure and inspectable: every item is built from something the person did or entered, and says so.
 // No model API. Nothing here feeds back into the engine.
+import { joinList, longDate, lowerFirst, quoted, roleInSentence } from './text';
 import { catalog, type ContentIndex } from '../content';
 import type { AppState, FrameworkId } from '../state/schema';
 import { assessmentConfig, cliftonLabel, describeAssessment, interestLabel, WG_GROUPS, workingGeniusLabel } from './assessments';
@@ -108,11 +109,9 @@ export const EXPERIMENT_MODE_LABELS = {
 } as const;
 
 const words = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
-const quoted = (labels: string[]) => labels.map((l) => `"${l}"`);
-const list = (items: string[]) => (items.length <= 1 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
+const quoteEach = (labels: string[]) => labels.map(quoted);
 /** At most `max` items, then "N more". */
 const capped = (items: string[], max: number) => (items.length > max ? [...items.slice(0, max), `${items.length - max} more`] : items);
-const lowerFirst = (value: string) => value.charAt(0).toLowerCase() + value.slice(1);
 const sig = (ids: string[]) => ids.map((id) => `signal:${id}`);
 /** Short and stable (djb2). Only tells one wording of an item from another; nothing reads it back. */
 const hash = (text: string) => [...text].reduce((h, c) => ((h * 33) ^ c.codePointAt(0)!) >>> 0, 5381).toString(36);
@@ -145,7 +144,7 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
   });
   // Stated literally, by what the person saw. A theme label would turn "energizing" on a hard moment into its opposite.
   const peopleSentence = (found: typeof reactions, answer: string, max: number) =>
-    found.length === 1 ? `You said ${found[0]!.name} would be ${answer}.` : `You said these would be ${answer}: ${list(capped(found.map((r) => r.name), max))}.`;
+    found.length === 1 ? `You said ${found[0]!.name} would be ${answer}.` : `You said these would be ${answer}: ${joinList(capped(found.map((r) => r.name), max))}.`;
   const byPriority = (a: Insight, b: Insight) => {
     const rank = (i: Insight) => (priorities.indexOf(i.featureId) + 1 || 99);
     return rank(a) - rank(b);
@@ -166,7 +165,7 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
   }
   if (wanted.length > 3) {
     const rest = wanted.slice(3);
-    pushKeyed('reaction:yes:more', { section: 'your_actual_reactions', kind: 'direct_reaction', sourceIds: sig(rest.flatMap((i) => i.signalIds)), text: `You also said Yes to ${list(rest.map((i) => named(i, entryOf(i, 'positive'))))}.` });
+    pushKeyed('reaction:yes:more', { section: 'your_actual_reactions', kind: 'direct_reaction', sourceIds: sig(rest.flatMap((i) => i.signalIds)), text: `You also said Yes to ${joinList(rest.map((i) => named(i, entryOf(i, 'positive'))))}.` });
   }
   const energizing = reactions.filter((r) => r.reaction.answer === 'energizing');
   if (energizing.length) {
@@ -186,7 +185,7 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
       section: 'your_actual_reactions',
       kind: 'direct_reaction',
       sourceIds: sig(insights.unknown.flatMap((i) => i.signalIds)),
-      text: `Still unclear: ${list(capped(insights.unknown.map((i) => named(i, i.entries[0])), 4))}.`,
+      text: `Still unclear: ${joinList(capped(insights.unknown.map((i) => named(i, i.entries[0])), 4))}.`,
     });
   }
   const sparse = !insights.hasUsableEvidence && ticked.length === 0 && !(state.dislikes?.own.length) && reactions.length === 0;
@@ -197,7 +196,7 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
       sourceIds: [],
       text: sparse
         ? 'There is not enough to go on yet. Read one example and say what you think; one specific reaction is enough to start.'
-        : 'You have not said Yes to anything yet. That is a real result, not a failure: it tells you what to keep looking past.',
+        : 'You have not said Yes to anything yet.',
     });
   }
 
@@ -210,11 +209,11 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
       text:
         ticked.length === 1
           ? `You ticked "${ticked[0]!.label}" as something that drained you in past work.`
-          : `You ticked these as things that drained you in past work: ${list(capped(quoted(ticked.map((d) => d.label)), 8))}.`,
+          : `You ticked these as things that drained you in past work: ${joinList(capped(quoteEach(ticked.map((d) => d.label)), 8))}.`,
     });
   }
   for (const own of (state.dislikes?.own ?? []).slice(0, 5)) {
-    pushKeyed(`drained:own:${own.id}`, { section: 'what_drained_you', kind: 'direct_reaction', sourceIds: [`own_dislike:${own.id}`], text: `In your own words: "${own.text}"` });
+    pushKeyed(`drained:own:${own.id}`, { section: 'what_drained_you', kind: 'direct_reaction', sourceIds: [`own_dislike:${own.id}`], text: `In your own words: ${quoted(own.text)}` });
   }
   const draining = reactions.filter((r) => r.reaction.answer === 'draining');
   if (draining.length) {
@@ -226,7 +225,7 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
       section: 'what_drained_you',
       kind: 'direct_reaction',
       sourceIds: sig(activityConcerns.flatMap((i) => i.signalIds)),
-      text: `You said No to ${list(capped(activityConcerns.map((i) => named(i, entryOf(i, 'negative'))), 4))}. That is about interest in ${activityConcerns.length > 1 ? 'those tasks' : 'that task'} as described, not about ability.`,
+      text: `You said No to ${joinList(capped(activityConcerns.map((i) => named(i, entryOf(i, 'negative'))), 4))}. That is about interest in ${activityConcerns.length > 1 ? 'those tasks' : 'that task'} as described, not about ability.`,
     });
   }
 
@@ -245,6 +244,8 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
     value: string,
     entered: string,
     option: { reflectionFeatureIds: string[]; question: string } | undefined,
+    // Names the result in a bare question, so it never repeats the "You entered ..." listing beside it.
+    about: string,
     isFrustration = false,
   ) => {
     if (!option) return;
@@ -278,7 +279,7 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
           : `${entered}, and you said Yes to ${yes(connects)}. That may be a useful way to name what you enjoyed: a possibility to test, not confirmation. ${option.question}`,
       });
     } else {
-      candidates.push({ ...base, rank: 2, id: `framework:${framework}:${value}:question`, section: 'optional_framework_context', sourceIds: [source], text: `${entered}. A question to consider: ${option.question}` });
+      candidates.push({ ...base, rank: 2, id: `framework:${framework}:${value}:question`, section: 'optional_framework_context', sourceIds: [source], text: `A question to consider about ${about}: ${option.question}` });
     }
   };
 
@@ -286,7 +287,7 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
     const record = context?.[framework];
     if (!record || !record.useInAdvice) return null;
     const rejected = record.resonance === 'does_not_resonate';
-    const partly = record.resonance === 'not_sure' ? ' You said you are not sure how useful it is.' : '';
+    const partly = record.resonance === 'not_sure' ? ' You said you are not sure whether it resonates.' : '';
     push({
       id: `framework:${framework}:entered`,
       section: 'optional_framework_context',
@@ -313,8 +314,9 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
     let position = 0;
     for (const group of WG_GROUPS) {
       for (const id of wg[group]) {
-        const entered = group === 'frustrations' ? `You entered ${workingGeniusLabel(id)} among your reported Working Genius frustrations` : `You entered ${workingGeniusLabel(id)} among your Working Genius ${group}`;
-        labelCandidate('workingGenius', position++, `${group}:${id}`, entered, types.find((t) => t.id === id), group === 'frustrations');
+        const kind = { geniuses: 'Genius', competencies: 'Competency', frustrations: 'Frustration' }[group];
+        const label = workingGeniusLabel(id);
+        labelCandidate('workingGenius', position++, `${group}:${id}`, `You entered ${label} as a reported Working ${kind}`, types.find((t) => t.id === id), `${label}, a reported Working ${kind}`, group === 'frustrations');
       }
     }
   }
@@ -337,16 +339,16 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
       });
     } else {
       const letter = mb.typeCode[0]!;
-      candidates.push({ rank: 2, framework: 'myersBriggs', position: 0, id: `framework:myersBriggs:${letter}:question`, section: 'optional_framework_context', kind: 'editorial_reflection_prompt', sourceIds: ['assessment:myersBriggs'], text: `${entered}. A question to consider: ${config.letterQuestions[letter] ?? config.axes[0]!.question}` });
+      candidates.push({ rank: 2, framework: 'myersBriggs', position: 0, id: `framework:myersBriggs:${letter}:question`, section: 'optional_framework_context', kind: 'editorial_reflection_prompt', sourceIds: ['assessment:myersBriggs'], text: `A question to consider about ${mb.typeCode}, ${mb.sourceChoice === 'official_mbti' ? 'the Myers-Briggs type you reported' : 'the MBTI-style type you entered'}: ${config.letterQuestions[letter] ?? config.axes[0]!.question}` });
     }
   }
   const clifton = listing('cliftonStrengths');
   clifton?.themes.forEach((id, position) =>
-    labelCandidate('cliftonStrengths', position, id, `You entered ${cliftonLabel(id)} as a CliftonStrengths theme`, assessmentConfig.frameworks.cliftonStrengths.themes.find((t) => t.id === id)),
+    labelCandidate('cliftonStrengths', position, id, `You entered ${cliftonLabel(id)} as a CliftonStrengths theme`, assessmentConfig.frameworks.cliftonStrengths.themes.find((t) => t.id === id), `${cliftonLabel(id)}, a CliftonStrengths theme you entered`),
   );
   const interests = listing('onetInterests');
   interests?.areas.forEach((id, position) =>
-    labelCandidate('onetInterests', position, id, `You entered ${interestLabel(id)} as an O*NET interest area`, assessmentConfig.frameworks.onetInterests.areas.find((a) => a.id === id)),
+    labelCandidate('onetInterests', position, id, `You entered ${interestLabel(id)} as an O*NET interest area`, assessmentConfig.frameworks.onetInterests.areas.find((a) => a.id === id), `${interestLabel(id)}, an O*NET interest area you entered`),
   );
 
   const frameworkOrder: FrameworkId[] = ['workingGenius', 'cliftonStrengths', 'onetInterests', 'myersBriggs'];
@@ -367,7 +369,7 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
       section: 'agreements_and_tensions',
       kind: 'direct_reaction',
       sourceIds: sig(insight.signalIds),
-      text: `Your reaction to ${lowerFirst(insight.label)} depends on where it happens. ${insight.entries.filter((e) => e.evidence === 'positive' || e.evidence === 'negative').slice(0, 2).map((e) => spoken(insight, e)).join(' ')} The setting may matter more than the activity itself.`,
+      text: `Your reaction to ${lowerFirst(insight.label)} may depend on where it happens. ${insight.entries.filter((e) => e.evidence === 'positive' || e.evidence === 'negative').slice(0, 2).map((e) => spoken(insight, e)).join(' ')} The setting may matter more than the activity itself.`,
     });
   }
 
@@ -380,12 +382,12 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
   }
   const noted = ticked.filter((d) => !d.onet && !d.themeId);
   if (noted.length) {
-    pushKeyed('condition:noted', { section: 'work_conditions_to_test', kind: 'direct_reaction', sourceIds: noted.map((d) => `dislike:${d.id}`), text: `You ticked ${list(quoted(noted.map((d) => d.label)))}. There is no published figure for ${noted.length > 1 ? 'these' : 'this'} here, so ask about ${noted.length > 1 ? 'them' : 'it'} for any role you look at.` });
+    pushKeyed('condition:noted', { section: 'work_conditions_to_test', kind: 'direct_reaction', sourceIds: noted.map((d) => `dislike:${d.id}`), text: `You ticked ${joinList(quoteEach(noted.map((d) => d.label)))}. There is no published figure for ${noted.length > 1 ? 'these' : 'this'} here, so ask about ${noted.length > 1 ? 'them' : 'it'} for any role you look at.` });
   }
   const practical = { location: 'location', pay: 'pay', training: 'training', schedule: 'schedule' } as const;
   for (const field of Object.keys(practical) as (keyof typeof practical)[]) {
     const note = state.practicalNotes[field]?.trim();
-    if (note) pushKeyed(`condition:practical:${field}`, { section: 'work_conditions_to_test', kind: 'direct_reaction', sourceIds: [`note:practical:${field}`], text: `A thing to check about ${practical[field]}, in your words: "${note}" This app has not checked it.` });
+    if (note) pushKeyed(`condition:practical:${field}`, { section: 'work_conditions_to_test', kind: 'direct_reaction', sourceIds: [`note:practical:${field}`], text: `About ${practical[field]}, you wrote: "${note}". This app has not checked it, so check it yourself.` });
   }
 
   // 6. Questions to ask in an interview
@@ -400,7 +402,11 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
   for (const role of directions) {
     const story = ranked.find((r) => r.story.roleId === role.id)!.story;
     const explanation = explainStory(story, state, index);
-    const said = [...explanation.positives.map((r) => r.text), ...(explanation.tension ? [explanation.tension.text] : [])];
+    const example = `${roleInSentence(role.title)} example (${lowerFirst(story.setting)})`;
+    // The first "this example" names it, so the line still makes sense when the item listing the tasks is not shown.
+    const said = [...explanation.positives.map((r) => r.text), ...(explanation.tension ? [explanation.tension.text] : [])]
+      .join(' ')
+      .replace(/This example|in this example/, (found) => (found.startsWith('T') ? `The ${example}` : `in the ${example}`));
     push({
       id: `direction:${role.id}`,
       section: 'directions_to_explore',
@@ -408,7 +414,7 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
       sourceIds: [`role:${role.id}`, ...sig([...explanation.positives.map((r) => r.signalId), ...(explanation.tension ? [explanation.tension.signalId] : [])])],
       roleId: role.id,
       storyId: story.id,
-      text: `You chose ${role.title} as a direction to explore.${said.length ? ` ${said.join(' ')}` : ''}${explanation.unknowns[0] ? ` ${explanation.unknowns[0].text}` : ''}`,
+      text: `You chose ${roleInSentence(role.title)} as a direction to explore.${said ? ` ${said}` : ''}${explanation.unknowns[0] ? ` ${explanation.unknowns[0].text}` : ''}`,
     });
     push({
       id: `direction:${role.id}:tasks`,
@@ -417,17 +423,17 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
       sourceIds: [`story:${story.id}`, ...role.sourceIds.map((s) => `source:${s}`)],
       roleId: role.id,
       storyId: story.id,
-      text: `The ${role.title} example (${story.setting}) includes: ${list(story.activities.map((a) => lowerFirst(a.label)))}. It is an illustrative example drawing on O*NET ${role.occupationCode}; a real job can differ.`,
+      text: `In the ${example} you would: ${joinList(story.activities.map((a) => lowerFirst(a.label)))}. It is an illustrative example drawing on O*NET ${role.occupationCode}; a real job can differ.`,
     });
     const headsUp = roleTaskMixNotes(role.id, tickedIds, index).headsUps[0];
     if (headsUp) {
       const dislike = index.dislike(headsUp.dislikeId)!;
-      push({ id: `direction:${role.id}:heads_up:${headsUp.dislikeId}`, section: 'directions_to_explore', kind: 'occupational_information', sourceIds: [`dislike:${headsUp.dislikeId}`, `onet:${role.occupationCode}:${dislike.onet!.elementId}`], roleId: role.id, text: `Heads-up for ${role.title}. ${headsUp.said} ${headsUp.fact}` });
+      push({ id: `direction:${role.id}:heads_up:${headsUp.dislikeId}`, section: 'directions_to_explore', kind: 'occupational_information', sourceIds: [`dislike:${headsUp.dislikeId}`, `onet:${role.occupationCode}:${dislike.onet!.elementId}`], roleId: role.id, text: `Heads-up for ${roleInSentence(role.title)}. ${headsUp.said} ${headsUp.fact}` });
     }
   }
   const comparison = state.comparison.flatMap((id) => index.story(id) ?? []);
   if (comparison.length === 2) {
-    pushKeyed('direction:comparison', { section: 'directions_to_explore', kind: 'direct_reaction', sourceIds: comparison.map((s) => `story:${s.id}`), text: `You chose to compare ${list(comparison.map((s) => `${index.role(s.roleId)?.title ?? s.roleId} (${s.setting})`))}.` });
+    pushKeyed('direction:comparison', { section: 'directions_to_explore', kind: 'direct_reaction', sourceIds: comparison.map((s) => `story:${s.id}`), text: `You chose to compare ${joinList(comparison.map((s) => `${roleInSentence(index.role(s.roleId)?.title ?? s.roleId)} (${lowerFirst(s.setting)})`))}.` });
   }
   const suggestions = worthALook(state, index);
   const chosen = new Set(directions.map((r) => r.id));
@@ -443,7 +449,7 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
       sourceIds: [`role:${item.roleId}`, `story:${item.storyId}`, ...item.reasons.map((r) => (r.kind === 'reaction' ? `signal:${r.signalId}` : `dislike:${r.dislikeId}`)), ...(tension ? [`signal:${tension.signalId}`] : [])],
       roleId: item.roleId,
       storyId: item.storyId,
-      text: `Worth a look: ${role.title} (${story.setting}). ${[...item.reasons.slice(0, 2).map((r) => r.text), ...(tension ? [tension.text] : [])].join(' ')}`,
+      text: `Worth a look: ${role.title} (${lowerFirst(story.setting)}). ${[...item.reasons.slice(0, 2).map((r) => r.text), ...(tension ? [tension.text] : [])].join(' ')}`,
     });
   }
   if (!directions.length && suggestions.notEnoughYet) {
@@ -466,11 +472,10 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
       sourceIds: [`experiment:${active.id}`],
       experimentId: active.experimentId,
       ...(role ? { roleId: role.id } : {}),
-      text: `Your saved next step: "${title}"${role ? ` for ${role.title}` : ''}. Status: ${EXPERIMENT_STATUS_LABELS[active.status].toLowerCase()}.${active.date ? ` You set the date ${active.date}.` : ''} Afterwards, note one thing you would want more of and one thing you would want less of.`,
+      text: `Your saved next step: "${title}"${role ? ` for ${roleInSentence(role.title)}` : ''}. Status: ${EXPERIMENT_STATUS_LABELS[active.status].toLowerCase()}.${active.date ? ` You set the date ${longDate(active.date)}.` : ''} Afterwards, note one thing you would want more of and one thing you would want less of.`,
     });
   } else if (taster && targetRoleId) {
     const role = index.role(targetRoleId)!;
-    const story = ranked.find((r) => r.story.roleId === targetRoleId)!.story;
     push({
       id: `next:taster:${taster.id}`,
       section: 'one_next_step',
@@ -478,7 +483,7 @@ export function composeReflection(state: AppState, index: ContentIndex = catalog
       sourceIds: [`role:${role.id}`, `experiment:${taster.id}`],
       roleId: role.id,
       experimentId: taster.id,
-      text: `One small step: try "${taster.title}", about ${taster.minutes} minutes, built for the ${role.title} example. You would be learning how it feels to ${lowerFirst(story.activities[0]!.label)}, in a small way. A short written exercise cannot show a whole job, so a conversation with someone doing the work is worth planning too.`,
+      text: `One small step: try "${taster.title}", about ${taster.minutes} minutes, made for the ${roleInSentence(role.title)} role.${taster.practice ? ` In it you would ${taster.practice}, in a small way.` : ''} A short written exercise cannot show a whole job, so a conversation with someone doing the work is worth planning too.`,
     });
   } else {
     const planner = index.conversationPlanner();

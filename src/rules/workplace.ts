@@ -1,5 +1,6 @@
 // Interview questions from people and leadership reactions. These describe workplaces, not occupations,
 // so nothing here ranks a role. Pure.
+import { lowerFirst, quoted, roleInSentence } from './text';
 import { catalog, type ContentIndex, type PeopleMoment, type Scenario } from '../content';
 
 export type WorkplaceAnswer = 'draining' | 'fine' | 'energizing' | 'not_sure';
@@ -28,12 +29,14 @@ export interface InterviewQuestion {
 }
 
 /**
- * What the person saw, in words they would recognize: a scenario by its title, a people moment by its story.
+ * What the person saw, in words they would recognize: a scenario by its title, a moment with people by its story.
  * Never the theme label, which they were not shown and which can read as the opposite of a hard moment.
  */
 export function reactionTargetName(target: PeopleMoment | Scenario, index: ContentIndex = catalog): string {
-  if ('title' in target) return `the scenario "${target.title}"`;
-  return `the people moment in the ${index.role(index.story(target.storyId)?.roleId ?? '')?.title ?? 'story'} example`;
+  if ('title' in target) return `the scenario ${quoted(target.title)}`;
+  const story = index.story(target.storyId);
+  const role = index.role(story?.roleId ?? '');
+  return story && role ? `the moment with people in the ${roleInSentence(role.title)} example (${lowerFirst(story.setting)})` : 'a moment with people in an example';
 }
 
 /**

@@ -13,7 +13,7 @@ interface Experiment {
 const experiments: Experiment[] = [...seed.experiments, ...rev4.experiments];
 const experiment = (id: string) => experiments.find((e) => e.id === id)!;
 const record = async (page: Page, experimentId: string) => (await saved(page)).experiments.find((r: { experimentId: string }) => r.experimentId === experimentId);
-const plan = (page: Page) => download(page, page.getByRole('button', { name: 'Download your plan as text' }));
+const plan = (page: Page) => download(page, page.getByRole('button', { name: 'Download as a text file' }));
 
 test('P11 D01: comparison uses identical headings for two chosen examples and offers a continuation, never a made-up pair, for none or one', async ({ page }) => {
   // None.
@@ -194,7 +194,7 @@ test('P15: every guided taster renders its supplied materials and questions safe
   };
   await page.reload();
   await expectKept();
-  await page.getByRole('link', { name: 'Back to Next step' }).click();
+  await page.getByRole('link', { name: 'Go to Next step' }).click();
   await expect(page.locator('li.card', { hasText: taster.title })).toContainText('You wrote: "I liked finding the mismatch."');
   await expect(page.locator('main i')).toHaveCount(0);
   await page.goBack();
@@ -264,7 +264,7 @@ test('P16 P17 D01: a conversation plan, a try and a self-reported completion dif
   expect(conversation).toMatchObject({ status: 'completed', date: '2026-12-05', conversation: { learned: 'Most of the day is meetings and follow-up.' } });
   text = await exported();
   expect(text).toContain('- Status: Completed (self-reported)');
-  expect(text).toContain('- Date you set: 2026-12-05');
+  expect(text).toContain('- Date you set: December 5, 2026');
   expect(text).toContain('What you learned (self-reported): Most of the day is meetings and follow-up.');
   expect(text).not.toMatch(/verified|confirmed|booked for you|appointment/i);
 
@@ -292,8 +292,8 @@ test('P16 P17 D01: a conversation plan, a try and a self-reported completion dif
   await go(page, '/library');
   await expect(page.locator('article')).toHaveCount(stories.length);
   await go(page, '/reflection');
-  await expect(page.locator('main')).toContainText('A thing to check about pay, in your words: "At least 45,000 a year" This app has not checked it.');
-  await expect(page.locator('main')).toContainText('A thing to check about location, in your words: "Within an hour of Lincoln" This app has not checked it.');
+  await expect(page.locator('main')).toContainText('About pay, you wrote: "At least 45,000 a year". This app has not checked it, so check it yourself.');
+  await expect(page.locator('main')).toContainText('About location, you wrote: "Within an hour of Lincoln". This app has not checked it, so check it yourself.');
   expect(await mainText(page)).not.toMatch(/meets your|fits your (budget|salary|pay)|within your budget|pays (about|around|\$)/i);
   text = await exported();
   expect(text).toMatch(/^THINGS TO CHECK$/m);

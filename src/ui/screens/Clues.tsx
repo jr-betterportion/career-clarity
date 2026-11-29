@@ -1,3 +1,4 @@
+import { lowerFirst, roleInSentence } from '../../rules/text';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { catalog, content } from '../../content';
@@ -125,7 +126,7 @@ function Priorities() {
           <SelectField
             label="Add a priority"
             placeholder="Choose from your answers"
-            options={candidates.map((id) => ({ value: id, label: `${name(id)} (${said.get(id)?.toLowerCase() ?? 'answered'})` }))}
+            options={candidates.map((id) => ({ value: id, label: `${name(id)} (${lowerFirst(said.get(id) ?? 'answered')})` }))}
             value={pick}
             error={error}
             onChange={(event) => {
@@ -185,7 +186,7 @@ export function Clues() {
       {
         id,
         to: 'title' in target ? `/scenarios?s=${id}` : `/story/${target.storyId}`,
-        title: 'title' in target ? target.title : `A moment with people in the ${catalog.role(story?.roleId ?? '')?.title ?? 'story'} example`,
+        title: 'title' in target ? target.title : `A moment with people in the ${roleInSentence(catalog.role(story?.roleId ?? '')?.title ?? 'story')} example`,
         said: WORKPLACE_OPTIONS.find((option) => option.value === reaction.answer)?.label ?? reaction.answer,
         note: reaction.note,
       },
@@ -199,7 +200,7 @@ export function Clues() {
             <span>{row.title}</span>
             <span className="meta">
               You said: {row.said}
-              {row.note ? `. Your note: ${row.note}` : ''}
+              {row.note ? `. Your note: ${row.note.replace(/\.\s*$/, '')}` : ''}
             </span>
           </Link>
         </li>
@@ -211,7 +212,7 @@ export function Clues() {
   const practicalOpen = PRACTICAL_FIELDS.some((field) => state.practicalNotes[field]?.trim());
 
   return (
-    <Page title="My clues" width="wide" lead={<p className="lead">What you have said so far, and the answer each note rests on. You can change any of it here.</p>}>
+    <Page title="My clues" width="wide" lead={<p className="lead">What you have said so far, with a way to change each answer.</p>}>
       <div className="sections">
         {!empty && (
           <div className="actions page-links">
@@ -237,9 +238,9 @@ export function Clues() {
             <section className="stack-sm" aria-labelledby="answers">
               <h2 id="answers">From your answers</h2>
               <div className="folds">
-                <Bucket open={wide} title="Said yes to" insights={insights.wanted} empty="Nothing yet. A Yes to an activity or a work condition shows up here." />
-                <Bucket open={wide} title="Said no to" insights={insights.concerns} empty="Nothing yet. A No shows up here. It is about interest, not ability." />
-                <Bucket open={wide} title="Yes in one place, no in another" insights={insights.mixed} />
+                <Bucket open={wide} title="Said Yes to" insights={insights.wanted} empty="Nothing yet. A Yes to an activity or a work condition shows up here." />
+                <Bucket open={wide} title="Said No to" insights={insights.concerns} empty="Nothing yet. A No shows up here. It is about interest, not ability." />
+                <Bucket open={wide} title="Yes in one place, No in another" insights={insights.mixed} />
                 <Bucket open={wide} title="Questions to test" insights={insights.questions} />
                 <Bucket open={wide} title="Not sure or skipped" insights={insights.unknown} empty="Nothing marked Not sure or skipped." />
               </div>

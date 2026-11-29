@@ -243,7 +243,7 @@ One primary button per view. A dialog counts as its own view. On mobile, the mai
 **Heads-up and eases reasons.** Two forms, same colors.
 
 - Note (story and role pages): a block with a 3px left edge, an icon and a bold lead word. Heads-up: `--caution-bg`, `--caution-ink` lead, icon and edge. Text in body color: "Heads-up. You said lots of phone time drained you. 81% of workers surveyed in this occupation are on the phone every day." Eases: `--info-bg`, `--info-ink` lead and icon, edge `--primary`. "Eases this. You said sitting all day drained you. 12% of workers surveyed sit more than half the time." What the person said and the job figure are separate sentences.
-- Chip (cards and Worth a look): 32px tall, radius `--radius-md`, 14px weight 500, icon plus words: "Heads-up: daily phone time", "Less phone time". Chips are not interactive. They wrap; they never truncate.
+- Chip (cards and Worth a look): 32px tall, radius `--radius-md`, 14px weight 500, icon plus words: "Heads-up: daily phone calls", "Fewer daily phone calls". Chips are not interactive. They wrap; they never truncate.
 
 **People moment block.** Inside the story, after the narrative: `h2` "A moment with people", the two or three sentence moment in `--text-read` with a 3px `--accent-line` left edge and 16px left padding (one of the few terracotta uses), then the legend "How would this sit with you?" and the Draining group. Supportive and hard moments look the same.
 

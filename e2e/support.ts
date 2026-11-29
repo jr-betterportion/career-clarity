@@ -13,6 +13,14 @@ export const seed = readJson('seed_content.json');
 export const rev4 = readJson('rev4_content.json');
 export const onet = readJson('onet_task_mix.json');
 export const outlook = readJson('bls_outlook.json');
+// The app shows the seed with revision 4's wording corrections over it, so the expected values carry them too.
+for (const list of ['roles', 'stories', 'experiments']) {
+  seed[list] = seed[list].map((entry: { id: string }) =>
+    rev4.seedOverrides
+      .filter((o: { id: string }) => o.id === entry.id)
+      .reduce((fixed: unknown, o: { from: string; to: string }) => JSON.parse(JSON.stringify(fixed).split(JSON.stringify(o.from).slice(1, -1)).join(JSON.stringify(o.to).slice(1, -1))), entry),
+  );
+}
 export const roles: { id: string; title: string; occupationCode: string; mappingKind: string }[] = [...seed.roles, ...rev4.roles];
 export const stories: { id: string; roleId: string; setting: string; discoveryActivityFeatureIds: string[]; activities: { featureId: string; label: string }[] }[] = [...seed.stories, ...rev4.stories];
 export const NEW_ROLE_IDS: string[] = rev4.roles.map((role: { id: string }) => role.id);
@@ -22,11 +30,11 @@ export const OUTLOOK_ROLE_IDS = ['plumber', 'industrial_machinery_mechanic', 'de
 /** The projection sentence for a role, worked out from data/bls_outlook.json as docs/BUILD_PLAN.md words it. */
 export function outlookSentence(roleId: string): string {
   const occupation = outlook.occupations[outlook.roleToSoc[roleId]];
-  const title = occupation.title.charAt(0).toLowerCase() + occupation.title.slice(1);
+  const title = occupation.proseTitle ?? occupation.title.charAt(0).toLowerCase() + occupation.title.slice(1);
   const change: number = occupation.changePercent;
   const direction = change > 0 ? `grow ${change.toFixed(1)}%` : change < 0 ? `fall ${Math.abs(change).toFixed(1)}%` : 'stay about the same';
   const [start, end] = outlook.source.period.split('-');
-  return `BLS projects employment of ${title} to ${direction} from ${start} to ${start.slice(0, 2)}${end}, compared with ${outlook.allOccupationsChangePercent.toFixed(1)}% growth for all jobs.`;
+  return `The U.S. Bureau of Labor Statistics (BLS) projects employment of ${title} to ${direction} from ${start} to ${start.slice(0, 2)}${end}, compared with ${outlook.allOccupationsChangePercent.toFixed(1)}% growth for all jobs.`;
 }
 
 /** The published share for one dislike and one role, worked out from the data files exactly as documented in docs/BUILD_PLAN.md. */
@@ -46,7 +54,7 @@ export function expectNoFigureAboutThePerson(text: string) {
   const withoutJobFacts = text
     .replace(/\d+% of (workers|occupational experts) surveyed reported/g, '')
     // BLS projections are published figures about an occupation, worded so they cannot be about the reader.
-    .replace(/BLS projects employment of [^.]+? to (grow|fall) \d+\.\d% from \d{4} to \d{4}, compared with \d+\.\d% growth for all jobs\./g, '');
+    .replace(/The U\.S\. Bureau of Labor Statistics \(BLS\) projects employment of [^.]+? to (grow|fall) \d+\.\d% from \d{4} to \d{4}, compared with \d+\.\d% growth for all jobs\./g, '');
   expect(withoutJobFacts).not.toMatch(/\d\s?%|percent/i);
   expect(text).not.toMatch(/\b(fit|match|compatibility) (score|rating|percentage)\b|\bscore of\b|\b\d+\s?\/\s?(10|100)\b|out of (10|100)\b/i);
 }

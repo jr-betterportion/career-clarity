@@ -13,7 +13,7 @@ describe('interview questions (R06)', () => {
     expect(new Set(questions.map((q) => q.themeId))).toEqual(new Set([hard.themeId, supportive.themeId]));
     const fromHard = questions.find((q) => q.themeId === hard.themeId)!;
     expect(fromHard.question).toBe(question(hard.themeId));
-    expect(fromHard.sources).toEqual([{ kind: 'people_moment', id: hard.id, sourceId: `workplace:${hard.id}`, text: expect.stringMatching(/^You said the people moment in the .+ example would be draining\.$/) }]);
+    expect(fromHard.sources).toEqual([{ kind: 'people_moment', id: hard.id, sourceId: `workplace:${hard.id}`, text: expect.stringMatching(/^You said the moment with people in the .+ example \(.+\) would be draining\.$/) }]);
   });
 
   it('adds nothing for fine, not sure, a draining supportive moment or an energizing hard one', () => {

@@ -62,7 +62,7 @@ export function About() {
           <p>
             The sentences under "Job outlook" come from the {outlook.source.name} for {outlookFrom} to {outlookTo}, released {longDate(outlook.source.releasedAt)} and read for this app on {longDate(outlook.source.accessedAt)}. Each figure is copied from the BLS table for one occupation. For all occupations together BLS projects {outlook.allOccupationsChangePercent.toFixed(1)}% growth over the same years.
           </p>
-          <p>{OUTLOOK_LIMIT} BLS says its projections are not intended to be a forecast of what the future will be. It assumes technology will keep advancing at about its past pace, and it says the uncertainty about the effects of AI remains very high. A projection for a whole occupation says nothing about one person, one employer or one town.</p>
+          <p>{OUTLOOK_LIMIT} BLS says its projections are not intended to be a forecast of what the future will be. It assumes technology will keep advancing at about its past pace, and it says the uncertainty about the effects of AI remains very high (<a href="https://www.bls.gov/emp/factsheets/ai-impacts.htm" rel="noreferrer">BLS on AI and its projections</a>). A projection for a whole occupation says nothing about one person, one employer or one town.</p>
           <p>{outlook.source.aiExposureNote}</p>
           <p>The outlook is shown as a fact about the job, the same way for growing and shrinking occupations. It is never used to suggest, sort or hide a role.</p>
           <ul className="plain-list">
@@ -138,7 +138,7 @@ export function About() {
           <ul className="plain-list">
             <li>It does not measure ability, and it does not predict how a job would go for you.</li>
             <li>It shows no score or percentage about you. Suggestions are places to look, with the reasons in words.</li>
-            <li>A short written task is a small proxy. It cannot show the physical, people or workplace side of a job.</li>
+            <li>A short written task only shows a small part of the work. It cannot show the physical, people or workplace side of a job.</li>
             <li>Entry questions are things to check with an employer or a training provider, not rulings on who can do the work.</li>
           </ul>
         </section>

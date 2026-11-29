@@ -52,7 +52,7 @@ function OtherPaths() {
         <li>
           <Link to="/questions">
             <span>Answer a few questions about what you like</span>
-            <span className="meta">Eight short prompts and some work conditions.</span>
+            <span className="meta">8 short prompts and 5 pairs of work conditions.</span>
           </Link>
         </li>
         <li>
@@ -70,7 +70,7 @@ function OtherPaths() {
         <li>
           <Link to="/clues?open=results">
             <span>Bring results you already have (optional)</span>
-            <span className="meta">Working Genius, Myers-Briggs, CliftonStrengths or O*NET interests, if you have them.</span>
+            <span className="meta">Working Genius, Myers-Briggs (MBTI-style), CliftonStrengths or O*NET interests, if you have them.</span>
           </Link>
         </li>
       </ul>
@@ -122,7 +122,7 @@ export function Explore() {
               </Button>
             </div>
             <SetList stories={stories} note={(story) => (batch.completedStoryIds.includes(story.id) ? 'Read' : story.id === next?.id ? 'Up next' : null)} />
-            {batch.pending && <p className="meta">The other {batch.pending === 1 ? 'example is' : `${batch.pending} examples are`} chosen when you move on from this one, from what you have said by then.</p>}
+            {batch.pending && <p className="meta">The other {batch.pending === 1 ? 'example is' : `${batch.pending} examples are`} chosen when you finish the one you are reading, from what you have said by then.</p>}
           </section>
           <OtherPaths />
         </div>
@@ -155,8 +155,8 @@ export function Explore() {
             </div>
             <div role="status">
               {finished && (
-                <Note icon="check" lead="That is a fine place to stop.">
-                  <p>{status.mode === 'persistent' ? 'Your answers are saved on this browser. You can close this page and pick it up whenever you like.' : 'Your answers are not being saved on this browser. Download a backup before you close this page if you want to keep them.'}</p>
+                <Note icon="check" lead={status.mode === 'persistent' ? 'Your answers are saved.' : 'Your answers are not saved.'}>
+                  <p>{status.mode === 'persistent' ? 'They are on this browser. You can close this page and pick it up whenever you like.' : 'Your answers are not being saved on this browser. Download a backup before you close this page if you want to keep them.'}</p>
                 </Note>
               )}
             </div>

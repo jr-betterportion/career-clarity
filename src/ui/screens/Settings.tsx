@@ -69,7 +69,7 @@ export function Settings() {
   };
   const plan = () => {
     downloadText(backupFilename('plan', 'txt'), readableExportText(state, new Date().toISOString()), 'text/plain');
-    toast.show({ message: 'Plan downloaded' });
+    toast.show({ message: 'Text file downloaded' });
   };
   const choose = async (event: ChangeEvent<HTMLInputElement>) => {
     const chosen = event.target.files?.[0];
@@ -106,7 +106,7 @@ export function Settings() {
         <section className="stack" aria-labelledby="session">
           <div className="stack-xs">
             <h2 id="session">Start a new set of examples</h2>
-            <p>Three more examples, picked from what you have said so far. Everything you have saved is kept.</p>
+            <p>A new set of 3 examples, picked from what you have said so far. Everything you have saved is kept.</p>
           </div>
           <div className="actions">
             <Button
@@ -132,7 +132,7 @@ export function Settings() {
               Download a backup
             </Button>
             <Button icon="download" onClick={plan}>
-              Download your plan as text
+              Download as a text file
             </Button>
           </div>
         </section>

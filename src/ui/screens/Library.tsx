@@ -81,7 +81,7 @@ export function Library() {
           </div>
         ) : (
           <EmptyState
-            title={query.trim() ? `No examples match "${query.trim()}".` : 'No examples include all of those tasks.'}
+            title={query.trim() ? `No examples match "${query.trim()}"${filters.length ? ' with those filters' : ''}.` : 'No examples include all of those tasks.'}
             action={
               <Button variant="primary" main onClick={reset}>
                 Clear search and filters

@@ -59,6 +59,8 @@ describe('content validation (C01, C02, C04, C05, R04, R08)', () => {
     ['an outlook exposure label BLS does not use', (f) => (f.outlook.occupations['47-2152'].aiExposure = 'Safe'), /shape: occupations\.47-2152\.aiExposure/],
     ['a broadening order that drops a role', (f) => f.rev4.broadeningRoleOrder.pop(), /broadeningRoleOrder: role ".*" is missing/],
     ['a broadening order with a different first role', (f) => f.rev4.broadeningRoleOrder.reverse(), /first role must stay "quality_engineer"/],
+    ['an override for an unknown id', (f) => f.rev4.seedOverrides.push({ id: 'nobody', from: 'a', to: 'b' }), /seedOverrides: unknown id "nobody"/],
+    ['an override whose text is no longer there', (f) => f.rev4.seedOverrides.push({ id: 'bookkeeping_a', from: 'no such words', to: 'b' }), /seedOverrides bookkeeping_a: text not found/],
   ];
   it.each(broken)('fails on %s', (_name, mutate, expected) => {
     const errors = errorsAfter(mutate);
@@ -68,10 +70,19 @@ describe('content validation (C01, C02, C04, C05, R04, R08)', () => {
 });
 
 describe('merged content and accessors', () => {
+  it('lays the wording corrections over the seed without touching the seed file or any id', () => {
+    const { seed } = files();
+    const raw = seed.stories.find((s: { id: string }) => s.id === 'shipping_inventory_clerk_b');
+    const fixed = catalog.story('shipping_inventory_clerk_b')!;
+    expect(raw.setting).toBe('Small dispatch operation');
+    expect(fixed.setting).toBe('Small shipping department');
+    expect(fixed.activities.map((a) => [a.id, a.featureId])).toEqual(raw.activities.map((a: { id: string; featureId: string }) => [a.id, a.featureId]));
+  });
+
   it('merges revision 4 over the seed', () => {
     expect(content.roles).toHaveLength(24);
     expect(content.stories).toHaveLength(48);
-    expect(content.contentVersion).toBe('2026-11-27.2');
+    expect(content.contentVersion).toBe('2026-11-28');
     expect(content.broadeningRoleOrder).toHaveLength(24);
     expect(catalog.conversationPlanner().roleIds).toHaveLength(24);
     expect(new Set(catalog.conversationPlanner().roleIds)).toEqual(new Set(content.roles.map((r) => r.id)));

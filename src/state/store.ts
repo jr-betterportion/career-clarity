@@ -166,8 +166,9 @@ export function createStore(options: StoreOptions = {}): Store {
       status.mode = 'persistent';
       status.memoryOnlyReason = null;
       status.lastSavedAt = state.updatedAt;
-    } catch {
-      memoryOnly('quota');
+    } catch (error) {
+      // Blocked storage throws SecurityError; a full one throws a quota error.
+      memoryOnly((error as Error | null)?.name === 'SecurityError' ? 'unavailable' : 'quota');
     }
   }
 

@@ -211,7 +211,7 @@ describe('reasons', () => {
     const explanation = explainStory(story('quality_engineer_a'), { signals: [sig('g', 'investigate', 'yes'), sig('o', 'investigate', 'no', { scope: 'quality_engineer_a', reason: 'different_setting' })], priorities: [] });
     expect(explanation.tension).toMatchObject({ evidence: 'question', signalId: 'o' });
     expect(explanation.tension!.text).toContain('a question to test');
-    expect(explanation.tension!.text).toBe('You said No to "Look for a pattern in a recurring defect" because you would want a different setting. That is a question to test, not a dislike of the work.');
+    expect(explanation.tension!.text).toBe('You said No to "Look for a pattern in a recurring defect" because you might like it in a different setting. That is a question to test, not a dislike of the work.');
     expect(explanation.contextNotes.map((n) => n.text)).toEqual(['Your answer to "Look for a pattern in a recurring defect" here differs from your general answer to "Investigating problems".']);
     expect(explainStory(story('quality_engineer_b'), { signals: [sig('g', 'investigate', 'yes'), sig('o', 'investigate', 'no', { scope: 'quality_engineer_a' })], priorities: [] }).positives[0]!.signalId).toBe('g');
   });
@@ -221,7 +221,7 @@ describe('insight summary (PRODUCT_RULES section 3)', () => {
   it('shows a mixed, context-dependent reaction instead of averaging it', () => {
     const summary = summarizeInsights({ signals: [sig('g', 'investigate', 'yes'), sig('o', 'investigate', 'no', { scope: 'quality_engineer_a' }), sig('r', 'reconcile', 'no'), sig('u', 'create', 'not_sure'), sig('q', 'persuade', 'no', { reason: 'skill_gap' })], priorities: [] });
     expect(summary.mixed.map((i) => i.featureId)).toEqual(['investigate']);
-    expect(summary.mixed[0]!.entries.map((e) => e.text)).toEqual(['You said Yes in general.', 'You said No in the Quality engineer example (Manufacturing team).']);
+    expect(summary.mixed[0]!.entries.map((e) => e.text)).toEqual(['You said Yes in general.', 'You said No in the quality engineer example (manufacturing team).']);
     expect(summary.concerns.map((i) => i.featureId)).toEqual(['reconcile']);
     expect(summary.unknown.map((i) => i.featureId)).toEqual(['create']);
     expect(summary.questions.map((i) => i.featureId)).toEqual(['persuade']);

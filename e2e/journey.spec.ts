@@ -78,7 +78,7 @@ test('P01 P02 P03 P09 P18 D01 R10: first visit, guided set of three, stable sess
   await page.getByRole('radio', { name: 'Yes', exact: true }).check(); // "Creating and revising"
   await go(page, '/');
   await expect(page.getByRole('link', { name: 'Pick up where you left off' })).toHaveAttribute('href', '/story/quality_engineer_a');
-  await expect(page.getByText('The other 2 examples are chosen when you move on from this one, from what you have said by then.')).toBeVisible();
+  await expect(page.getByText('The other 2 examples are chosen when you finish the one you are reading, from what you have said by then.')).toBeVisible();
   expect(await setLinks()).toEqual(['/story/quality_engineer_a']);
   expect((await saved(page)).batches.at(-1)).toMatchObject({ storyIds: ['quality_engineer_a'], pending: 2 });
 
@@ -104,7 +104,7 @@ test('P01 P02 P03 P09 P18 D01 R10: first visit, guided set of three, stable sess
   expect(chosen.slots).toEqual(['entry', 'supported', 'broadening']);
   await go(page, '/');
   await expect(page.getByRole('link', { name: 'Pick up where you left off' })).toHaveAttribute('href', `/story/${batch[1]}`);
-  await expect(page.getByText('are chosen when you move on from this one')).toHaveCount(0);
+  await expect(page.getByText('are chosen when you finish the one you are reading')).toHaveCount(0);
   expect(await setLinks()).toEqual(batch.map((id) => `/story/${id}`));
 
   // P02 P18: through the set with Back and Forward, to a clear ending.
@@ -138,7 +138,7 @@ test('P01 P02 P03 P09 P18 D01 R10: first visit, guided set of three, stable sess
   expect((await worthALookTitles(page)).length).toBeGreaterThan(0);
   expectNoFigureAboutThePerson(await mainText(page));
   await page.getByRole('button', { name: 'Finish for now' }).click();
-  await expect(page.getByText('That is a fine place to stop.')).toBeVisible();
+  await expect(page.getByText('Your answers are saved.')).toBeVisible();
   let state = await saved(page);
   expect(state.currentBatchId).toBeNull();
   expect(state.batches.at(-1).completedStoryIds).toEqual(batch);
@@ -285,7 +285,7 @@ test('P04 P12 A01: an all Not sure / Skip profile gets varied exploration, no in
 
   await go(page, '/clues');
   let text = await mainText(page);
-  expect(text).toMatch(/Said yes to\s+Nothing yet/);
+  expect(text).toMatch(/Said Yes to\s+Nothing yet/);
   expect(text).toMatch(/Not sure or skipped[\s\S]*You said Not sure/);
   expect(text).toContain('There is not enough to go on yet.');
   expect(await worthALookTitles(page)).toEqual([]);

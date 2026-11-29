@@ -46,7 +46,7 @@ test('A02 A03 A04 A05 A08 A09: all four frameworks accept partial entry, reject 
   await p.getByRole('radio', { name: 'Partly' }).check();
   await p.getByRole('button', { name: SAVE }).click();
   expect((await saved(page)).assessmentContext.workingGenius).toMatchObject({ geniuses: ['wonder', 'invention'], competencies: [], frustrations: ['tenacity'], resonance: 'partly', useInAdvice: true });
-  await expect(p.getByText('You entered Wonder and Invention as Working Genius geniuses and Tenacity as a Working Genius frustration.')).toBeVisible();
+  await expect(p.getByText('You entered Wonder and Invention as reported Working Geniuses and Tenacity as a reported Working Frustration.')).toBeVisible();
   await expect(p).not.toContainText(/competenc/i);
 
   // A02: the same type in two groups is refused, and the last valid record stays exactly as it was.
@@ -174,7 +174,7 @@ test('A06 A07 A09 A10: entered results change the reflection with attributed, te
   await go(page, '/reflection');
   const section = (id: string) => page.locator(`section[aria-labelledby=${id}]`);
   await expect(section('optional_framework_context').getByRole('heading', { name: 'Results you entered' })).toBeVisible();
-  await expect(section('optional_framework_context')).toContainText('You entered Wonder as a Working Genius genius and Tenacity as a Working Genius frustration.');
+  await expect(section('optional_framework_context')).toContainText('You entered Wonder as a reported Working Genius and Tenacity as a reported Working Frustration.');
   await expect(section('optional_framework_context')).toContainText('You entered INFJ as an MBTI-style type (source not confirmed).');
   await expect(section('optional_framework_context')).toContainText('You entered Learner and Analytical as CliftonStrengths themes');
   await expect(section('optional_framework_context')).toContainText('The <u>learner</u> part rings true.');
@@ -195,13 +195,13 @@ test('A06 A07 A09 A10: entered results change the reflection with attributed, te
   const overview = page.locator('section[aria-labelledby=in-short]');
   await expect(overview.getByRole('heading', { name: 'In short' })).toBeVisible();
   await expect(overview.locator('.prose p').first()).toBeVisible();
-  await expect(overview).toContainText('You entered Wonder as a Working Genius genius and Tenacity as a Working Genius frustration.');
+  await expect(overview).toContainText('You entered Wonder as a reported Working Genius and Tenacity as a reported Working Frustration.');
   expect(await page.evaluate(() => !!(document.querySelector('#in-short')!.compareDocumentPosition(document.querySelector('#detail')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
 
   const mixed = section('agreements_and_tensions');
-  await expect(mixed).toContainText('You entered Wonder among your Working Genius geniuses, and you said Yes to "Investigating problems". That may be a useful way to name what you enjoyed: a possibility to test, not confirmation.');
+  await expect(mixed).toContainText('You entered Wonder as a reported Working Genius, and you said Yes to "Investigating problems". That may be a useful way to name what you enjoyed: a possibility to test, not confirmation.');
   // A07: the conflicting result and the reaction both stay, as something to test.
-  await expect(mixed).toContainText('You said Yes to "Organizing work", even though you entered Tenacity among your reported Working Genius frustrations. Both can stand.');
+  await expect(mixed).toContainText('You said Yes to "Organizing work", even though you entered Tenacity as a reported Working Frustration. Both can stand.');
   await expect(mixed).toContainText('A question to test:');
   await expect(section('your_actual_reactions')).toContainText('You said Yes to "Organizing work" in general.');
   // Selected directions and the next step are still tied to what the person said.
@@ -244,7 +244,7 @@ test('A06 A07 A09 A10: entered results change the reflection with attributed, te
 
   await go(page, '/reflection');
   text = await mainText(page);
-  expect(text).toContain('You entered Wonder as a Working Genius genius.');
+  expect(text).toContain('You entered Wonder as a reported Working Genius.');
   expect(text).not.toMatch(/Tenacity|INFJ|MBTI|Learner|Analytical|CliftonStrengths|rings true/);
   expect(text).toContain('You said Yes to "Organizing work" in general.'); // the answer itself is untouched
   plan = await download(page, page.getByRole('button', { name: 'Download as a text file' }).first());
@@ -270,8 +270,8 @@ test('A07 A10: results alone produce questions, not strengths or directions; a v
   await go(page, '/reflection');
   let text = await mainText(page);
   expect(text).toContain('There is not enough to go on yet.');
-  expect(text).toContain('You entered Wonder among your Working Genius geniuses. A question to consider:');
-  expect(text).toContain('You entered Tenacity among your reported Working Genius frustrations. A question to consider:');
+  expect(text).toContain('A question to consider about Wonder, a reported Working Genius:');
+  expect(text).toContain('A question to consider about Tenacity, a reported Working Frustration:');
   expect(text).toContain('No direction stands out yet, and finishing unsure is a real result.');
   expect(text).not.toMatch(/You said Yes|Worth a look:|you enjoyed|your strength|you are good at|cannot|unable|avoid (roles|work)/i);
   expect(text).not.toMatch(FORBIDDEN);
@@ -346,13 +346,13 @@ test('A09: hiding a statement about an entered result and then deleting the resu
 
   // Hide the statement about the result.
   await go(page, '/reflection');
-  expect(await mainText(page)).toContain('You entered Wonder as a Working Genius genius.');
+  expect(await mainText(page)).toContain('You entered Wonder as a reported Working Genius.');
   const section = page.locator('section[aria-labelledby=optional_framework_context]');
   await section.getByRole('button', { name: 'Edit this section' }).click();
   await section.getByRole('button', { name: /^Hide this item: You entered Wonder/ }).click();
   const hiddenIds: string[] = (await saved(page)).hiddenAdviceIds;
   expect(hiddenIds.some((id) => id.startsWith('framework:workingGenius:'))).toBe(true);
-  await expect(page.locator('#hidden-items')).toContainText('You entered Wonder as a Working Genius genius.');
+  await expect(page.locator('#hidden-items')).toContainText('You entered Wonder as a reported Working Genius.');
 
   // Delete the result itself.
   await go(page, '/clues?open=results');

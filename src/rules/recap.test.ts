@@ -44,10 +44,10 @@ describe('story recap: "What you have said so far"', () => {
       'You said Yes to "Investigating problems" in general. Here that is: "Look for a pattern in a recurring defect".',
       'You said No to "Check measurements against a specification", because it is unfamiliar.',
       'You skipped "Explaining ideas" in general. Here that is: "Discuss findings with the production team".',
-      'You said you were not sure about the people moment here.',
+      'You said you were not sure about the moment with people here.',
     ]);
     expect(recap.map((e) => (e.kind === 'activity' ? e.general : null))).toEqual([true, false, true, null]);
-    expect(recap.at(-1)).toEqual({ kind: 'people_moment', momentId: 'pm_quality_engineer_a', answer: 'not_sure', note: 'Depends on the lead.', sourceId: 'workplace:pm_quality_engineer_a', text: 'You said you were not sure about the people moment here.' });
+    expect(recap.at(-1)).toEqual({ kind: 'people_moment', momentId: 'pm_quality_engineer_a', answer: 'not_sure', note: 'Depends on the lead.', sourceId: 'workplace:pm_quality_engineer_a', text: 'You said you were not sure about the moment with people here.' });
     // an answer in this story replaces the general one here, even when it is Not sure
     const overridden = storyRecap(qe, build([here(1, 'not_sure'), here(3, 'skipped')], state));
     expect(overridden.slice(0, 3).map((e) => e.text)).toEqual(['You said Not sure to "Look for a pattern in a recurring defect".', 'You said No to "Check measurements against a specification", because it is unfamiliar.', 'You skipped "Discuss findings with the production team".']);

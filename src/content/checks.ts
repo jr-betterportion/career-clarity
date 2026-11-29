@@ -37,7 +37,7 @@ export function checkContent(seedRaw: unknown, rev4Raw: unknown, onetRaw: unknow
       counts: {},
     };
   }
-  return { errors: checkMerged(content, seedRaw), counts: countContent(content) };
+  return { errors: [...content.overrideProblems, ...checkMerged(content, seedRaw)], counts: countContent(content) };
 }
 
 export function countContent(content: Content): Record<string, number> {

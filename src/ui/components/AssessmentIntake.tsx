@@ -49,7 +49,7 @@ const RESONANCE_OPTIONS = [
   { value: 'does_not_resonate', label: 'It does not' },
   { value: 'not_sure', label: 'Not sure' },
 ];
-const RESONANCE_SAID: Record<string, string> = { resonates: 'it resonates', partly: 'it partly resonates', does_not_resonate: 'it does not resonate', not_sure: 'you are not sure how useful it is' };
+const RESONANCE_SAID: Record<string, string> = { resonates: 'it resonates', partly: 'it partly resonates', does_not_resonate: 'it does not resonate', not_sure: 'you are not sure it resonates' };
 const SOURCE_OPTIONS = [
   { value: 'official_mbti', label: 'An official MBTI assessment' },
   { value: 'other_type_tool', label: 'Another type tool or quiz' },

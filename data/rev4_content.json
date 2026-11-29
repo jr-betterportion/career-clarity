@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "2026-11-27.2",
+  "contentVersion": "2026-11-28",
   "audience": "Young adults who have done some work: first, departing SPO missionaries and campus-ministry students; later, any 18-26 year old exploring a career direction",
   "broadeningRoleOrder": [
     "quality_engineer",
@@ -192,7 +192,7 @@
       "occupationTitle": "Fundraisers",
       "mappingKind": "occupation",
       "mappingNote": "Occupational-family information; individual employers and roles vary.",
-      "entryQuestion": "Which kinds of fundraising, such as donor visits, events or grant writing, and what experience does this organization expect?",
+      "entryQuestion": "Which kinds of fundraising, such as donor visits, events or grant writing, does this role involve, and what experience does the organization expect?",
       "entryStatus": "requires_local_and_employer_check",
       "pay": null,
       "sourceIds": [
@@ -236,7 +236,7 @@
       "occupationTitle": "Registered Nurses",
       "mappingKind": "occupation",
       "mappingNote": "Occupational-family information; individual employers and roles vary.",
-      "entryQuestion": "What accredited nursing program, licensing exam and state license are required, and which shifts does this unit work?",
+      "entryQuestion": "What approved nursing program, licensing exam and state license are required, and which shifts does this unit work?",
       "entryStatus": "requires_local_and_employer_check",
       "pay": null,
       "sourceIds": [
@@ -253,11 +253,11 @@
     },
     {
       "id": "social_worker",
-      "title": "Counselor or social worker",
+      "title": "Social worker",
       "occupationCode": "21-1021.00",
       "occupationTitle": "Child, Family, and School Social Workers",
       "mappingKind": "broader_occupation",
-      "mappingNote": "The cited profile covers child, family and school social workers. Counseling occupations have separate profiles (for example 21-1014.00) with different tasks and licensing, so these examples do not describe a counselor's work.",
+      "mappingNote": "The cited profile covers child, family and school social workers. Other social work and counseling occupations have separate profiles with different tasks and licensing, so these examples do not describe their work.",
       "entryQuestion": "What degree, supervised hours and state license does this position require, and what caseload is typical?",
       "entryStatus": "requires_local_and_employer_check",
       "pay": null,
@@ -389,8 +389,8 @@
       "occupationCode": "33-2011.00",
       "occupationTitle": "Firefighters",
       "mappingKind": "occupation",
-      "mappingNote": "Occupational-family information. The profile covers firefighters in general, in fire departments and on wildland crews alike; individual departments, agencies and roles vary.",
-      "entryQuestion": "Which written and physical tests, fire academy training and EMT certification does this department require, how often does it hire, and what shift pattern does it work?",
+      "mappingNote": "Occupational-family information. The profile covers firefighters in general, including wildland crews, whose work and seasons differ; individual departments, agencies and roles vary.",
+      "entryQuestion": "Which written and physical tests, fire academy training and EMT certification does this department require, or, for a wildland crew, which agency training and fitness test, and how often do they hire?",
       "entryStatus": "requires_local_and_employer_check",
       "pay": null,
       "sourceIds": [
@@ -481,9 +481,9 @@
     {
       "id": "k12_teacher_b",
       "roleId": "k12_teacher",
-      "setting": "Small school, several subjects",
+      "setting": "Small school, several grade levels",
       "hook": "Three lessons to prepare, and no binder waiting.",
-      "narrative": "In this imagined small school, I teach science to three different grade levels, so I prepare three separate lessons most days. There is no shared curriculum binder waiting for me. I start with what students need to learn, sketch an activity, try it, and rewrite it when it falls flat. Today a paper-bridge challenge works for one class and turns into chaos for the next.\n\nBetween classes I cover lunch duty, set out materials and help a student who missed a week. After school I run a club, because in a small school everyone takes an extra role.\n\nI enjoy designing a lesson from nothing and watching it work. The hard part is that planning never feels finished, and I am rarely off duty during the day.\n\nThis is one fictional version of teaching. A larger school might offer shared lesson plans, fewer subjects to prepare and less freedom.",
+      "narrative": "In this imagined small school, I teach science to three different grade levels, so I prepare three separate lessons most days. There is no shared curriculum binder waiting for me. I start with what students need to learn, sketch an activity, try it, and rewrite it when it falls flat. Today a paper-bridge challenge works with one grade and turns into chaos with the next.\n\nAt lunch I cover duty, and between classes I set out materials and help a student who missed a week. After school I run a club, because in a small school everyone takes an extra role.\n\nI enjoy designing a lesson from nothing and watching it work. The hard part is that planning never feels finished, and I am rarely off duty during the day.\n\nThis is one fictional version of teaching. A larger school might offer shared lesson plans, fewer subjects to prepare and less freedom.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -530,7 +530,7 @@
     {
       "id": "fundraiser_a",
       "roleId": "fundraiser",
-      "setting": "Donor relations at a mid-size nonprofit",
+      "setting": "Donor relations at a midsize nonprofit",
       "hook": "Most calls go to voicemail. Then someone answers.",
       "narrative": "I work in donor relations for a nonprofit in this fictional example. My morning is phone calls: thanking people who gave last month and asking a few lapsed donors whether they would consider giving again. Most calls go to voicemail. When someone answers, I listen for what they care about before I mention a gift.\n\nIn the afternoon I meet a longtime supporter for coffee, then log every conversation in the donor database and write thank-you notes by hand. My progress toward a yearly goal is reviewed every week.\n\nI enjoy hearing why people give and connecting them with work they believe in. The uncomfortable part is asking for money directly, hearing no, and making the next call anyway. The record keeping is constant.\n\nThis imagined day leans toward individual donors. In another organization the same title could mean mostly events, mailings or grant writing, with far less time on the phone.",
       "kind": "illustrative_composite",
@@ -630,7 +630,7 @@
       "roleId": "campus_minister",
       "setting": "University campus ministry",
       "hook": "The day starts late and has no clear end.",
-      "narrative": "I serve with a campus ministry at a university in this fictional example. My day does not start early, but it runs late. I meet one student for coffee, listen to how his semester is going, and resist the urge to fix it for him. At lunch I set up a table outside the student center and start conversations with people who mostly keep walking.\n\nIn the evening I lead a small group discussion, after rearranging chairs and reheating donated pizza. Between those I answer messages and plan Thursday's large gathering.\n\nI enjoy walking with a student over months and seeing them grow in confidence and faith. The hard part is that the work has no clear edges. Students text at midnight, and it is hard to tell whether a week went well.\n\nThis imagined day is one setting. Hours, expectations and whether staff raise their own financial support differ between organizations.",
+      "narrative": "I serve with a campus ministry at a university in this fictional example. My day does not start early, but it runs late. I meet one student for coffee, listen to how his semester is going, and resist the urge to fix it for him. At lunch I set up a table outside the student center and start conversations with people who mostly keep walking.\n\nIn the evening I lead a small group discussion, after rearranging chairs and reheating donated pizza. Between those I answer messages and plan Thursday's large gathering. This ministry requires me to raise my own financial support, so this week I also meet with supporters. Others may pay a salary instead.\n\nI enjoy walking with a student over months and seeing them grow in confidence and faith. The hard part is that the work has no clear edges. Students text at midnight, and it is hard to tell whether a week went well.\n\nThis imagined day is one setting. Hours, expectations and whether staff raise their own financial support differ between organizations.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -643,7 +643,7 @@
         {
           "id": "campus_minister_a_task_1",
           "featureId": "support",
-          "label": "Meet a student one to one and listen"
+          "label": "Meet a student one-on-one and listen"
         },
         {
           "id": "campus_minister_a_task_2",
@@ -679,7 +679,7 @@
       "roleId": "campus_minister",
       "setting": "Parish youth program",
       "hook": "Tonight takes an hour. Getting ready takes all day.",
-      "narrative": "In this imagined role I run the youth program at a parish. Tonight is the weekly gathering, and most of my day is getting ready for it. I email parents a reminder, collect permission forms for next month's retreat, and call three adults to ask whether they would help as small group leaders. Two say they are too busy.\n\nI plan the talk, buy snacks, book the bus and keep the receipts for the parish office. When teenagers arrive, I am host, speaker and the person who stacks chairs afterwards.\n\nI enjoy building a team of volunteers and seeing a quiet teenager start to belong. The less visible part is the administration, the evenings and weekends, and asking people for help again and again.\n\nThis fictional example emphasizes organizing and recruiting. Another parish or church might expect more teaching, more one-to-one conversations, or a very different budget and schedule.",
+      "narrative": "In this imagined role I run the youth program at a parish. Tonight is the weekly gathering, and most of my day is getting ready for it. I email parents a reminder, collect permission forms for next month's retreat, and call three adults to ask whether they would help as small group leaders. Two say they are too busy.\n\nI plan the talk, buy snacks, book the bus and keep the receipts for the parish office. When teenagers arrive, I am host, speaker and the person who stacks chairs afterward.\n\nI enjoy building a team of volunteers and seeing a quiet teenager start to belong. The hard part is the administration, the evenings and weekends, and asking people for help again and again.\n\nThis fictional example emphasizes organizing and recruiting. Another parish or church might expect more teaching, more one-to-one conversations, or a very different budget and schedule.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -728,7 +728,7 @@
       "roleId": "registered_nurse",
       "setting": "Hospital inpatient unit",
       "hook": "A moving list, checked twice.",
-      "narrative": "I am a registered nurse on a hospital unit in this fictional example. My twelve-hour shift starts with a handoff from the night nurse about each of my patients. Then the day is a moving list: checking on people, giving what has been ordered, recording what I see, and answering call lights. I check each record twice before I act, because mistakes matter here.\n\nA discharge, a new admission and a worried family member arrive in the same hour. I eat lunch late and chart at a computer in the hallway.\n\nI enjoy noticing a small change early and being the steady person in someone's hard day. The difficult part is the pace, the physical tiredness, and carrying a hard outcome home with me.\n\nThis is a career illustration, not medical guidance. Units, staffing, shift patterns and specialties differ greatly, and nursing requires accredited training and a license.",
+      "narrative": "I am a registered nurse on a hospital unit in this fictional example. My twelve-hour shift starts with a handoff from the night nurse about each of my patients. Then the day is a moving list: checking on people, giving the medications and treatments that have been ordered, recording what I see, and answering call lights. I check each order and medication twice before I act, because mistakes matter here.\n\nA discharge, a new admission and a worried family member all need me in the same hour. I eat lunch late and chart at a computer in the hallway.\n\nI enjoy noticing a small change early and being the steady person in someone's hard day. The difficult part is the pace, the physical tiredness, and carrying a hard outcome home with me.\n\nThis is a career illustration, not medical guidance. Units, staffing, shift patterns and specialties differ greatly, and nursing requires accredited training and a license.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -746,7 +746,7 @@
         {
           "id": "registered_nurse_a_task_2",
           "featureId": "reconcile",
-          "label": "Check each record twice before acting"
+          "label": "Check each order and medication twice before acting"
         },
         {
           "id": "registered_nurse_a_task_3",
@@ -777,7 +777,7 @@
       "roleId": "registered_nurse",
       "setting": "Outpatient clinic",
       "hook": "The schedule is steady. The phone queue is not.",
-      "narrative": "In this imagined outpatient clinic, my nursing day follows the appointment schedule. I bring each patient back, ask the standard questions, record the answers and prepare the room for the provider. After the visit I go over the written instructions with the patient and check that they can explain them back to me.\n\nBetween appointments I return phone messages: refill requests, questions about results the provider has already reviewed, and people who want to be seen today. Many calls cover the same few topics.\n\nI enjoy teaching someone how to manage at home and knowing patients over years rather than days. The tiring part is the phone queue that never empties and telling people that an answer has to wait for the provider.\n\nThis fictional example explores the working experience only. It gives no medical advice. Clinic size, specialty and how much nurses decide independently vary by employer and local rules.",
+      "narrative": "In this imagined outpatient clinic, my nursing day follows the appointment schedule. This clinic has no medical assistant, so I bring each patient back, ask the standard questions, record the answers and prepare the room for the provider. After the visit I go over the written instructions with the patient and check that they can explain them back to me.\n\nBetween appointments I return phone messages: refill requests, questions about results the provider has already reviewed, and people who want to be seen today. Many calls cover the same few topics.\n\nI enjoy teaching someone how to manage at home and knowing patients over years rather than days. The tiring part is the phone queue that never empties and telling people that an answer has to wait for the provider.\n\nThis fictional example explores the working experience only. It gives no medical advice. Clinic size, specialty and how much nurses decide independently vary by employer and local rules.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -826,7 +826,7 @@
       "roleId": "social_worker",
       "setting": "School social work",
       "hook": "The morning plan lasts about twenty minutes.",
-      "narrative": "I am a school social worker in this fictional example. My plan for the morning lasts about twenty minutes. A teacher sends a student to my office, upset, and I listen until I understand what is going on today. Then I call a parent, talk with the counselor, and find out which community program has an opening.\n\nMuch of the job is connecting people who each hold one piece: family, teachers, outside services. I write notes on every contact, because the record matters if the situation grows more serious.\n\nI enjoy being the adult a student trusts and getting a family linked to help they did not know existed. The hard part is how little I control. A referral can sit on a waiting list, and some problems are bigger than a school.\n\nThis imagined day is not guidance for helping anyone in crisis. Caseloads, licensing and duties depend on the district and state.",
+      "narrative": "I am a school social worker in this fictional example. My plan for the morning lasts about twenty minutes. A teacher sends a student to my office, upset, and I listen until I understand what is going on today. Then I call a parent, talk with the counselor, and find out which community program has an opening.\n\nMuch of the job is connecting people who each hold one piece: family, teachers, outside services. I write notes on every contact, and if I suspect abuse or neglect, the law requires me to report it.\n\nI enjoy being the adult a student trusts and getting a family linked to help they did not know existed. The hard part is how little I control. A referral can sit on a waiting list, and some problems are bigger than a school.\n\nThis imagined day is not guidance for helping anyone in crisis. Caseloads, licensing and duties depend on the district and state.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -875,7 +875,7 @@
       "roleId": "social_worker",
       "setting": "County family services",
       "hook": "Two home visits, then the paperwork for both.",
-      "narrative": "In this imagined county agency, I carry a caseload of families. Today I drive to two home visits. At each one I ask careful questions, look at how things are going, and listen for what the family says it needs. Not everyone is glad to see me. One parent is angry before I sit down.\n\nBack at the office I write up each visit the same day, update the service plan, and gather school and medical records for a court report. The paperwork takes at least as long as the visits, and the deadlines are set by law.\n\nI enjoy piecing together what is really happening and seeing a family become steadier. The difficult part is hostility, hard stories, and decisions where no option feels good.\n\nThis fictional example is only about the working experience. Agencies, caseloads, required degrees and licenses vary, and counseling roles can look quite different.",
+      "narrative": "In this imagined county agency, I carry a caseload of families. Today I drive to two home visits. At each one I ask careful questions, look at how things are going, and listen for what the family says it needs. Not everyone is glad to see me. One parent is angry before I sit down.\n\nBack at the office I write up each visit the same day, update the service plan, and gather school and medical records for a court report. The paperwork takes at least as long as the visits, and many of the deadlines are set by law or the court.\n\nI enjoy piecing together what is really happening and seeing a family become steadier. The difficult part is hostility, hard stories, and decisions where no option feels good.\n\nThis fictional example is only about the working experience. Agencies, caseloads, required degrees and licenses vary, and counseling roles can look quite different.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -924,7 +924,7 @@
       "roleId": "marketing_coordinator",
       "setting": "In-house marketing team",
       "hook": "Two sets of edits arrive, and they disagree.",
-      "narrative": "I am a marketing coordinator at a mid-size company in this fictional example. Monday begins with the campaign calendar: which emails, posts and flyers are due this week and who still owes me something. I draft the weekly newsletter, write three versions of a subject line, and send the draft to my manager.\n\nHer edits come back, then the product team's edits, which contradict hers. I revise, check every link and date, schedule the send, and update the calendar. In the afternoon I resize the same image for five different platforms.\n\nI enjoy finding the wording that makes people actually open the message. The frustrating part is revising by committee and the small production chores that fill the gaps. I sit at a screen nearly all day.\n\nThis imagined role mixes writing and coordination. Elsewhere the title can mean events, design, advertising budgets or mostly data.",
+      "narrative": "I am a marketing coordinator at a midsize company in this fictional example. Monday begins with the campaign calendar: which emails, posts and flyers are due this week and who still owes me something. I draft the weekly newsletter, write three versions of a subject line, and send the draft to my manager.\n\nHer edits come back, then the product team's edits, which contradict hers. I revise, check every link and date, schedule the send, and update the calendar. In the afternoon I resize the same image for five different platforms.\n\nI enjoy finding the wording that makes people actually open the message. The frustrating part is revising by committee and the small production chores that fill the gaps. I sit at a screen nearly all day.\n\nThis imagined role mixes writing and coordination. Elsewhere the title can mean events, design, advertising budgets or mostly data.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -973,7 +973,7 @@
       "roleId": "marketing_coordinator",
       "setting": "Campaign results and customer research",
       "hook": "The data rarely answers cleanly.",
-      "narrative": "In this imagined marketing role, most of my week is finding out what worked. I pull the results from last month's campaign, clean up a spreadsheet of survey responses, and look for a pattern. Did the new sign-up page help, or did sign-ups rise because of the season? The data rarely answers cleanly.\n\nI spend long stretches alone with the numbers, then turn what I found into four slides and a one-paragraph summary for people who will not read the spreadsheet. On Thursday I present it and answer questions.\n\nI enjoy the puzzle and the moment a chart makes a room go quiet. The hard part is the tidying before any insight appears, and saying 'we cannot tell from this' to people who wanted a clear win.\n\nThis fictional example sits at the research end of marketing. Other roles involve far more writing, events and day-to-day coordination.",
+      "narrative": "In this imagined marketing role, most of my week is finding out what worked. I pull the results from last month's campaign, clean up a spreadsheet of survey responses, and look for a pattern. Did the new sign-up page help, or did sign-ups rise because of the season? The data rarely answers cleanly.\n\nI spend long stretches alone with the numbers, then turn what I found into four slides and a one-paragraph summary for people who will not read the spreadsheet. On Thursday I present it and answer questions.\n\nI enjoy the puzzle and the moment a chart makes the answer obvious to the room. The hard part is the tidying before any insight appears, and saying \"we cannot tell from this\" to people who wanted a clear win.\n\nThis fictional example sits at the research end of marketing. Other roles involve far more writing, events and day-to-day coordination.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -1022,7 +1022,7 @@
       "roleId": "plumber",
       "setting": "Residential service and repair calls",
       "hook": "The leak does not care that it is two in the morning.",
-      "narrative": "In this fictional example I am a service plumber for a small company, and this week I carry the on-call phone. It rings at two in the morning: water is coming through a kitchen ceiling. I shut off the supply, find the fitting that failed and work out what has to be opened to reach it.\n\nThe daytime calls are less dramatic. A water heater that has stopped heating. A drain line under a house, which means an hour on my back in a crawl space with a headlamp, mud and spiders. I talk with each homeowner for a few minutes at the start and the end. In between it is me, the pipe and the van.\n\nI enjoy tracing a problem to its cause and leaving with the water running properly. The hard parts are broken sleep, sore knees and telling someone what the repair will cost.\n\nThis is a career illustration, not plumbing guidance. Service work, on-call rules, licensing and apprenticeship routes differ by state and employer.",
+      "narrative": "In this fictional example I am a service plumber for a small company, and this week I carry the on-call phone. It rings at two in the morning: water is coming through a kitchen ceiling. I shut off the supply, find the fitting that failed, open the ceiling and replace it.\n\nThe daytime calls are less dramatic. A water heater that has stopped heating. A drain line under a house, which means an hour on my back in a crawl space with a headlamp, mud and spiders. I talk with each homeowner for a few minutes at the start and the end. In between it is me, the pipe and the van.\n\nI enjoy tracing a problem to its cause and leaving with the water running properly. The hard parts are broken sleep, sore knees and telling someone what the repair will cost.\n\nThis is a career illustration, not plumbing guidance. Service work, on-call rules, licensing and apprenticeship routes differ by state and employer.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -1055,7 +1055,7 @@
       ],
       "purpose": "Find and fix plumbing problems in people's homes.",
       "satisfyingPart": "The cause is found and the water runs properly.",
-      "hardPart": "On-call nights, crawl spaces and sore knees.",
+      "hardPart": "On-call nights, sore knees and telling people the cost.",
       "variesByWorkplace": "On-call rules, service area, licensing and the mix of repair and installation differ.",
       "experimentIds": [
         "taster_plumber",
@@ -1071,7 +1071,7 @@
       "roleId": "plumber",
       "setting": "New commercial building site",
       "hook": "The same bathroom, floor after floor.",
-      "narrative": "I am a second-year plumbing apprentice on a new office building in this imagined example. Work starts at six. The experienced plumber I work under reads the drawings with me, and then I spend the morning carrying pipe up the stairs, because the elevator is not running yet, and fixing hangers to the ceiling at the marked heights.\n\nEvery floor has the same bathrooms, so I cut and fit the same lengths again and again. My measurements are checked before anything is joined. When a duct turns out to be where our pipe should go, we stop while he works it out with the other trade's lead. Two evenings a week I have apprenticeship classes after work.\n\nI enjoy seeing a floor finished and knowing which parts I put in. The hard parts are the cold, the lifting, the repetition, and four or five years before I can work on my own.\n\nThis fictional example is not trade instruction. Sites, supervision, class schedules and apprenticeship rules differ by state and employer.",
+      "narrative": "I am a second-year plumbing apprentice on a new office building in this imagined example. Work starts at six. The experienced plumber I work under reads the drawings with me, and then I spend the morning carrying pipe up the stairs and laying out each floor's fittings, because the elevator is not running yet, and fastening hangers to the ceiling at the marked heights.\n\nEvery floor has the same bathrooms, so I cut and fit the same lengths again and again. My measurements are checked before anything is joined. When a duct turns out to be where our pipe should go, we stop while he works it out with the other trade's lead. Two evenings a week I have apprenticeship classes.\n\nI enjoy seeing a floor finished and knowing which parts I put in. The hard parts are the cold, the lifting, the repetition, and two or three more years, plus a license exam, before I can work on my own.\n\nThis fictional example is not trade instruction. Sites, supervision, class schedules and apprenticeship rules differ by state and employer.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -1084,7 +1084,7 @@
         {
           "id": "plumber_b_task_1",
           "featureId": "build_repair",
-          "label": "Fix pipe hangers and fit pipe at the marked heights"
+          "label": "Hang pipe supports and fit pipe at the marked heights"
         },
         {
           "id": "plumber_b_task_2",
@@ -1120,7 +1120,7 @@
       "roleId": "industrial_machinery_mechanic",
       "setting": "Night shift at a food-processing plant",
       "hook": "The line is down, and everyone wants a time.",
-      "narrative": "In this fictional example I am the maintenance mechanic on the night shift at a food-processing plant. At one in the morning the packaging line stops. The operators stand waiting, and the supervisor asks how long before it runs again. I do not know yet.\n\nI read the fault history on the control panel. Then, with the line shut down, I take the covers off and look. A bearing on the conveyor drive has failed and damaged the shaft beside it. We have the bearing in the parts room but not the shaft, so I make a repair that should hold until one arrives, run the line slowly to test it, and write up what I did for the day shift.\n\nI enjoy the puzzle, and the moment the line starts again. The hard parts are the noise, the grease, working nights while my family sleeps, and being the person everyone is waiting on.\n\nThis is a career illustration, not repair guidance. Plants, shift patterns, machines and on-call expectations differ by employer.",
+      "narrative": "In this fictional example I am the maintenance mechanic on the night shift at a food-processing plant. At one in the morning the packaging line stops. The supervisor asks how long before it runs again. I do not know yet.\n\nI read the fault history on the control panel. Then, with the line locked out, I take the guards off and look. A bearing on the conveyor drive has failed and scored the shaft it sits on. We have the bearing in the parts room but not the shaft. The plant manager wants the line running tonight, so I make a repair that should hold until one arrives, run the line slowly to test it, and write up what I did for the day shift.\n\nI enjoy the puzzle, and the moment the line starts again. The hard parts are the noise, the grease, working nights while my family sleeps, and being the person everyone is waiting on.\n\nThis is a career illustration, not repair guidance. Plants, shift patterns, machines and on-call expectations differ by employer.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -1169,7 +1169,7 @@
       "roleId": "industrial_machinery_mechanic",
       "setting": "Planned maintenance week at a distribution warehouse",
       "hook": "A good week is one where nothing breaks later.",
-      "narrative": "This imagined week, the automated warehouse where I work as a mechanic is shut down for planned maintenance. There is no emergency. There is a list: more than two hundred checks on conveyors, sorters and lifts, each with a box to sign.\n\nI work through my section with a senior mechanic. We inspect belts and rollers for wear, grease what the schedule says to grease, replace the parts that are due, and record every measurement on a tablet. Most of what we find is normal. Late in the week I notice one motor running warmer than its neighbors, and we add it to the list.\n\nI enjoy the steady rhythm and catching a problem before it stops anything. The hard parts are the repetition, hours on ladders and kneeling on concrete, and a record to fill in for every single task.\n\nThis fictional example is not maintenance guidance. Equipment, schedules, record systems and how much overtime a shutdown brings differ by employer.",
+      "narrative": "In this imagined example, the automated warehouse where I work as a mechanic shuts down for a week of planned maintenance. There is no emergency. There is a list: more than two hundred checks on conveyors, sorters and lifts, each with a box to sign.\n\nI work through my section with a senior mechanic. We inspect belts and rollers for wear, grease what the schedule says to grease, replace the parts that are due, and record every measurement on a tablet. Most of what we find is normal. During a test run late in the week I notice one motor running warmer than its neighbors, and we add it to the list.\n\nI enjoy the steady rhythm and catching a problem before it stops anything. The hard parts are the repetition, hours on ladders and kneeling on concrete, and a record to fill in for every single task.\n\nThis fictional example is not maintenance guidance. Equipment, schedules, record systems and how much overtime a shutdown brings differ by employer.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -1218,7 +1218,7 @@
       "roleId": "dental_hygienist",
       "setting": "Private family dental practice",
       "hook": "Eight patients, one chair, the same motions.",
-      "narrative": "I am a dental hygienist at a family practice in this fictional example. My day is eight appointments, back to back. For each patient I review the health history, take X-rays when they are due, clean and polish the teeth, measure and chart the gums, and talk through care at home. Then I wipe down the room and start again.\n\nThe work is close and exact: small instruments, a small space, a person who may be nervous. I sit in nearly the same position all day, and my hands repeat the same motions hundreds of times. When the dentist runs late for the exam, my next patient waits and my lunch gets shorter.\n\nI enjoy patients I have seen for years and gums that look better than last time. The tiring parts are the pace, the sameness, and patients who dread being there.\n\nThis is a career illustration, not dental advice. Hours, schedules and what hygienists may do differ by office and state, and the work requires a license.",
+      "narrative": "I am a dental hygienist at a family practice in this fictional example. My day is eight appointments, back to back. For each patient I review the health history, take X-rays when they are due, measure and chart the gums, clean and polish the teeth, and talk through care at home. Then I wipe down the room and start again.\n\nThe work is close and exact: small instruments, a small space, a person who may be nervous. I sit in nearly the same position all day, and my hands repeat the same motions hundreds of times. When the dentist runs late for the exam, my next patient waits and my lunch gets shorter.\n\nI enjoy patients I have seen for years and gums that look better than last time. The tiring parts are the pace, the sameness, and patients who dread being there.\n\nThis is a career illustration, not dental advice. Hours, schedules and what hygienists may do differ by office and state, and the work requires a license.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -1267,7 +1267,7 @@
       "roleId": "dental_hygienist",
       "setting": "School-based community dental program",
       "hook": "The clinic arrives in the back of a van.",
-      "narrative": "In this imagined example I work as a dental hygienist for a community program that visits elementary schools. We unload a folding chair, a light and cases of supplies from a van and set up in a corner of the library. Then children come in one class at a time. Some have never had their teeth cleaned.\n\nI check each child's consent form before anything else. I show them the mirror and the polisher first so nothing is a surprise, do what the program allows, and write a note for home. When I see something a dentist needs to look at, I fill in a referral, knowing some families will not be able to follow it up.\n\nI enjoy watching a frightened child leave proud. The hard parts are hauling equipment, a form for every child, working part time across several schools, and problems I can only pass on.\n\nThis fictional example gives no dental advice. Programs, funding, and what hygienists may do without a dentist present differ by state.",
+      "narrative": "In this imagined example I work as a dental hygienist for a community program that visits elementary schools. We unload a portable dental chair, a light and cases of supplies from a van and set up in a corner of the library. Then the children come in, one class at a time. Some have never had their teeth cleaned.\n\nI check each child's consent form before anything else. I show them the mirror and the polisher first so nothing is a surprise, do what the program allows, and write a note for home. When I see something a dentist needs to look at, I fill in a referral, knowing some families will not be able to follow up on it.\n\nI enjoy watching a frightened child leave proud. The hard parts are hauling equipment, a form for every child, working part time across several schools, and problems I can only pass on.\n\nThis fictional example gives no dental advice. Programs, funding, and what hygienists may do without a dentist present differ by state.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -1316,7 +1316,7 @@
       "roleId": "paramedic",
       "setting": "Private ambulance crew in a city",
       "hook": "A few minutes to hand over what took an hour.",
-      "narrative": "In this fictional example I am a paramedic on a private ambulance in a city, twelve hours at a time. Between calls my partner and I wait in the ambulance in a parking lot, engine running. Then the radio sends us to a fourth-floor apartment with no elevator, and we carry our bags up and later the patient down.\n\nMany calls are not what people picture. A fall. Someone who is frightened and alone. A transfer between hospitals. On each one I assess, decide, reassure and keep talking with my partner. At the hospital I have a few minutes to hand over to a nurse who is busy and half listening. Then I write the report, restock and clean the stretcher.\n\nI enjoy being useful in someone's worst hour. The hard parts are the lifting, nights and holidays, calls that stay with me, and charting when I am worn out.\n\nThis is a career illustration, not medical guidance. Services, shifts and what paramedics may do differ by state and employer.",
+      "narrative": "In this fictional example I am a paramedic on a private ambulance in a city, twelve hours at a time. Between calls my partner and I wait in the ambulance in a parking lot, engine running. Then the radio sends us to a fourth-floor apartment with no elevator, and we carry our bags up and later the patient down.\n\nMany calls are not what people picture. A fall. Someone who is frightened and alone. A transfer between hospitals. On each one I assess, decide, reassure and keep talking with my partner. At the hospital I have a few minutes to hand over to a nurse who is busy and half-listening. Then I write the report, restock and clean the stretcher.\n\nI enjoy being useful in someone's worst hour. The hard parts are the lifting, nights and holidays, calls that stay with me, and charting when I am worn out.\n\nThis is a career illustration, not medical guidance. Services, shifts and what paramedics may do differ by state and employer.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -1365,7 +1365,7 @@
       "roleId": "paramedic",
       "setting": "Rural county ambulance service",
       "hook": "A long road to the hospital, and one partner.",
-      "narrative": "I am a paramedic for a rural county service in this imagined example. My shift is twenty-four hours at a small station with one partner. Some shifts bring two calls. We check the ambulance and the supplies, cook, train and wait, never sure whether to sleep.\n\nWhen a call comes it can be a long drive down gravel roads, and the nearest hospital is farther still. In the back of the ambulance I am the one deciding for most of an hour, with a doctor on the radio when the signal holds. Sometimes I know the patient, because everyone here knows everyone. Afterward I write the report and we drive back in the dark.\n\nI enjoy the trust, and having time to do things properly. The hard parts are the waiting, broken sleep, being far from help, and calls involving people I know.\n\nThis fictional example gives no medical guidance. Staffing, distances, shift lengths and what paramedics may do differ by state and service.",
+      "narrative": "I am a paramedic for a rural county service in this imagined example. My shift is twenty-four hours at a small station with one partner. Some shifts bring only one or two calls. We check the ambulance and the supplies, cook, train and wait, never sure whether to sleep.\n\nWhen a call comes it can be a long drive down gravel roads, and the nearest hospital is farther still. In the back of the ambulance I am the one deciding for most of an hour, with a doctor on the radio when the signal holds. Sometimes I know the patient, because everyone here knows everyone. Afterward I write the report and we drive back in the dark.\n\nI enjoy the trust, and having time to do things properly. The hard parts are the waiting, broken sleep, being far from help, and calls involving people I know.\n\nThis fictional example gives no medical guidance. Staffing, distances, shift lengths and what paramedics may do differ by state and service.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -1413,8 +1413,8 @@
       "id": "firefighter_a",
       "roleId": "firefighter",
       "setting": "Suburban fire station, first year",
-      "hook": "Most of the alarms are not fires.",
-      "narrative": "In this fictional example I am in my first year at a suburban fire station, on a twenty-four-hour shift. The morning is checks: every tool on the engine, my breathing gear, the hoses. Then cleaning the station, then a drill where I carry and raise ladders until my arms shake.\n\nWe go out three times before midnight, and none of the calls is a fire. An older man has fallen. A car has gone off the road. A kitchen alarm turns out to be burnt toast. I carry the medical bag, do what the captain tells me and write the report afterward. I sleep in a shared bunk room and wake at four for another call.\n\nI enjoy the crew and being trusted with a little more each month. The hard parts are a day and a night away from home, being the newest person, and some of the things I see.\n\nThis is a career illustration, not emergency guidance. Departments, shift patterns, medical duties and hiring tests differ by city.",
+      "hook": "Most of the calls are not fires.",
+      "narrative": "In this fictional example I am in my first year at a suburban fire station, on a twenty-four-hour shift. The morning is checks: every tool on the engine, my breathing gear, the hoses. Then cleaning the station, then a drill where I carry and raise ladders until my arms shake.\n\nWe go out three times before midnight, and none of the calls is a fire. An older man has fallen. A car has gone off the road. A kitchen alarm turns out to be burnt toast. I carry the medical bag, do what the captain tells me and help with the report afterward. I sleep in a shared bunk room and wake at four for another call.\n\nI enjoy the crew and being trusted with a little more each month. The hard parts are a day and a night away from home, being the newest person, and some of the things I see.\n\nThis is a career illustration, not emergency guidance. Departments, shift patterns, medical duties and hiring tests differ by city.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -1437,7 +1437,7 @@
         {
           "id": "firefighter_a_task_3",
           "featureId": "explain",
-          "label": "Write a short report after each call"
+          "label": "Help write up each call afterward"
         }
       ],
       "contextFeatureIds": [
@@ -1463,7 +1463,7 @@
       "roleId": "firefighter",
       "setting": "Seasonal wildland fire crew",
       "hook": "Mostly, it is digging.",
-      "narrative": "In this imagined example I spend the summer on a wildland fire crew. We are sent wherever the fires are, often for weeks at a time, and we sleep in tents at a camp beside the road.\n\nThe work is mostly digging. We hike in before sunrise carrying tools, water and food, then spend a long day cutting a strip of bare ground through brush so the fire has nothing to burn. I swing the same tool in the same line as everyone else. There is smoke, heat and dust, and days between showers. Some days we just wait for the wind to change.\n\nI enjoy the crew, the fitness, and looking back along a finished line. The hard parts are the weeks away, the sameness, sore hands, and a season that ends in the fall with no promise of work until spring.\n\nThis fictional example is not fire guidance. Crews, seasons, assignments and hiring differ by agency and region.",
+      "narrative": "In this imagined example I spend the summer on a wildland fire crew. We are sent wherever the fires are, often for weeks at a time, and we sleep in tents at a camp beside the road.\n\nThe work is mostly digging. We check our gear against the list, then hike in before sunrise carrying tools, water and food, then spend a long day cutting a strip of bare ground through brush so the fire has nothing to burn. I swing the same tool in the same line as everyone else. There is smoke, heat and dust, and days between showers. Some days we just wait for the wind to change.\n\nI enjoy the crew, the fitness, and looking back along a finished line. The hard parts are the weeks away, the sameness, sore hands, and a season that ends in the fall with no promise of work until spring.\n\nThis fictional example is not fire guidance. Crews, seasons, assignments and hiring differ by agency and region.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -1486,7 +1486,7 @@
         {
           "id": "firefighter_b_task_3",
           "featureId": "reconcile",
-          "label": "Check your gear against the list before hiking in"
+          "label": "Check gear against the list before hiking in"
         }
       ],
       "contextFeatureIds": [
@@ -1512,7 +1512,7 @@
       "roleId": "physician_assistant",
       "setting": "Rural family medicine clinic",
       "hook": "Two days a week, the only clinician in the building.",
-      "narrative": "I am a physician assistant at a rural family medicine clinic in this fictional example. Getting here took a bachelor's degree, patient-care work to qualify, a master's program I was not sure I would get into, and a licensing exam.\n\nToday I see twenty patients, about fifteen minutes each. A child with a fever. A farmer whose shoulder has hurt since spring. An older woman with a long list of medicines. I ask, examine, decide what I can manage and what the supervising physician needs to hear about, and explain the plan. Two days a week she is at another clinic, and I reach her by phone.\n\nAfter the last patient I still have charts, test results and messages, often an hour or more. I enjoy knowing families over years and working things out. The hard parts are the clock, the paperwork and deciding alone.\n\nThis is a career illustration, not medical guidance. Supervision rules, schedules and duties differ by state and clinic.",
+      "narrative": "I am a physician assistant at a rural family medicine clinic in this fictional example. Getting here took a bachelor's degree, patient-care work to qualify, a master's program I was not sure I would get into, a national certifying exam and a state license.\n\nToday I see twenty patients, about fifteen minutes each. A child with a fever. A farmer whose shoulder has hurt since spring. An older woman with a long list of medicines. I ask, examine, decide what I can manage and what the supervising physician needs to hear about, and explain the plan. Two days a week she is at another clinic, and I reach her by phone.\n\nAfter the last patient I still have charts, test results and messages, often an hour or more. I enjoy knowing families over years and working things out. The hard parts are the clock, the paperwork and deciding alone.\n\nThis is a career illustration, not medical guidance. Supervision rules, schedules and duties differ by state and clinic.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -1561,7 +1561,7 @@
       "roleId": "physician_assistant",
       "setting": "Orthopedic surgery team at a hospital",
       "hook": "Clinic in the morning, the operating room after lunch.",
-      "narrative": "In this imagined example I am a physician assistant on an orthopedic surgery team. Mornings are clinic: people before and after joint operations, one every fifteen minutes. I check how wounds are healing, look over the images, adjust the plan within what the surgeon has set, and answer the question everyone asks, which is when they can go back to work.\n\nAfter lunch I am in the operating room, assisting. I stand for three or four hours, holding, cutting where I am told and closing at the end. The surgeon decides; I make it go smoothly. Then I see patients on the ward, write orders and notes, and take my turn on call for the weekend.\n\nI enjoy the hand skills and seeing someone walk who could not. The hard parts are long days on my feet, being on call, and skilled work that stays in someone else's shadow.\n\nThis fictional example gives no medical guidance. Specialties, hours and call duties differ widely, and the work needs a master's degree and a license.",
+      "narrative": "In this imagined example I am a physician assistant on an orthopedic surgery team. Mornings are clinic: people before and after joint operations, one every fifteen minutes. I check how wounds are healing, look over the images, adjust the plan within what the surgeon has set, and answer the question everyone asks, which is when they can go back to work.\n\nAfter lunch I am in the operating room, assisting. I stand for three or four hours, holding retractors, cutting sutures and closing at the end. The surgeon decides; I make it go smoothly. Then I see patients on the ward, write orders and notes, and this week I also have weekend call.\n\nI enjoy the hand skills and seeing someone walk who could not. The hard parts are long days on my feet, being on call, and skilled work that stays in someone else's shadow.\n\nThis fictional example gives no medical guidance. Specialties, hours and call duties differ widely, and the work needs a master's degree and a license.",
       "kind": "illustrative_composite",
       "provenanceLabel": "Illustrative example - not an employee interview",
       "careerStage": "Fictional example; responsibility and training vary by employer",
@@ -1638,7 +1638,7 @@
       "materials": {
         "donor": "A fictional donor gave to a youth tutoring program in each of the last three years and has not given this year.",
         "notes": [
-          "She attended the spring open house.",
+          "She attended last year's spring open house.",
           "She once wrote that her daughter was tutored there.",
           "The last contact was a general mailing eight months ago."
         ],
@@ -1648,7 +1648,7 @@
         "Write the two or three sentences you would open with.",
         "What would you want to learn before asking for anything?"
       ],
-      "exampleApproach": "One approach is to thank her for three years of giving, mention the connection she shared, and ask how she sees the program now. Listening comes before any request. Do not invent program results or add pressure; notice whether reaching out like this appeals to you."
+      "exampleApproach": "One approach is to thank her for three years of giving, mention the connection she once wrote about, and ask how she sees the program now. Listening comes before any request. Do not invent program results or add pressure; notice whether reaching out like this appeals to you."
     },
     {
       "id": "taster_campus_minister",
@@ -1741,7 +1741,7 @@
         "Rewrite the note using only what is known, leaving out judgments.",
         "What one follow-up step, with a date, would you record?"
       ],
-      "exampleApproach": "A factual note states the missed meeting, the reason given, the request for a later time and the attendance. 'Doesn't care' is an opinion, not an observation. One follow-up could be offering a time after 5 pm by a named date. This does not simulate counseling or assess anyone's situation."
+      "exampleApproach": "A factual note states the missed meeting, the reason given, the request for a later time and the attendance. \"Doesn't care\" is an opinion, not an observation. One follow-up could be offering a time after 5 pm by a named date. This does not simulate counseling or assess anyone's situation."
     },
     {
       "id": "taster_marketing_coordinator",
@@ -1775,7 +1775,7 @@
         "What do the results suggest, and what can they not tell you?",
         "Write a third subject line you would test next, and say what you changed."
       ],
-      "exampleApproach": "Version B was opened more often and led to more sign-ups in this small invented test. That suggests a specific offer helps; it does not show why, and 500 sends is a small sample. A next test could change one thing only. Several answers are reasonable."
+      "exampleApproach": "Version B was opened more often and led to more sign-ups in this small invented test. That suggests a specific offer helps; it does not show why, and 4 and 15 sign-ups are small numbers to judge by. A next test could change one thing only. Several answers are reasonable."
     },
     {
       "id": "taster_plumber",
@@ -1816,7 +1816,7 @@
       "brief": "These are invented records for one conveyor. Look for a pattern and notice your reaction; this involves no machinery and is not repair guidance or a test of mechanical ability.",
       "materials": {
         "log": [
-          "Monday day: Conveyor 3 stopped twice. Code E12 both times. Restarted by the operator.",
+          "Monday day: Conveyor 3 stopped twice, both during heavy pallets. Code E12 both times. Restarted by the operator.",
           "Monday night: Conveyor 3 stopped twice. Code E12. The belt looked normal.",
           "Tuesday day: Conveyor 3 stopped three times. Code E12 twice, code E30 once. Each stop came just after a heavy pallet.",
           "Tuesday night: No stops. Light loads all shift."
@@ -1934,6 +1934,105 @@
       "exampleApproach": "For B, asking which of the six matters most today is one honest way to use a short visit. For C, finding a way to hear from the patient herself is a reasonable aim. Any of the three could be worth talking over, and saying why is the point. This is a listening and planning exercise only; it involves no examination or diagnosis and gives no clinical guidance."
     }
   ],
+  "seedOverrides": [
+    {"id": "quality_engineer", "from": "This example is a narrower role or training stage within the cited occupational family; the profile does not establish that every opening has this title or responsibility.", "to": "Quality engineer is one job title within the wider industrial engineering occupation; not every opening uses this title or has these duties."},
+    {"id": "project_coordinator", "from": "This example is a narrower role or training stage within the cited occupational family; the profile does not establish that every opening has this title or responsibility.", "to": "Project coordinator is usually an early-career role within project management; a coordinator often supports a project manager rather than leading the project."},
+    {"id": "electrical_apprentice", "from": "This example is a narrower role or training stage within the cited occupational family; the profile does not establish that every opening has this title or responsibility.", "to": "An apprentice is in training to become an electrician; the occupation's tasks describe qualified electricians, not every apprentice's duties."},
+    {"id": "customer_support", "from": "Customer support representative", "to": "Customer service representative"},
+    {"id": "it_support", "from": "IT user support specialist", "to": "IT support specialist"},
+    {"id": "community_health_worker", "from": "What local training, certification,", "to": "What state or local training, certification,"},
+    {"id": "physical_therapist_assistant", "from": "What accredited training, local license or registration and supervision are required?", "to": "What accredited training, state license and supervision rules apply where you would work?"},
+    {"id": "quality_engineer_a", "from": "I check the measurements,", "to": "I walk out to the line, check the measurements,"},
+    {"id": "quality_engineer_b", "from": "than responding on a production floor.", "to": "than responding to problems on the production floor."},
+    {"id": "quality_engineer_b", "from": "Before our review,", "to": "Before the supplier call,"},
+    {"id": "quality_engineer_b", "from": "During a call,", "to": "On the call,"},
+    {"id": "quality_engineer_b", "from": "Afterwards,", "to": "Afterward,"},
+    {"id": "quality_engineer_b", "from": "Ask a supplier clear follow-up questions", "to": "Explain to a supplier exactly what evidence is needed"},
+    {"id": "customer_support_a", "from": "to a colleague with different authority.", "to": "to a colleague who can approve an exception."},
+    {"id": "customer_support_a", "from": "Listen to the customer's actual concern", "to": "Read for the customer's actual concern"},
+    {"id": "customer_support_b", "from": "Afterwards,", "to": "Afterward,"},
+    {"id": "electrical_apprentice_a", "from": "the qualified person supervising me.", "to": "the journeyman electrician supervising me."},
+    {"id": "electrical_apprentice_a", "from": "Some of the day is practical work using tools under supervision.", "to": "Some of the day is practical work under supervision: carrying material, pulling wire, mounting boxes."},
+    {"id": "electrical_apprentice_a", "from": "The visible progress is satisfying, but learning", "to": "Learning"},
+    {"id": "electrical_apprentice_a", "from": "I do not enjoy every uncomfortable position or the feeling of being slow while", "to": "I do not enjoy working in cramped, awkward spaces or feeling slow while"},
+    {"id": "electrical_apprentice_a", "from": "Supervised new-building work", "to": "New-construction site"},
+    {"id": "electrical_apprentice_b", "from": "I am with a maintenance team rather than working through the same stage of a new building.", "to": "I work with a maintenance team in an existing building rather than on a construction site."},
+    {"id": "electrical_apprentice_b", "from": "follow the qualified worker's direction.", "to": "follow my supervisor's direction."},
+    {"id": "electrical_apprentice_b", "from": "I also listen to how they ask questions about the reported problem.", "to": "I also listen to the questions my supervisor asks the person who reported the problem."},
+    {"id": "project_coordinator_a", "from": "I ask the owner a specific question", "to": "I ask the task owner a specific question"},
+    {"id": "project_coordinator_a", "from": "I am supporting the project lead, not automatically making every budget or staffing decision myself.", "to": "I support the project lead; budget and staffing decisions stay with them."},
+    {"id": "project_coordinator_a", "from": "creating the original checklist.", "to": "creating the original plan."},
+    {"id": "project_coordinator_b", "from": "Help people find the next required decision", "to": "Help people see which decision is needed next"},
+    {"id": "graphic_designer_a", "from": "I work on visual communication for one organization in this fictional day.", "to": "In this fictional day, I am the in-house designer for one organization."},
+    {"id": "graphic_designer_a", "from": "the message, the hierarchy, or", "to": "the message, the visual hierarchy, or"},
+    {"id": "chemical_technician_a", "from": "I work in a laboratory that supports product-quality checks in this imagined day.", "to": "In this imagined day, I work in a laboratory that runs product-quality checks."},
+    {"id": "chemical_technician_a", "from": "with the relevant information,", "to": "with the specification,"},
+    {"id": "chemical_technician_b", "from": "within the procedure,", "to": "the way the procedure sets out,"},
+    {"id": "chemical_technician_b", "from": "Help identify what an unexpected result means to check next", "to": "Help decide what to check after an unexpected result"},
+    {"id": "community_health_worker_a", "from": "Clinic-linked navigation", "to": "Clinic-based patient navigation"},
+    {"id": "community_health_worker_a", "from": "I start by following up with someone who had trouble completing a referral.", "to": "I start by calling a clinic patient who had trouble completing a referral."},
+    {"id": "community_health_worker_a", "from": "coordinate with the appropriate organization,", "to": "coordinate with the service they were referred to,"},
+    {"id": "community_health_worker_b", "from": "noticing when our approach becomes easier to understand.", "to": "noticing when our explanation starts to land."},
+    {"id": "physical_therapist_assistant_a", "from": "I help a person understand the assigned activity, observe how it is going, and communicate relevant information to the therapist.", "to": "I guide a patient through the exercises the therapist planned, watch how they move, and tell the therapist what I notice."},
+    {"id": "physical_therapist_assistant_a", "from": "appropriate boundaries", "to": "staying within my scope"},
+    {"id": "physical_therapist_assistant_b", "from": "checking the plan and the information the physical therapist needs me to follow.", "to": "checking the plan of care and any notes the physical therapist left for me."},
+    {"id": "physical_therapist_assistant_b", "from": "I help a person participate", "to": "I help a patient participate"},
+    {"id": "physical_therapist_assistant_b", "from": "Afterwards I document", "to": "Afterward I document"},
+    {"id": "physical_therapist_assistant_b", "from": "A change in how someone is doing", "to": "A change in how a patient is doing"},
+    {"id": "it_support_a", "from": "with computer-use problems", "to": "with computer problems"},
+    {"id": "it_support_a", "from": "or a supplier, so I record the symptoms and the checks already made before handing them over.", "to": "or the vendor, so I record the symptoms and the checks already made before I escalate the ticket."},
+    {"id": "it_support_b", "from": "checking the request and the record for that customer", "to": "checking the ticket and the notes for that client"},
+    {"id": "sales_representative_a", "from": "but I need to understand", "to": "and I need to understand"},
+    {"id": "sales_representative_a", "from": "I contact someone who asked for information,", "to": "I call a list of businesses that have not bought from us before, contact someone who asked for information,"},
+    {"id": "sales_representative_b", "from": "Afterwards I record", "to": "Afterward I record"},
+    {"id": "sales_representative_b", "from": "Travel and preparation occupy space around the face-to-face part.", "to": "Driving between visits and preparing for them take up much of the rest of the day."},
+    {"id": "sales_representative_b", "from": "promises need following through", "to": "promises need follow-through"},
+    {"id": "sales_representative_b", "from": "Build useful product relationships with business customers.", "to": "Build useful working relationships with business customers."},
+    {"id": "shipping_inventory_clerk_a", "from": "what arrived with the record,", "to": "what arrived with the packing slip and the purchase order,"},
+    {"id": "shipping_inventory_clerk_a", "from": "move from uncertain arrival to an orderly place in the system.", "to": "move from a pile on the dock to an orderly place in the system."},
+    {"id": "shipping_inventory_clerk_b", "from": "Small dispatch operation", "to": "Small shipping department"},
+    {"id": "shipping_inventory_clerk_b", "from": "In this fictional dispatch setting,", "to": "In this fictional shipping department,"},
+    {"id": "shipping_inventory_clerk_b", "from": "A collection time shapes the day,", "to": "A carrier pickup time shapes the day,"},
+    {"id": "shipping_inventory_clerk_b", "from": "The practical task and the information task stay connected.", "to": "The boxes and the paperwork have to agree."},
+    {"id": "shipping_inventory_clerk_b", "from": "Late inconsistencies can conflict with collection deadlines.", "to": "Late inconsistencies can collide with pickup deadlines."},
+    {"id": "shipping_inventory_clerk_b", "from": "Prepare consistent dispatch information", "to": "Prepare consistent shipping information"},
+    {"id": "taster_project_coordinator", "from": "Agree the page requirements", "to": "Agree on the page requirements"},
+    {"id": "taster_project_coordinator", "from": "Copy task B will arrive one day later than planned.", "to": "The page copy (task B) will be one day late."},
+    {"id": "taster_project_coordinator", "from": "B and C can be parallel", "to": "B and C can run in parallel"},
+    {"id": "taster_bookkeeping", "from": "rather than assuming whether the invoice or payment is wrong.", "to": "rather than guessing whether the invoice or the payment is wrong. The digits look swapped, a common typing slip, but check before correcting."},
+    {"id": "taster_customer_support", "from": "describe asking for the return-review step", "to": "explain how to request a return review"},
+    {"id": "taster_electrical_apprentice", "from": "Read an imaginary work brief", "to": "Read a fictional work brief"},
+    {"id": "taster_electrical_apprentice", "from": "fixtures; room B", "to": "fixtures; Room B"},
+    {"id": "taster_community_health_worker", "from": "Food collection", "to": "Food pantry"},
+    {"id": "taster_community_health_worker", "from": "food-collection window", "to": "food-pantry window"},
+    {"id": "taster_physical_therapist_assistant", "from": "and completed the agreed conversation about next steps", "to": "and finished the session"}
+  ],
+  "tasterPractice": {
+    "taster_quality_engineer": "look for a pattern in invented product-check records",
+    "taster_project_coordinator": "put a small set of tasks in order and replan around a delay",
+    "taster_bookkeeping": "compare invoices with payments and ask about a mismatch",
+    "taster_customer_support": "write a reply to a customer using a short returns policy",
+    "taster_electrical_apprentice": "spot a shortfall in a materials list and word a question for a supervisor",
+    "taster_graphic_designer": "decide what readers should notice first on an event poster",
+    "taster_chemical_technician": "spot an odd value in invented readings and ask about it",
+    "taster_community_health_worker": "turn a short resource list into something a person could follow",
+    "taster_physical_therapist_assistant": "write a factual update from a few session notes",
+    "taster_it_support": "ask questions that narrow down a vague support request",
+    "taster_sales_representative": "ask about a buying need before comparing two options",
+    "taster_shipping_inventory_clerk": "compare a shipment with its record and note what does not agree",
+    "taster_k12_teacher": "rewrite a muddled classroom instruction so students can follow it",
+    "taster_fundraiser": "plan how to open a conversation with a past donor",
+    "taster_campus_minister": "plan a welcome night and give volunteers their jobs",
+    "taster_registered_nurse": "sort shift notes into a clear handoff",
+    "taster_social_worker": "rewrite a rough note so it keeps only what is known",
+    "taster_marketing_coordinator": "read the results of an email test and suggest the next one",
+    "taster_plumber": "reason about where a drain problem starts and tell the homeowner",
+    "taster_industrial_machinery_mechanic": "read a maintenance log and write a note for the next shift",
+    "taster_dental_hygienist": "plan a morning of appointments and welcome a nervous patient",
+    "taster_paramedic": "put scattered notes in order for a short spoken handover",
+    "taster_firefighter": "plan a station morning that a call could interrupt",
+    "taster_physician_assistant": "choose what to ask first from short intake notes"
+  },
   "conversationRoleIds": [
     "k12_teacher",
     "fundraiser",
@@ -1976,7 +2075,7 @@
     },
     {
       "id": "no_say",
-      "label": "Decisions made without a say",
+      "label": "Decisions made without your say",
       "interviewQuestion": "How are decisions made here, and who is in the room?"
     },
     {
@@ -2011,7 +2110,7 @@
       "storyId": "quality_engineer_a",
       "themeId": "unclear_direction",
       "tone": "hard",
-      "text": "My manager tells me to 'sort out line B' and walks off to another meeting. I spend two days tracing the root cause, then learn he only wanted a quick check before a customer visit. Nobody had said which one mattered."
+      "text": "My manager tells me to \"sort out line B\" and walks off to another meeting. I spend two days tracing the root cause, then learn he only wanted a quick check before a customer visit. Nobody had said which one mattered."
     },
     {
       "id": "pm_quality_engineer_b",
@@ -2060,7 +2159,7 @@
       "storyId": "electrical_apprentice_b",
       "themeId": "team_conflict",
       "tone": "hard",
-      "text": "Two of the senior workers disagree about how a job should be done, and they have stopped speaking to each other. One tells me to prepare it his way; an hour later the other tells me to undo it. I spend the day trying not to take a side."
+      "text": "Two of the senior workers disagree about how a job should be done, and they have stopped speaking to each other. One tells me to set it up his way; an hour later the other tells me to undo it. I spend the day trying not to take a side."
     },
     {
       "id": "pm_project_coordinator_a",
@@ -2137,7 +2236,7 @@
       "storyId": "it_support_a",
       "themeId": "hard_customer",
       "tone": "hard",
-      "text": "A senior manager walks up to my desk and says his laptop needs fixing now, ahead of everyone in the queue. He will not answer my questions about what happened. 'Just fix it,' he says, and stands there while I try."
+      "text": "A senior manager walks up to my desk and says his laptop needs fixing now, ahead of everyone in the queue. He will not answer my questions about what happened. \"Just fix it,\" he says, and stands there while I try."
     },
     {
       "id": "pm_it_support_b",
@@ -2172,14 +2271,14 @@
       "storyId": "shipping_inventory_clerk_b",
       "themeId": "last_minute_changes",
       "tone": "hard",
-      "text": "At half past three the owner promises a customer that a large order will ship today. Collection is at four. He did not check with anyone, and the rest of my careful list for the afternoon stops mattering."
+      "text": "At half past three the owner promises a customer that a large order will ship today. The truck picks up at four. He did not check with anyone, and the rest of my careful list for the afternoon stops mattering."
     },
     {
       "id": "pm_k12_teacher_a",
       "storyId": "k12_teacher_a",
       "themeId": "hard_customer",
       "tone": "hard",
-      "text": "A parent emails the assistant principal about her son's essay grade before speaking to me. In the meeting I walk through the rubric, and she says other teachers would have given an A. She leaves unconvinced, and I still have three classes to teach."
+      "text": "A parent emails the assistant principal about her son's essay grade before speaking to me. At the meeting the assistant principal sets up, I walk through the rubric, and the parent says other teachers would have given an A. She leaves unconvinced, and I still have three classes to teach."
     },
     {
       "id": "pm_k12_teacher_b",
@@ -2193,7 +2292,7 @@
       "storyId": "fundraiser_a",
       "themeId": "micromanagement",
       "tone": "hard",
-      "text": "My director rewrites every email before it goes to a donor, even a two-line thank you. Drafts sit in her inbox for days while the moment passes. I have started writing what I think she would write rather than what I would say."
+      "text": "My director rewrites every email before it goes to a donor, even a two-line thank-you. Drafts sit in her inbox for days while the moment passes. I have started writing what I think she would write rather than what I would say."
     },
     {
       "id": "pm_fundraiser_b",
@@ -2214,7 +2313,7 @@
       "storyId": "campus_minister_b",
       "themeId": "unclear_direction",
       "tone": "hard",
-      "text": "When I started, the pastor told me to grow the youth program. He never said what that meant: more teenagers, more volunteers, or a different kind of evening. In my review I learn he had a particular program in mind all along."
+      "text": "When I started, the pastor told me to grow the youth program. He never said what that meant: more teenagers, more volunteers, or a different kind of evening. At my first review I find out he had a particular program in mind all along."
     },
     {
       "id": "pm_registered_nurse_a",
@@ -2228,21 +2327,21 @@
       "storyId": "registered_nurse_b",
       "themeId": "overload",
       "tone": "hard",
-      "text": "The clinic manager adds another provider's phone messages to my queue because a position has not been filled. The appointment schedule does not change. I am told it is temporary, and three months later it still is."
+      "text": "The clinic manager adds another provider's phone messages to my queue because a position has not been filled. The appointment schedule does not change. I am told it is temporary, and three months later I still have both queues."
     },
     {
       "id": "pm_social_worker_a",
       "storyId": "social_worker_a",
       "themeId": "team_conflict",
       "tone": "hard",
-      "text": "A teacher and I disagree in a meeting about what a student needs. Afterwards she stops answering my emails and talks to the principal instead. We still have to sit at the same table every Tuesday."
+      "text": "A teacher and I disagree in a meeting about what a student needs. Afterward she stops answering my emails and talks to the principal instead. We still have to sit at the same table every Tuesday."
     },
     {
       "id": "pm_social_worker_b",
       "storyId": "social_worker_b",
       "themeId": "no_feedback",
       "tone": "hard",
-      "text": "My supervisor cancels our one-to-one meeting three weeks in a row because of emergencies on other cases. I make hard calls on my own and hear nothing back about them. The only comments I get are about late paperwork."
+      "text": "My supervisor cancels our one-on-one meeting three weeks in a row because of emergencies on other cases. I make hard calls on my own and hear nothing back about them. The only comments I get are about late paperwork."
     },
     {
       "id": "pm_marketing_coordinator_a",
@@ -2291,7 +2390,7 @@
       "storyId": "dental_hygienist_a",
       "themeId": "last_minute_changes",
       "tone": "hard",
-      "text": "The front desk adds an emergency patient to my schedule at ten without telling me. I find out when the chart appears on my screen. Every patient after that starts late, and I am the one who apologizes to each of them."
+      "text": "The front desk squeezes an extra patient into my schedule at ten without telling me. I find out when the chart appears on my screen. Every patient after that starts late, and I am the one who apologizes to each of them."
     },
     {
       "id": "pm_dental_hygienist_b",
@@ -2319,7 +2418,7 @@
       "storyId": "firefighter_a",
       "themeId": "micromanagement",
       "tone": "hard",
-      "text": "The captain watches every step of my morning check and corrects me in front of the crew, down to how I coil a strap. I am told every first-year gets this. By lunch I am second-guessing things I know how to do."
+      "text": "The captain watches every step of my morning check and corrects me in front of the crew, down to how I roll a hose. I am told every first-year gets this. By lunch I am second-guessing things I know how to do."
     },
     {
       "id": "pm_firefighter_b",
@@ -2355,8 +2454,8 @@
       "id": "sc_make_it_better",
       "themeId": "unclear_direction",
       "tone": "hard",
-      "title": "\"Make it better\"",
-      "text": "Your supervisor gives you a project and says to make it better than last year. You ask what better means and hear, 'You'll figure it out.' Three weeks in, you show your work and learn it is not what they wanted. You still do not know what they did want."
+      "title": "Make it better",
+      "text": "Your supervisor gives you a project and says to make it better than last year's. You ask what better means and hear, \"You'll figure it out.\" Three weeks in, you show your work and learn it is not what they wanted. You still do not know what they did want."
     },
     {
       "id": "sc_six_months_no_word",
@@ -2377,7 +2476,7 @@
       "themeId": "overload",
       "tone": "hard",
       "title": "One more thing",
-      "text": "You are reliable, so the leader of your volunteer team keeps handing you one more thing: the sign-up sheet, the rides, the budget. Others on the team have less to do. When you mention it, you hear, 'You're just so good at it.' Nothing comes off your list."
+      "text": "You are reliable, so the leader of your volunteer team keeps handing you one more thing: the sign-up sheet, the rides, the budget. Others on the team have less to do. When you mention it, you hear, \"You're just so good at it.\" Nothing comes off your list."
     },
     {
       "id": "sc_team_house",
@@ -2391,7 +2490,7 @@
       "themeId": "credit_not_shared",
       "tone": "hard",
       "title": "Your idea, someone else's praise",
-      "text": "You suggest a new way to run an event and do most of the work to make it happen. It goes well. At the wrap-up, your lead thanks the team in general and calls the idea something 'we came up with'. Later you hear your lead praised for it."
+      "text": "You suggest a new way to run an event and do most of the work to make it happen. It goes well. At the wrap-up, your lead thanks the team in general and calls the idea something \"we came up with.\" Later you hear your lead praised for it."
     },
     {
       "id": "sc_night_before",
@@ -2425,9 +2524,9 @@
         "topCategories": 1,
         "highShare": 85,
         "lowShare": 50,
-        "lessPhrase": "less phone time",
-        "morePhrase": "daily phone time",
-        "factPhrase": "{share}% of {respondents} reported telephone conversations every day"
+        "lessPhrase": "fewer daily phone calls",
+        "morePhrase": "daily phone calls",
+        "factPhrase": "{share}% of {respondents} reported having telephone conversations every day"
       }
     },
     {
@@ -2439,9 +2538,9 @@
         "topCategories": 3,
         "highShare": 80,
         "lowShare": 25,
-        "lessPhrase": "little public speaking",
+        "lessPhrase": "less public speaking",
         "morePhrase": "regular public speaking",
-        "factPhrase": "{share}% of {respondents} reported public speaking at least once a month"
+        "factPhrase": "{share}% of {respondents} reported speaking in public at least once a month"
       }
     },
     {
@@ -2453,8 +2552,8 @@
         "topCategories": 2,
         "highShare": 70,
         "lowShare": 35,
-        "lessPhrase": "less repetition",
-        "morePhrase": "a lot of repeated tasks",
+        "lessPhrase": "less emphasis on repetition",
+        "morePhrase": "repeated tasks central to the job",
         "factPhrase": "{share}% of {respondents} reported that repeating the same tasks is very or extremely important in the job"
       }
     },
@@ -2513,13 +2612,13 @@
     {
       "id": "on_feet",
       "group": "condition",
-      "label": "On my feet all day",
+      "label": "Standing all day",
       "onet": {
         "elementId": "4.C.2.d.1.b",
         "topCategories": 2,
         "highShare": 60,
         "lowShare": 10,
-        "lessPhrase": "little standing",
+        "lessPhrase": "less standing",
         "morePhrase": "a lot of standing",
         "factPhrase": "{share}% of {respondents} reported standing more than half the time"
       }
@@ -2535,7 +2634,7 @@
         "lowShare": 20,
         "lessPhrase": "less daily time pressure",
         "morePhrase": "daily time pressure",
-        "factPhrase": "{share}% of {respondents} reported time pressure every day"
+        "factPhrase": "{share}% of {respondents} reported facing time pressure every day"
       }
     },
     {
@@ -2547,7 +2646,7 @@
         "topCategories": 1,
         "highShare": 65,
         "lowShare": 20,
-        "lessPhrase": "fewer long work weeks",
+        "lessPhrase": "long weeks less common",
         "morePhrase": "long work weeks",
         "factPhrase": "{share}% of {respondents} reported a typical work week of more than 40 hours"
       }
@@ -2572,7 +2671,7 @@
         "highShare": 60,
         "lowShare": 20,
         "lessPhrase": "fewer upset or angry people to deal with",
-        "morePhrase": "upset or angry people to deal with most weeks",
+        "morePhrase": "upset or angry people to deal with every week",
         "factPhrase": "{share}% of {respondents} reported dealing with unpleasant, angry or discourteous people at least once a week"
       }
     },

@@ -2,6 +2,7 @@
 // A published projection plus its limit: a fact about an occupation, never about the person, and never a promise.
 // Nothing here feeds worth-a-look, ranking, batches or the reflection.
 import { catalog, type ContentIndex, type Outlook, type OutlookOccupation } from '../content';
+import { lowerFirst } from './text';
 
 /** Shown once per outlook block. */
 export const OUTLOOK_LIMIT = 'These are projections, not promises: no one can say for certain how any job will change.';
@@ -19,7 +20,6 @@ export interface RoleOutlook {
   sourceUrl: string;
 }
 
-const lowerFirst = (value: string) => value.charAt(0).toLowerCase() + value.slice(1);
 /** BLS publishes percent change to one decimal place; show it the same way, without a sign. */
 const percent = (value: number) => `${Math.abs(value).toFixed(1)}%`;
 
@@ -40,11 +40,11 @@ export function outlookSentences(occupation: OutlookOccupation, outlook: Pick<Ou
   const change = occupation.changePercent;
   const direction = change > 0 ? `grow ${percent(change)}` : change < 0 ? `fall ${percent(change)}` : 'stay about the same';
   const sentences = [
-    `BLS projects employment of ${lowerFirst(occupation.title)} to ${direction} from ${from} to ${to}, compared with ${percent(outlook.allOccupationsChangePercent)} growth for all jobs.`,
+    `The U.S. Bureau of Labor Statistics (BLS) projects employment of ${occupation.proseTitle ?? lowerFirst(occupation.title)} to ${direction} from ${from} to ${to}, compared with ${percent(outlook.allOccupationsChangePercent)} growth for all jobs.`,
   ];
   if (occupation.combinedNote) sentences.push(occupation.combinedNote);
   if (occupation.aiExposure) {
-    sentences.push(`BLS rates this occupation's exposure to AI as "${occupation.aiExposure}" relative to other occupations, which BLS says is not a forecast of job gains or losses.`);
+    sentences.push(`BLS places this occupation in its "${occupation.aiExposure.toLowerCase()}" group for exposure to AI, compared with other occupations, which BLS says is not a forecast of job gains or losses.`);
   }
   return sentences;
 }

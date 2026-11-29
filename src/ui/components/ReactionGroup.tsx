@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { catalog } from '../../content';
 import { GLOBAL_SCOPE, currentSignals, effectiveSignal } from '../../rules/engine';
 import * as actions from '../../state/actions';
 import type { Answer, Reason, Signal } from '../../state/schema';
@@ -42,13 +43,15 @@ export interface ReactionGroupProps {
   onApplyGenerally?: () => void;
   /** Underline the chosen answer with the story's pen. */
   pen?: boolean;
+  /** The question is about a working condition, not a task, so the first reason after No is worded for that. */
+  condition?: boolean;
 }
 
 /**
  * Yes / No / Not sure as native radios, with a quiet Skip, "Clear answer", the optional why after No and
  * "Make this my answer everywhere". Presentational: `SignalReaction` below wires it to the saved state.
  */
-export function ReactionGroup({ legend, tone, hint, value, onAnswer, onClear, reason, onReason, onApplyGenerally, pen }: ReactionGroupProps) {
+export function ReactionGroup({ legend, tone, hint, value, onAnswer, onClear, reason, onReason, onApplyGenerally, pen, condition }: ReactionGroupProps) {
   const group = useRef<HTMLFieldSetElement>(null);
   // Skip, Clear answer and "Make this my answer everywhere" remove the button that was pressed, so focus goes back to the group.
   const [refocus, setRefocus] = useState(0);
@@ -61,7 +64,8 @@ export function ReactionGroup({ legend, tone, hint, value, onAnswer, onClear, re
   };
 
   const skipped = value === 'skipped';
-  const reasonLabel = REASON_OPTIONS.find((option) => option.value === reason)?.label;
+  const reasons = condition ? REASON_OPTIONS.map((option) => (option.value === 'dislike_activity' ? { ...option, label: 'I would not want this in my work' } : option)) : REASON_OPTIONS;
+  const reasonLabel = reasons.find((option) => option.value === reason)?.label;
   return (
     <OptionGroup
       ref={group}
@@ -87,7 +91,7 @@ export function ReactionGroup({ legend, tone, hint, value, onAnswer, onClear, re
     >
       {value === 'no' && onReason && (
         <Disclosure summary={reasonLabel ? `Why: ${reasonLabel}` : 'Say why (optional)'}>
-          <OptionGroup legend="What is behind the No?" hint="Your No is saved either way." options={REASON_OPTIONS} value={reason ?? undefined} onChange={onReason} layout="stack">
+          <OptionGroup legend="What is behind the No?" hint="Your No is saved either way." options={reasons} value={reason ?? undefined} onChange={onReason} layout="stack">
             {reason && (
               <div className="reaction__meta">
                 <Button variant="quiet" onClick={() => onReason(null)}>
@@ -154,6 +158,7 @@ export function SignalReaction({ featureId, scope, legend, tone, origin }: Signa
       legend={legend}
       tone={tone}
       pen={inStory}
+      condition={catalog.feature(featureId)?.type === 'context'}
       hint={shown && !own ? 'This is your general answer. Choosing here changes it for this example only.' : undefined}
       value={shown?.answer}
       reason={shown?.reason}
@@ -171,7 +176,7 @@ export function SignalReaction({ featureId, scope, legend, tone, origin }: Signa
         inStory && own && signal.answer !== 'skipped'
           ? () => {
               const result = dispatch(actions.applyGenerally, { featureId, storyId: scope });
-              toast.show({ message: result.ok ? 'Saved as your general answer.' : (result.error?.message ?? 'That could not be saved.') });
+              toast.show({ message: result.ok ? 'This is now your answer everywhere.' : (result.error?.message ?? 'That could not be saved.') });
             }
           : undefined
       }

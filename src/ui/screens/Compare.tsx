@@ -171,7 +171,7 @@ export function Compare() {
                   return all.length ? all.map((match) => <ReasonNote key={match.dislikeId} kind={match.kind} said={match.said} fact={match.fact} />) : <p className="meta">Nothing you ticked stands out in the published figures.</p>;
                 })}
               <p className="meta">
-                Job figures describe the workers or occupational experts O*NET surveyed, not you. {OUTLOOK_LIMIT} <Link to="/about">About this data</Link>
+                Job figures describe the workers or occupational experts O*NET surveyed, not you. About job outlook: {OUTLOOK_LIMIT} <Link to="/about">About this data</Link>
               </p>
             </section>
             <div className="stack-sm">

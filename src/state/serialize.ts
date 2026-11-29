@@ -31,8 +31,7 @@ export function parseStateDocument(text: string): ParseResult {
   }
   const parsed = stateSchema.safeParse(raw);
   if (!parsed.success) {
-    const issue = parsed.error.issues[0];
-    return { ok: false, code: 'wrong_shape', message: `That backup has a part this app cannot read (${issue?.path.join('.') || 'file'}). ${UNCHANGED}` };
+    return { ok: false, code: 'wrong_shape', message: `Part of that backup cannot be read by this version of Career Clarity. ${UNCHANGED}` };
   }
   return { ok: true, state: parsed.data };
 }

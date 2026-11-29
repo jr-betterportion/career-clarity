@@ -1,5 +1,25 @@
 # Verification
 
+## Wording pass, 2026-11-28 (latest run)
+
+Uncommitted working tree on `d82ae4b`. AC power, 13 GiB free, browser runs under `caffeinate -is`, same browser and Node as below.
+
+| Command | Exit | Result |
+| --- | --- | --- |
+| `npm run lint` | 0 | no findings |
+| `npm run typecheck` | 0 | no findings |
+| `npm run test:unit` | 0 | 275 passed in 15 files |
+| `npm run validate:content` | 0 | `Content validation passed.` |
+| `npm run build` | 0 | built |
+| `npm run test:e2e` | 0 | 78 passed (1.4m) |
+| `node scripts/screenshots.mjs` | 0 | 51 screenshots written |
+
+No test was removed, skipped or loosened. Expected strings were updated where the wording was corrected, and `e2e/support.ts` now reads the seed with `seedOverrides` applied, as the app does. Earlier browser runs during this pass failed on expected strings that still carried old wording; the run above is after the last change. The O*NET check script was not rerun (no figure changed). The sections below describe earlier revisions.
+
+---
+
+## Earlier evidence (revision 5)
+
 - **Revision tested:** uncommitted working tree on top of `3c4e27a` (branch `master`): the revision 5 work (six roles, job outlook) is not committed, so no commit reproduces these results exactly.
 - **Date:** 2026-11-27
 - **Machine:** macOS (Darwin 23.6.0), Node v24.12.0, npm 11.6.2. The lockfile check used npm 10.9.11.
@@ -146,7 +166,7 @@ The browser suite is 34 tests, each run at 360x740 (touch) and 1280x800, so 68 r
 | V04 | unit `outlook` "outlook is a displayed job fact only" (every projection inverted and every exposure label swapped, then the data removed: worth a look, ranking, batches and the reflection are identical) | Pass | |
 | V05 | unit `content` (six broken outlook files are refused: missing role, unresolved code, wrong occupation, a figure that is not a number, a source that is not bls.gov, an exposure label BLS does not use); `npm run validate:content` prints 24 / 48 / 24 | Pass | |
 
-### Artwork (2026-11-28, working tree on `1ce1b17`, uncommitted)
+### Artwork (2026-11-28, committed in `d82ae4b`, approved by JR that day)
 
 Run on 2026-11-28 on AC power, browser runs under `caffeinate -is`: `npm run lint` (exit 0), `npm run typecheck` (exit 0), `npm run test:unit` (exit 0, 13 files, 262 tests), `npm run validate:content` (exit 0), `npm run build` (exit 0), `npm run test:e2e` (exit 0, 78 passed: the 68 earlier results plus 10 from `e2e/art.spec.ts`), `npm run build && node scripts/screenshots.mjs` (51 screenshots). No existing test was changed.
 

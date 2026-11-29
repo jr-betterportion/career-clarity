@@ -97,7 +97,7 @@ describe('CliftonStrengths intake (A04)', () => {
     expect(codes(validateCliftonStrengths({ themes: ['Learner', 'learner'] }))).toEqual(['themes:duplicate']);
     expect(codes(validateCliftonStrengths({ themes: ['Wonder'] }))).toEqual(['themes:unknown_value']);
     expect(codes(validateCliftonStrengths({ themes: [] }))).toEqual(['themes:empty']);
-    expect(describeAssessment('cliftonStrengths', value(validateCliftonStrengths({ themes: ['Woo', 'Learner'] })))).toContain('in no particular order');
+    expect(describeAssessment('cliftonStrengths', value(validateCliftonStrengths({ themes: ['Woo', 'Learner'] })))).toContain('order not given');
   });
 });
 
@@ -138,9 +138,9 @@ describe('shared fields', () => {
 
 describe('one entered item is worded in the singular', () => {
   it('a single genius, frustration, theme or interest area', () => {
-    expect(describeAssessment('workingGenius', value(validateWorkingGenius({ geniuses: ['wonder'] })))).toBe('You entered Wonder as a Working Genius genius.');
-    expect(describeAssessment('workingGenius', value(validateWorkingGenius({ competencies: ['invention'], frustrations: ['tenacity'] })))).toBe('You entered Invention as a Working Genius competency and Tenacity as a Working Genius frustration.');
-    expect(describeAssessment('workingGenius', value(validateWorkingGenius({ geniuses: ['wonder', 'invention'] })))).toBe('You entered Wonder and Invention as Working Genius geniuses.');
+    expect(describeAssessment('workingGenius', value(validateWorkingGenius({ geniuses: ['wonder'] })))).toBe('You entered Wonder as a reported Working Genius.');
+    expect(describeAssessment('workingGenius', value(validateWorkingGenius({ competencies: ['invention'], frustrations: ['tenacity'] })))).toBe('You entered Invention as a reported Working Competency and Tenacity as a reported Working Frustration.');
+    expect(describeAssessment('workingGenius', value(validateWorkingGenius({ geniuses: ['wonder', 'invention'] })))).toBe('You entered Wonder and Invention as reported Working Geniuses.');
     expect(describeAssessment('cliftonStrengths', value(validateCliftonStrengths({ themes: ['Woo'], orderKnown: true })))).toBe('You entered Woo as a CliftonStrengths theme.');
     expect(describeAssessment('onetInterests', value(validateOnetInterests({ areas: ['S'], orderKnown: true })))).toBe('You entered Social as an O*NET interest area from an interest profiler. This is your reported interest, not a fact about any occupation.');
   });

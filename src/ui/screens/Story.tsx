@@ -107,10 +107,12 @@ function StoryView({ story }: { story: Story }) {
   const total = inBatch ? batch.storyIds.length + (batch.pending ?? 0) : 0;
   const facts = (
     <div className="stack">
-      <JobFacts roleId={story.roleId} tickedDislikeIds={ticked} />
-      {[...notes.headsUps, ...notes.eases].map((match) => (
-        <ReasonNote key={match.dislikeId} kind={match.kind} said={match.said} fact={match.fact} />
-      ))}
+      <JobFacts roleId={story.roleId} tickedDislikeIds={ticked}>
+        {/* Beside the figures they cite, ahead of the job outlook. */}
+        {[...notes.headsUps, ...notes.eases].map((match) => (
+          <ReasonNote key={match.dislikeId} kind={match.kind} said={match.said} fact={match.fact} />
+        ))}
+      </JobFacts>
     </div>
   );
   const closer = (
@@ -165,7 +167,7 @@ function StoryView({ story }: { story: Story }) {
     >
       <article className="sections">
         <div className="stack">
-          {inBatch && batch.sparseEvidence && batch.slots[position] === 'fallback' && <p className="meta">Picked for variety, not as a suggestion: there is not enough in your answers yet to point toward one kind of work.</p>}
+          {inBatch && batch.sparseEvidence && batch.slots[position] === 'fallback' && <p className="meta">Picked for variety, not as a suggestion: your answers so far do not yet point toward one kind of work.</p>}
           <StoryBody story={story} />
           <StoryPoints story={story} />
         </div>

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { roleOutlook } from '../../rules/outlook';
 import { jobFacts, type JobFact } from '../../rules/taskmix';
@@ -25,7 +26,7 @@ function Fact({ fact }: { fact: JobFact }) {
  * Below them, the BLS job outlook in plain sentences with its own source line: same weight for growth and decline.
  * Renders nothing for an unknown role.
  */
-export function JobFacts({ roleId, tickedDislikeIds = [] }: { roleId: string; tickedDislikeIds?: readonly string[] }) {
+export function JobFacts({ roleId, tickedDislikeIds = [], children }: { roleId: string; tickedDislikeIds?: readonly string[]; children?: ReactNode }) {
   const data = jobFacts(roleId, tickedDislikeIds);
   if (!data) return null;
   const first = data.facts.slice(0, SHOWN);
@@ -63,6 +64,7 @@ export function JobFacts({ roleId, tickedDislikeIds = [] }: { roleId: string; ti
         {data.broaderMappingLine && <p>{data.broaderMappingLine}</p>}
         {data.sampleNote && <p>{data.sampleNote}</p>}
       </div>
+      {children}
       {outlook && (
         <div className="facts__source stack-sm" role="group" aria-labelledby={`outlook-${roleId}`}>
           <h3 id={`outlook-${roleId}`}>Job outlook</h3>
@@ -73,7 +75,7 @@ export function JobFacts({ roleId, tickedDislikeIds = [] }: { roleId: string; ti
           <p className="meta">
             {outlook.sourceLine}{' '}
             <a href={outlook.sourceUrl} rel="noreferrer">
-              BLS on these figures
+              BLS page about these figures
             </a>
           </p>
         </div>

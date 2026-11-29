@@ -1,5 +1,6 @@
 // Readable exports, as Markdown or as plain text (PRODUCT_RULES section 9, OPTIONAL_ASSESSMENTS section 3).
 // Everything is recomputed from the current state: actual reasons, unknowns, materials and statuses. Only opted-in results appear.
+import { joinList, longDate, lowerFirst, roleInSentence } from '../rules/text';
 import { catalog, type ContentIndex, type Experiment } from '../content';
 import { explainStory, rankStories, bestVariantPerRole } from '../rules/engine';
 import { composeReflection, EXPERIMENT_MODE_LABELS, EXPERIMENT_STATUS_LABELS, PROVENANCE_LABELS, type AdviceSection, type ProvenanceKind } from '../rules/reflection';
@@ -14,7 +15,6 @@ const humanize = (key: string) => {
 const oneLine = (text: string) => text.replace(/\s+/g, ' ').trim();
 /** User text goes on one line with Markdown control characters escaped, so it stays text. */
 const plain = (text: string) => oneLine(text).replace(/([\\`*_[\]<>#|])/g, '\\$1');
-const lowerFirst = (value: string) => value.charAt(0).toLowerCase() + value.slice(1);
 
 /** The two renderings differ only here. Anything the person typed, and any sentence that quotes it, goes through `text`. */
 interface Format {
@@ -57,7 +57,7 @@ function stepLines(record: ExperimentRecord, index: ContentIndex, f: Format): st
   const role = record.roleId ? index.role(record.roleId) : undefined;
   const title = experiment?.title ?? (record.mode === 'independent' ? 'A step you described' : 'An activity that is no longer available');
   const lines = [f.h3(`${title}${role ? ` (${role.title})` : ''}`), '', `- Kind: ${EXPERIMENT_MODE_LABELS[record.mode]}`, `- Status: ${EXPERIMENT_STATUS_LABELS[record.status]}`];
-  if (record.date) lines.push(`- Date you set: ${record.date}`);
+  if (record.date) lines.push(`- Date you set: ${longDate(record.date)}`);
   if (record.description) lines.push(`- Your plan, in your words: ${f.text(record.description)}`);
   if (record.mode === 'conversation') {
     lines.push(`- Who you plan to contact: ${record.conversation?.contact ? f.text(record.conversation.contact) : 'not written yet'}`);
@@ -82,14 +82,15 @@ function stepLines(record: ExperimentRecord, index: ContentIndex, f: Format): st
 function roleLines(roleId: string, state: AppState, index: ContentIndex, f: Format): string[] {
   const role = index.role(roleId);
   if (!role) return [f.h3(`A role that is no longer available (${f.text(roleId)})`), ''];
-  const story = bestVariantPerRole(rankStories(state, index)).find((r) => r.story.roleId === roleId)!.story;
+  // The example the person compared, when there is one; otherwise the one the app would show first.
+  const story = state.comparison.flatMap((id) => index.story(id) ?? []).find((s) => s.roleId === roleId) ?? bestVariantPerRole(rankStories(state, index)).find((r) => r.story.roleId === roleId)!.story;
   const explanation = explainStory(story, state, index);
   const notes = roleTaskMixNotes(roleId, state.dislikes?.ticked ?? [], index);
   const facts = jobFacts(roleId, state.dislikes?.ticked ?? [], index);
   const lines = [f.h3(role.title), '', `Example: ${story.setting}. ${story.provenanceLabel}.`, ''];
   lines.push(`- What drew you: ${explanation.positives.length ? explanation.positives.map((r) => r.text).join(' ') : 'nothing recorded yet.'}`);
   lines.push(`- Possible tension: ${explanation.tension ? explanation.tension.text : 'none recorded.'}`);
-  lines.push(`- Still unknown: ${explanation.unknowns.length ? explanation.unknowns.map((u) => u.text.replace('Still unclear: ', '').replace(/\.$/, '')).join(', ') : 'nothing listed.'}`);
+  lines.push(`- Still unknown: ${explanation.unknowns.length ? joinList(explanation.unknowns.map((u) => u.text.replace('Still unclear: ', '').replace(/\.$/, ''))) : 'nothing listed.'}`);
   for (const note of notes.headsUps) lines.push(`- Heads-up. ${note.said} ${note.fact}`);
   for (const note of notes.eases) lines.push(`- Eases this. ${note.said} ${note.fact}`);
   lines.push(`- Entry question to check: ${role.entryQuestion}`);
@@ -107,7 +108,7 @@ function header(title: string, state: AppState, index: ContentIndex, now: string
   return [
     f.h1(title),
     '',
-    `Exported ${now.slice(0, 10)} from Career Clarity by Better Portion. Content version ${index.content.contentVersion}; data format version ${state.schemaVersion}.`,
+    `Exported ${longDate(now)} from Career Clarity by Better Portion. Content version ${index.content.contentVersion}; data format version ${state.schemaVersion}.`,
     '',
     'Everything below comes from what you entered on this browser. Stories are illustrative examples, not employee interviews. Statuses and outcomes are self-reported. Nothing here measures ability or predicts how a job would go.',
     '',
@@ -120,14 +121,15 @@ function sourcesFooter(index: ContentIndex, f: Format): string[] {
   return [f.h2('Sources'), '', source.attribution, '', `License: ${source.licenseUrl}`, '', `Job outlook. ${outlookSourceLine(bls)} ${OUTLOOK_LIMIT} ${bls.url}`, '', index.content.attribution.changeDisclosure, ''];
 }
 
-function planLines(state: AppState, now: string, index: ContentIndex, f: Format): string[] {
-  const lines = header('Your Career Clarity plan', state, index, now, f);
+function planLines(state: AppState, now: string, index: ContentIndex, f: Format, combined = false): string[] {
+  // In the combined file the date line and the disclaimer are already at the top.
+  const lines = combined ? [f.h1('Your Career Clarity plan'), ''] : header('Your Career Clarity plan', state, index, now, f);
   const roleIds = [...new Set([...(state.directions ?? []), ...state.comparison.flatMap((id) => index.story(id)?.roleId ?? []), ...state.experiments.flatMap((e) => e.roleId ?? [])])];
 
   lines.push(f.h2('Directions and examples'), '');
   const chosen = state.directions ?? [];
   if (chosen.length) lines.push(`${chosen.length > 1 ? 'Directions' : 'Direction'} you chose: ${chosen.map((id) => index.role(id)?.title ?? `unavailable (${f.text(id)})`).join(', ')}.`, '');
-  else lines.push('You have not chosen a direction. That is a fine place to stop.', '');
+  else lines.push('You have not chosen a direction.', '');
   for (const roleId of roleIds) lines.push(...roleLines(roleId, state, index, f));
 
   lines.push(f.h2('Next steps'), '');
@@ -140,7 +142,7 @@ function planLines(state: AppState, now: string, index: ContentIndex, f: Format)
     for (const field of practical) lines.push(`- ${humanize(field)}: ${f.text(state.practicalNotes[field]!)}`);
     for (const id of state.practicalNotes.flaggedStoryIds ?? []) {
       const story = index.story(id);
-      lines.push(`- You flagged ${story ? `the ${index.role(story.roleId)?.title} example (${story.setting})` : 'an example that is no longer available'} as possibly conflicting with a need of yours.`);
+      lines.push(`- You flagged ${story ? `the ${roleInSentence(index.role(story.roleId)?.title ?? story.roleId)} example (${lowerFirst(story.setting)})` : 'an example that is no longer available'} as possibly conflicting with a need of yours.`);
     }
     lines.push('');
   }
@@ -171,12 +173,12 @@ function reflectionLines(state: AppState, now: string, index: ContentIndex, f: F
     if (SECTION_ORDER_NOTE[section.id]) lines.push(SECTION_ORDER_NOTE[section.id]!, '');
     if (f.provenance === 'per_section') {
       const kinds = [...new Set(visible.map((item) => item.kind))] as ProvenanceKind[];
-      lines.push(`Where these come from: ${kinds.map((kind) => lowerFirst(PROVENANCE_LABELS[kind])).join('; ')}.`, '');
+      lines.push(`Where these come from: ${kinds.map((kind) => lowerFirst(PROVENANCE_LABELS[kind]).replace(/^from /, '')).join('; ')}.`, '');
     }
     for (const item of visible) lines.push(`- ${f.text(item.text)}${item.basis ? ` (${f.text(item.basis)})` : ''}${f.provenance === 'per_item' ? ` [${PROVENANCE_LABELS[item.kind]}]` : ''}`);
     lines.push('');
   }
-  if (reflection.stillUnknown.length) lines.push(f.h2('Still unknown'), '', `Nothing yet for: ${reflection.stillUnknown.join('; ')}.`, '');
+  if (reflection.stillUnknown.length) lines.push(f.h2('Still unknown'), '', `Nothing yet for: ${reflection.stillUnknown.map(lowerFirst).join('; ')}.`, '');
   const notes = Object.entries(state.notes).filter(([, text]) => text.trim());
   if (notes.length) {
     lines.push(f.h2('Your notes'), '');
@@ -203,7 +205,7 @@ export function reflectionMarkdown(state: AppState, now: string, index: ContentI
 
 // The two documents are joined as lists of lines, so nothing the person typed can be mistaken for a section boundary.
 const both = (state: AppState, now: string, index: ContentIndex, f: Format, between: string[]) =>
-  withSources([...reflectionLines(state, now, index, f), ...between, ...planLines(state, now, index, f)], index, f);
+  withSources([...reflectionLines(state, now, index, f), ...between, ...planLines(state, now, index, f, true)], index, f);
 
 /** Both readable exports in one Markdown document, for anyone who wants Markdown. */
 export function readableExportMarkdown(state: AppState, now: string, index: ContentIndex = catalog): string {

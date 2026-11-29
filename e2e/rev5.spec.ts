@@ -21,11 +21,11 @@ test('V01: each new role shows its BLS outlook, computed here from data/bls_outl
       await go(page, `/story/${story.id}`);
       const block = page.getByRole('group', { name: 'Job outlook' });
       await expect(block).toContainText(outlookSentence(roleId));
-      await expect(block).toContainText(`exposure to AI as "${occupation.aiExposure}" relative to other occupations`);
+      await expect(block).toContainText(`in its "${occupation.aiExposure!.toLowerCase()}" group for exposure to AI, compared with other occupations`);
       if (occupation.combinedNote) await expect(block).toContainText(occupation.combinedNote);
       await expect(block.getByText(LIMIT)).toHaveCount(1);
       await expect(block).toContainText('Source: BLS Employment Projections 2025-35, released August 27, 2026.');
-      await expect(block.getByRole('link', { name: 'BLS on these figures' })).toHaveAttribute('href', outlook.source.url);
+      await expect(block.getByRole('link', { name: 'BLS page about these figures' })).toHaveAttribute('href', outlook.source.url);
       // Sentences only: no badge, chip or bar inside the outlook, and it sits inside "About this job".
       await expect(block.locator('.chip, .bar, .badge')).toHaveCount(0);
       await expect(page.locator('section.facts').getByRole('group', { name: 'Job outlook' })).toHaveCount(1);

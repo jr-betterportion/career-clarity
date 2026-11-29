@@ -138,13 +138,13 @@ function Directions() {
           const { removed } = dispatch(actions.removeDirection, { roleId });
           if (removed) toast.show({ message: 'Removed.', undo: () => dispatch(actions.addDirection, removed) });
         }}
-        empty={<p>You have not chosen a direction. That is a fine place to be.</p>}
+        empty={<p>No direction chosen yet.</p>}
       />
       <div className="field-row no-print">
         <SelectField
           label="Add a direction"
           placeholder="Choose a role"
-          options={catalog.roles().filter((role) => !chosen.includes(role.id)).map((role) => ({ value: role.id, label: role.title }))}
+          options={catalog.roles().filter((role) => !chosen.includes(role.id)).map((role) => ({ value: role.id, label: role.title })).sort((a, b) => a.label.localeCompare(b.label))}
           value={pick}
           error={error}
           onChange={(event) => {
@@ -197,7 +197,7 @@ export function Reflection() {
 
   const download = () => {
     downloadText(backupFilename('plan', 'txt'), readableExportText(state, new Date().toISOString()), 'text/plain');
-    toast.show({ message: 'Plan downloaded' });
+    toast.show({ message: 'Text file downloaded' });
   };
   const tools = (
     <div className="actions no-print">
@@ -314,7 +314,7 @@ export function Reflection() {
         {reflection.stillUnknown.length > 0 && (
           <section className="stack-sm" aria-labelledby="unknown">
             <h2 id="unknown">Still unknown</h2>
-            <p>Nothing yet for: {reflection.stillUnknown.map((title) => title.charAt(0).toLowerCase() + title.slice(1)).join('; ')}. That is a fair place to stop, or something to come back to.</p>
+            <p>Nothing yet for: {reflection.stillUnknown.map((title) => title.charAt(0).toLowerCase() + title.slice(1)).join('; ')}.</p>
           </section>
         )}
 
@@ -375,7 +375,7 @@ export function Reflection() {
           {!saidUnsure && (
             <p className="icon-line meta no-print">
               <Icon name="info" size={16} />
-              <span>Finishing unsure is a real result. You can come back and change anything.</span>
+              <span>{hasChosen ? '' : 'Finishing unsure is a real result. '}You can come back and change anything.</span>
             </p>
           )}
         </div>

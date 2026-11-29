@@ -88,7 +88,7 @@ test('R01 R02 R03: dislikes from past work are noted, matched to real job figure
   const headsUp = page.locator('.note', { hasText: 'Heads-up.' }).first();
   await expect(headsUp.locator('p').nth(1)).toHaveText('You ticked "Cold calling or lots of phone time" as something that drained you.');
   await expect(headsUp.locator('p').nth(2)).toHaveText(`${phone.fact}.`);
-  await expect(headsUp.locator('p').nth(2)).toHaveText(new RegExp(`^${phone.share}% of workers surveyed reported telephone conversations every day\\.$`));
+  await expect(headsUp.locator('p').nth(2)).toHaveText(new RegExp(`^${phone.share}% of workers surveyed reported having telephone conversations every day\\.$`));
 
   // ...and an "eases" reason does the same at the low end.
   const sitting = publishedShare('sitting', 'k12_teacher');
@@ -99,7 +99,7 @@ test('R01 R02 R03: dislikes from past work are noted, matched to real job figure
   // R02: no role is hidden. Every example is still listed, the heads-up shown on the card.
   await go(page, '/library');
   await expect(page.locator('article')).toHaveCount(stories.length);
-  await expect(page.locator('article', { hasText: 'Customer support representative' }).first()).toContainText('Heads-up: daily phone time');
+  await expect(page.locator('article', { hasText: 'Customer service representative' }).first()).toContainText('Heads-up: daily phone calls');
 
   // R03: suggestions carry plain reasons, the list is not numbered, and no figure is about the person.
   await go(page, '/clues');
@@ -221,7 +221,7 @@ test('R05 R06: scenarios can be reacted to, skipped and revisited; reactions bec
   await go(page, '/story/registered_nurse_b');
   await choose(page, 'How would this sit with you?', 'Draining');
   await go(page, '/reflection');
-  await expect(item(theme('overload'))).toContainText('You said the people moment in the Registered nurse example would be draining.');
+  await expect(item(theme('overload'))).toContainText('You said the moment with people in the registered nurse example');
 
   // The readable export carries the same questions and reasons.
   let plan = await download(page, page.getByRole('button', { name: 'Download as a text file' }).first());
@@ -289,12 +289,12 @@ test('R08 P13: all 24 roles open in two distinct settings with their own taster,
     await page.getByRole('link', { name: /Try a small task from this work/ }).click();
     await page.waitForURL(`**/taster/${own[0]!.id}/${role.id}`);
     await expect(page.locator('h1')).toHaveText(own[0]!.title);
-    await expect(page.locator('main')).toContainText(role.title);
+    await expect(page.locator('main')).toContainText(new RegExp(role.title.replace(/ \(.*/, ''), 'i'));
     await expect(page.getByText('not a simulation of the job')).toBeVisible();
     await go(page, `/taster/worker_conversation/${role.id}`);
     await expect(page.locator('h1')).toHaveText('Plan a conversation with someone doing the work');
     await expect(page.getByRole('heading', { name: 'Your plan' })).toBeVisible();
-    await expect(page.locator('main')).toContainText(role.title);
+    await expect(page.locator('main')).toContainText(new RegExp(role.title.replace(/ \(.*/, ''), 'i'));
   }
   expect(usedTasters.size).toBe(24); // no role borrows another role's exercise
   expect((await saved(page))?.experiments ?? []).toEqual([]); // opening a taster saves nothing
@@ -322,7 +322,7 @@ test('R09: up to three chosen directions (never filled in, a fourth refused), sh
   expect((await worthALookTitles(page)).length).toBeGreaterThan(0);
   await go(page, '/reflection');
   const region = page.getByRole('region', { name: 'Directions you chose' });
-  await expect(region).toContainText('You have not chosen a direction. That is a fine place to be.');
+  await expect(region).toContainText('No direction chosen yet.');
   expect((await saved(page)).directions ?? []).toEqual([]);
 
   const add = async (roleId: string) => {
@@ -334,7 +334,7 @@ test('R09: up to three chosen directions (never filled in, a fourth refused), sh
   await add('registered_nurse');
   await expect(region.getByText('You can choose up to three directions.')).toBeVisible();
   expect((await saved(page)).directions).toEqual(['quality_engineer', 'bookkeeping', 'k12_teacher']);
-  await expect(page.locator('main')).toContainText('You chose Quality engineer as a direction to explore.');
+  await expect(page.locator('main')).toContainText('You chose quality engineer as a direction to explore.');
 
   // Remove with Undo.
   await region.getByRole('button', { name: /Remove Bookkeeping and accounting clerk/ }).click();

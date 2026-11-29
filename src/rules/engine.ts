@@ -1,5 +1,6 @@
 // The deterministic exploration engine of docs/PRODUCT_RULES.md sections 2-6. Pure: no React, no storage, no clock.
 // It is an editorial heuristic. `compatibility` is an internal sort key and is never shown to the person.
+import { joinList, lowerFirst, roleInSentence } from './text';
 import { candidateFeatureIds, catalog, type ContentIndex, type Story } from '../content';
 
 export type Answer = 'yes' | 'no' | 'not_sure' | 'skipped';
@@ -242,7 +243,7 @@ export interface StoryExplanation {
 const REASON_PHRASE: Record<Exclude<Reason, 'dislike_activity' | 'dislike_condition'>, string> = {
   unfamiliar: 'it is unfamiliar',
   skill_gap: 'you have not learned it yet',
-  different_setting: 'you would want a different setting',
+  different_setting: 'you might like it in a different setting',
   practical_constraint: 'of a practical constraint',
 };
 
@@ -250,7 +251,6 @@ export function questionPhrase(reason: Reason | null | undefined): string {
   return REASON_PHRASE[reason as keyof typeof REASON_PHRASE] ?? 'you were not sure';
 }
 
-const lowerFirst = (value: string) => value.charAt(0).toLowerCase() + value.slice(1);
 
 /**
  * The words the person saw when they gave an answer: the story activity's label for an answer given inside a
@@ -331,7 +331,7 @@ export function explainStory(story: Story, input: EngineInput, index: ContentInd
     .flatMap((featureId) => {
       const signal = effectiveSignal(input.signals, featureId, story.id);
       if (evidenceOf(signal) !== 'positive') return [];
-      const unclear = stillUnclear.length ? ` ${stillUnclear.join(' and ')} ${stillUnclear.length > 1 ? 'are' : 'is'} still unclear.` : '';
+      const unclear = stillUnclear.length ? ` ${joinList(stillUnclear)} ${stillUnclear.length > 1 ? 'are' : 'is'} still unclear.` : '';
       return [{ featureId, signalId: signal!.id, text: `You liked "${shown(featureId, signal)}" in this example.${unclear}` }];
     });
 
@@ -417,7 +417,7 @@ export function summarizeInsights(input: EngineInput, index: ContentIndex = cata
         s.scope === GLOBAL_SCOPE
           ? 'in general'
           : story
-            ? `in the ${index.role(story.roleId)?.title ?? story.roleId} example (${story.setting})`
+            ? `in the ${roleInSentence(index.role(story.roleId)?.title ?? story.roleId)} example (${lowerFirst(story.setting)})`
             : 'in an example that is no longer available';
       const evidence = evidenceOf(s);
       const why = evidence === 'question' ? `, because ${questionPhrase(s.reason)}` : '';

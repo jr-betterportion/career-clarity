@@ -1,3 +1,4 @@
+import { roleInSentence } from '../../rules/text';
 import { useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
 import { catalog, type Experiment, type Role } from '../../content';
@@ -289,7 +290,7 @@ function TasterView({ experiment, role }: { experiment: Experiment; role: Role }
     <Page
       title={`${experiment.title}, ${role.title}`}
       heading={experiment.title}
-      above={<p className="meta">A small step for the {role.title} example</p>}
+      above={<p className="meta">A small step for the {roleInSentence(role.title)} example</p>}
       lead={
         <>
           <p className="meta">About {experiment.minutes} minutes. {isConversation ? 'A plan for a real conversation you arrange yourself.' : 'A small written task, not a simulation of the job: it cannot show the physical, people or workplace side of the work.'}</p>
@@ -333,7 +334,7 @@ function TasterView({ experiment, role }: { experiment: Experiment; role: Role }
             setStatus={setStatus}
             noteField={isConversation ? 'learned' : 'takeaway'}
             noteLabel={isConversation ? 'What did you learn?' : 'What would you want more of, or less of?'}
-            saveLabel={isConversation ? 'Save check-in' : 'Save what you noticed'}
+            saveLabel={isConversation ? 'Save this plan' : 'Save what you noticed'}
             primary
             withStop={!isConversation}
             defaultStatus={isConversation ? 'planned' : 'in_progress'}
@@ -359,8 +360,8 @@ function TasterView({ experiment, role }: { experiment: Experiment; role: Role }
         <nav className="stack-sm" aria-label="Where to go next">
           <hr className="rule" />
           <div className="actions">
-            <LinkButton to="/next">Back to Next step</LinkButton>
-            {story && <LinkButton to={`/story/${story.id}`}>Read the {role.title} example</LinkButton>}
+            <LinkButton to="/next">Go to Next step</LinkButton>
+            {story && <LinkButton to={`/story/${story.id}`}>Read the {roleInSentence(role.title)} example</LinkButton>}
           </div>
           {!isConversation && (
             <p className="meta">

@@ -65,6 +65,8 @@ export const experimentSchema = z.object({
   materials: z.record(z.string(), z.unknown()).optional(),
   questions: z.array(text).min(1),
   exampleApproach: text,
+  /** Completes "In it you would ...". Filled from rev4 `tasterPractice`. */
+  practice: text.optional(),
 });
 
 export const seedSchema = z.object({
@@ -125,6 +127,9 @@ export const rev4Schema = z.object({
   stories: z.array(storySchema),
   experiments: z.array(experimentSchema),
   conversationRoleIds: z.array(id),
+  tasterPractice: z.record(z.string(), text),
+  /** Wording corrections laid over seed_content.json: in the role, story or task `id`, the text `from` reads `to`. */
+  seedOverrides: z.array(z.strictObject({ id, from: text, to: text })),
   workplaceThemes: z.array(z.object({ id, label: text, interviewQuestion: text })).min(1),
   peopleMoments: z.array(z.object({ id, storyId: id, themeId: id, tone, text })),
   scenarios: z.array(z.object({ id, themeId: id, tone, title: text, text })),
@@ -191,6 +196,8 @@ export const outlookSchema = z.object({
       aiExposure: z.enum(['Low', 'Moderate', 'High', 'Very high']).optional(),
       sourceUrl: text,
       combinedNote: text.optional(),
+      /** The official title reworded to read inside a sentence, where BLS inverts it with commas. */
+      proseTitle: text.optional(),
     }),
   ),
   roleToSoc: z.record(z.string(), text),

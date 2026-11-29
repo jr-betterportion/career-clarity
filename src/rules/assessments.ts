@@ -218,7 +218,8 @@ export function validateAssessment<F extends FrameworkId>(framework: F, input: A
 // Attributed display wording
 
 const list = (items: string[]) => (items.length <= 1 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
-const WG_SINGULAR: Record<WorkingGeniusGroup, string> = { geniuses: 'genius', competencies: 'competency', frustrations: 'frustration' };
+const WG_ONE: Record<WorkingGeniusGroup, string> = { geniuses: 'Genius', competencies: 'Competency', frustrations: 'Frustration' };
+const WG_MANY: Record<WorkingGeniusGroup, string> = { geniuses: 'Geniuses', competencies: 'Competencies', frustrations: 'Frustrations' };
 
 export function workingGeniusLabel(id: string): string {
   return assessmentConfig.frameworks.workingGenius.types.find((t) => t.id === id)?.label ?? id;
@@ -241,7 +242,7 @@ export function describeAssessment<F extends FrameworkId>(framework: F, record: 
   switch (framework) {
     case 'workingGenius': {
       const r = record as WorkingGenius;
-      const parts = WG_GROUPS.filter((g) => r[g].length).map((g) => `${list(r[g].map(workingGeniusLabel))} as ${r[g].length > 1 ? `Working Genius ${g}` : `a Working Genius ${WG_SINGULAR[g]}`}`);
+      const parts = WG_GROUPS.filter((g) => r[g].length).map((g) => `${list(r[g].map(workingGeniusLabel))} as ${r[g].length > 1 ? `reported Working ${WG_MANY[g]}` : `a reported Working ${WG_ONE[g]}`}`);
       return `You entered ${list(parts)}.`;
     }
     case 'myersBriggs': {
@@ -253,7 +254,7 @@ export function describeAssessment<F extends FrameworkId>(framework: F, record: 
     case 'cliftonStrengths': {
       const r = record as CliftonStrengths;
       if (r.themes.length === 1) return `You entered ${cliftonLabel(r.themes[0]!)} as a CliftonStrengths theme.`;
-      return `You entered ${list(r.themes.map(cliftonLabel))} as CliftonStrengths themes${r.orderKnown ? ', in that order' : ', in no particular order'}.`;
+      return `You entered ${list(r.themes.map(cliftonLabel))} as CliftonStrengths themes${r.orderKnown ? ', in that order' : ', order not given'}.`;
     }
     default: {
       const r = record as OnetInterests;

@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "source": {
-    "name": "U.S. Bureau of Labor Statistics, Employment Projections",
+    "name": "U.S. Bureau of Labor Statistics Employment Projections",
     "period": "2025-35",
     "releasedAt": "2026-08-27",
     "url": "https://www.bls.gov/emp/publications/ai-exposure-categories.htm",
     "accessedAt": "2026-11-27",
     "note": "Every occupation figure is copied from the BLS table \"AI exposure categories and 2025-35 employment projections\" (sourceUrl on each occupation): percent change in employment 2025-35, average annual openings (published in thousands, stored here as whole jobs), typical education needed for entry and the relative AI exposure category. The all-occupations figure is from the BLS news release \"Employment Projections: 2025-2035 Summary\" (https://www.bls.gov/news.release/ecopro.nr0.htm). BLS codes are 6-digit SOC codes; each matches its role's O*NET-SOC code without the \".00\". No wage figures are kept.",
-    "aiExposureNote": "BLS sorts occupations into four relative AI exposure categories (Low, Moderate, High, Very high) by combining five outside data sources. Exposure means AI could be, or has been, used to assist with or complete some of the work in an occupation. BLS states that exposure does not imply job loss, productivity gains, automation probability or wage effects; that a category is relative to other occupations and is not a forecast of employment growth or decline; that Low does not necessarily mean an occupation will be unaffected by AI; and that most of the sources cover language models as they stood in mid-2023 or earlier."
+    "aiExposureNote": "BLS sorts occupations into four relative AI exposure categories (Low, Moderate, High, Very high) by combining five outside data sources. Exposure means AI could be, or has been, used to assist with or complete some of the work in an occupation. BLS states that exposure does not imply job loss, productivity gains, automation probability or wage effects; that a category is relative to other occupations and is not a forecast of employment growth or decline; that Low does not necessarily mean an occupation will be unaffected by AI; and that the theoretical sources it draws on describe AI capabilities as of no later than mid-2023."
   },
   "allOccupationsChangePercent": 3.5,
   "occupations": {
@@ -18,7 +18,7 @@
       "entryEducation": "Bachelor's degree",
       "aiExposure": "Very high",
       "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx",
-      "combinedNote": "This figure is for industrial engineers, the occupation this role is mapped to. BLS does not project quality engineers separately."
+      "combinedNote": "This figure is for industrial engineers, the closest occupation BLS projects. BLS does not project quality engineers separately."
     },
     "43-3031": {
       "title": "Bookkeeping, accounting, and auditing clerks",
@@ -43,7 +43,7 @@
       "entryEducation": "High school diploma or equivalent",
       "aiExposure": "Moderate",
       "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx",
-      "combinedNote": "This figure is for electricians as a whole. Apprentices are not projected separately."
+      "combinedNote": "This figure is for electricians as a whole, apprentices included. BLS does not project apprentices separately."
     },
     "13-1082": {
       "title": "Project management specialists",
@@ -96,6 +96,7 @@
     },
     "41-4012": {
       "title": "Sales representatives, wholesale and manufacturing, except technical and scientific products",
+      "proseTitle": "wholesale and manufacturing sales representatives (except technical and scientific products)",
       "changePercent": -0.9,
       "openingsPerYear": 99800,
       "entryEducation": "High school diploma or equivalent",
@@ -112,12 +113,13 @@
     },
     "25-2031": {
       "title": "Secondary school teachers, except special and career/technical education",
+      "proseTitle": "secondary school teachers (except special and career/technical education)",
       "changePercent": -0.2,
       "openingsPerYear": 63500,
       "entryEducation": "Bachelor's degree",
       "aiExposure": "High",
       "sourceUrl": "https://www.bls.gov/emp/ind-occ-matrix/ai-exposure-categories.xlsx",
-      "combinedNote": "This figure is for secondary school teachers. BLS projects elementary and middle school teachers separately."
+      "combinedNote": "This figure is for secondary school teachers only. BLS projects kindergarten, elementary, middle school and special education teachers separately."
     },
     "13-1131": {
       "title": "Fundraisers",
@@ -129,6 +131,7 @@
     },
     "21-2021": {
       "title": "Directors, religious activities and education",
+      "proseTitle": "directors of religious activities and education",
       "changePercent": 3.3,
       "openingsPerYear": 13000,
       "entryEducation": "Bachelor's degree",
