@@ -1,4 +1,5 @@
 import { lowerFirst, roleInSentence } from '../../rules/text';
+import { quoted } from '../../rules/text';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { catalog, content } from '../../content';
@@ -295,7 +296,7 @@ export function Clues() {
                 <li key={dislike.id}>{dislike.label}</li>
               ))}
               {own.map((item) => (
-                <li key={item.id}>In your words: "{item.text}"</li>
+                <li key={item.id}>In your words: {quoted(item.text)}</li>
               ))}
             </ul>
           )}

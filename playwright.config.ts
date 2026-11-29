@@ -22,5 +22,12 @@ export default defineConfig({
   projects: [
     { name: 'mobile', use: { ...devices['Desktop Chrome'], viewport: { width: 360, height: 740 }, hasTouch: true } },
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } } },
+    // Opt in with E2E_WEBKIT=1 (needs `npx playwright install webkit`). The default run and CI stay Chromium only.
+    ...(process.env.E2E_WEBKIT
+      ? [
+          { name: 'webkit-iphone', use: { ...devices['iPhone 13'] } },
+          { name: 'webkit-mac', use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 800 } } },
+        ]
+      : []),
   ],
 });

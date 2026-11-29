@@ -1,6 +1,6 @@
 # Checkpoint
 
-**Status: VERIFIED_LOCAL / HOSTING_BLOCKED.** Updated 2026-11-28 (story endings in the working tree on `a4e8cbe`, uncommitted). Built and checked on this machine only; nothing is pushed or hosted. Evidence is in `VERIFY.md`.
+**Status: VERIFIED_LOCAL / HOSTING_BLOCKED.** Updated 2026-11-29: ready for in-person research testing, uncommitted on branch `testing-ready` (from `6c45f45`). Nothing is hosted. The repository `jr-betterportion/career-clarity` (default branch `main`) is public, and GitHub's checks passed on `main` on 2026-11-29; they have not seen this uncommitted work. Evidence is in `VERIFY.md`.
 
 ## Done
 - Revision 3 build pack (2a41d97) and JR's revision 4 decisions (`docs/FOUNDER_DECISIONS_REV4.md`); plan in `docs/BUILD_PLAN.md`.
@@ -9,7 +9,7 @@
 - Phase B3 (2026-11-27):
   - Four small fixes: priority wording without a numeral, reflection print layout, lint rule relaxation removed, Undo for "Not for this batch".
   - Browser tests in `e2e/` (27 tests at phone and desktop size, 54 passing twice in a row), covering the acceptance scenarios as mapped in `VERIFY.md`.
-  - `.github/workflows/ci.yml` (never run: no GitHub repository yet).
+  - `.github/workflows/ci.yml`.
   - `scripts/screenshots.mjs` and 39 screenshots in `docs/screenshots/`.
   - Static hosting fallback files (`public/_redirects`, `vercel.json`), not used on any host.
   - `README.md`, `VERIFY.md`, `CONTENT_REVIEW.md`, `DEPLOYMENT.md`.
@@ -29,18 +29,20 @@
 - Wording, cohesion and accuracy pass (2026-11-28, approved by JR, committed in `a4e8cbe`): verified findings from four reviews, seed corrections layered as `seedOverrides`, "Social worker" rename, support raising in one campus ministry story. 275 unit tests, 78 browser results, screenshots regenerated. Details in `CONTENT_REVIEW.md`.
 - Story endings (2026-11-28, working tree on `a4e8cbe`, not committed): **direction approved by JR and applied** to all 48 stories, with "not guidance" lines under 22 of them. 277 unit tests, 78 browser results, screenshots regenerated. `docs/review/endings.md`.
 
+- Research testing preparation (2026-11-29, uncommitted): research mode (`/?research=1`), `scripts/research-summary.mjs`, `docs/TESTING_GUIDE.md`, the small flaws, and a WebKit check with the dropdown fix. Then the fixes from a risk review of research mode (open sessions, other tabs, downloaded files, opt-outs, summary script, CI action versions). 300 unit tests, 100 browser results.
+
 ## Remaining
-0. **Story endings are uncommitted**; one before and after image was made outside the repo. Revision 5 is approved; its BLS figures still want a human check against the live table (`CONTENT_REVIEW.md`).
-1. **Founder screenshot approval.** JR has not seen the screens. Open `docs/screenshots/` for him before calling any visible work done.
-2. **Human content review.** No one who does this work has read any story, people moment, scenario or taster. The list to start from is in `CONTENT_REVIEW.md`.
-3. **GitHub repository:** none yet. Create a private `jr-betterportion` repository when JR asks; the first push will be the first CI run.
-4. **Not covered by either review or by the tests:** real phones, Safari and Firefox, screen readers, and most of the story text (see `VERIFY.md`, "Not tested").
-5. **Partly covered scenarios:** C06 (retired ids proved in unit tests only), Q02 (no screen reader), R10 (brand and audience judged from screenshots only). Q06 does not apply (local only).
-6. **Open observations for a decision** (`VERIFY.md`, "Open observations").
+1. **Founder screenshot approval** of the new and changed screens, then commit and pull request.
+2. **Second opinion**: done once, findings fixed; the fixes themselves have not been reviewed.
+3. **GitHub checks** on the pull request, including the newer action versions.
+4. **Run the testing** with `docs/TESTING_GUIDE.md`; check the consent wording and any ethics review before publishing results.
+5. **Human content review** (`CONTENT_REVIEW.md`); the BLS figures still want a human check against the live table.
+6. **Not covered:** a physical iPhone, real Safari and Firefox, screen readers, most of the story text (`VERIFY.md`, "Not tested").
+7. **Open observations** (`VERIFY.md`).
 
 ## To resume
 - `npm ci`, then the commands in `README.md` ("Check it"). The browser tests need port 4173 free.
-- The story endings are uncommitted on top of `a4e8cbe`. Do not discard the working tree.
+- The work is uncommitted on `testing-ready`. Do not discard the working tree.
 
 ## Not decided / later
 - Hosting: local only by founder decision. `DEPLOYMENT.md` says what it would take.

@@ -169,7 +169,7 @@ export function Reflection() {
   const hidden = reflection.items.filter((item) => item.hidden);
   const hasResults = reflection.sections.some((section) => section.id === 'optional_framework_context');
   const { source } = content.onet;
-  const overview = reflection.overview.split(/\n{2,}/).filter((paragraph) => paragraph.trim());
+  const overview = reflection.overview.split(/\n{2,}|\u2028/).filter((paragraph) => paragraph.trim());
   const sections = reflection.sections.map((section) => ({ section, visible: section.items.filter((item) => !item.hidden) }));
   const hasChosen = (state.directions ?? []).length > 0;
   const detail = sections.filter(({ section, visible }) => visible.length > 0 && !actedOn(section.id, hasChosen) && section.id !== 'faith_prompt');
@@ -356,21 +356,24 @@ export function Reflection() {
               </div>
             </details>
           )}
-          <Disclosure summary="Sources and attribution">
-            <p>{content.claims}</p>
-            <p>Stories are made-up illustrative examples, not employee interviews, and no one who does the work has reviewed them yet. Results from other assessments are whatever you entered; Career Clarity is independent of their owners.</p>
-            <p>{source.attribution}</p>
-            <p>
-              <a href={source.url} rel="noreferrer">
-                {source.name}
-              </a>
-              . License: <a href={source.licenseUrl} rel="noreferrer">CC BY 4.0</a>
-            </p>
-            <p>{content.attribution.changeDisclosure}</p>
-            <p className="no-print">
-              <Link to="/about">About and sources</Link>
-            </p>
-          </Disclosure>
+          {/* Kept small and whole on paper, so the printout does not end on a page of sources. */}
+          <div className="print-sources">
+            <Disclosure summary="Sources and attribution">
+              <p>{content.claims}</p>
+              <p>Stories are made-up illustrative examples, not employee interviews, and no one who does the work has reviewed them yet. Results from other assessments are whatever you entered; Career Clarity is independent of their owners.</p>
+              <p>{source.attribution}</p>
+              <p>
+                <a href={source.url} rel="noreferrer">
+                  {source.name}
+                </a>
+                . License: <a href={source.licenseUrl} rel="noreferrer">CC BY 4.0</a>
+              </p>
+              <p>{content.attribution.changeDisclosure}</p>
+              <p className="no-print">
+                <Link to="/about">About and sources</Link>
+              </p>
+            </Disclosure>
+          </div>
           <p className="print-only">Printed {today}.</p>
           {!saidUnsure && (
             <p className="icon-line meta no-print">

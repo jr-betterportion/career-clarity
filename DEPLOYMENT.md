@@ -15,7 +15,7 @@ Locally, `npm run preview` serves `dist/` at http://localhost:4173 with the same
 
 ## To host it later (a person does this, with the founder's go-ahead)
 
-1. Create the GitHub repository (none exists yet) and push. CI is in `.github/workflows/ci.yml`; it has never run.
+1. The public GitHub repository exists (`jr-betterportion/career-clarity`, default branch `main`). CI is in `.github/workflows/ci.yml` and passed on `main` on 2026-11-29.
 2. Pick a static host and connect the repository. Build command `npm run build`, output directory `dist`, Node 22.
 3. Serve it from the root of a domain or subdomain. Asset paths are absolute (`/assets/...`), so a sub-folder such as `example.org/career/` needs Vite's `base` option set first.
 4. Open the preview address and check: the first story loads, a deep link such as `/story/registered_nurse_a` loads after a refresh, an unknown address shows "That page is not here", and Settings can download a backup.
@@ -24,5 +24,6 @@ Locally, `npm run preview` serves `dist/` at http://localhost:4173 with the same
 ## Things to know before hosting
 
 - Each person's answers live only in their own browser on the hosted origin. Changing the domain later leaves their saved answers behind on the old one; a backup file is the only way to carry them.
+- Research mode (`/?research=1`) is for in-person testing on one Mac. A hosted copy would offer it to anyone who typed the address, so decide whether to remove it before hosting (`docs/FOUNDER_DECISIONS_REV4.md`).
 - The app makes no network requests besides loading its own files. Any analytics, error reporting or sign-in added by a host or later change would break the privacy statements shown in Settings and About.
 - The scripts total about 0.9 MB before compression, 231 kB gzipped (`App` 682 kB / 162 kB gzipped, `index` 222 kB / 70 kB gzipped); the build prints a size warning for the larger one. Load time on a slow phone connection was not measured.

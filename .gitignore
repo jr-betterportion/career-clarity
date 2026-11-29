@@ -4,3 +4,11 @@ dist/
 test-results/
 playwright-report/
 .DS_Store
+# Testers' session files hold personal reflections. Never commit them.
+research-data/
+career-clarity-research-*.json
+career-clarity-backup-*.json
+career-clarity-plan-*.txt
+career-clarity-unreadable-data-*.txt
+feedback.csv
+stories.csv

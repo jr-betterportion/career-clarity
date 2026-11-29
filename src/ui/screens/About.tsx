@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { useResearch } from '../../research/session';
 import { catalog, content } from '../../content';
 import { OUTLOOK_LIMIT, periodYears } from '../../rules/outlook';
 import { assessmentConfig, FRAMEWORK_IDS, INTEREST_PROFILER_URL } from '../../rules/assessments';
@@ -8,6 +9,7 @@ import { Page } from '../components/Page';
 import { MAPPING } from '../components/SourceDrawer';
 
 export function About() {
+  const research = useResearch();
   const { source } = content.onet;
   const { attribution, outlook } = content;
   const [outlookFrom, outlookTo] = periodYears(outlook.source.period);
@@ -146,6 +148,7 @@ export function About() {
         <section className="stack-sm" aria-labelledby="device">
           <h2 id="device">What stays on this device</h2>
           <p>Your answers, notes, results and plans are saved in this browser only. Nothing is sent to a server, there is no account and there are no analytics. Clearing your browser data removes it.</p>
+          {research && <p>A research session is on. This browser is also keeping a record of what is opened and answered, until it is saved as a file or erased.</p>}
           <p>
             <Link to="/settings">Settings and your data</Link>
           </p>

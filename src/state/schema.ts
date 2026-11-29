@@ -157,6 +157,8 @@ export const stateSchema = z.object({
   seenStoryIds: z.array(id).max(500).default([]),
   /** Zero, one or two story ids the person chose to compare. */
   comparison: z.array(id).max(2).default([]),
+  /** The one chosen story sits in the second picker. Absent otherwise. */
+  comparisonSecondOnly: z.literal(true).optional(),
   experiments: z.array(experimentRecordSchema).max(LIMITS.maxExperiments).default([]),
   /** Free-text notes keyed by story id, or `general`. Never interpreted. */
   notes: z.record(id, noteText).default({}),

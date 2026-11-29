@@ -317,6 +317,15 @@ describe('people reactions, comparison and directions', () => {
     expect(run(state, a.setComparison, { storyIds: ['quality_engineer_a', 'nope'] }).ok).toBe(false);
   });
 
+  it('remembers that a single choice sits in the second picker, and only then', () => {
+    const second = run(fresh(), a.setComparison, { storyIds: ['bookkeeping_a'], secondOnly: true }).state;
+    expect(second).toMatchObject({ comparison: ['bookkeeping_a'], comparisonSecondOnly: true });
+    expect(parseStateDocument(JSON.stringify(second))).toMatchObject({ ok: true, state: { comparisonSecondOnly: true } });
+    for (const storyIds of [['quality_engineer_a', 'bookkeeping_a'], ['bookkeeping_a'], []]) {
+      expect(run(second, a.setComparison, { storyIds }).state.comparisonSecondOnly).toBeUndefined();
+    }
+  });
+
   it('holds up to three chosen directions and refuses a fourth with the message to show (R09)', () => {
     expect(fresh().directions).toBeUndefined(); // never auto-filled
     expect(richState().directions).toEqual(['quality_engineer', 'customer_support']);
