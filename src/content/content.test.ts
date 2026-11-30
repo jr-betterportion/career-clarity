@@ -84,7 +84,7 @@ describe('merged content and accessors', () => {
   it('merges revision 4 over the seed', () => {
     expect(content.roles).toHaveLength(24);
     expect(content.stories).toHaveLength(48);
-    expect(content.contentVersion).toBe('2026-11-28.2');
+    expect(content.contentVersion).toBe('2026-11-30.1');
     expect(content.broadeningRoleOrder).toHaveLength(24);
     expect(catalog.conversationPlanner().roleIds).toHaveLength(24);
     expect(new Set(catalog.conversationPlanner().roleIds)).toEqual(new Set(content.roles.map((r) => r.id)));

@@ -1,6 +1,6 @@
 # Checkpoint
 
-**Status: VERIFIED_LOCAL / HOSTING_BLOCKED.** Updated 2026-11-29: ready for in-person research testing, uncommitted on branch `testing-ready` (from `6c45f45`). Nothing is hosted. The repository `jr-betterportion/career-clarity` (default branch `main`) is public, and GitHub's checks passed on `main` on 2026-11-29; they have not seen this uncommitted work. Evidence is in `VERIFY.md`.
+**Status: VERIFIED_LOCAL / HOSTING_BLOCKED.** Updated 2026-11-30. Research mode is merged into `main` (PR #1). The story rewrite is on branch `story-craft`, waiting for JR's approval. Nothing is hosted; the repository is public. Evidence is in `VERIFY.md`.
 
 ## Done
 - Revision 3 build pack (2a41d97) and JR's revision 4 decisions (`docs/FOUNDER_DECISIONS_REV4.md`); plan in `docs/BUILD_PLAN.md`.
@@ -31,10 +31,12 @@
 
 - Research testing preparation (2026-11-29, uncommitted): research mode (`/?research=1`), `scripts/research-summary.mjs`, `docs/TESTING_GUIDE.md`, the small flaws, and a WebKit check with the dropdown fix. Then the fixes from a risk review of research mode (open sessions, other tabs, downloaded files, opt-outs, summary script, CI action versions). 300 unit tests, 100 browser results.
 
+- Story craft rewrite (2026-11-30, branch `story-craft`): all 48 story texts rewritten to open on a moment and show the work in scenes; tasks, facts and approved endings kept. 300 unit tests, 100 browser results, screenshots regenerated. Research goal recorded in `docs/FOUNDER_DECISIONS_REV4.md`.
+
 ## Remaining
-1. **Founder screenshot approval** of the new and changed screens, then commit and pull request.
-2. **Second opinion**: done once, findings fixed; the fixes themselves have not been reviewed.
-3. **GitHub checks** on the pull request, including the newer action versions.
+1. **JR's approval of the story rewrite**, then pull request and merge.
+2. **Ethics (IRB) check** with JR's graduate program before anyone else tests the app.
+3. **Second opinion** on the research-mode fixes: not done.
 4. **Run the testing** with `docs/TESTING_GUIDE.md`; check the consent wording and any ethics review before publishing results.
 5. **Human content review** (`CONTENT_REVIEW.md`); the BLS figures still want a human check against the live table.
 6. **Not covered:** a physical iPhone, real Safari and Firefox, screen readers, most of the story text (`VERIFY.md`, "Not tested").
@@ -42,7 +44,7 @@
 
 ## To resume
 - `npm ci`, then the commands in `README.md` ("Check it"). The browser tests need port 4173 free.
-- The work is uncommitted on `testing-ready`. Do not discard the working tree.
+- `main` has everything approved; `story-craft` has the story rewrite.
 
 ## Not decided / later
 - Hosting: local only by founder decision. `DEPLOYMENT.md` says what it would take.

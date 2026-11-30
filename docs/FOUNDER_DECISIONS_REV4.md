@@ -57,3 +57,16 @@ How it was built (choices made while building; change any of them on request):
 
 To remove research mode: delete `src/research/`, `ResearchConsent.tsx`, `ResearchResume.tsx`, `Feedback.tsx`, `scripts/research-summary.mjs`, `e2e/research.spec.ts`, and the lines in `App.tsx`, `Shell.tsx`, `Dialog.tsx` and `About.tsx` that import from `research/`.
 
+
+## Research goal (JR, 30 November 2026)
+
+- What the research is for: mainly data for JR's graduate organizational psychology project, and understanding young people so the app can help them know more about themselves and how they work. Also: does the app help people get clearer, and is there demand for it.
+- Who the results are for: JR now; one day possibly a publication or a university.
+- Success after the first round: most testers name one specific next step they say they would take, and say the stories felt real.
+- Not yet checked: whether the graduate program needs ethics (IRB) approval before anyone other than JR tests the app. Data collected before approval may not be usable for the project.
+
+## Story craft (JR, 30 November 2026)
+
+- JR preferred rewritten stories that open on a moment and show the work in scenes (three samples).
+- "In this fictional example" is dropped from inside stories; the label above each story already says it is illustrative.
+- Small invented specifics (a co-worker's name, a birthday, a holiday) are allowed. Facts about the job stay only where a source supports them.
