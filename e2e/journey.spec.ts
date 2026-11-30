@@ -11,7 +11,7 @@ test('P01 P02 P03 P09 P18 D01 R10: first visit, guided set of three, stable sess
   // P01: a whole story before any question, no sign-in, and both ways on work.
   await go(page, '/');
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.getByText('I am a quality engineer at a manufacturer')).toBeVisible();
+  await expect(page.getByText('Seven-forty, and the overnight report is already waiting')).toBeVisible();
   await expect(page.getByText('On Thursday nothing failed inspection on that line')).toBeVisible(); // the last paragraph: the story is complete
   await expect(page.getByText('Illustrative example - not an employee interview')).toBeVisible();
   await expect(page.locator('main input, main select, main textarea')).toHaveCount(0);

@@ -1,5 +1,7 @@
 # Story endings
 
+**Superseded in part 2026-11-30:** the story texts were rewritten (content version 2026-11-30.1). The hard-part-only and mixed split below still holds; some ending wording now ties back to a person earlier in the story.
+
 **Applied 2026-11-28** (content version 2026-11-28.2). JR approved the direction that day; he has not been through these 48 final texts here.
 
 16 stories end on the hard part alone, never both stories of a role. The other 32 keep a good moment. 22 stories also show a "not guidance" line under the story, outside the narrator's voice. The original 12 jobs are changed through `seedOverrides`; the others in `data/rev4_content.json`.
