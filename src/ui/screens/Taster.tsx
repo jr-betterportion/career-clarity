@@ -7,7 +7,7 @@ import * as actions from '../../state/actions';
 import type { ExperimentStatus } from '../../state/schema';
 import { useAppState } from '../../state/useAppState';
 import { Button, LinkButton } from '../components/Button';
-import { SavedTextArea, SavedTextField, SelectField } from '../components/Field';
+import { SelectField } from '../components/Field';
 import { Page } from '../components/Page';
 import { Note } from '../components/Reason';
 import { ReorderList } from '../components/ReorderList';
@@ -99,8 +99,9 @@ interface Work {
   answer: (key: string, text: string) => string | undefined;
 }
 
-function Question({ experiment, index, work, label }: { experiment: Experiment; index: number; work: Work; label?: string }) {
-  return <SavedTextArea label={label ?? experiment.questions[index]} hint={index === experiment.questions.length - 1 ? 'Saved as you type. There is no right answer to match.' : undefined} saved={work.responses[String(index)]} onSave={(text) => work.answer(String(index), text)} />;
+/** A question to think through. There is nowhere to write: the research keeps the app free of note-taking. */
+function Question({ experiment, index }: { experiment: Experiment; index: number }) {
+  return <p className="prose">{experiment.questions[index]}</p>;
 }
 
 /** Defect log: look through the rows, add up the counts different ways, then name a pattern and a question. */
@@ -141,9 +142,8 @@ function DefectLog({ experiment, work }: { experiment: Experiment; work: Work })
                 <SelectField key={column} label={humanize(column)} placeholder="Not chosen" options={values(column)} value={work.responses[`pattern_${column}`] ?? ''} onChange={(event) => work.answer(`pattern_${column}`, event.target.value)} />
               ))}
           </div>
-          <Question experiment={experiment} index={0} work={work} label="Why that one? (optional)" />
         </fieldset>
-        <Question experiment={experiment} index={1} work={work} />
+        <Question experiment={experiment} index={1} />
       </section>
     </>
   );
@@ -203,20 +203,23 @@ function DependencyPlan({ experiment, work }: { experiment: Experiment; work: Wo
       <section className="stack" aria-labelledby="delay">
         <h2 id="delay">Then something changes</h2>
         {typeof change === 'string' && <p className="prose moment">{change}</p>}
-        <Question experiment={experiment} index={1} work={work} />
+        <Question experiment={experiment} index={1} />
       </section>
     </>
   );
 }
 
-function Guided({ experiment, work }: { experiment: Experiment; work: Work }) {
+function Guided({ experiment }: { experiment: Experiment }) {
   return (
     <>
       <Materials materials={experiment.materials} />
       <section className="stack" aria-labelledby="work">
-        <h2 id="work">Your turn</h2>
+        <div className="stack-xs">
+          <h2 id="work">Your turn</h2>
+          <p className="meta">Think these through. There is nothing to write down and no right answer to match.</p>
+        </div>
         {experiment.questions.map((question, index) => (
-          <Question key={question} experiment={experiment} index={index} work={work} />
+          <Question key={question} experiment={experiment} index={index} />
         ))}
       </section>
     </>
@@ -270,21 +273,22 @@ function TasterView({ experiment, role }: { experiment: Experiment; role: Role }
         <section className="stack" aria-labelledby="plan">
           <div className="stack-xs">
             <h2 id="plan">Your plan</h2>
-            <p>You choose the person and you make contact. This page only keeps your plan: it does not send a message, book a time or check that a conversation happened.</p>
+            <p>You choose the person and you make contact. This page does not send a message, book a time or check that a conversation happened.</p>
           </div>
-          <SavedTextField label="Who could you ask, or how will you find someone?" optional hint="A name, or a step such as asking a friend's parent or a former teammate." saved={record?.conversation?.contact} onSave={(text) => write({ conversation: { contact: text } })} />
-          <fieldset className="stack">
-            <legend className="field-legend">Three questions to ask. Change them to fit.</legend>
-            {questions.map((question, index) => (
-              <SavedTextField key={index} label={`Question ${index + 1}`} saved={question} onSave={(text) => write({ conversation: { questions: questions.map((other, position) => (position === index ? text : other)) } })} />
-            ))}
-          </fieldset>
+          <div className="stack-sm">
+            <h3 className="h3">Three questions you could ask</h3>
+            <ol>
+              {questions.map((question, index) => (
+                <li key={index}>{question}</li>
+              ))}
+            </ol>
+          </div>
         </section>
       </>
     );
   } else if (experiment.kind === 'defect_log') body = <DefectLog experiment={experiment} work={work} />;
   else if (experiment.kind === 'dependency_plan') body = <DependencyPlan experiment={experiment} work={work} />;
-  else body = <Guided experiment={experiment} work={work} />;
+  else body = <Guided experiment={experiment} />;
 
   return (
     <Page
@@ -293,7 +297,7 @@ function TasterView({ experiment, role }: { experiment: Experiment; role: Role }
       above={<p className="meta">A small step for the {roleInSentence(role.title)} example</p>}
       lead={
         <>
-          <p className="meta">About {experiment.minutes} minutes. {isConversation ? 'A plan for a real conversation you arrange yourself.' : 'A small written task, not a simulation of the job: it cannot show the physical, people or workplace side of the work.'}</p>
+          <p className="meta">About {experiment.minutes} minutes. {isConversation ? 'A plan for a real conversation you arrange yourself.' : 'A small task, not a simulation of the job: it cannot show the physical, people or workplace side of the work.'}</p>
           <p className="lead">{experiment.brief}</p>
         </>
       }
@@ -320,8 +324,8 @@ function TasterView({ experiment, role }: { experiment: Experiment; role: Role }
 
         <section className="stack" aria-labelledby="noticed">
           <div className="stack-xs">
-            <h2 id="noticed">{isConversation ? 'After the conversation' : 'What you noticed'}</h2>
-            <p>{isConversation ? 'Come back and record what you learned. Everything here is your own report.' : 'What matters is how the task felt, not whether you got it right. You can stop part way and still say what you noticed.'}</p>
+            <h2 id="noticed">{isConversation ? 'After the conversation' : 'How it went'}</h2>
+            <p>{isConversation ? 'Come back and record how it went. Everything here is your own report.' : 'What matters is how the task felt, not whether you got it right. You can stop part way.'}</p>
             {record && (
               <p className="step-status">
                 Status: <strong>{EXPERIMENT_STATUS_LABELS[record.status]}</strong>
@@ -332,9 +336,7 @@ function TasterView({ experiment, role }: { experiment: Experiment; role: Role }
             record={record}
             write={write}
             setStatus={setStatus}
-            noteField={isConversation ? 'learned' : 'takeaway'}
-            noteLabel={isConversation ? 'What did you learn?' : 'What would you want more of, or less of?'}
-            saveLabel={isConversation ? 'Save this plan' : 'Save what you noticed'}
+            saveLabel={isConversation ? 'Save this plan' : 'Save where you are'}
             primary
             withStop={!isConversation}
             defaultStatus={isConversation ? 'planned' : 'in_progress'}

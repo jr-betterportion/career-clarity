@@ -49,7 +49,7 @@ export function Clues() {
 | `OptionGroup` | `legend`, `hint?`, `options: {value,label}[]`, `value`, `onChange`, `layout?: 'row' \| 'four' \| 'stack'`, `tone?: 'ui' \| 'read'`, `children?`, `pen?` | The one radio style. Use it for any single choice (resonance, source choice). |
 | `ReactionGroup` | `legend`, `value`, `onAnswer`, `onClear?`, `reason?`, `onReason?`, `onApplyGenerally?`, `hint?`, `tone?` | Yes / No / Not sure, quiet Skip, Clear answer, optional why after No. Presentational. `REASON_OPTIONS` exported. |
 | `SignalReaction` | `featureId`, `scope` (`GLOBAL_SCOPE` or story id), `legend`, `origin`, `tone?` | `ReactionGroup` bound to the store, with Undo on clear. Use this unless you need something unusual. |
-| `WorkplaceReactionGroup` / `WorkplaceReaction` | group: `legend`, `value`, `onAnswer`, `onClear?`, `note?`, `onNote?`; bound: `id`, `legend`, `tone?` | Draining / Fine / Energizing / Not sure plus optional note. `WORKPLACE_OPTIONS` exported for labels. |
+| `WorkplaceReactionGroup` / `WorkplaceReaction` | group: `legend`, `value`, `onAnswer`, `onClear?`; bound: `id`, `legend`, `tone?` | Draining / Fine / Energizing / Not sure. `WORKPLACE_OPTIONS` exported for labels. |
 | `PeopleMoment` | `moment` | Heading, the moment, its bound reaction. |
 | `StoryCard` | `story`, `level?: 'h2' \| 'h3'`, `reacted?`, `headsUps?`, `status?` | Whole card is one link. |
 | `StoryBody` | `story` | Hook and narrative in reading type. |

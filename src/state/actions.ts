@@ -486,15 +486,11 @@ export const revealExample: Action<{ id: string }> = (state, p, ctx) => {
 
 /**
  * The person confirms where they are: planned, in progress, tried, completed or stopped. All of these are
- * self-reported. An in-app exercise can only be marked completed once something has been written in it.
+ * self-reported. Opening the example never changes the status; only the person's own choice does.
  */
 export const setExperimentStatus: Action<{ id: string; status: ExperimentStatus }> = (state, p, ctx) => {
   const record = state.experiments.find((r) => r.id === p.id);
   if (!record) return refuse(state, 'not_found', 'That step is no longer saved.');
-  const wrote = Object.values(record.responses).some((v) => v.trim()) || !!record.takeaway?.trim();
-  if (p.status === 'completed' && record.mode === 'in_app' && !wrote) {
-    return refuse(state, 'nothing_written', 'Write something in the activity first, or mark it as stopped. Opening the example is not the same as doing it.');
-  }
   return ok({ ...state, experiments: state.experiments.map((r) => (r.id === p.id ? { ...r, status: p.status, updatedAt: ctx.now } : r)) });
 };
 

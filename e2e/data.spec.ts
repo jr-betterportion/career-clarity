@@ -23,16 +23,13 @@ test('D02 D04 D07: a real backup file restores every field after a delete; the r
   expect(backup.priorities).toEqual(['investigate', 'create']);
   expect(backup.batches).toHaveLength(1);
   expect(backup.comparison).toEqual(['quality_engineer_a', 'bookkeeping_a']);
-  expect(backup.dislikes).toMatchObject({ ticked: ['phone_time', 'sitting', 'micromanaged'], own: [{ text: 'Meetings with no agenda' }] });
-  expect(backup.workplaceReactions.pm_quality_engineer_a).toMatchObject({ answer: 'draining', note: 'Reminds me of my second mission year.' });
+  expect(backup.dislikes).toMatchObject({ ticked: ['phone_time', 'sitting', 'micromanaged'] });
+  expect(backup.workplaceReactions.pm_quality_engineer_a).toMatchObject({ answer: 'draining' });
   expect(backup.workplaceReactions.sc_someone_makes_time.answer).toBe('energizing');
   expect(backup.assessmentContext.workingGenius).toMatchObject({ geniuses: ['wonder'], frustrations: ['tenacity'], useInAdvice: true });
   expect(backup.assessmentContext.myersBriggs).toMatchObject({ typeCode: 'INFJ', useInAdvice: false });
   expect(backup.directions).toEqual(['quality_engineer', 'k12_teacher']);
   expect(backup.experiments.map((r: { experimentId: string; status: string }) => [r.experimentId, r.status])).toEqual([['taster_bookkeeping', 'tried'], ['worker_conversation', 'planned']]);
-  expect(backup.notes.general).toBe('Talk to Dana about her first year.');
-  expect(backup.practicalNotes.pay).toBe('At least 45,000 a year');
-  expect(backup.faithNote).toBe('Work that leaves room for people.');
   expect(JSON.stringify(backup)).not.toMatch(/narrative|hook|"stories"/); // the catalog is not copied into the person's data
 
   // D04: the readable export says what was actually said, what is unknown, the real task materials and true statuses.
@@ -46,20 +43,16 @@ test('D02 D04 D07: a real backup file restores every field after a delete; the r
   expect(plan).not.toMatch(/^#|\*\*|^---$/m);
   expect(plan).toContain('You said Yes to "Investigating problems" in general. You put it first among what matters to you.');
   expect(plan).toContain('You ticked these as things that drained you in past work: "Cold calling or lots of phone time", "Sitting at a desk all day" and "Being micromanaged".');
-  expect(plan).toContain('In your own words: "Meetings with no agenda"');
   expect(plan).toMatch(/Still (unknown|unclear)/);
   expect(plan).toContain('Directions you chose: Quality engineer, K-12 teacher.');
   expect(plan).toMatch(/^Find a mismatch in fictional records \(Bookkeeping and accounting clerk\)$/m);
   expect(plan).toContain('- Status: Tried (self-reported)');
-  expect(plan).toMatch(/1\. Which record needs checking\?\n\s+Your answer: Record B, the payment is lower\./);
+  expect(plan).toMatch(/1\. Which record needs checking\?\n\s+Your answer: not written yet/);
   expect(plan).toMatch(/2\. Write a precise question about the difference\.\n\s+Your answer: not written yet/);
   for (const figure of ['120', '85', '58', '45']) expect(plan).toContain(figure); // the invoices the task supplied
   expect(plan).toContain('Example approach (you opened this; looking is not the same as completing): Record B differs by 27.');
-  expect(plan).toContain('Your takeaway: I liked finding the mismatch.');
   expect(plan).toMatch(/^Plan a conversation with someone doing the work \(Quality engineer\)$/m);
   expect(plan).toContain('- Status: Planned, not started');
-  expect(plan).toContain("- Who you plan to contact: Sam's aunt, who works in a plant");
-  expect(plan).toContain('- Pay: At least 45,000 a year');
   expect(plan).toContain('Working Genius');
   expect(plan).not.toContain('INFJ'); // saved but left out of the reflection
   expect(plan).toContain('O*NET 31.0 Database');
@@ -113,10 +106,9 @@ test('D02 D04 D07: a real backup file restores every field after a delete; the r
   await go(page, '/');
   await expect(page.getByRole('link', { name: 'Pick up where you left off' })).toBeVisible();
   await go(page, '/taster/taster_bookkeeping/bookkeeping');
-  await expect(page.getByLabel('Which record needs checking?')).toHaveValue('Record B, the payment is lower.');
+  await expect(page.getByText('One way to approach it.')).toBeVisible(); // the opened example is restored
   await go(page, '/reflection');
   await expect(page.locator('main')).toContainText('You chose quality engineer as a direction to explore.');
-  await expect(page.getByLabel('A private note')).toHaveValue('Work that leaves room for people.');
   const again = (await download(page, page.getByRole('button', { name: 'Download as a text file' }).first())).text;
   const stamp = (text: string) => text.replace(/^.*(Written|Exported|As of|Downloaded|Generated).*$/gim, '');
   expect(stamp(again)).toBe(stamp(plan)); // the same plan comes out of the restored data
@@ -411,14 +403,14 @@ test('D09: imported text containing HTML is shown as text; nothing private reach
     const values = await page.locator('main textarea, main input[type=text]').evaluateAll((fields) => fields.map((field) => (field as HTMLInputElement).value));
     if (text.includes('<b>bold</b> SECRET-NOTE-7731') || values.some((value) => value.includes('<b>bold</b> SECRET-NOTE-7731'))) shown++;
   }
-  expect(shown).toBeGreaterThanOrEqual(5); // the text really is displayed, literally, on most of these pages
+  expect(shown).toBeGreaterThanOrEqual(3); // the text really is displayed, literally (fewer pages since the note fields were removed)
   await go(page, '/clues?open=results');
   await expect(page.locator('main')).toContainText('<b>bold</b> SECRET-NOTE-7731');
   await page.locator('details.disclosure--panel', { hasText: 'Working Genius' }).locator('summary').click();
   await expect(page.locator('details.disclosure--panel', { hasText: 'Working Genius' })).toContainText('<b>bold</b> SECRET-NOTE-7731');
   await expect(page.locator('main img, main script, main b, main iframe')).toHaveCount(0);
   await go(page, '/reflection');
-  await expect(page.locator('main')).toContainText('<img src=x onerror="window.__injected=1">');
+  await expect(page.locator('main')).toContainText("<img src=x onerror='window.__injected=1'>"); // quoted on screen, so its own double quotes become single
   expect(await page.evaluate(() => ({}) as Record<string, unknown>).then((object) => object.polluted)).toBeUndefined();
 
   // The readable export carries the text as plain text too.

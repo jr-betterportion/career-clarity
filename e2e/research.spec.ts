@@ -68,9 +68,9 @@ test('a session records screens and answers, saves one file with the opt-outs ap
   await choose(page, 'Look for a pattern in a recurring defect', 'Yes');
   await choose(page, 'Look for a pattern in a recurring defect', 'No');
   await page.waitForTimeout(1100); // time on screen is the thing being measured
-  await go(page, '/questions?step=dislikes');
-  await page.getByLabel(/Something else, in your own words/).fill('SECRET own words');
-  await page.getByRole('button', { name: 'Add' }).click();
+  await go(page, '/next');
+  await page.getByLabel('What will you do?').fill('SECRET own words');
+  await page.getByRole('button', { name: 'Save next step' }).click();
   await go(page, '/reflection');
   // The session survives a reload, and the way to finish is on every screen.
   await page.reload();
@@ -97,7 +97,7 @@ test('a session records screens and answers, saves one file with the opt-outs ap
   const story = data.events.find((event: { type: string; storyId?: string }) => event.type === 'screen' && event.storyId === 'quality_engineer_a');
   expect(story.seconds).toBeGreaterThanOrEqual(1);
   expect(data.events.filter((event: { type: string }) => event.type === 'reaction').map((event: { value: string; previous?: string }) => [event.previous, event.value])).toEqual([[undefined, 'yes'], ['yes', 'no']]);
-  expect(data.events.map((event: { item?: string }) => event.item)).toEqual(expect.arrayContaining(['/reflection', '/questions?step=dislikes']));
+  expect(data.events.map((event: { item?: string }) => event.item)).toEqual(expect.arrayContaining(['/reflection', '/next']));
   expect(data.events.filter((event: { type: string }) => event.type === 'export')).toHaveLength(1);
   expect(data.answers.signals.length).toBeGreaterThan(0);
   await expect(page.getByText(`Download started: ${file.name}.`)).toBeVisible();

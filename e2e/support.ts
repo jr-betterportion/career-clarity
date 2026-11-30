@@ -169,9 +169,9 @@ export async function readOnFromFirstStory(page: Page): Promise<string[]> {
 }
 
 /**
- * A full profile entered through the real screens: story and general answers, a people moment with a note,
- * dislikes, a scenario, priorities, two entered results (one used, one left out), directions, a comparison,
- * a tried taster, a conversation plan and notes. Used where a test needs every part of the saved document.
+ * A full profile entered through the real screens: story and general answers, a people moment, dislikes,
+ * a scenario, priorities, two entered results (one used, one left out), directions, a comparison,
+ * a tried taster and a conversation plan. Used where a test needs every part of the saved document.
  */
 export async function buildRichProfile(page: Page): Promise<void> {
   await startFirstSet(page);
@@ -179,9 +179,6 @@ export async function buildRichProfile(page: Page): Promise<void> {
   await choose(page, 'Check measurements against a specification', 'No');
   const moment = page.getByRole('group', { name: 'How would this sit with you?' });
   await moment.getByRole('radio', { name: 'Draining' }).check();
-  await moment.getByText('Add a note (optional)').click();
-  await moment.getByLabel('A note for yourself').fill('Reminds me of my second mission year.');
-  await moment.getByLabel('A note for yourself').blur(); // this one note saves when the field is left, as its hint says
   for (const [n, option] of [[1, 'Yes'], [2, 'Yes'], [4, 'Not sure'], [5, 'Yes'], [8, 'No']] as const) {
     await go(page, `/questions?step=activities&n=${n}`);
     await page.getByRole('radio', { name: option, exact: true }).check();
@@ -190,8 +187,6 @@ export async function buildRichProfile(page: Page): Promise<void> {
   await page.locator('fieldset.reaction').first().getByRole('radio', { name: 'Yes', exact: true }).check();
   await go(page, '/questions?step=dislikes');
   for (const label of ['Cold calling or lots of phone time', 'Sitting at a desk all day', 'Being micromanaged']) await page.getByLabel(label, { exact: true }).check();
-  await page.getByLabel(/Something else, in your own words/).fill('Meetings with no agenda');
-  await page.getByRole('button', { name: 'Add' }).click();
   await go(page, '/scenarios?s=sc_someone_makes_time');
   await choose(page, 'How would this sit with you?', 'Energizing');
 
@@ -201,9 +196,6 @@ export async function buildRichProfile(page: Page): Promise<void> {
     await page.getByLabel('Add a priority').selectOption(featureId);
     await page.getByRole('region', { name: 'What matters most' }).getByRole('button', { name: 'Add' }).click();
   }
-  await page.locator('section[aria-labelledby=check]').getByText('Add things to check').click();
-  await page.getByLabel(/What you need to earn/).fill('At least 45,000 a year');
-  await page.getByLabel('A note for yourself').fill('Talk to Dana about her first year.');
 
   await go(page, '/clues?open=results');
   let p = panel(page, 'Working Genius');
@@ -222,19 +214,17 @@ export async function buildRichProfile(page: Page): Promise<void> {
     await page.getByLabel('Add a direction').selectOption(roleId);
     await page.getByRole('region', { name: 'Directions you chose' }).getByRole('button', { name: 'Add' }).click();
   }
-  await page.getByLabel('A private note').fill('Work that leaves room for people.');
 
   await go(page, '/compare');
   await page.getByLabel('First example').selectOption('quality_engineer_a');
   await page.getByLabel('Second example').selectOption('bookkeeping_a');
 
   await go(page, '/taster/taster_bookkeeping/bookkeeping');
-  await page.getByLabel('Which record needs checking?').fill('Record B, the payment is lower.');
   await page.getByRole('button', { name: 'Show an example approach' }).click();
-  await page.getByLabel(/What would you want more of, or less of/).fill('I liked finding the mismatch.');
   await page.getByLabel('Where are you with this?').selectOption('tried');
-  await page.getByRole('button', { name: 'Save what you noticed' }).click();
+  await page.getByRole('button', { name: 'Save where you are' }).click();
   await expect(page.getByText('Saved. Status: tried (self-reported).')).toBeVisible();
   await go(page, '/taster/worker_conversation/quality_engineer');
-  await page.getByLabel(/Who could you ask/).fill("Sam's aunt, who works in a plant");
+  await page.getByRole('button', { name: 'Save this plan' }).click();
+  await expect(page.getByText(/^Saved\. Status: planned/)).toBeVisible();
 }

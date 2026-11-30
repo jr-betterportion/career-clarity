@@ -82,7 +82,7 @@ All are used as `dispatch(actions.name, payload)`.
 | `saveExperiment` | `{ experimentId?, roleId?, status?, responses?, takeaway?, date?, description?, conversation? }` | Saves a plan (`planned`) or starts (`status: 'in_progress'`). One record per experiment and role. Omit `experimentId` and give `description` for a step the person describes. |
 | `updateExperiment` | `{ id, responses?, takeaway?, date?, description?, conversation? }` | `responses` keys are question indexes (`"0"`, `"1"`) or your widget's own keys. `date` is `YYYY-MM-DD`; `''` clears. |
 | `revealExample` | `{ id }` | Remembers that the example approach was opened. Never changes the status. |
-| `setExperimentStatus` | `{ id, status }` | `planned`, `in_progress`, `tried`, `completed`, `stopped`. An in-app exercise with nothing written cannot be `completed` (`error.code === 'nothing_written'`). |
+| `setExperimentStatus` | `{ id, status }` | `planned`, `in_progress`, `tried`, `completed`, `stopped`. Opening the example never changes the status; every status is the person's own choice. |
 | `removeExperiment` | `{ id }` | Returns the record for `restoreExperiment({ record })`. |
 | `saveAssessment` | `{ framework, input }` | `framework`: `workingGenius`, `myersBriggs`, `cliftonStrengths`, `onetInterests`. Validates; on error nothing changes and `error.fields` is `[{ field, code, message }]` for inline display. Input shapes: `WorkingGeniusInput`, `MyersBriggsInput`, `CliftonStrengthsInput`, `OnetInterestsInput` in `../rules/assessments`. `useInAdvice` defaults to false. |
 | `setAssessmentUse` | `{ framework, useInAdvice }` | Include or leave out of the reflection. |

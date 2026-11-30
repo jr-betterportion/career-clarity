@@ -1,6 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
-import { buildRichProfile, download, expect, expectNoOverflow, go, panel, saved, seed, test } from './support';
+import { buildRichProfile, choose, download, expect, expectNoOverflow, go, panel, saved, seed, test } from './support';
 
 // Every route, opened by address (so each one is also a direct-route refresh on the built output).
 const ROUTES = [
@@ -189,8 +189,9 @@ test('Q02: automated accessibility scan (WCAG 2.0 to 2.2, A and AA) of every rou
   await go(page, '/next');
   await page.locator('main details > summary').first().click();
   await expectAccessible(page, 'Next step with a check-in open');
-  await go(page, '/questions?step=dislikes');
-  await page.getByRole('button', { name: /^Remove:/ }).click();
+  await go(page, '/scenarios?s=sc_someone_makes_time');
+  await choose(page, 'How would this sit with you?', 'Energizing');
+  await page.getByRole('button', { name: 'Clear answer: How would this sit with you?' }).click();
   await expect(page.getByRole('button', { name: 'Undo' })).toBeVisible();
   await expectAccessible(page, 'Undo toast');
   await page.getByRole('button', { name: 'Undo' }).click();

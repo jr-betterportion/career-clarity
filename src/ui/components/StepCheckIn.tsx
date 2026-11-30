@@ -4,7 +4,7 @@ import type { ExperimentPatch } from '../../state/actions';
 import { EXPERIMENT_STATUSES, type ExperimentRecord, type ExperimentStatus } from '../../state/schema';
 import { Button } from './Button';
 import { longDate } from '../dates';
-import { SavedTextArea, SelectField, TextField } from './Field';
+import { SelectField, TextField } from './Field';
 
 interface Props {
   /** Undefined until the person saves or writes something. */
@@ -13,10 +13,6 @@ interface Props {
   write: (patch: ExperimentPatch) => string | undefined;
   /** Sets the self-reported status. Returns the core's message when it is refused. */
   setStatus: (status: ExperimentStatus) => string | undefined;
-  /** A conversation records "what you learned"; everything else records a takeaway. */
-  noteField?: 'takeaway' | 'learned';
-  noteLabel: string;
-  noteHint?: string;
   saveLabel?: string;
   /** The page's one main action (the taster page). */
   primary?: boolean;
@@ -30,11 +26,11 @@ interface Props {
 const STATUS_OPTIONS = EXPERIMENT_STATUSES.map((value) => ({ value, label: EXPERIMENT_STATUS_LABELS[value].replace(' (self-reported)', '') }));
 
 /**
- * The check-in for one saved step: what was learned (saved as typed), an optional date-only date and where the
+ * The check-in for one saved step: an optional date-only date and where the
  * person says they are. Planned, started, tried, completed and stopped stay distinct, and all are self-reported.
  * Used by Next step and by the taster page.
  */
-export function StepCheckIn({ record, write, setStatus, noteField = 'takeaway', noteLabel, noteHint, saveLabel = 'Save check-in', primary, withStop, defaultStatus = 'in_progress' }: Props) {
+export function StepCheckIn({ record, write, setStatus, saveLabel = 'Save check-in', primary, withStop, defaultStatus = 'in_progress' }: Props) {
   const [status, setLocalStatus] = useState<ExperimentStatus>(record?.status ?? defaultStatus);
   const [seen, setSeen] = useState(record?.status);
   if (record?.status !== seen) {
@@ -66,13 +62,6 @@ export function StepCheckIn({ record, write, setStatus, noteField = 'takeaway', 
 
   return (
     <div className="stack">
-      <SavedTextArea
-        label={noteLabel}
-        optional
-        hint={noteHint ?? 'Saved as you type. It is only shown back to you.'}
-        saved={noteField === 'learned' ? record?.conversation?.learned : record?.takeaway}
-        onSave={(text) => write(noteField === 'learned' ? { conversation: { learned: text } } : { takeaway: text })}
-      />
       <div className="field-pair">
         <SelectField
           label="Where are you with this?"

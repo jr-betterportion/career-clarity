@@ -10,7 +10,7 @@ import { useAppState } from '../../state/useAppState';
 import { RestLine } from '../art/Art';
 import { Button, LinkButton } from '../components/Button';
 import { Disclosure, Fold } from '../components/Disclosure';
-import { SavedTextArea, SelectField } from '../components/Field';
+import { SelectField } from '../components/Field';
 import { Icon } from '../components/Icon';
 import { Page } from '../components/Page';
 import { ReorderList } from '../components/ReorderList';
@@ -293,11 +293,10 @@ export function Reflection() {
         {faithPrompt && (
           <section className={`stack${state.faithNote?.trim() ? '' : ' no-print'}`} aria-labelledby="faith_prompt" data-section="faith_prompt">
             <h2 id="faith_prompt">{faith!.section.title}</h2>
-            {/* The heading already says it is optional; the prompt and the field do not say it again. */}
+            {/* The heading already says it is optional; the prompt does not say it again. */}
             <p className="prose">{faithPrompt.text.replace(/^Optional:\s*(\w)/, (_, first: string) => first.toUpperCase())}</p>
             {faithNote && <p className="print-only">{faithNote.text}</p>}
             <div className="no-print stack-sm">
-              <SavedTextArea label="A private note" hint="Saved as you type, on this browser only. It appears here and in your own downloads, nowhere else." saved={state.faithNote} onSave={(text) => dispatch(actions.setFaithNote, { text }).error?.message} />
               <Button
                 variant="quiet"
                 onClick={() => {

@@ -47,25 +47,7 @@ test('R01 R02 R03: dislikes from past work are noted, matched to real job figure
   for (const label of ['Cold calling or lots of phone time', 'Sitting at a desk all day', 'Being micromanaged']) await page.getByLabel(label, { exact: true }).check();
   expect((await saved(page)).dislikes.ticked).toEqual(['phone_time', 'sitting', 'micromanaged']);
 
-  // Own words: validated, added, edited, removed with Undo, and shown back as plain text.
-  const own = page.getByLabel(/Something else, in your own words/);
-  await page.getByRole('button', { name: 'Add' }).click();
-  await expect(page.getByText('Type a few words first.')).toBeVisible();
-  await own.fill('Meetings that <b>never</b> end');
-  await own.press('Enter');
-  const ownList = page.getByRole('list', { name: 'Added in your own words' });
-  await expect(ownList).toContainText('Meetings that <b>never</b> end');
-  await expect(page.locator('main b')).toHaveCount(0);
-  await page.getByRole('button', { name: /^Edit:/ }).click();
-  await page.getByLabel('Edit your words').fill('Cold calling');
-  await page.getByRole('button', { name: 'Save changes' }).click();
-  await expect(ownList).toContainText('Cold calling');
-  await expect(ownList).not.toContainText('never');
-  await page.getByRole('button', { name: 'Remove: Cold calling' }).click();
-  await expect(ownList).toHaveCount(0);
-  expect((await saved(page)).dislikes.own).toEqual([]);
-  await page.getByRole('button', { name: 'Undo' }).click();
-  await expect(ownList).toContainText('Cold calling');
+  await expect(page.locator('main input[type=text]')).toHaveCount(0); // no own words: ticks only
 
   // A ticked dislike can be removed again and put back; all of it survives a refresh.
   await page.getByLabel('Sitting at a desk all day', { exact: true }).uncheck();
@@ -73,13 +55,11 @@ test('R01 R02 R03: dislikes from past work are noted, matched to real job figure
   await page.getByLabel('Sitting at a desk all day', { exact: true }).check();
   await page.reload();
   for (const label of ['Cold calling or lots of phone time', 'Sitting at a desk all day', 'Being micromanaged']) await expect(page.getByLabel(label, { exact: true })).toBeChecked();
-  await expect(page.getByRole('list', { name: 'Added in your own words' })).toContainText('Cold calling');
 
-  // R01 R02: a dislike is never an answer, never moves the current set, and own words are never interpreted.
+  // R01 R02: a dislike is never an answer and never moves the current set.
   let state = await saved(page);
   expect(state.signals).toEqual(signalsBefore);
   expect(state.batches.at(-1).storyIds).toEqual(batch);
-  expect(state.dislikes.own.map((o: { text: string }) => o.text)).toEqual(['Cold calling']);
 
   // R02: a heads-up cites the published figure, as two separate sentences.
   const phone = publishedShare('phone_time', 'customer_support');
