@@ -35,7 +35,7 @@
 
 ## Remaining
 1. **JR's approval of the story rewrite**, then pull request and merge.
-2. **Ethics (IRB) check** with JR's graduate program before anyone else tests the app.
+2. **Fewer note prompts**: JR says there are too many places to take notes; which to cut is not decided.
 3. **Second opinion** on the research-mode fixes: not done.
 4. **Run the testing** with `docs/TESTING_GUIDE.md`; check the consent wording and any ethics review before publishing results.
 5. **Human content review** (`CONTENT_REVIEW.md`); the BLS figures still want a human check against the live table.

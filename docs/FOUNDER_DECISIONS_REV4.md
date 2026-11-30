@@ -63,7 +63,8 @@ To remove research mode: delete `src/research/`, `ResearchConsent.tsx`, `Researc
 - What the research is for: mainly data for JR's graduate organizational psychology project, and understanding young people so the app can help them know more about themselves and how they work. Also: does the app help people get clearer, and is there demand for it.
 - Who the results are for: JR now; one day possibly a publication or a university.
 - Success after the first round: most testers name one specific next step they say they would take, and say the stories felt real.
-- Not yet checked: whether the graduate program needs ethics (IRB) approval before anyone other than JR tests the app. Data collected before approval may not be usable for the project.
+- Ethics approval: "right now this is a personal project so dont need approval" (JR, 30 November 2026). Revisit IRB approval if the data goes to a graduate program or a publication.
+- Focus (JR): gather data on giving people stories to relate to, so they can tell what they like and do not like about a work day. There are too many places to take notes.
 
 ## Story craft (JR, 30 November 2026)
 
