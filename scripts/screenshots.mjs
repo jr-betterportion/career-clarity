@@ -138,7 +138,6 @@ try {
     await shot(page, 'compare-job-facts', { at: page.getByRole('heading', { name: 'About the job' }) });
 
     await go(page, '/taster/taster_bookkeeping/bookkeeping');
-    await page.getByLabel('Which record needs checking?').fill('Record B, the payment is lower.');
     await shot(page, 'taster-guided');
     await go(page, '/taster/taster_quality_engineer/quality_engineer');
     await page.getByLabel('Add up the counts by').selectOption('line');
@@ -146,7 +145,7 @@ try {
     await go(page, '/taster/taster_project_coordinator/project_coordinator');
     await shot(page, 'taster-dependency', { at: page.getByRole('button', { name: /^Move .+ up$/ }) });
     await go(page, '/taster/worker_conversation/quality_engineer');
-    await page.getByLabel(/Who could you ask/).fill('A family friend who works in a plant');
+    await page.getByRole('button', { name: 'Save this plan' }).click();
     await shot(page, 'conversation-plan');
     await go(page, '/next');
     await shot(page, 'next-step', { full: true });

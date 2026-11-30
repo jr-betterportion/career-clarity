@@ -7,7 +7,6 @@ import { assessmentConfig } from '../../rules/assessments';
 import { comparisonCandidates } from '../../rules/compare';
 import { activePriorities, eligiblePriorityFeatureIds, summarizeInsights, type Insight, type InsightEntry } from '../../rules/engine';
 import * as actions from '../../state/actions';
-import { PRACTICAL_FIELDS, type PracticalField } from '../../state/schema';
 import { findUnavailableReferences, summarizeState } from '../../state/serialize';
 import { useAppState } from '../../state/useAppState';
 import { AssessmentIntake } from '../components/AssessmentIntake';
@@ -16,7 +15,7 @@ import { Disclosure, Fold } from '../components/Disclosure';
 import { DislikesEditor } from '../components/DislikesEditor';
 import { EmptyArt } from '../art/Art';
 import { EmptyState } from '../components/EmptyState';
-import { SavedTextArea, SelectField } from '../components/Field';
+import { SelectField } from '../components/Field';
 import { Page } from '../components/Page';
 import { ReorderList } from '../components/ReorderList';
 import { useToast } from '../components/Toast';
@@ -152,15 +151,8 @@ function Priorities() {
   );
 }
 
-const PRACTICAL_LABELS: Record<PracticalField, string> = {
-  location: 'Where you need or want to live',
-  pay: 'What you need to earn',
-  training: 'Training you could take on, in time or money',
-  schedule: 'Hours or schedule you need',
-};
-
 export function Clues() {
-  const { state, dispatch } = useAppState();
+  const { state } = useAppState();
   const [params] = useSearchParams();
   const results = useRef<HTMLHeadingElement>(null);
   const wantsResults = params.get('open') === 'results';
@@ -210,7 +202,6 @@ export function Clues() {
   );
   const candidates = comparisonCandidates(state);
   const unavailable = findUnavailableReferences(state).count;
-  const practicalOpen = PRACTICAL_FIELDS.some((field) => state.practicalNotes[field]?.trim());
 
   return (
     <Page title="My clues" width="wide" lead={<p className="lead">What you have said so far, with a way to change each answer.</p>}>
@@ -314,29 +305,6 @@ export function Clues() {
             <p className="meta">These are results you enter yourself. The app does not run any test, check what you enter or treat it as a fact about you, and it never changes which examples you are shown.</p>
           </div>
           <AssessmentIntake />
-        </section>
-
-        <section className="stack" aria-labelledby="check">
-          <div className="stack-xs">
-            <h2 id="check">Things to check</h2>
-            <p>Practical needs, kept as your own notes. They do not filter or change anything: this app has no local job or pay data, so it cannot check them for you.</p>
-          </div>
-          <Disclosure summary={practicalOpen ? 'Your things to check' : 'Add things to check'} defaultOpen={practicalOpen} flush>
-            <div className="stack">
-              {PRACTICAL_FIELDS.map((field) => (
-                <SavedTextArea key={field} label={PRACTICAL_LABELS[field]} optional rows={2} saved={state.practicalNotes[field]} onSave={(text) => dispatch(actions.setPracticalNote, { field, text }).error?.message} />
-              ))}
-              <p className="meta">Saved as you type. They appear in your reflection as things to check, in your words.</p>
-            </div>
-          </Disclosure>
-        </section>
-
-        <section className="stack" aria-labelledby="notes">
-          <div className="stack-xs">
-            <h2 id="notes">Notes</h2>
-            <p>Anything else you want to remember. Notes stay notes: the app never reads meaning into them.</p>
-          </div>
-          <SavedTextArea label="A note for yourself" optional hint="Saved as you type, on this browser only." saved={state.notes.general} onSave={(text) => dispatch(actions.setNote, { key: 'general', text }).error?.message} />
         </section>
 
         <div className="stack-sm">

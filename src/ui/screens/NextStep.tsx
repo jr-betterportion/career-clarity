@@ -49,8 +49,6 @@ function SavedStep({ record, level: Heading = 'h3', justSaved }: { record: Exper
       <Disclosure summary="Check in on this step" flush>
         <StepCheckIn
           record={record}
-          noteField={record.mode === 'conversation' ? 'learned' : 'takeaway'}
-          noteLabel={record.mode === 'conversation' ? 'What did you learn from the conversation?' : 'What did you learn or notice?'}
           write={(patch) => dispatch(actions.updateExperiment, { id: record.id, ...patch }).error?.message}
           setStatus={(status) => dispatch(actions.setExperimentStatus, { id: record.id, status }).error?.message}
         />

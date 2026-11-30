@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { download, expect, expectNoOverflow, go, mainText, rev4, saved, seed, stories, test, worthALookTitles } from './support';
+import { download, expect, expectNoOverflow, go, mainText, rev4, saved, seed, stories, test } from './support';
 
 interface Experiment {
   id: string;
@@ -67,7 +67,7 @@ test('P11 D01: comparison uses identical headings for two chosen examples and of
   expect(await comparison.locator('section', { has: page.getByRole('heading', { name: 'Activities', exact: true }) }).locator('.compare-name').allInnerTexts()).toEqual(['quality_engineer_a', 'quality_engineer_b'].map((id) => stories.find((story) => story.id === id)!.setting));
 });
 
-test('P14: the defect-log and dependency tasters take real input, reveal an example, save what was noticed and keep a plan apart from an attempt', async ({ page }) => {
+test('P14: the defect-log and dependency tasters take real input, reveal an example, save a status and keep a plan apart from an attempt', async ({ page }) => {
   // --- Defect log
   const log = experiment('taster_quality_engineer');
   const rows = log.materials!.rows as { line: string; issue: string; count: number }[];
@@ -81,7 +81,7 @@ test('P14: the defect-log and dependency tasters take real input, reveal an exam
   expect(await record(page, log.id)).toMatchObject({ status: 'planned', mode: 'in_app', responses: {}, revealed: false });
   await expect(page.locator('.step-status')).toHaveText('Status: Planned, not started');
 
-  // Real input: add up the counts, pick the pattern, write a question.
+  // Real input: add up the counts and pick the pattern.
   await page.getByLabel('Add up the counts by').selectOption('line');
   for (const line of new Set(rows.map((row) => row.line))) {
     const total = rows.filter((row) => row.line === line).reduce((sum, row) => sum + row.count, 0);
@@ -89,8 +89,7 @@ test('P14: the defect-log and dependency tasters take real input, reveal an exam
   }
   await page.getByLabel('Line', { exact: true }).selectOption('B');
   await page.getByLabel('Issue', { exact: true }).selectOption('Loose cap');
-  await page.getByLabel(log.questions[1]!).fill('How are the caps tightened on line B?');
-  expect(await record(page, log.id)).toMatchObject({ status: 'in_progress', responses: { pattern_line: 'B', pattern_issue: 'Loose cap', '1': 'How are the caps tightened on line B?' }, revealed: false });
+  expect(await record(page, log.id)).toMatchObject({ status: 'in_progress', responses: { pattern_line: 'B', pattern_issue: 'Loose cap' }, revealed: false });
   await expect(page.locator('.step-status')).toHaveText('Status: Started, not finished');
 
   // Looking at the example is not completing the task.
@@ -98,14 +97,11 @@ test('P14: the defect-log and dependency tasters take real input, reveal an exam
   await expect(page.getByText(log.exampleApproach)).toBeVisible();
   expect(await record(page, log.id)).toMatchObject({ status: 'in_progress', revealed: true });
 
-  await page.getByLabel(/What would you want more of, or less of/).fill('I liked hunting for the pattern.');
   await page.getByLabel('Where are you with this?').selectOption('tried');
-  await page.getByRole('button', { name: 'Save what you noticed' }).click();
+  await page.getByRole('button', { name: 'Save where you are' }).click();
   await expect(page.getByText('Saved. Status: tried (self-reported).')).toBeVisible();
   await page.reload();
   await expect(page.getByLabel('Line', { exact: true })).toHaveValue('B');
-  await expect(page.getByLabel(log.questions[1]!)).toHaveValue('How are the caps tightened on line B?');
-  await expect(page.getByLabel(/What would you want more of, or less of/)).toHaveValue('I liked hunting for the pattern.');
   await expect(page.getByText(log.exampleApproach)).toBeVisible();
   await expect(page.locator('.step-status')).toHaveText('Status: Tried (self-reported)');
 
@@ -129,17 +125,14 @@ test('P14: the defect-log and dependency tasters take real input, reveal an exam
   }
   await expect(page.getByText('Every task now comes after what it depends on.')).toBeVisible();
   expect(await record(page, dependency.id)).toMatchObject({ status: 'in_progress', responses: { order: 'A,B,C,D,E' } });
-  await page.getByLabel(dependency.questions[1]!).fill('Building the page slips a day, so the review does too.');
   await page.getByRole('button', { name: 'Show an example approach' }).click();
   await expect(page.getByText(dependency.exampleApproach)).toBeVisible();
-  await page.getByLabel(/What would you want more of, or less of/).fill('Sorting the order was satisfying.');
   await page.getByLabel('Where are you with this?').selectOption('completed');
-  await page.getByRole('button', { name: 'Save what you noticed' }).click();
+  await page.getByRole('button', { name: 'Save where you are' }).click();
   await expect(page.getByText('Saved. Status: completed (self-reported).')).toBeVisible();
   await page.reload();
   expect(await list.locator('li').allInnerTexts()).toEqual(tasks.map((task) => expect.stringContaining(task.label)));
-  await expect(page.getByLabel(dependency.questions[1]!)).toHaveValue('Building the page slips a day, so the review does too.');
-  expect(await record(page, dependency.id)).toMatchObject({ status: 'completed', revealed: true, takeaway: 'Sorting the order was satisfying.' });
+  expect(await record(page, dependency.id)).toMatchObject({ status: 'completed', revealed: true });
 
   // Next step lists the two with their different, self-reported statuses.
   await go(page, '/next');
@@ -148,7 +141,7 @@ test('P14: the defect-log and dependency tasters take real input, reveal an exam
   await expect(card(dependency.title).locator('.step-status')).toHaveText('Completed (self-reported)');
 });
 
-test('P15: every guided taster renders its supplied materials and questions safely; answers, the opened example and the takeaway survive navigation and reload', async ({ page }) => {
+test('P15: every guided taster renders its supplied materials and questions safely, with nothing to write; the opened example and the status survive navigation and reload', async ({ page }) => {
   const guided = experiments.filter((e) => e.kind === 'guided_taster');
   expect(guided).toHaveLength(22);
   for (const taster of guided) {
@@ -166,7 +159,8 @@ test('P15: every guided taster renders its supplied materials and questions safe
     walk(taster.materials ?? {});
     expect(leaves.length, taster.id).toBeGreaterThan(0);
     for (const leaf of leaves) expect(text, `${taster.id}: ${leaf}`).toContain(leaf);
-    for (const question of taster.questions) await expect(page.getByLabel(question, { exact: true })).toBeVisible();
+    for (const question of taster.questions) expect(text, taster.id).toContain(question);
+    await expect(page.locator('main textarea')).toHaveCount(0);
     await expectNoOverflow(page, taster.id);
   }
   expect(await saved(page)).toBeNull();
@@ -174,20 +168,14 @@ test('P15: every guided taster renders its supplied materials and questions safe
   const taster = experiment('taster_bookkeeping');
   await go(page, '/taster/taster_bookkeeping/bookkeeping');
   await expect(page.getByRole('region', { name: 'Invoices' })).toBeVisible();
-  await page.getByLabel(taster.questions[0]!).fill('Record B, the payment is lower. <i>odd</i>');
-  await page.getByLabel(taster.questions[1]!).fill('Was 58 a typing slip for 85?');
-  expect(await record(page, taster.id)).toMatchObject({ status: 'in_progress', responses: { '0': 'Record B, the payment is lower. <i>odd</i>', '1': 'Was 58 a typing slip for 85?' } });
   await page.getByRole('button', { name: 'Show an example approach' }).click();
   await expect(page.getByText(taster.exampleApproach)).toBeVisible();
-  await page.getByLabel(/What would you want more of, or less of/).fill('I liked finding the mismatch.');
+  expect(await record(page, taster.id)).toMatchObject({ status: 'in_progress', revealed: true });
   await page.getByLabel('Where are you with this?').selectOption('tried');
-  await page.getByRole('button', { name: 'Save what you noticed' }).click();
+  await page.getByRole('button', { name: 'Save where you are' }).click();
   await expect(page.getByText('Saved. Status: tried (self-reported).')).toBeVisible();
 
   const expectKept = async () => {
-    await expect(page.getByLabel(taster.questions[0]!)).toHaveValue('Record B, the payment is lower. <i>odd</i>');
-    await expect(page.getByLabel(taster.questions[1]!)).toHaveValue('Was 58 a typing slip for 85?');
-    await expect(page.getByLabel(/What would you want more of, or less of/)).toHaveValue('I liked finding the mismatch.');
     await expect(page.getByText(taster.exampleApproach)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Show an example approach' })).toHaveCount(0);
     await expect(page.locator('.step-status')).toHaveText('Status: Tried (self-reported)');
@@ -195,39 +183,35 @@ test('P15: every guided taster renders its supplied materials and questions safe
   await page.reload();
   await expectKept();
   await page.getByRole('link', { name: 'Go to Next step' }).click();
-  await expect(page.locator('li.card', { hasText: taster.title })).toContainText('You wrote: "I liked finding the mismatch."');
-  await expect(page.locator('main i')).toHaveCount(0);
+  await expect(page.locator('li.card', { hasText: taster.title }).locator('.step-status')).toHaveText('Tried (self-reported)');
   await page.goBack();
   await expectKept();
 
-  // "Completed" needs something written in the activity; stopping part way still keeps the reaction.
+  // Opening the example changes nothing; "Completed" is the person's own choice, and stopping part way is its own status.
   const teacher = experiment('taster_k12_teacher');
   await go(page, '/taster/taster_k12_teacher/k12_teacher');
   await page.getByRole('button', { name: 'Show an example approach' }).click();
-  await page.getByLabel('Where are you with this?').selectOption('completed');
-  await page.getByRole('button', { name: 'Save what you noticed' }).click();
-  await expect(page.getByText(/Write something in the activity first/)).toBeVisible();
   expect(await record(page, teacher.id)).toMatchObject({ status: 'in_progress', revealed: true });
-  await page.getByLabel(/What would you want more of, or less of/).fill('Less of the noise.');
+  await page.getByLabel('Where are you with this?').selectOption('completed');
+  await page.getByRole('button', { name: 'Save where you are' }).click();
+  expect(await record(page, teacher.id)).toMatchObject({ status: 'completed' });
   await page.getByRole('button', { name: 'Stop here' }).click();
-  expect(await record(page, teacher.id)).toMatchObject({ status: 'stopped', takeaway: 'Less of the noise.' });
+  expect(await record(page, teacher.id)).toMatchObject({ status: 'stopped' });
 });
 
-test('P16 P17 D01: a conversation plan, a try and a self-reported completion differ on screen and in the export; practical notes are things to check, nothing more', async ({ page }) => {
+test('P16 D01: a conversation plan, a try and a self-reported completion differ on screen and in the export', async ({ page }) => {
   await go(page, '/taster/worker_conversation/quality_engineer');
-  await expect(page.locator('main')).toContainText('it does not send a message, book a time or check that a conversation happened');
-  await page.getByLabel(/Who could you ask/).fill("Sam's aunt, who works in a plant");
-  await page.getByLabel('Question 1').fill('What did you do yesterday afternoon?');
+  await expect(page.locator('main')).toContainText('does not send a message, book a time or check that a conversation happened');
+  const questions = experiment('worker_conversation').questions;
+  for (const question of questions) await expect(page.locator('main')).toContainText(question); // suggested questions to read, not fields
+  await page.getByRole('button', { name: 'Save this plan' }).click();
   let conversation = await record(page, 'worker_conversation');
-  expect(conversation).toMatchObject({ mode: 'conversation', status: 'planned', roleId: 'quality_engineer', conversation: { contact: "Sam's aunt, who works in a plant" } });
-  expect(conversation.conversation.questions).toHaveLength(3);
-  expect(conversation.conversation.questions[0]).toBe('What did you do yesterday afternoon?');
+  expect(conversation).toMatchObject({ mode: 'conversation', status: 'planned', roleId: 'quality_engineer' });
 
   const card = page.locator('li.card', { hasText: 'Plan a conversation with someone doing the work' });
-  const checkIn = async (status: string, learned?: string, date?: string) => {
+  const checkIn = async (status: string, date?: string) => {
     await go(page, '/next');
     await card.getByText('Check in on this step').click();
-    if (learned) await card.getByLabel('What did you learn from the conversation?').fill(learned);
     if (date) await card.getByLabel('Date').fill(date);
     await card.getByLabel('Where are you with this?').selectOption(status);
     await card.getByRole('button', { name: 'Save check-in' }).click();
@@ -245,8 +229,7 @@ test('P16 P17 D01: a conversation plan, a try and a self-reported completion dif
   expect(text).toMatch(/^Plan a conversation with someone doing the work \(Quality engineer\)$/m);
   expect(text).toContain('- Kind: Conversation (self-reported; this app did not book or send anything)');
   expect(text).toContain('- Status: Planned, not started');
-  expect(text).toContain("- Who you plan to contact: Sam's aunt, who works in a plant");
-  expect(text).toContain('- What did you do yesterday afternoon?');
+  expect(text).toContain(`- ${questions[0]}`);
   expect(text).not.toContain('What you learned (self-reported)');
 
   // Tried.
@@ -258,50 +241,18 @@ test('P16 P17 D01: a conversation plan, a try and a self-reported completion dif
   expect(text).not.toContain('- Status: Planned, not started');
 
   // Completed, by the person's own report, with a date that stays the day they typed.
-  await checkIn('completed', 'Most of the day is meetings and follow-up.', '2026-12-05');
+  await checkIn('completed', '2026-12-05');
   await expect(card.locator('.step-status')).toHaveText('Completed (self-reported), dated December 5, 2026');
   conversation = await record(page, 'worker_conversation');
-  expect(conversation).toMatchObject({ status: 'completed', date: '2026-12-05', conversation: { learned: 'Most of the day is meetings and follow-up.' } });
+  expect(conversation).toMatchObject({ status: 'completed', date: '2026-12-05' });
   text = await exported();
   expect(text).toContain('- Status: Completed (self-reported)');
   expect(text).toContain('- Date you set: December 5, 2026');
-  expect(text).toContain('What you learned (self-reported): Most of the day is meetings and follow-up.');
   expect(text).not.toMatch(/verified|confirmed|booked for you|appointment/i);
 
   // D01: the plan and its check-in survive a reload.
   await go(page, '/next');
   await page.reload();
   await expect(card.locator('.step-status')).toHaveText('Completed (self-reported), dated December 5, 2026');
-  await expect(card).toContainText('You wrote: "Most of the day is meetings and follow-up."');
   expect(await mainText(page)).not.toMatch(/verified|we booked|has been booked|interview confirmed/i);
-
-  // P17: practical needs are the person's notes. They filter nothing and are never treated as satisfied.
-  await go(page, '/questions?step=activities&n=1');
-  await page.getByRole('radio', { name: 'Yes', exact: true }).check();
-  await go(page, '/clues');
-  const worthBefore = await worthALookTitles(page);
-  expect(worthBefore.length).toBeGreaterThan(0);
-  const things = page.locator('section[aria-labelledby=check]');
-  await expect(things.getByRole('heading', { name: 'Things to check' })).toBeVisible();
-  await expect(things).toContainText('They do not filter or change anything: this app has no local job or pay data, so it cannot check them for you.');
-  await things.getByText('Add things to check').click();
-  await things.getByLabel(/What you need to earn/).fill('At least 45,000 a year');
-  await things.getByLabel(/Where you need or want to live/).fill('Within an hour of Lincoln');
-  await things.getByLabel(/Training you could take on/).fill('One year at most');
-  expect(await worthALookTitles(page)).toEqual(worthBefore);
-  await go(page, '/library');
-  await expect(page.locator('article')).toHaveCount(stories.length);
-  await go(page, '/reflection');
-  await expect(page.locator('main')).toContainText('About pay, you wrote: "At least 45,000 a year". This app has not checked it, so check it yourself.');
-  await expect(page.locator('main')).toContainText('About location, you wrote: "Within an hour of Lincoln". This app has not checked it, so check it yourself.');
-  expect(await mainText(page)).not.toMatch(/meets your|fits your (budget|salary|pay)|within your budget|pays (about|around|\$)/i);
-  text = await exported();
-  expect(text).toMatch(/^THINGS TO CHECK$/m);
-  expect(text).toContain('These are your own notes. This app has no local job or pay data and did not check them.');
-  expect(text).toContain('- Pay: At least 45,000 a year');
-  expect(text).toContain('- Location: Within an hour of Lincoln');
-  expect(text).toContain('- Pay: not supplied in this app. Check it yourself.');
-  await go(page, '/clues');
-  await page.reload();
-  await expect(page.locator('section[aria-labelledby=check]').getByLabel(/What you need to earn/)).toHaveValue('At least 45,000 a year');
 });

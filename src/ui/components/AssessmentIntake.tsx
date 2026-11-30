@@ -2,10 +2,10 @@ import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } fr
 import { quoted } from '../../rules/text';
 import { assessmentConfig, describeAssessment, FRAMEWORK_IDS, INTEREST_PROFILER_URL, validateAssessment, WG_GROUPS, type AssessmentInputs, type IntakeError } from '../../rules/assessments';
 import * as actions from '../../state/actions';
-import { LIMITS, type FrameworkId } from '../../state/schema';
+import type { FrameworkId } from '../../state/schema';
 import { useAppState } from '../../state/useAppState';
 import { Button } from './Button';
-import { SelectField, TextArea, TextField } from './Field';
+import { SelectField, TextField } from './Field';
 import { Icon } from './Icon';
 import { OptionGroup } from './OptionGroup';
 import { ReorderList } from './ReorderList';
@@ -205,7 +205,6 @@ function Panel({ framework, open, onToggle }: { framework: FrameworkId; open: bo
         )}
         {errors.resonance && <FieldError>{errors.resonance}</FieldError>}
       </OptionGroup>
-      <TextArea label="What seems helpful or unhelpful about it, in your own words" optional hint={`Up to ${LIMITS.assessmentNote} characters. Shown back as your words and never interpreted.`} value={draft.note} error={errors.note} onChange={(event) => change({ note: event.target.value })} />
     </>
   );
 

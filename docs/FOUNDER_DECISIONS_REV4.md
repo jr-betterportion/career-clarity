@@ -71,3 +71,9 @@ To remove research mode: delete `src/research/`, `ResearchConsent.tsx`, `Researc
 - JR preferred rewritten stories that open on a moment and show the work in scenes (three samples).
 - "In this fictional example" is dropped from inside stories; the label above each story already says it is illustrative.
 - Small invented specifics (a co-worker's name, a birthday, a holiday) are allowed. Facts about the job stay only where a source supports them.
+
+## Fewer note boxes (JR, 30 November 2026)
+
+- "just get rid of all of the rest of them for now we wnat it super clean": the only free-text box left is "What will you do?" on Next step. Removed: taster answer boxes (questions stay as prompts), the conversation plan's contact and question fields, step check-in notes, workplace and people-moment notes, My clues "Things to check" and general note, the reflection's faith note, own-words dislikes and the assessment note. The research feedback form is unchanged.
+- Because a guided taster now has nothing to write in, "Completed" no longer requires written input; every status is the person's own choice, and opening the example still changes nothing.
+- Saved state, rules and exports are unchanged, so notes in older saves still load. To undo, revert the pull request.

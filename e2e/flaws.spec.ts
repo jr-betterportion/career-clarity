@@ -51,12 +51,12 @@ test('the reflection prints its sources small and whole, never on a page of thei
 
 test('words typed with their own quotation marks are not quoted twice on screen', async ({ page }) => {
   const typed = '"Quick" meetings';
-  await go(page, '/questions?step=dislikes');
-  await page.getByLabel(/Something else, in your own words/).fill(typed);
-  await page.getByRole('button', { name: 'Add' }).click();
   await go(page, '/story/quality_engineer_a');
   await choose(page, 'Look for a pattern in a recurring defect', 'Yes');
-  for (const path of ['/clues', '/reflection']) {
+  await go(page, '/next');
+  await page.getByLabel('What will you do?').fill(typed);
+  await page.getByRole('button', { name: 'Save next step' }).click();
+  for (const path of ['/next', '/reflection']) {
     await go(page, path);
     const text = await page.locator('main').textContent();
     expect(text, path).toContain(`"'Quick' meetings"`);

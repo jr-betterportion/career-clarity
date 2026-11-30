@@ -349,7 +349,7 @@ describe('experiments (P13-P16)', () => {
     expect(planned.experiments[0]).toMatchObject({ status: 'planned', mode: 'in_app', revealed: false, responses: {} });
     const revealed = build([step(a.revealExample, { id })], planned);
     expect(revealed.experiments[0]).toMatchObject({ status: 'planned', revealed: true });
-    expect(run(revealed, a.setExperimentStatus, { id, status: 'completed' })).toMatchObject({ ok: false, error: { code: 'nothing_written' } });
+    expect(revealed.experiments[0]!.status).toBe('planned'); // opening the example is not completion
     const worked = build([step(a.saveExperiment, { experimentId: 'taster_bookkeeping', roleId: 'bookkeeping', status: 'in_progress' }), step(a.updateExperiment, { id, responses: { '0': 'Record B' } }), step(a.setExperimentStatus, { id, status: 'tried' })], revealed);
     expect(worked.experiments).toHaveLength(1);
     expect(worked.experiments[0]).toMatchObject({ status: 'tried', revealed: true, responses: { '0': 'Record B' } });

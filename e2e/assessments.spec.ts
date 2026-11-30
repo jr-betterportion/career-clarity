@@ -159,7 +159,6 @@ test('A06 A07 A09 A10: entered results change the reflection with attributed, te
   await p.getByRole('button', { name: SAVE }).click();
   p = await openPanel(page, 'CliftonStrengths');
   for (const themeName of ['Learner', 'Analytical']) await addChoice(p, 'Add a theme', themeName);
-  await p.getByLabel('What seems helpful or unhelpful about it').fill('The <u>learner</u> part rings true.');
   await p.getByRole('button', { name: SAVE }).click();
   p = await openPanel(page, 'O*NET Interest Profiler');
   await addChoice(p, 'Add an interest area', 'Investigative');
@@ -168,7 +167,6 @@ test('A06 A07 A09 A10: entered results change the reflection with attributed, te
   // A09: saved results survive a refresh.
   await page.reload();
   await expect(panel(page, 'Working Genius')).toContainText('Saved and used in your reflection');
-  expect((await saved(page)).assessmentContext.cliftonStrengths.note).toBe('The <u>learner</u> part rings true.');
 
   // A06: the reflection now connects each used result to an actual answer, each labelled by where it came from.
   await go(page, '/reflection');
@@ -177,7 +175,6 @@ test('A06 A07 A09 A10: entered results change the reflection with attributed, te
   await expect(section('optional_framework_context')).toContainText('You entered Wonder as a reported Working Genius and Tenacity as a reported Working Frustration.');
   await expect(section('optional_framework_context')).toContainText('You entered INFJ as an MBTI-style type (source not confirmed).');
   await expect(section('optional_framework_context')).toContainText('You entered Learner and Analytical as CliftonStrengths themes');
-  await expect(section('optional_framework_context')).toContainText('The <u>learner</u> part rings true.');
   await expect(page.locator('main u')).toHaveCount(0);
   // Where a section's statements come from is said once, above them, in the core's own labels.
   await expect(section('optional_framework_context').locator('[data-section] > .meta')).toHaveText('From a result you entered. They are prompts for reflection, not verified records or measurements.');
@@ -332,8 +329,6 @@ test('A07 A10: results alone produce questions, not strengths or directions; a v
   text = await mainText(page);
   expect(text).toContain('You said Yes to "Investigating problems" in general. You put it first among what matters to you.');
   expect(text).not.toMatch(/Working Genius|Wonder|Tenacity|Results you entered/);
-  await go(page, '/clues');
-  await expect(page.locator('main')).toContainText('Imported from my old laptop.');
 });
 
 test('A09: hiding a statement about an entered result and then deleting the result leaves no trace of either', async ({ page }) => {
