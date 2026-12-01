@@ -21,15 +21,16 @@ export const PARTICIPANT_TYPES = [
 ] as const;
 export type ParticipantType = (typeof PARTICIPANT_TYPES)[number]['value'];
 
+/** Set by vite.config.ts. */
+declare const __APP_BUILD__: string;
+
 export interface LeaveOut {
-  ownWords: boolean;
   assessments: boolean;
   faith: boolean;
 }
 export const LEAVE_OUT_ITEMS: { id: keyof LeaveOut; label: string }[] = [
-  { id: 'ownWords', label: 'Words I type in the app, such as notes and task answers. Still saved: your feedback at the end, next step dates and any result you enter, without its notes' },
   { id: 'assessments', label: 'Results from other assessments that I enter' },
-  { id: 'faith', label: 'Anything I write in the faith reflection' },
+  { id: 'faith', label: 'Anything about the faith reflection prompt' },
 ];
 
 export interface ResearchEvent {
@@ -261,41 +262,33 @@ export function stateEvents(before: AppState, after: AppState): Change[] {
 /** Advice ids that end in a hash of words the person typed. */
 const TYPED_ADVICE = /^(drained:own|condition:practical|next:takeaway):/;
 
-/** The app's answers as they go into the file. A contact name in a conversation plan never does. */
+/**
+ * The app's answers as they go into the file. "What will you do?" is the only typed box left, and its answer is the
+ * thing being studied, so it is always kept. Typed fields the app no longer shows (notes, task answers, a contact
+ * name) can still sit in answers from an earlier version; they never go into the file.
+ */
 function answersFor(state: AppState, leaveOut: LeaveOut): AppState {
   const answers = structuredClone(state);
-  for (const step of answers.experiments) delete step.conversation?.contact;
-  if (leaveOut.ownWords) {
-    if (answers.dislikes) answers.dislikes.own = [];
-    for (const reaction of Object.values(answers.workplaceReactions ?? {})) delete reaction.note;
-    for (const step of answers.experiments) {
-      step.responses = {};
-      delete step.takeaway;
-      delete step.description;
-      delete step.conversation;
-    }
-    answers.notes = {};
-    answers.practicalNotes = { flaggedStoryIds: answers.practicalNotes.flaggedStoryIds };
-    delete answers.faithNote;
-    answers.hiddenAdviceIds = answers.hiddenAdviceIds.filter((id) => !TYPED_ADVICE.test(id));
-    const context = answers.assessmentContext;
-    for (const result of [context?.workingGenius, context?.myersBriggs, context?.cliftonStrengths, context?.onetInterests]) {
-      if (!result) continue;
-      delete result.note;
-      delete result.sourceDescription;
-      delete result.resultDate;
-      if ('originalEntry' in result) {
-        result.originalEntry = result.typeCode;
-        delete result.suffix;
-      }
-    }
+  if (answers.dislikes) answers.dislikes.own = [];
+  for (const reaction of Object.values(answers.workplaceReactions ?? {})) delete reaction.note;
+  for (const step of answers.experiments) {
+    step.responses = {};
+    delete step.takeaway;
+    delete step.conversation;
+  }
+  answers.notes = {};
+  answers.practicalNotes = { flaggedStoryIds: answers.practicalNotes.flaggedStoryIds };
+  delete answers.faithNote;
+  answers.hiddenAdviceIds = answers.hiddenAdviceIds.filter((id) => !TYPED_ADVICE.test(id));
+  const context = answers.assessmentContext;
+  for (const result of [context?.workingGenius, context?.myersBriggs, context?.cliftonStrengths, context?.onetInterests]) {
+    if (result) delete result.note;
   }
   if (leaveOut.assessments) {
     answers.assessmentContext = null;
     answers.hiddenAdviceIds = answers.hiddenAdviceIds.filter((id) => !id.startsWith('framework:'));
   }
   if (leaveOut.faith) {
-    delete answers.faithNote;
     answers.hiddenAdviceIds = answers.hiddenAdviceIds.filter((id) => !id.startsWith('faith:'));
   }
   return answers;
@@ -305,14 +298,14 @@ export function sessionFile(session: Session, state: AppState, now: string) {
   const { leaveOut } = session;
   const saveNumber = session.files.length + 1;
   const kept = (event: ResearchEvent) =>
-    !(leaveOut.ownWords && event.type === 'advice' && TYPED_ADVICE.test(event.item ?? '')) &&
+    !(event.type === 'advice' && TYPED_ADVICE.test(event.item ?? '')) &&
     !(leaveOut.assessments && (event.type === 'assessment' || event.item?.startsWith('framework:'))) && !(leaveOut.faith && event.item?.startsWith('faith:'));
   return {
     name: `career-clarity-research-${session.code}-${now.slice(0, 10)}-save${saveNumber}.json`,
     data: {
       file: 'career-clarity-research',
       fileVersion: 1,
-      app: { contentVersion: content.contentVersion, stateSchemaVersion: SCHEMA_VERSION },
+      app: { contentVersion: content.contentVersion, stateSchemaVersion: SCHEMA_VERSION, build: __APP_BUILD__ },
       code: session.code,
       participantType: session.participantType,
       consent: { agreedAt: session.agreedAt, leftOut: leaveOut, startedWithEarlierAnswers: session.startedWithEarlierAnswers },

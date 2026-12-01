@@ -1,6 +1,6 @@
 # Checkpoint
 
-**Status: VERIFIED_LOCAL / HOSTING_BLOCKED.** Updated 2026-11-30. Research mode is merged into `main` (PR #1). The story rewrite is on branch `story-craft`, waiting for JR's approval. Nothing is hosted; the repository is public. Evidence is in `VERIFY.md`.
+**Status: VERIFIED_LOCAL / HOSTING_BLOCKED.** Updated 2026-12-01. Research mode (PR #1), the story rewrite (PR #2) and fewer note boxes (PR #3) are merged into `main`. The research fixes are on branch `research-fixes`, waiting for JR's approval. Nothing is hosted; the repository is public. Evidence is in `VERIFY.md`.
 
 ## Done
 - Revision 3 build pack (2a41d97) and JR's revision 4 decisions (`docs/FOUNDER_DECISIONS_REV4.md`); plan in `docs/BUILD_PLAN.md`.
@@ -33,18 +33,20 @@
 
 - Story craft rewrite (2026-11-30, branch `story-craft`): all 48 story texts rewritten to open on a moment and show the work in scenes; tasks, facts and approved endings kept. 300 unit tests, 100 browser results, screenshots regenerated. Research goal recorded in `docs/FOUNDER_DECISIONS_REV4.md`.
 
+- Fewer note boxes (2026-11-30, PR #3): only "What will you do?" remains.
+- Second review of research mode (2026-12-01) and its fixes (branch `research-fixes`): consent choice removed, summary columns, build stamp. Not fixed, judged low: two tabs can record the same answers twice; a facilitator who skips the erase step can carry a declined person's answers into the next file (the guide covers both).
+
 ## Remaining
-1. **JR's approval of the story rewrite**, then pull request and merge.
-2. **Fewer note boxes**: done 2026-11-30 (branch `fewer-notes`); only "What will you do?" remains.
-3. **Second opinion** on the research-mode fixes: not done.
-4. **Run the testing** with `docs/TESTING_GUIDE.md`; check the consent wording and any ethics review before publishing results.
-5. **Human content review** (`CONTENT_REVIEW.md`); the BLS figures still want a human check against the live table.
-6. **Not covered:** a physical iPhone, real Safari and Firefox, screen readers, most of the story text (`VERIFY.md`, "Not tested").
-7. **Open observations** (`VERIFY.md`).
+1. **JR's approval of the research fixes**, then pull request and merge.
+2. **JR's own test run** (on the CEO Tasks board). More jobs wait on it; artwork stays as is; no license for now (JR, 2026-12-01).
+3. **Run the testing** in person on JR's laptop with `docs/TESTING_GUIDE.md`; check the consent wording and any ethics review before publishing results.
+4. **Human content review** (`CONTENT_REVIEW.md`); the BLS figures still want a human check against the live table.
+5. **Not covered:** a physical iPhone, real Safari and Firefox, screen readers, most of the story text (`VERIFY.md`, "Not tested").
+6. **Open observations** (`VERIFY.md`).
 
 ## To resume
 - `npm ci`, then the commands in `README.md` ("Check it"). The browser tests need port 4173 free.
-- `main` has everything approved; `story-craft` has the story rewrite.
+- `main` has everything approved; `research-fixes` has the research fixes.
 
 ## Not decided / later
 - Hosting: local only by founder decision. `DEPLOYMENT.md` says what it would take.

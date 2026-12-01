@@ -26,7 +26,7 @@ Then stay quiet and take notes. If they decline on the first screen, they can st
 ## At the end of each tester
 
 1. They answer the feedback questions (two or three minutes, all optional).
-2. Ask whether to leave their typed words, assessment results or faith reflection out, and tick what they say. Their feedback answers, next step dates and any results you keep are saved even with typed words left out.
+2. Ask whether to leave their assessment results or the faith reflection prompt out, and tick what they say. Their answer to "What will you do?" and their feedback answers are always saved.
 3. Press **Save the session file**. A download starts, named like `career-clarity-research-R-XXXXXX-YYYY-MM-DD-save1.json`.
 4. Look in Downloads for that exact name, then tick **I can see ... in the Downloads folder**. The app cannot check this for you.
 5. Press **Clear and start the next person** and confirm. Every other open tab of the app reloads empty.
@@ -52,7 +52,7 @@ node scripts/research-summary.mjs
 open ~/career-clarity-research
 ```
 
-This writes `feedback.csv` (one row per session) and `stories.csv` (one row per thing done on a story, with seconds on screen). Each run rewrites both from all the session files there. If a code has more than one saved file, the highest save number counts and the script names the older ones to delete. A damaged file is skipped and named. The script will not write into a folder that is inside a git project.
+This writes `feedback.csv` (one row per session, including whether they named a next step, the step in their words, and the dislikes they ticked from past work) and `stories.csv` (one row per thing done on a story, with seconds on screen). Both carry the content version and the build (the code commit, marked `+changes` if it had uncommitted edits), so testers on different versions can be told apart. Each run rewrites both from all the session files there. If a code has more than one saved file, the highest save number counts and the script names the older ones to delete. A damaged file is skipped and named. The script will not write into a folder that is inside a git project.
 
 Seconds stop counting 90 seconds after the last tap, key or scroll, and while the tab is hidden. Treat them as rough.
 
