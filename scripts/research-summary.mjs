@@ -51,14 +51,17 @@ const all = [...saves.entries()].map(([code, files]) => {
 });
 all.sort((a, b) => String(a.savedAt).localeCompare(String(b.savedAt)));
 
-const feedback = [['code', 'participantType', 'savedAt', 'contentVersion', 'activeMinutes', 'storiesOpened', 'startedWithEarlierAnswers', ...FEEDBACK]];
-const stories = [['code', 'participantType', 'at', 'type', 'storyId', 'item', 'value', 'previous', 'reason', 'seconds']];
+const feedback = [['code', 'participantType', 'savedAt', 'contentVersion', 'build', 'activeMinutes', 'storiesOpened', 'startedWithEarlierAnswers', 'namedNextStep', 'nextSteps', 'dislikesTicked', ...FEEDBACK]];
+const stories = [['code', 'participantType', 'contentVersion', 'build', 'at', 'type', 'storyId', 'item', 'value', 'previous', 'reason', 'seconds']];
 for (const s of all) {
   const seconds = s.events.reduce((sum, event) => sum + (Number(event.seconds) || 0), 0);
   const opened = new Set(s.events.filter((event) => event.type === 'screen' && event.storyId).map((event) => event.storyId));
-  feedback.push([s.code, s.participantType, s.savedAt, s.app?.contentVersion, (seconds / 60).toFixed(1), opened.size, s.consent?.startedWithEarlierAnswers, ...FEEDBACK.map((key) => s.feedback?.[key])]);
+  // "What will you do?" answers, in the person's words.
+  const steps = (Array.isArray(s.answers?.experiments) ? s.answers.experiments : []).map((step) => String(step?.description ?? '').trim()).filter(Boolean);
+  const ticked = Array.isArray(s.answers?.dislikes?.ticked) ? s.answers.dislikes.ticked : [];
+  feedback.push([s.code, s.participantType, s.savedAt, s.app?.contentVersion, s.app?.build, (seconds / 60).toFixed(1), opened.size, s.consent?.startedWithEarlierAnswers, steps.length ? 'yes' : 'no', steps.join(' | '), ticked.join(' | '), ...FEEDBACK.map((key) => s.feedback?.[key])]);
   for (const event of s.events) {
-    if (event.storyId) stories.push([s.code, s.participantType, event.at, event.type, event.storyId, event.item, event.value, event.previous, event.reason, event.seconds]);
+    if (event.storyId) stories.push([s.code, s.participantType, s.app?.contentVersion, s.app?.build, event.at, event.type, event.storyId, event.item, event.value, event.previous, event.reason, event.seconds]);
   }
 }
 

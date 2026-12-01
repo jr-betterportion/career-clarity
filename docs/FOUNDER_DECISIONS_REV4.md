@@ -51,7 +51,7 @@ How it was built (choices made while building; change any of them on request):
 | Where it lives | One browser key, `careerClarity:research:v1`, never part of the saved state or a backup. |
 | Ending | "Clear and start the next person" (offered after saving and confirming the file is there), "Stop and erase without saving", or "Delete everything". All three erase the app answers and the record, and reload every other open tab empty. None erases downloaded files. |
 | An open session | `?research=1`, or 30 minutes without a recorded action, asks: continue as the same person, save it first, or erase it. Nothing is recorded until answered. |
-| The file | Typed words, assessment results and the faith reflection are included unless left out. Feedback answers are always included; with typed words left out, next step dates and entered results (without notes and result date) still are. A conversation plan's contact name is never included. Each save has its own number in the name. |
+| The file | Assessment results and the faith reflection prompt are included unless left out. The answer to "What will you do?" and the feedback answers are always included (changed 2026-12-01, see "Research fixes"). Words from note boxes the app no longer shows are never included, nor is a conversation plan's contact name. Each save has its own number in the name. |
 | Not recorded | Library search text, and the wording of typed fields in the event log. |
 | Where tester files go | `~/career-clarity-research/`, outside the project, because the repository is public. |
 
@@ -77,3 +77,12 @@ To remove research mode: delete `src/research/`, `ResearchConsent.tsx`, `Researc
 - "just get rid of all of the rest of them for now we wnat it super clean": the only free-text box left is "What will you do?" on Next step. Removed: taster answer boxes (questions stay as prompts), the conversation plan's contact and question fields, step check-in notes, workplace and people-moment notes, My clues "Things to check" and general note, the reflection's faith note, own-words dislikes and the assessment note. The research feedback form is unchanged.
 - Because a guided taster now has nothing to write in, "Completed" no longer requires written input; every status is the person's own choice, and opening the example still changes nothing.
 - Saved state, rules and exports are unchanged, so notes in older saves still load. To undo, revert the pull request.
+
+## Research fixes (JR, 1 December 2026)
+
+After a second review of research mode:
+- The consent choice "Words I type in the app" is removed (JR chose this over rewording it). Since the note boxes went, its only effect was to drop the answer to "What will you do?", the main thing the research looks for. That answer is now always in the file. Words left in boxes the app no longer shows never go in. The faith line reads "Anything about the faith reflection prompt".
+- The summary spreadsheet gains: whether each tester named a next step, the step in their words, the dislikes they ticked, the content version and the build.
+- Each session file records the build it ran on.
+- To undo, revert the pull request.
+

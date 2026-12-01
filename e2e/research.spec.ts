@@ -69,7 +69,7 @@ test('a session records screens and answers, saves one file with the opt-outs ap
   await choose(page, 'Look for a pattern in a recurring defect', 'No');
   await page.waitForTimeout(1100); // time on screen is the thing being measured
   await go(page, '/next');
-  await page.getByLabel('What will you do?').fill('SECRET own words');
+  await page.getByLabel('What will you do?').fill('Ask a quality engineer about their week');
   await page.getByRole('button', { name: 'Save next step' }).click();
   await go(page, '/reflection');
   // The session survives a reload, and the way to finish is on every screen.
@@ -86,14 +86,15 @@ test('a session records screens and answers, saves one file with the opt-outs ap
   await page.getByLabel(/Which job do you do or know/).selectOption('quality_engineer');
   await page.getByLabel(/What did its story get wrong/).fill('Too few meetings');
   await expect(page.getByLabel(/How would you use this with someone/)).toHaveCount(0);
-  await page.getByLabel(/Words I type in the app/).check();
+  await page.getByLabel(/faith reflection prompt/).check();
   await expectSound(page, 'feedback');
 
   const file = await download(page, page.getByRole('button', { name: 'Save the session file' }));
   expect(file.name).toMatch(/^career-clarity-research-R-[A-Z2-9]{6}-\d{4}-\d{2}-\d{2}-save1\.json$/);
   const data = JSON.parse(file.text);
-  expect(data).toMatchObject({ participantType: 'job_holder', consent: { leftOut: { ownWords: true } }, feedback: { realStory: 'quality_engineer_a', again: 'maybe', missing: '=1+1 more trades', jobRole: 'quality_engineer', jobStory: 'Too few meetings' } });
-  expect(file.text).not.toContain('SECRET');
+  expect(data).toMatchObject({ participantType: 'job_holder', consent: { leftOut: { assessments: false, faith: true } }, feedback: { realStory: 'quality_engineer_a', again: 'maybe', missing: '=1+1 more trades', jobRole: 'quality_engineer', jobStory: 'Too few meetings' } });
+  // "What will you do?" is what the research looks for, so it is always in the file.
+  expect(data.answers.experiments.map((step: { description?: string }) => step.description)).toContain('Ask a quality engineer about their week');
   const story = data.events.find((event: { type: string; storyId?: string }) => event.type === 'screen' && event.storyId === 'quality_engineer_a');
   expect(story.seconds).toBeGreaterThanOrEqual(1);
   expect(data.events.filter((event: { type: string }) => event.type === 'reaction').map((event: { value: string; previous?: string }) => [event.previous, event.value])).toEqual([[undefined, 'yes'], ['yes', 'no']]);

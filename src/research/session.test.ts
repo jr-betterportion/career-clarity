@@ -9,8 +9,8 @@ import * as a from '../state/actions';
 import { build, FakeStorage, fresh, richState, step } from '../testing/helpers';
 import { activeSeconds, addSeconds, endSession, getSession, IDLE_MS, isStale, markSaved, newCode, record, RESEARCH_KEY, screenEvent, sessionFile, sessionMark, sessionUnwritten, setFeedback, STALE_MS, startSession, stateEvents, type LeaveOut } from './session';
 
-const NOTHING_LEFT_OUT: LeaveOut = { ownWords: false, assessments: false, faith: false };
-const ALL_LEFT_OUT: LeaveOut = { ownWords: true, assessments: true, faith: true };
+const NOTHING_LEFT_OUT: LeaveOut = { assessments: false, faith: false };
+const ALL_LEFT_OUT: LeaveOut = { assessments: true, faith: true };
 const NOW = '2026-11-29T12:00:00.000Z';
 let storage: FakeStorage;
 
@@ -109,7 +109,7 @@ describe('the event log', () => {
 });
 
 describe('the session file', () => {
-  it('holds consent, code, versions, events, answers and feedback, and never a contact name', () => {
+  it('holds consent, code, versions, events, answers and feedback, and the next step in the person\'s words', () => {
     start();
     record(screenEvent('/story/bookkeeping_a', ''));
     setFeedback('missing', 'More trades');
@@ -119,18 +119,20 @@ describe('the session file', () => {
     expect(data.app.contentVersion).toBeTruthy();
     expect(data.events).toHaveLength(1);
     const text = JSON.stringify(data);
-    expect(text).toContain('WORDS note');
-    expect(text).toContain('FAITH WORDS');
-    expect(text).not.toContain('CONTACT');
+    expect(text).toContain('WORDS plan');
+    expect(text).toContain('WORDS source');
+    // Boxes the app no longer shows: what an earlier version saved in them stays out of the file.
+    expect(text.match(/WORDS \w+( \w+)?/g)?.sort()).toEqual(['WORDS plan', 'WORDS source']);
+    expect(text).not.toMatch(/CONTACT|FAITH/);
   });
 
-  it('leaves out typed words, assessment results and the faith reflection when asked, without touching the app state', () => {
+  it('leaves out assessment results and the faith reflection when asked, without touching the app state', () => {
     start(ALL_LEFT_OUT);
     const state = typed();
     record(...stateEvents(fresh(), state));
     const before = JSON.stringify(state);
     const { data } = sessionFile(getSession()!, state, NOW);
-    expect(JSON.stringify(data)).not.toMatch(/WORDS|CONTACT|FAITH|workingGenius|INFJ|Ideation|faith:|framework:/);
+    expect(JSON.stringify(data)).not.toMatch(/WORDS (?!plan)|CONTACT|FAITH|workingGenius|INFJ|Ideation|faith:|framework:/);
     expect(data.answers.assessmentContext).toBeNull();
     expect(data.answers.signals.length).toBeGreaterThan(0);
     expect(JSON.stringify(state)).toBe(before);
@@ -146,8 +148,8 @@ describe('the session file', () => {
     expect(getSession()!.files).toEqual([first.name]);
   });
 
-  it('leaves no trace of typed words in hidden advice ids or advice events, or of a typed result date', () => {
-    start({ ...NOTHING_LEFT_OUT, ownWords: true });
+  it('leaves no trace of old typed words in hidden advice ids or advice events, and keeps the result date', () => {
+    start();
     const before = build(
       [
         step(a.addOwnDislike, { text: 'WORDS dislike' }),
@@ -164,7 +166,7 @@ describe('the session file', () => {
     const { data } = sessionFile(getSession()!, state, NOW);
     const text = JSON.stringify(data);
     for (const id of derived) expect(text).not.toContain(id);
-    expect(text).not.toContain('1987-03-14');
+    expect(text).toContain('1987-03-14');
     expect(data.answers.assessmentContext?.workingGenius).toBeTruthy();
   });
 
@@ -202,7 +204,8 @@ describe('scripts/research-summary.mjs', () => {
       setFeedback('confusing', '  @SUM(1), "quoted"\nsecond line');
       setFeedback('againWhy', '-2');
       const early = sessionFile(getSession()!, fresh(), '2026-11-29T10:00:00.000Z').data;
-      const late = sessionFile(getSession()!, fresh(), NOW).data;
+      const answered = build([step(a.toggleDislike, { dislikeId: 'phone_time' }), step(a.toggleDislike, { dislikeId: 'sitting' }), step(a.saveExperiment, { description: 'Ask my aunt about her week', roleId: null, status: 'planned' })]);
+      const late = sessionFile(getSession()!, answered, NOW).data;
       writeFileSync(join(folder, 'a.json'), JSON.stringify(early));
       writeFileSync(join(folder, 'a (1).json'), JSON.stringify(late));
       writeFileSync(join(folder, 'broken.json'), '{nope');
@@ -213,6 +216,8 @@ describe('scripts/research-summary.mjs', () => {
       expect(feedback).toContain(`"'  @SUM(1), ""quoted""\nsecond line"`);
       expect(feedback).toContain(`"'-2"`);
       expect(feedback.split('\r\n').filter(Boolean)).toHaveLength(2);
+      // Did they name a next step, in their words, and what did they tick from past work, on which build.
+      expect(feedback).toContain(`"${late.app.build}","0.0","1","false","yes","Ask my aunt about her week","phone_time | sitting"`);
       const stories = readFileSync(join(folder, 'stories.csv'), 'utf8').split('\r\n').filter(Boolean);
       expect(stories).toHaveLength(3); // the header and the two events about a story
       expect(stories[2]).toContain('"reaction","bookkeeping_a","investigate","yes"');
