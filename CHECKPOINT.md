@@ -34,7 +34,7 @@
 - Story craft rewrite (2026-11-30, branch `story-craft`): all 48 story texts rewritten to open on a moment and show the work in scenes; tasks, facts and approved endings kept. 300 unit tests, 100 browser results, screenshots regenerated. Research goal recorded in `docs/FOUNDER_DECISIONS_REV4.md`.
 
 - Fewer note boxes (2026-11-30, PR #3): only "What will you do?" remains.
-- Second review of research mode (2026-12-01) and its fixes (PR #4, approved by JR and merged 2026-12-01): consent choice removed, summary columns, build stamp. The two risks it left (two tabs recording the same answers twice; a declined person's answers carried into the next file) are fixed on branch `research-two-risks` (JR, 2026-12-07), waiting for JR's approval of the consent screen change.
+- Second review of research mode (2026-12-01) and its fixes (PR #4, approved by JR and merged 2026-12-01): consent choice removed, summary columns, build stamp. The two risks it left (two tabs recording the same answers twice; a declined person's answers carried into the next file) are fixed (JR approved the consent screen change, 2026-12-07; PR `research-two-risks`).
 
 ## Remaining
 1. **JR's own test run** (on the CEO Tasks board). More jobs wait on it; artwork stays as is; no license for now (JR, 2026-12-01).
