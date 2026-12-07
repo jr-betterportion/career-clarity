@@ -39,8 +39,8 @@
 ## Remaining
 1. **JR's own test run** (on the CEO Tasks board). More jobs wait on it; artwork stays as is; no license for now (JR, 2026-12-01).
 2. **Run the testing** in person on JR's laptop with `docs/TESTING_GUIDE.md`, after JR's own run; no date yet. Check the consent wording first. No ethics review is needed while it stays a personal project (JR, 2026-11-30, confirmed 2026-12-07); revisit if the data goes to a graduate program or a publication.
-3. **Human content review** (`CONTENT_REVIEW.md`); the BLS figures still want a human check against the live table.
-4. **Not covered:** a physical iPhone, real Safari and Firefox, screen readers, most of the story text (`VERIFY.md`, "Not tested").
+3. **Human content review** (`CONTENT_REVIEW.md`): JR does it during his own test run (JR, 2026-12-07): check 3 or 4 roles' pay and outlook against the live BLS pages, and flag any story that feels off.
+4. **Not covered:** a physical iPhone, real Safari and Firefox, screen readers, most of the story text (`VERIFY.md`, "Not tested"). Sessions run on JR's laptop, so phones and Safari are not checked before testing (JR, 2026-12-07).
 5. **Open observations** (`VERIFY.md`).
 
 ## To resume
