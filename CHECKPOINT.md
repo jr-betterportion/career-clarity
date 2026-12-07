@@ -1,6 +1,6 @@
 # Checkpoint
 
-**Status: VERIFIED_LOCAL / HOSTING_BLOCKED.** Updated 2026-12-01. Research mode (PR #1), the story rewrite (PR #2) and fewer note boxes (PR #3) are merged into `main`. The research fixes are on branch `research-fixes`, waiting for JR's approval. Nothing is hosted; the repository is public. Evidence is in `VERIFY.md`.
+**Status: VERIFIED_LOCAL / HOSTING_BLOCKED.** Updated 2026-12-07. Research mode (PR #1), the story rewrite (PR #2), fewer note boxes (PR #3) and the research fixes (PR #4) are merged into `main`. Nothing is hosted; the repository is public. Evidence is in `VERIFY.md`.
 
 ## Done
 - Revision 3 build pack (2a41d97) and JR's revision 4 decisions (`docs/FOUNDER_DECISIONS_REV4.md`); plan in `docs/BUILD_PLAN.md`.
@@ -34,19 +34,18 @@
 - Story craft rewrite (2026-11-30, branch `story-craft`): all 48 story texts rewritten to open on a moment and show the work in scenes; tasks, facts and approved endings kept. 300 unit tests, 100 browser results, screenshots regenerated. Research goal recorded in `docs/FOUNDER_DECISIONS_REV4.md`.
 
 - Fewer note boxes (2026-11-30, PR #3): only "What will you do?" remains.
-- Second review of research mode (2026-12-01) and its fixes (branch `research-fixes`): consent choice removed, summary columns, build stamp. Not fixed, judged low: two tabs can record the same answers twice; a facilitator who skips the erase step can carry a declined person's answers into the next file (the guide covers both).
+- Second review of research mode (2026-12-01) and its fixes (PR #4, approved by JR and merged 2026-12-01): consent choice removed, summary columns, build stamp. Not fixed, judged low: two tabs can record the same answers twice; a facilitator who skips the erase step can carry a declined person's answers into the next file (the guide covers both).
 
 ## Remaining
-1. **JR's approval of the research fixes**, then pull request and merge.
-2. **JR's own test run** (on the CEO Tasks board). More jobs wait on it; artwork stays as is; no license for now (JR, 2026-12-01).
-3. **Run the testing** in person on JR's laptop with `docs/TESTING_GUIDE.md`; check the consent wording and any ethics review before publishing results.
-4. **Human content review** (`CONTENT_REVIEW.md`); the BLS figures still want a human check against the live table.
-5. **Not covered:** a physical iPhone, real Safari and Firefox, screen readers, most of the story text (`VERIFY.md`, "Not tested").
-6. **Open observations** (`VERIFY.md`).
+1. **JR's own test run** (on the CEO Tasks board). More jobs wait on it; artwork stays as is; no license for now (JR, 2026-12-01).
+2. **Run the testing** in person on JR's laptop with `docs/TESTING_GUIDE.md`, after JR's own run; no date yet. Check the consent wording first. No ethics review is needed while it stays a personal project (JR, 2026-11-30, confirmed 2026-12-07); revisit if the data goes to a graduate program or a publication.
+3. **Human content review** (`CONTENT_REVIEW.md`): JR does it during his own test run (JR, 2026-12-07): check 3 or 4 roles' pay and outlook against the live BLS pages, and flag any story that feels off.
+4. **Not covered:** a physical iPhone, real Safari and Firefox, screen readers, most of the story text (`VERIFY.md`, "Not tested"). Sessions run on JR's laptop, so phones and Safari are not checked before testing (JR, 2026-12-07).
+5. **Open observations** (`VERIFY.md`).
 
 ## To resume
 - `npm ci`, then the commands in `README.md` ("Check it"). The browser tests need port 4173 free.
-- `main` has everything approved; `research-fixes` has the research fixes.
+- `main` has everything approved; no branch is waiting.
 
 ## Not decided / later
 - Hosting: local only by founder decision. `DEPLOYMENT.md` says what it would take.
