@@ -19,10 +19,13 @@ export function ResearchConsent({ onDone }: { onDone: () => void }) {
   const [leaveOut, setLeaveOut] = useState<LeaveOut>({ assessments: false, faith: false });
   const [error, setError] = useState<string>();
   const [erasing, setErasing] = useState(false);
+  const [keepEarlier, setKeepEarlier] = useState(false);
   const earlier = !summarizeState(state).isEmpty;
 
   const agree = () => {
     if (!type) return setError('Choose which best describes you. Other is fine.');
+    // Someone who said no, or the last tester, can leave answers behind; they go in only on purpose.
+    if (earlier && !keepEarlier) return setError('Erase the earlier answers first, or tick that they are yours.');
     if (!startSession({ code, participantType: type, leaveOut, startedWithEarlierAnswers: earlier })) {
       return setError('This browser is blocking storage, so a research session cannot run here.');
     }
@@ -49,7 +52,11 @@ export function ResearchConsent({ onDone }: { onDone: () => void }) {
 
           {earlier && (
             <Note tone="caution" icon="alert" lead="This browser already holds answers from earlier.">
-              <p>They would become part of this session. Erase them first unless they are yours and you want them included.</p>
+              <p>They would become part of this session. Erase them first. If they are yours and you want them included, tick the box instead.</p>
+              <label className="checklist__row">
+                <input type="checkbox" checked={keepEarlier} onChange={(event) => { setKeepEarlier(event.target.checked); setError(undefined); }} />
+                <span>These answers are mine. Include them.</span>
+              </label>
               <div className="actions">
                 <Button onClick={() => setErasing(true)}>Erase earlier answers</Button>
               </div>
