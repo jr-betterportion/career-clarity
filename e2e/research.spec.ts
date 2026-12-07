@@ -52,6 +52,27 @@ test('declining the consent screen leaves the app usable with nothing recorded',
   expect(await keys(page)).toEqual([KEY]);
 });
 
+test("someone who said no leaves answers behind: the next session starts only once they are erased or claimed", async ({ page }) => {
+  await go(page, '/?research=1');
+  await page.getByRole('button', { name: 'No thanks, use the app without recording' }).click();
+  await go(page, '/story/quality_engineer_a');
+  await choose(page, 'Look for a pattern in a recurring defect', 'Yes');
+
+  await go(page, '/?research=1');
+  await expect(page.getByText('This browser already holds answers from earlier.')).toBeVisible();
+  await expectSound(page, 'consent with earlier answers');
+  await page.getByRole('radio', { name: 'Other' }).check();
+  await page.getByRole('button', { name: 'I agree, start' }).click();
+  await expect(page.getByRole('alert')).toContainText('Erase the earlier answers first, or tick that they are yours.');
+  expect(await session(page)).toBeNull();
+
+  await page.getByRole('checkbox', { name: 'These answers are mine. Include them.' }).check();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await page.getByRole('button', { name: 'I agree, start' }).click();
+  await expect(page.getByText('Research session on.')).toBeVisible();
+  expect(await session(page)).toMatchObject({ startedWithEarlierAnswers: true });
+});
+
 test('a session records screens and answers, saves one file with the opt-outs applied, and clears only after saving', async ({ page }) => {
   await go(page, '/story/bookkeeping_a');
   await go(page, '/?research=1');
@@ -193,6 +214,27 @@ test('after a long pause the app asks again, on the next tap and on reload', asy
   expect((await session(page)).events.length).toBe(before.events.length);
   await page.reload();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('A research session is still open');
+});
+
+test('loading what another tab saved does not record those answers a second time', async ({ page, context, watch }) => {
+  await agree(page, 'Other');
+  const other = await context.newPage();
+  watch.page(other, 'second tab');
+  await go(other, '/reflection');
+
+  await go(page, '/story/quality_engineer_a');
+  await choose(page, 'Look for a pattern in a recurring defect', 'Yes');
+  const reactions = async () => (await session(page)).events.filter((event: { type: string }) => event.type === 'reaction');
+  expect(await reactions()).toHaveLength(1);
+
+  await other.getByRole('button', { name: 'Load the newer version' }).click();
+  await expect(other.getByRole('button', { name: 'Load the newer version' })).toHaveCount(0);
+  expect(await reactions()).toHaveLength(1);
+
+  // The second tab still records what is done in it.
+  await go(other, '/story/quality_engineer_a');
+  await choose(other, 'Look for a pattern in a recurring defect', 'No');
+  expect(await reactions()).toHaveLength(2);
 });
 
 test('erasing in one tab makes every other tab drop its copy, with no way to write it back', async ({ page, context, watch }) => {

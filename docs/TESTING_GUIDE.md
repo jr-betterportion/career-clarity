@@ -21,7 +21,7 @@ If you change wording or code between testers, stop the app, run the last two co
 
 > "This is an early version of a tool for thinking about work. The stories are made up. I am testing the app, not you, and there are no right answers. Read the first screen: it says what gets recorded. You can skip anything, or stop and erase it. Please do not type names or private details. Think out loud if you like. When you are done, press Give feedback and finish."
 
-Then stay quiet and take notes. If they decline on the first screen, they can still use the app and nothing is recorded. Afterwards, go to Settings, Delete everything.
+Then stay quiet and take notes. If they decline on the first screen, they can still use the app and nothing is recorded. Afterwards, go to Settings, Delete everything. If you forget, the next person's first screen will not start until those answers are erased, or until you tick that they are yours.
 
 ## At the end of each tester
 

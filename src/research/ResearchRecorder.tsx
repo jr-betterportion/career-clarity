@@ -15,11 +15,15 @@ export function ResearchRecorder() {
   useEffect(() => {
     if (!code) return;
     const store = getAppStore();
-    let before = store.getSnapshot().state;
+    let { state: before, status } = store.getSnapshot();
     const unsubscribe = store.subscribe(() => {
-      const after = store.getSnapshot().state;
+      const snapshot = store.getSnapshot();
+      const after = snapshot.state;
+      // Taking what another open tab saved: that tab already recorded those changes, so recording them here doubles them.
+      const fromOtherTab = status.external !== null && snapshot.status.external === null;
+      status = snapshot.status;
       if (after === before) return;
-      const events = stateEvents(before, after);
+      const events = fromOtherTab ? [] : stateEvents(before, after);
       before = after;
       record(...events);
     });
